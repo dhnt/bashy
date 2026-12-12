@@ -10,7 +10,7 @@ labels:
     - build
     - preflight
 created: 2026-12-12T16:14:22.76508Z
-assignee: codex-gpt6.2-sol
+assignee: codex-gpt5.6-sol
 sprint: 227
 sprint_id: cc25b800-fc53-5591-affd-5068d8bb3c26
 sprint_title: 'Bashy is all you need — a simple offline bashy image: download bashy, bashy image build, bashy podman run your Bash# script with --network=none, on every OS'
