@@ -3,12 +3,13 @@ id: 7bda5ba7b4fa
 kind: task
 title: 'cloudbox hub carries the rc.51 advisories: go-jose v4.1.4, pion/dtls v3.1.4, x/net v0.62.0 (and x/net v0.33.0 in script/otlp-receiver)'
 seq: 4146
-status: todo
+status: assigned
 priority: p1
 labels:
     - security
     - hosted
 created: 2026-12-12T04:42:06.535674Z
+assignee: codex-gpt6.2-astra
 sprint: 838
 sprint_id: 6b83289e-71d4-55cc-bc5d-b6ac241ab697
 sprint_title: 'rc.52: validate the dhnt/bashy rename and the shaping route in a release; Go 1.27.5, patched modules, no waived advisories'

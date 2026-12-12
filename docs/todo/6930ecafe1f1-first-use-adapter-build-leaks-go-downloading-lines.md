@@ -10,7 +10,7 @@ labels:
     - tour
     - release
 created: 2026-12-12T04:37:59.653261Z
-assignee: codex-gpt6.2-sol
+assignee: codex-gpt6.2-astra
 sprint: 838
 sprint_id: 6b83289e-71d4-55cc-bc5d-b6ac241ab697
 sprint_title: 'rc.52: validate the dhnt/bashy rename and the shaping route in a release; Go 1.27.5, patched modules, no waived advisories'
