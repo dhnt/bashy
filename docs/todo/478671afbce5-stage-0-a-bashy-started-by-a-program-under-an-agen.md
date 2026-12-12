@@ -3,13 +3,14 @@ id: 478671afbce5
 kind: bug
 title: 'Stage 0: a bashy started by a program under an agent''s bashy shell still masks its output (parent check is direct-parent only)'
 seq: 4207
-status: todo
+status: assigned
 priority: p1
 labels:
     - bashy
     - output
 reporter: claude-opus5.5-s838
 created: 2026-12-12T21:33:41.051887Z
+assignee: claude-fable5.2
 sprint: 847
 sprint_id: 11c7a64d-b824-508e-9e0c-bfde8db7e5e7
 sprint_title: 'Inherited test failures: bash Bash# Go-interop suite and bashy pre-existing reds, all green'

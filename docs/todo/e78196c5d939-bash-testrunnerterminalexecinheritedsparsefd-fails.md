@@ -3,13 +3,14 @@ id: e78196c5d939
 kind: bug
 title: 'bash: TestRunnerTerminalExecInheritedSparseFD fails on macOS (external command output differs with inherited sparse FD 8)'
 seq: 4190
-status: todo
+status: assigned
 priority: p2
 labels:
     - bash
     - interp
     - darwin
 created: 2026-12-12T16:00:08.858651Z
+assignee: opencode-glm-5.3
 sprint: 847
 sprint_id: 11c7a64d-b824-508e-9e0c-bfde8db7e5e7
 sprint_title: 'Inherited test failures: bash Bash# Go-interop suite and bashy pre-existing reds, all green'

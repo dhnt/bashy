@@ -3,12 +3,13 @@ id: f06e5ef23cbd
 kind: bug
 title: bashy git clone leaves a path deleted in HEAD in the working tree and index; status hides it (index vs HEAD not compared)
 seq: 4203
-status: todo
+status: assigned
 priority: p1
 labels:
     - git
 reporter: claude-opus5.5-s838
 created: 2026-12-12T20:35:30.06311Z
+assignee: agy-gemini4-carbon
 sprint: 847
 sprint_id: 11c7a64d-b824-508e-9e0c-bfde8db7e5e7
 sprint_title: 'Inherited test failures: bash Bash# Go-interop suite and bashy pre-existing reds, all green'

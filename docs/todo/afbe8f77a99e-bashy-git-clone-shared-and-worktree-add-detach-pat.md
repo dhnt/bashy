@@ -3,13 +3,14 @@ id: afbe8f77a99e
 kind: bug
 title: 'bashy git: clone --shared and worktree add --detach <path> <commit> are refused; the release dist copies sources per target with full clones (~30 s each)'
 seq: 4197
-status: todo
+status: assigned
 priority: p1
 labels:
     - yoke
     - git
     - release
 created: 2026-12-12T17:13:26.788134Z
+assignee: codex-gpt6-astra
 sprint: 847
 sprint_id: 11c7a64d-b824-508e-9e0c-bfde8db7e5e7
 sprint_title: 'Inherited test failures: bash Bash# Go-interop suite and bashy pre-existing reds, all green'
