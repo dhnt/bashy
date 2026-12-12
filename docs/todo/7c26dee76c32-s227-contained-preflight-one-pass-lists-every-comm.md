@@ -3,13 +3,14 @@ id: 7c26dee76c32
 kind: test
 title: 'S227 contained preflight: one pass lists every command and flag the self-build path uses and checks each against bashy''s atlas and flag support, plus a keep-going smoke of every step in the target image'
 seq: 4193
-status: todo
+status: assigned
 priority: p1
 labels:
     - bashy
     - build
     - preflight
 created: 2026-12-12T16:14:22.76508Z
+assignee: codex-gpt6.2-sol
 sprint: 227
 sprint_id: cc25b800-fc53-5591-affd-5068d8bb3c26
 sprint_title: 'Bashy is all you need — a simple offline bashy image: download bashy, bashy image build, bashy podman run your Bash# script with --network=none, on every OS'
