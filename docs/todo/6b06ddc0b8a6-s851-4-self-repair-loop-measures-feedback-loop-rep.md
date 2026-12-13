@@ -8,9 +8,6 @@ priority: p2
 labels:
     - feedback
 created: 2026-12-13T03:21:37.502929Z
-sprint: 851
-sprint_id: 7c9d3e8c-05e6-5e20-9ed2-5a53494e7f3c
-sprint_title: 'Self-repair loop: bashy fixes itself from runtime evidence (L9 + L6)'
 ---
 
 Problem: yoke/pkg/feedback/loop.go measureLoop counts intake and decisions (L8) but not whether self-repair works. Without these, later bench-as-fitness or self-improvement loops have no baseline (survey roadmap R4).

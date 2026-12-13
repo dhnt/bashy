@@ -1,8 +1,8 @@
 # Design: one fabric — sources, one change lane, work and conversation
 
 Date: 2026-12-13. Status: decided (owner delegated every decision on
-2026-12-13, see §8). Near-term phases are filed as planned sprints; F4 and
-F5 stay as epics until their prerequisites land.
+2026-12-13, see §8). KISS/MVP: the minimum loop is Sprint 851. The rest of
+§6 is backlog.
 Follows `survey-self-improving-bashy.md`. Owner direction (2026-12-12/13):
 heal, improve and learn are integral to bashy like any other command, with
 CLI and MCP for agents and an optional minimal UI for people. Intake is a rod,
@@ -262,7 +262,7 @@ steps:
    shaping slot. Renaming them would be churn without value. Their
    meanings are documented in one place instead.
 
-## 6. Phases
+## 6. Phases (backlog order; only the minimum loop is scheduled, Sprint 851)
 
 | Phase | Scope | Size | Depends on |
 |---|---|---|---|
@@ -358,7 +358,7 @@ recursion bounded and auditable.
 | D7 | Views: the registered-command card pattern (`card.html`/`page.html` → `_meta.ui`, as in `today`) is canonical; room-card and mcpcard converge when touched | One card framework, no sweep |
 | D8 | Claim words stay; meanings documented | No churn |
 | D9 | Evolution adopts the DGM/HGM algorithms in Go for the harness only, with a sealed held-out gate | Independence Day; reward-hacking safety |
-| D10 | Order: F0+F1, then F2, F3 and E, then F4 after S849.3, then F5. Sprint 851 runs alongside, and its S1/S2 become presets once F2 lands | Cheapest unblockers first; the largest change waits for its proof |
+| D10 | **KISS/MVP: one sprint.** Sprint 851 carries the minimum loop: panic and self-heal intake, the watch intake sink (one declared-source mechanism), the decide-before-asking norm (`4fe66098`), the hand-off to a fix agent, `bashy events`, `issue flow`, and the plain-words stage view. Everything else in §6 is backlog todos, taken up only when real use shows the need | One feature request, one sprint; a layer-per-sprint split was story fan-out |
 | D12 | **Agents decide; people are not asked technical questions.** This is the norm for the feedback loop of every shapeware app, bashy included. Shapeware is for all users, not only software engineers: owners, members and visitors need no computer science background. Agents in the chain of command decide every technical question from research (state of the art) and common best practice. A question climbs one level only for authority or an expert disagreement. A person is asked only go/no-go, credentials, policy and budget, in plain words. The decision and its reasons are recorded on the timeline, where any person can read them. Implemented by todo `4fe66098` (p0, Sprint 853) | Owner rules 2026-12-13; the loop must run unattended, and people should not have to judge technical tradeoffs |
 | D13 | **Plain words for people.** Everything a person sees in the loop uses everyday words: reporting a problem or a wish, a reply, a question, the stage view, a decision summary. Examples: "we're fixing it", "waiting for your OK", "live". Technical detail (refs, gates, classes, sprint numbers) stays in the `--json` data for agents, and a view shows it only on request | Owner rule 2026-12-13: shapeware is for all users |
-| D11 | F0+F1, F2, F3 and E are filed as planned sprints with stories; F4 and F5 are one epic todo each until their prerequisites land | Avoids a stale story fan-out |
+| D11 | F4 and F5 stay one epic todo each; the E pilot stays five backlog todos | Not needed for the minimum loop |

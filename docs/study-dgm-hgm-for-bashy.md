@@ -1,7 +1,7 @@
 # Study: what dhnt/bashy can adopt from DGM and HGM
 
 Date: 2026-12-13. Status: decided (owner delegated). The pilot is filed
-as Sprint 855 (planned). It refines roadmap stage R6 of
+as backlog todos (E.1–E.5); not scheduled until the loop has real data. It refines roadmap stage R6 of
 `survey-self-improving-bashy.md` and the change lane (F4) of
 `design-bashy-fabric.md`.
 
@@ -118,7 +118,7 @@ Apache-2.0, so copying is permitted, but it is not needed.
 - **Premium-vendor outputs as training data.**
 - **Unattended promotion to the stack target.**
 
-## 4. Pilot (Sprint 855, planned)
+## 4. Pilot (backlog)
 
 | Step | Scope |
 |---|---|

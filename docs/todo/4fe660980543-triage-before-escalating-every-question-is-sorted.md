@@ -9,9 +9,9 @@ labels:
     - ask
     - chain-of-command
 created: 2026-12-10T07:56:24.739371Z
-sprint: 853
-sprint_id: f31ec473-8a96-53ff-9576-835d9c8f3f53
-sprint_title: 'Sources: declared intake, one item writer (F2)'
+sprint: 851
+sprint_id: 7c9d3e8c-05e6-5e20-9ed2-5a53494e7f3c
+sprint_title: 'Self-repair loop: bashy fixes itself from runtime evidence (L9 + L6)'
 ---
 
 Owner requirement, 2026-12-09. Found when an agent's report ended with five questions for the owner: an interval tradeoff, two measurements, a status item and a merge handoff. None was the owner's: one was answered by an existing owner rule (one-minute pickup), three were work, and one was established practice (the release manager merges). A business owner without a CS background could not judge them, and should never have seen them.

@@ -8,9 +8,9 @@ priority: p1
 labels:
     - fabric
 created: 2026-12-13T08:28:34.85075Z
-sprint: 853
-sprint_id: f31ec473-8a96-53ff-9576-835d9c8f3f53
-sprint_title: 'Sources: declared intake, one item writer (F2)'
+sprint: 851
+sprint_id: 7c9d3e8c-05e6-5e20-9ed2-5a53494e7f3c
+sprint_title: 'Self-repair loop: bashy fixes itself from runtime evidence (L9 + L6)'
 ---
 
 Change: new sink type intake {kind, source, signature template, text template, app, untrusted}; external text fenced with textfence; preview prints the items it would file.

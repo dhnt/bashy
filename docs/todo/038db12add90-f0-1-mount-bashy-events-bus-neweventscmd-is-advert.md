@@ -8,9 +8,9 @@ priority: p1
 labels:
     - fabric
 created: 2026-12-13T08:28:28.698533Z
-sprint: 852
-sprint_id: 83c14f05-b39b-5255-be42-ddd94bf2261e
-sprint_title: 'Fabric foundations: bashy events, show REF, one ref scheme (F0+F1)'
+sprint: 851
+sprint_id: 7c9d3e8c-05e6-5e20-9ed2-5a53494e7f3c
+sprint_title: 'Self-repair loop: bashy fixes itself from runtime evidence (L9 + L6)'
 ---
 
 Problem: yoke/pkg/bus/events.go NewEventsCmd is documented (bus.go says the host mounts it at top level) but 'bashy events --help' is command-not-found. The room timeline is the fabric's one event log (D1), so agents need to read it.

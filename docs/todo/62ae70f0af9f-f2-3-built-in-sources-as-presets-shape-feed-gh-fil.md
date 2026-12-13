@@ -8,9 +8,6 @@ priority: p2
 labels:
     - fabric
 created: 2026-12-13T08:28:35.501752Z
-sprint: 853
-sprint_id: f31ec473-8a96-53ff-9576-835d9c8f3f53
-sprint_title: 'Sources: declared intake, one item writer (F2)'
 ---
 
 Problem: shape-feed gh:/file: items skip issue.File (no count, routing, reply); steward findings become ask needs only.
