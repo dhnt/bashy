@@ -1065,3 +1065,7 @@ Survey of the four improvement loops (feedback, self-healing, self-learning, rec
 ## design-bashy-fabric.md
 
 Architecture proposal following the self-improvement survey. Intake becomes declared sources (a `bashy watch` intake sink plus schedule, built-ins as presets, one writer `issue.File`). Every app and bashy itself go through one change lane whose only fork is the activator (ref move, slot swap, or PR lane → release train → outpost swap). todo, sprint, weave, claim, ask, mb, chat, meet, inbox and today become one fabric over four nouns (item, change, event, conversation), one `kind:id` reference and the room timeline, each with CLI, MCP and an optional view. Written as the mass-change plan: gap, phases F0–F5, compatibility, non-goals, risks, rollback.
+
+## study-dgm-hgm-for-bashy.md
+
+What dhnt/bashy can learn from the DGM and HGM repositories (both Apache-2.0). It reads their outer loops (archive with score-and-children parent choice, diagnose-then-self-modify, staged evaluation; clade metaproductivity via Thompson sampling, separate expand and measure decisions, a hard evaluation budget) and maps them to bashy's lineage refs, contain sandbox, agent-bench packs and real-outcome signals. It proposes adopting the algorithms in Go for the agent harness only (skill-scripts, briefs, rules), never the engine or the evaluator, with a sealed held-out gate and a five-step pilot.
