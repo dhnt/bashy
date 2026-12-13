@@ -29,3 +29,19 @@ Change: one Go function used by both review paths (weave review / fix-agent revi
 
 Acceptance: fixtures cover a minimal fix (pass), a 3x diff (reject with the dimension named), a new dependency (reject), a no-test change (reject) and a split change summed per item (reject). S851.3's over-scope rejection uses this gate.
 Design: docs/design-bashy-fabric.md D14.
+
+Addendum (state-of-the-art research, 2026-12-13). These refinements replace the thresholds above:
+- Count production code only. Agents' extra lines are mostly tests (61%) and docs (13%) (arXiv 2611.34875). The size budget covers non-test, non-doc lines. Tests keep the 0.3x-3x band, and docs are not budgeted.
+- Ratio bands (arXiv 2612.04613): patches 1-1.5x the reference resolve best, and over 10x resolve far worse.
+  - up to 1.5x budget: pass;
+  - 1.5-3x: the reviewing agent records a one-line reason;
+  - over 3x: reject.
+- Hard cap: over 400 net production lines forces a split, whatever the budget. Review effectiveness falls above about 200-400 changed lines (Cisco/SmartBear review study).
+- Cost is checked during the run, not after. Agent accuracy peaks at middle cost, and expensive runs are mostly failures (SWE-Effi arXiv 2509.09853; arXiv 2604.22750). At 2x the token, dollar or time budget, the run stops, records why, and retries smaller or escalates one level.
+- Two smell checks, deterministic and per diff:
+  - duplicated blocks of 5 or more lines added (GitClear 2026 reports duplication up 81%);
+  - swallowed errors, such as an empty error branch or a discarded err (GitClear reports error hiding up 47%; bashy's rule is fail loud).
+  Either one means reject.
+- Loop measure: cost per accepted change (tokens, dollars, time), reported by bashy issue flow.
+- Defer the hunk-necessity oracle (revert each hunk and rerun tests, as in 2611.34875). It is deterministic but costly. Add it only if the size gate proves too coarse in real use.
+
