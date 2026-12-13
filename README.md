@@ -3,6 +3,8 @@
 **Bashy: your tools, apps and team, the same in every AI assistant.**
 Bashy is in public beta. Start at [dhnt.io](https://dhnt.io/).
 
+[Explore recommended apps and examples](https://github.com/qiangli/bashy/tree/main/examples). After bootstrap, run `python3 bashy/examples/find.py` from the umbrella root for local picks or add a task such as `"invoice processing"` to search.
+
 A thin git superproject that mounts every open-source `dhnt` subproject as a
 flat sibling submodule, so each project's `replace github.com/qiangli/<X> =>
 ../<X>` resolves and every project builds on its own — no `go.work`, no root

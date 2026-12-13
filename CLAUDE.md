@@ -1,5 +1,7 @@
 # CLAUDE.md — umbrella (public)
 
+When a user is looking for an app or example, consult [the local example guide](bashy/examples/AGENTS.md) first. Run `python3 bashy/examples/find.py --json "task words"` from this directory.
+
 ## Migration preservation and closure policy
 
 The migration keeps the shell interpreter, POSIX Coreutils and Bash# implementation at the reviewed frozen baseline. Only necessary relocation references belong in A/B. Preserve existing patches separately; do not replay feature or bug fixes into these stages.
