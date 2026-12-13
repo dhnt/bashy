@@ -58,3 +58,35 @@ as a weave run) are G1-G8 of the steering contract, also in Sprint 846.
 A bashy change shaped from a vendor assistant is merged upstream through the
 `sdlc` lane with that front end recorded; and one sprint runs with every
 escalation answered through a vendor assistant.
+
+## Sprint manager from a vendor assistant (owner, 2026-12-13)
+
+Owner: "I start Duet and ask it to be the sprint manager remotely, similar to
+a TUI session. It serves as the sprint manager and uses MCP to manage and
+deliver the sprint. The user experience is similar except for the
+differences of the tools, not the results." And: a TUI calls the bashy CLI,
+while Duet or Dots calls MCP over TaaS.
+
+- **One set of verbs, two transports.** A terminal conductor runs
+  `bashy sprint|weave|todo|...` on the outpost. An assistant conductor calls
+  the same registered verbs as MCP tools over TaaS: the hosted gateway, the
+  one inbound gateway check, then the person's outpost. Records, thread,
+  evidence and scorecard are the same; nothing is reimplemented for MCP.
+- **The outpost does the work, the assistant decides.** Workers, gates and
+  merges run on the outpost and outlive any chat turn. The assistant takes
+  the seat, makes the decisions, and reads results by reference.
+- **Presentation differs, results do not.** A TUI shows each turn step by
+  step. In the assistant the person sees "working: <step>" while a call
+  runs, then one sprint card per turn (stage, stories, running workers with
+  ETA, needs-you, last decision, what changed since the last turn). The same
+  card is in today.
+- **Consent stays with the person.** Non-delegable atoms (release promote,
+  owner go) reach the person through approve in either case.
+
+Stories (Sprint 846, on top of G9 fleet identity 4ca3b34c, G11 verb effects
+cf306bca, G13 lease per party 9f68ae6b, G7 supervisor 419eba23, G8 pilot
+cf385e20): G17 kick-off 642751cb, G18 long-running verbs d9b06433, G19
+working + card 7c474639, G20 continuity between turns f22bedb5, G21 e2e
+parity 8ad57e3d. G21 is the acceptance: the same fixture sprint, driven once
+through the CLI and once by a fake Duet client over MCP/TaaS, gives equal
+results.
