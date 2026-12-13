@@ -1,0 +1,20 @@
+---
+id: 1d71232cafd1
+kind: feature
+title: S863 N4 Render Today on demand while preserving local updates and chat intake
+seq: 4340
+status: todo
+labels:
+    - outpost
+    - today
+created: 2026-12-13T19:49:06.999108Z
+sprint: 863
+sprint_id: b7c6c1df-1fab-5af2-b58e-1f3bd9eb7340
+sprint_title: On-demand Today updates and request delivery for outposts without satellites
+---
+
+Depends on N1 and N3. Replace unconditional minute renders only after confirming equivalent intake. Wake for explicit user or vendor assistant refresh, buffered chat, approvals and meaningful local changes. Coalesce bursts of local changes over a proposed 2s window, serialize renders and rerun if dirtied during work. Preserve 15m liveness and old-client compatibility. A healthy idle wait must not trigger rendering. Keep satellite delivery unchanged.
+
+Compare stable content without generated_at while retaining the wire timestamp and meaningful freshness fields. Check hub digest validation before changing any wire digest. Acknowledge explicit refreshes even if identical, advance saved state only after success, retry failed sends and preserve the last good snapshot. Profile slow reads and distinguish cached or partial output from a fresh result.
+
+Done when fixtures prove timestamp-only changes suppress ordinary uploads, meaningful edits propagate, forced heartbeats still work, local changes arrive with no viewer request, and no chat, approval or tool intake depends on an abandoned minute job. Verify installation, upgrade, rollback and repeated install without duplicate jobs. Report end-to-end timings against N1.
