@@ -264,15 +264,51 @@ One view document, generated from the JSON, drawn by renderers bashy owns.
 3. `bashy ui` with the terminal and web renderers.
 4. The generic MCP Apps view on the command tool.
 5. Shaped override per tool, with undo.
-6. Proof on three faceless tools: `bashy agents`, `weave list`, `todo list`. The
-   `agents` face is the fleet view the promotion sprint needs.
+6. Proof on `sprint`, `meet`, `shape` and `agents` (amended 2026-12-13, below). The
+   `agents` face is the fleet view the promotion sprint needs; `weave list` and
+   `todo list` stay as generator test fixtures.
+7. `bashy ui push TOOL`: any tool's face on the hub.
+8. Data for the three views.
+9. Hub: a person's pushed views beside `today`.
+
+### Amendment: the minimum UI for people on the hub (owner, 2026-12-13)
+
+Besides `today`, a person wants three views kept open on the hub (dhnt.io, niwota.info,
+tessaro.sh) so the assistant is not asked again and again: the sprint board (all sprints
+and stories, title and brief), who is in a room, and the active shaping stage. Details
+come from the assistant, since every command is served as a tool. The sprint starts with
+these three, and they are built with the rod: one mechanism for every tool, no per-tool
+view code.
+
+- **The hub page is the dependable face; the in-chat card is the bonus.** Inline cards
+  are unproven (todo `a6bf3dddfb40`) and several assistants have none. Every tool
+  result's text ends with one link to its hub page. Story 1 no longer blocks the rest.
+- **Delivery reuses the `today` push, generalized (story 7).** `bashy ui push TOOL
+  [ARGS]` renders the web surface on the outpost and sends it over the existing public
+  route `PUT {hub}/api/v1/content/{kind}/{key}`. Rendered HTML is pushed, so the hub
+  only frames it and a shaped view reaches the hub with no hub change. Pushed by
+  default on the `today` schedule: today, sprint, meet, shape. Any other tool is added
+  the same way.
+- **`today` stays the summary** and links to the three pages. The pages are view-only.
+- **Data gaps (story 8)**: story titles and brief per sprint in `sprint board --json`
+  (the join `loadSprintStories` exists, unexposed); `present` in `meet list/show --json`
+  (`participants` is the invited roster); active shape candidates across apps in one
+  call. The `bashy workflow` run step is left out.
+- **Sprint page**: doing and backlog sprints with stories, done sprints one line each;
+  measured against the hub's 256 KiB body cap, done sprints split into a second key if
+  needed.
+- **Hub (story 9)**: developed in the hosted workspace; done when merged to dev and
+  verified on the gate host; ships with the next release train.
+- **Not now**: a live tool call when a page opens, for fresher presence (backlog todo
+  `1443e6c25945`).
 
 Not in this sprint: an output schema on every command, a sweep of commands lacking
 `--json`, A2UI output, charts, a TUI application.
 
 Acceptance: the same tool call shows a correct face in a terminal agent, a web page and
 (if story 1 passes) a desktop assistant, from one JSON result, with no per-tool view
-code; a shaped override survives a rerun and `shape undo` restores the default.
+code; `bashy ui push` puts that face on the hub and the tool result links to it; a
+shaped override survives a rerun and `shape undo` restores the default.
 Sandbox end-to-end with a stand-in person; no dev-box browser tests.
 
 ## Verification
