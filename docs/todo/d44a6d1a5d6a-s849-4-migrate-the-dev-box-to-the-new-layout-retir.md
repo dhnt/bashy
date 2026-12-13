@@ -4,7 +4,7 @@ kind: chore
 title: S849.4 migrate the dev box to the new layout; retire ~/projects/poc/umbrella only after every branch, stash and worktree is proven pushed or integrated
 seq: 4169
 status: todo
-priority: p2
+priority: p3
 labels:
     - bashy
     - dogfood

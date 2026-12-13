@@ -3,12 +3,13 @@ id: 31ead851e0fb
 kind: test
 title: 'ID.11 the airgap/contained gate runs on every merge again (red since rc.23, not run since rc.28): bashy as the only userland, no PATH scrub'
 seq: 4194
-status: todo
+status: assigned
 priority: p1
 labels:
     - independence
     - gate
 created: 2026-12-12T16:14:23.393601Z
+assignee: claude-fable5.2
 sprint: 850
 sprint_id: b3097b4a-b0a6-59e5-ba79-c963a92a0639
 sprint_title: 'The Independence Day: dhnt/bashy as a closed system that builds itself and creates and shapes apps with no external tool, package, module or source'

@@ -4,7 +4,7 @@ kind: test
 title: 'S849.3 bashy shapes itself on the dev box: one real small change goes shape copy -> agent PR to dhnt/bashy -> PR lane -> merge'
 seq: 4168
 status: todo
-priority: p1
+priority: p2
 labels:
     - bashy
     - dogfood

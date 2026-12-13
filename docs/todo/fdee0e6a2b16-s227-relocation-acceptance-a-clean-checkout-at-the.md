@@ -10,9 +10,9 @@ labels:
     - release
     - relocation
 created: 2026-12-12T13:33:37.605342Z
-sprint: 227
-sprint_id: cc25b800-fc53-5591-affd-5068d8bb3c26
-sprint_title: 'Bashy is all you need — a simple offline bashy image: download bashy, bashy image build, bashy podman run your Bash# script with --network=none, on every OS'
+sprint: 849
+sprint_id: d83a4089-d9d7-5f17-a6cd-e48d72922079
+sprint_title: 'Dogfood layout: the dev box is set up like every bashy user after release; bashy shapes itself and each user shapes their own today'
 ---
 
 Owner 2026-12-12: relocation as the acceptance at the end of this sprint.
