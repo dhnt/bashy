@@ -106,6 +106,11 @@ optimizes a bench.
 | R5 | Local model self-training: train → eval gate → promote → rollback | join 6 | Sprint 760 |
 | R6 | Recursive improvement of the agent harness (skills, briefs, hints, judge prompts): archive of variants, comparative selection, promote/rollback | — | not filed; only after R4 |
 
+Decided 2026-12-13 (`design-bashy-fabric.md` §8): R2 runs as fabric F2
+(Sprint 853, declared sources; R3 stays in Sprints 590/611), the workflow view as F3 (Sprint 854),
+R4 and R6 as the evolution pilot (Sprint 855,
+`study-dgm-hgm-for-bashy.md`), with F0+F1 (Sprint 852) first.
+
 R1 is first because every link already exists except two joins, it runs
 over data bashy already produces, and it feeds R4 the baseline numbers.
 

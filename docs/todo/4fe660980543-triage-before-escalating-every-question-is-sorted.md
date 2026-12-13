@@ -4,11 +4,14 @@ kind: requirement
 title: 'Triage before escalating: every question is sorted and answered at the lowest level of the chain; a person sees only go/no-go or A/B/C in plain words'
 seq: 3933
 status: todo
-priority: p1
+priority: p0
 labels:
     - ask
     - chain-of-command
 created: 2026-12-10T07:56:24.739371Z
+sprint: 853
+sprint_id: f31ec473-8a96-53ff-9576-835d9c8f3f53
+sprint_title: 'Sources: declared intake, one item writer (F2)'
 ---
 
 Owner requirement, 2026-12-09. Found when an agent's report ended with five questions for the owner: an interval tradeoff, two measurements, a status item and a merge handoff. None was the owner's: one was answered by an existing owner rule (one-minute pickup), three were work, and one was established practice (the release manager merges). A business owner without a CS background could not judge them, and should never have seen them.
@@ -50,3 +53,6 @@ Acceptance (sandbox e2e, fake agents and a fake owner):
 - a user blocked by a runtime error gets a workaround first, and the proper fix is filed as its own follow-up;
 - a question for a person that lacks options, a recommendation or a default, or that uses jargon, is refused at the gate with the reason;
 - an owner answer becomes a precedent, and asking the same question again is answered without the owner.
+
+Addendum (2026-12-13):
+Owner, 2026-12-13: this is the norm for the feedback loop of every bashy shapeware app, not only bashy. The owner of an app needs no computer science background. Agents follow the chain of command and decide technical questions from research (state of the art) and common best practice. They never hand those questions to the human owner. A person is asked only go/no-go, credentials, policy and budget, in plain words. Recorded as D12 in docs/design-bashy-fabric.md. Linked to Sprint 853 so every declared source's items are triaged this way. Raised to p0.

@@ -1,6 +1,8 @@
 # Design: one fabric — sources, one change lane, work and conversation
 
-Date: 2026-12-13. Status: proposal, not authorized for implementation.
+Date: 2026-12-13. Status: decided (owner delegated every decision on
+2026-12-13, see §8). Near-term phases are filed as planned sprints; F4 and
+F5 stay as epics until their prerequisites land.
 Follows `survey-self-improving-bashy.md`. Owner direction (2026-12-12/13):
 heal, improve and learn are integral to bashy like any other command, with
 CLI and MCP for agents and an optional minimal UI for people. Intake is a rod,
@@ -254,12 +256,13 @@ steps:
    hunt-group claims, weave takeovers, cross-owner approvals) are read
    through the ask queue. Each one stays where it is but is surfaced as a
    need with refs.
-3. **Claim words.** `claim` holds resources, and `sprint claim` is the
-   story hold (already an announce claim). `ask claim` is renamed `ask
-   take`, and `meet shape claim` becomes `meet shape take`. The old words
-   stay as aliases, so no caller breaks.
+3. **Claim words stay as they are.** There are four of them: `claim`
+   holds resources, `sprint claim` holds a story (an announce claim),
+   `ask claim` answers a pending request, and `meet shape claim` takes a
+   shaping slot. Renaming them would be churn without value. Their
+   meanings are documented in one place instead.
 
-## 6. Phases (each its own sprint, each on the owner's go)
+## 6. Phases
 
 | Phase | Scope | Size | Depends on |
 |---|---|---|---|
@@ -268,7 +271,8 @@ steps:
 | F2 | Sources: `issue.File` structured fields, all kinds, one identity helper; watch `intake` sink; built-ins as presets; shape-feed and steward findings through `issue.File`; `bashy source` convenience verb | medium | F1; S851.1/.2 use the sink |
 | F3 | Flow: `issue flow` (stages, age, stuck, ETA) and `issue trace`; operations-to-verb parity table and test; minimal `issue-flow` view (stage circles, click for details, embeddable through `_meta.ui`) | medium | F0, F1; ETA better after S851.4 |
 | F4 | One change lane: change record, one gate result, one policy function, activator interface (web, cli, stack); decision logs onto the timeline; `shape` front for any target | large | S849.3, S851.3 |
-| F5 | Conversation: `dhnt.msg/v1` envelope; item rooms; one needs queue; claim word aliases; card frameworks converge when touched | medium | F1 |
+| F5 | Conversation: `dhnt.msg/v1` envelope; item rooms; one needs queue; card frameworks converge when touched | medium | F1 |
+| E | Evolution pilot (`study-dgm-hgm-for-bashy.md`): `bashy shape evolve` on one harness target, HGM selection, sealed held-out gate | medium | F1; agent-bench on the gate host |
 
 The sequencing reasons:
 
@@ -278,6 +282,38 @@ The sequencing reasons:
   itself.
 - Sprint 851 runs inside this frame: S1 and S2 file through the F2 sink
   once it exists, and S3 is F4's first slice.
+
+## 6a. Who decides
+
+Every decision in the loop is made by the lowest agent in the chain of
+command that can make it: triage, priority, the fix, the policy outcome,
+promotion and rollback. It works from the cheapest source first: owner
+rules and past decisions, then measurement or code, then peer agents, then
+research. The owner of a shapeware app is asked only what only a person
+can answer: go/no-go, credentials, policy and budget, in plain words with
+a recommendation. That holds for every app, because the feedback loop is
+built into the fabric, not into each app (D12).
+
+## 6b. The recursive closure
+
+The fabric is what makes the loop self-improving rather than only
+self-repairing. Each pass feeds the next:
+
+```
+sources ─► items ─► changes ─► outcomes (no recurrence = pass; revert/recurrence = fail)
+   ▲                                   │
+   │                                   ▼
+   └── harness changes ◄── selection (HGM clade posteriors over variants)
+```
+
+The triage rules, worker briefs, skill-scripts, hint rules and judge
+prompts that run the loop are themselves a shapeware target. They are
+improved through the same lane, scored by the same real-outcome results,
+and gated by a sealed held-out suite.
+
+Only the harness evolves. The engine, the evaluator, the gates and the
+release train sit outside the agents' write scope. That keeps the
+recursion bounded and auditable.
 
 ## 7. Compatibility, non-goals, risks, rollback
 
@@ -307,3 +343,20 @@ The sequencing reasons:
 - **Test hosts.** Unit and sandbox e2e run on the gate host by role, never
   the dev box. Views get sandbox render tests. Live vendor-assistant
   embeds (Duet, dots, minis) are release-train checks after go-live.
+
+## 8. Decision record (2026-12-13, delegated by the owner)
+
+| # | Decision | Reason |
+|---|---|---|
+| D1 | Four nouns (item, change, event, conversation), one `kind:id` ref, the room timeline as the only event log | Each one already exists; the fabric adds links, not stores |
+| D2 | Sources are `bashy watch` rules with an `intake` sink, plus a schedule entry; `bashy source add\|ls\|rm\|test` only writes those | A rod that already exists; no new engine |
+| D3 | `issue.File` is the only item writer; structured intake fields; one identity helper; old IDs still resolve | Ends three dedupe formulas and body-text metadata |
+| D4 | One change lane; the activator is the only fork (ref move, slot swap, PR lane → release → outpost) | Other differences are naming, except trust and scope, which the policy carries |
+| D5 | `bashy shape` is the front for changes to any target, bashy included; `sprint`/`weave` remain the engine | One front; existing engines kept |
+| D6 | New verbs: `bashy show REF`, `bashy source`, `bashy issue flow\|trace`, `bashy shape evolve`; mount `bashy events` | Every operation by command first |
+| D7 | Views: the registered-command card pattern (`card.html`/`page.html` → `_meta.ui`, as in `today`) is canonical; room-card and mcpcard converge when touched | One card framework, no sweep |
+| D8 | Claim words stay; meanings documented | No churn |
+| D9 | Evolution adopts the DGM/HGM algorithms in Go for the harness only, with a sealed held-out gate | Independence Day; reward-hacking safety |
+| D10 | Order: F0+F1, then F2, F3 and E, then F4 after S849.3, then F5. Sprint 851 runs alongside, and its S1/S2 become presets once F2 lands | Cheapest unblockers first; the largest change waits for its proof |
+| D12 | **Agents decide; owners are not asked technical questions.** This is the norm for the feedback loop of every shapeware app, bashy included. The owner of an app needs no computer science background. Agents in the chain of command decide every technical question from research (state of the art) and common best practice. A question climbs one level only for authority or an expert disagreement. A person is asked only go/no-go, credentials, policy and budget, in plain words. The decision and its reasons are recorded on the timeline, where any person can read them. Implemented by todo `4fe66098` (p0, Sprint 853) | Owner rule 2026-12-13; the loop must run unattended, and owners cannot judge technical tradeoffs |
+| D11 | F0+F1, F2, F3 and E are filed as planned sprints with stories; F4 and F5 are one epic todo each until their prerequisites land | Avoids a stale story fan-out |

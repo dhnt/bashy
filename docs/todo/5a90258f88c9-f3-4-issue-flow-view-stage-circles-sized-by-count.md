@@ -1,0 +1,18 @@
+---
+id: 5a90258f88c9
+kind: task
+title: 'F3.4 issue-flow view: stage circles sized by count, coloured by age, click for items and trace; card + page via _meta.ui, embeddable in vendor assistants'
+seq: 4232
+status: todo
+priority: p2
+labels:
+    - fabric
+created: 2026-12-13T08:28:39.248955Z
+sprint: 854
+sprint_id: d32efa4a-aa2d-5013-9c42-aff01573fc1c
+sprint_title: 'Issue flow: stages, trace, ETA, parity, minimal view (F3)'
+---
+
+Built like examples/today (card.html, page.html), data only from issue flow/trace --json; each action button runs and shows its CLI command; --html static copy.
+Acceptance: sandbox render test with fake data; parity test (every UI action has a command). Live checks in Duet/dots/minis are release-train items after go-live.
+Design: docs/design-bashy-fabric.md
