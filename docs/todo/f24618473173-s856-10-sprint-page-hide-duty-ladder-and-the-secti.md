@@ -3,12 +3,15 @@ id: f24618473173
 kind: enhancement
 title: 'S856-10 Sprint page: hide Duty Ladder and the sections under it (Leaderboard, panels)'
 seq: 4330
-status: todo
+status: done
 priority: p1
 created: 2026-12-13T19:06:52.936964Z
+assignee: claude-fable5.2-s856
 sprint: 856
 sprint_id: 08e0a2cc-fccd-5ead-9a11-12ba3721a4b1
 sprint_title: 'A face for every bashy tool: generated view per surface, shapeable'
+closed: 2026-12-13T19:38:47.486494Z
+closed_by: claude-fable5.2-s856
 ---
 
 Owner 2026-12-13: never uses the Duty Ladder section or the ones under it on the sprint view; remove for now. The sprint view keeps, in this order: Needs you, stats (the summary; important for watching CPU and disk), sprints, runbooks, runs. Nothing else by default.
