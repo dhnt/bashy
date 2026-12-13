@@ -56,3 +56,5 @@ Acceptance (sandbox e2e, fake agents and a fake owner):
 
 Addendum (2026-12-13):
 Owner, 2026-12-13: this is the norm for the feedback loop of every bashy shapeware app, not only bashy. The owner of an app needs no computer science background. Agents follow the chain of command and decide technical questions from research (state of the art) and common best practice. They never hand those questions to the human owner. A person is asked only go/no-go, credentials, policy and budget, in plain words. Recorded as D12 in docs/design-bashy-fabric.md. Linked to Sprint 853 so every declared source's items are triaged this way. Raised to p0.
+
+Addendum (owner, 2026-12-13, "very very very important"): the auto loops (heal, improve, learn) must always plan KISS/MVP. Among sound answers, the decide step picks the smallest change that closes the item, and records the larger options only as backlog notes. It never plans a bloated or overblown solution. Acceptance adds: given a fixture item with a small fix and a sweeping redesign both available, the decision picks the small fix and files no extra stories.
