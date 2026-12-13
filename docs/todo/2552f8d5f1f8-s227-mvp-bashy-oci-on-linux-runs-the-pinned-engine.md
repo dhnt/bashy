@@ -3,16 +3,19 @@ id: 2552f8d5f1f8
 kind: bug
 title: 'S227 MVP: bashy oci on Linux runs the pinned engine, never the host''s; the airgap gate runs unscrubbed on the gate host'
 seq: 4164
-status: todo
+status: done
 priority: p0
 labels:
     - bashy
     - oci
     - release
 created: 2026-12-12T12:27:22.267761Z
+assignee: claude-fable5.2
 sprint: 227
 sprint_id: cc25b800-fc53-5591-affd-5068d8bb3c26
 sprint_title: 'Bashy is all you need — a simple offline bashy image: download bashy, bashy image build, bashy podman run your Bash# script with --network=none, on every OS'
+closed: 2026-12-13T12:57:52.767957Z
+closed_by: claude-fable5.2
 ---
 
 Owner 2026-12-12: anything depending on the mercy of a system is unreliable and not repeatable. Sprint 227 closed with a gate that scrubbed podman/docker off PATH because a host podman would win; on a host with a system podman, bashy oci ran the distro's Podman 4.9.3 (Sprint 838 image roll). The gate (airgap-image.yml) failed on every tag rc.23-rc.28 and stopped running.
