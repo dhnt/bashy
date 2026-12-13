@@ -3,12 +3,15 @@ id: 067344e984ae
 kind: feature
 title: 'S856-7 bashy ui push TOOL: any tool''s face on the hub; sprint, meet and shape pushed next to today'
 seq: 4326
-status: todo
+status: done
 priority: p1
 created: 2026-12-13T19:03:20.571023Z
+assignee: claude-fable5.2-s856
 sprint: 856
 sprint_id: 08e0a2cc-fccd-5ead-9a11-12ba3721a4b1
 sprint_title: 'A face for every bashy tool: generated view per surface, shapeable'
+closed: 2026-12-13T19:51:57.739583Z
+closed_by: claude-fable5.2-s856
 ---
 
 Owner 2026-12-13: a minimum UI for people on the hub (dhnt.io, niwota.info, tessaro.sh) besides today: the sprint board, who is in a room, the active shaping stage. They are views to keep open, so the person does not ask the assistant again and again. Build the rod: one mechanism for every tool, the three are its first uses.
