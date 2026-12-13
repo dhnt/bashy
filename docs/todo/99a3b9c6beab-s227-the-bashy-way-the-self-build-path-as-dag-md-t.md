@@ -3,13 +3,14 @@ id: 99a3b9c6beab
 kind: refactor
 title: 'S227 the bashy way: the self-build path as dag.md targets with Bash# fenced code, not chains of sh scripts'
 seq: 4189
-status: todo
+status: assigned
 priority: p2
 labels:
     - bashy
     - build
     - independence
 created: 2026-12-12T15:46:03.446057Z
+assignee: claude-fable5.2
 sprint: 227
 sprint_id: cc25b800-fc53-5591-affd-5068d8bb3c26
 sprint_title: 'Bashy is all you need — a simple offline bashy image: download bashy, bashy image build, bashy podman run your Bash# script with --network=none, on every OS'
