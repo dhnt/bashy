@@ -8,9 +8,6 @@ priority: p0
 labels:
     - shapeware
 created: 2026-12-13T16:59:17.338523Z
-sprint: 860
-sprint_id: 69454bd3-984d-5718-8044-2cfc6d70fa81
-sprint_title: Shapeware business applications and permissive OSS ecosystem
 ---
 
 Screening only. Each row gives the excluded repository, reason, replacement GitHub slug and initial license. Compare fit, maintenance, reproducibility, runtime cost, dependencies and deployment. Record gaps and tested version. Use S1 license gate. A component may cover only one workflow.
