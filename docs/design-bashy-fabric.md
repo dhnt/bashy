@@ -291,7 +291,8 @@ promotion and rollback. It works from the cheapest source first: owner
 rules and past decisions, then measurement or code, then peer agents, then
 research. The owner of a shapeware app is asked only what only a person
 can answer: go/no-go, credentials, policy and budget, in plain words with
-a recommendation. That holds for every app, because the feedback loop is
+a recommendation. Shapeware is for all users, not only software
+engineers, so every word a person sees follows D13. That holds for every app, because the feedback loop is
 built into the fabric, not into each app (D12).
 
 ## 6b. The recursive closure
@@ -358,5 +359,6 @@ recursion bounded and auditable.
 | D8 | Claim words stay; meanings documented | No churn |
 | D9 | Evolution adopts the DGM/HGM algorithms in Go for the harness only, with a sealed held-out gate | Independence Day; reward-hacking safety |
 | D10 | Order: F0+F1, then F2, F3 and E, then F4 after S849.3, then F5. Sprint 851 runs alongside, and its S1/S2 become presets once F2 lands | Cheapest unblockers first; the largest change waits for its proof |
-| D12 | **Agents decide; owners are not asked technical questions.** This is the norm for the feedback loop of every shapeware app, bashy included. The owner of an app needs no computer science background. Agents in the chain of command decide every technical question from research (state of the art) and common best practice. A question climbs one level only for authority or an expert disagreement. A person is asked only go/no-go, credentials, policy and budget, in plain words. The decision and its reasons are recorded on the timeline, where any person can read them. Implemented by todo `4fe66098` (p0, Sprint 853) | Owner rule 2026-12-13; the loop must run unattended, and owners cannot judge technical tradeoffs |
+| D12 | **Agents decide; people are not asked technical questions.** This is the norm for the feedback loop of every shapeware app, bashy included. Shapeware is for all users, not only software engineers: owners, members and visitors need no computer science background. Agents in the chain of command decide every technical question from research (state of the art) and common best practice. A question climbs one level only for authority or an expert disagreement. A person is asked only go/no-go, credentials, policy and budget, in plain words. The decision and its reasons are recorded on the timeline, where any person can read them. Implemented by todo `4fe66098` (p0, Sprint 853) | Owner rules 2026-12-13; the loop must run unattended, and people should not have to judge technical tradeoffs |
+| D13 | **Plain words for people.** Everything a person sees in the loop uses everyday words: reporting a problem or a wish, a reply, a question, the stage view, a decision summary. Examples: "we're fixing it", "waiting for your OK", "live". Technical detail (refs, gates, classes, sprint numbers) stays in the `--json` data for agents, and a view shows it only on request | Owner rule 2026-12-13: shapeware is for all users |
 | D11 | F0+F1, F2, F3 and E are filed as planned sprints with stories; F4 and F5 are one epic todo each until their prerequisites land | Avoids a stale story fan-out |
