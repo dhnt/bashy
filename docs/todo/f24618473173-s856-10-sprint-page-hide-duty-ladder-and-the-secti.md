@@ -1,0 +1,16 @@
+---
+id: f24618473173
+kind: enhancement
+title: 'S856-10 Sprint page: hide Duty Ladder and the sections under it (Leaderboard, panels)'
+seq: 4330
+status: todo
+priority: p1
+created: 2026-12-13T19:06:52.936964Z
+sprint: 856
+sprint_id: 08e0a2cc-fccd-5ead-9a11-12ba3721a4b1
+sprint_title: 'A face for every bashy tool: generated view per surface, shapeable'
+---
+
+Owner 2026-12-13: never uses the Duty Ladder section or the ones under it on the sprint view; remove for now. The sprint view keeps, in this order: Needs you, stats (the summary; important for watching CPU and disk), sprints, runbooks, runs. Nothing else by default.
+
+Hub sprint page (S856-7): the same five sections; Duty Ladder, Leaderboard and the panels are not part of it. Local /sprint/ page (yoke/pkg/webconsole/artifact/board.html, from the Duty Ladder heading down to bd-panels): hidden by default, code and data routes kept so shaping can bring them back. If CPU and disk are drawn in a panel below Duty Ladder today, move that reading into the stats section. Update board_collapse_dom_test.go and siblings for the new default; run the DOM tests on the gate host, never the dev box. Spec: docs/plan-faces-and-promotion-2026-12.md.
