@@ -101,6 +101,9 @@ need. Ordered by value for cost.
 | L8 | Loop measures: per week, items in, decided by precedent, decided by agents, asked a person, repeats asked, time from report to fix | small | 7 |
 | L9 | Telemetry and crash intake: a top-level panic and an OTel anomaly file through `issue.File` | medium | 6 |
 
+Status (2026-12-12): L1–L5 and L8 shipped in Sprint 825. L6 and L9 are
+planned as Sprint 851 (`survey-self-improving-bashy.md`); L7 is not filed.
+
 L1, L4, L5 and L8 are independent small fixes. L2 and L3 are the
 precedent core. L6 and L7 change who acts unattended, so they come after
 L2 and L8, when there is evidence the decisions are good.

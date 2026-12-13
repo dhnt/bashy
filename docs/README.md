@@ -1057,3 +1057,7 @@ The rc.52 release plan: three stories (security bumps with an empty vuln-ignore,
 ## plan-shape-bashy-from-vendor-assistants.md
 
 Shaping bashy itself from vendor assistants, desktop apps and the browser on the Sprint 845 route: the route, five bashy-specific gaps, rounds and acceptance (Sprint 846). Surfaces and the fleet steering contract live in design-agent-ui-portal.md.
+
+## survey-self-improving-bashy.md
+
+Survey of the four improvement loops (feedback, self-healing, self-learning, recursive self-improvement) against December 2026 research and industry practice. Finds the pieces mostly shipped but the joins broken (crash and self-heal intake, triaged item to a fix agent, wishes, telemetry to knowledge, benches as fitness), stages a roadmap R1–R6 with safety rules from the reward-hacking literature, and plans R1 as Sprint 851.
