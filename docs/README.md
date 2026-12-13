@@ -1061,3 +1061,7 @@ Shaping bashy itself from vendor assistants, desktop apps and the browser on the
 ## survey-self-improving-bashy.md
 
 Survey of the four improvement loops (feedback, self-healing, self-learning, recursive self-improvement) against December 2026 research and industry practice. Finds the pieces mostly shipped but the joins broken (crash and self-heal intake, triaged item to a fix agent, wishes, telemetry to knowledge, benches as fitness), stages a roadmap R1–R6 with safety rules from the reward-hacking literature, and plans R1 as Sprint 851.
+
+## design-bashy-fabric.md
+
+Architecture proposal following the self-improvement survey. Intake becomes declared sources (a `bashy watch` intake sink plus schedule, built-ins as presets, one writer `issue.File`). Every app and bashy itself go through one change lane whose only fork is the activator (ref move, slot swap, or PR lane → release train → outpost swap). todo, sprint, weave, claim, ask, mb, chat, meet, inbox and today become one fabric over four nouns (item, change, event, conversation), one `kind:id` reference and the room timeline, each with CLI, MCP and an optional view. Written as the mass-change plan: gap, phases F0–F5, compatibility, non-goals, risks, rollback.
