@@ -2,7 +2,7 @@
 
 Approved by the owner 2026-12-13. Sprint 856 is the face sprint ("A face for every
 bashy tool" below); Sprint 857 is the promotion sprint (stories 1 to 7 under
-"Recommended plan"). Sprint 856 runs first: its `agents` face is the fleet view and the
+"Recommended plan"). The owner agreed all other recommendations here as written. Sprint 856 runs first: its `agents` face is the fleet view and the
 screenshot that Sprint 857 needs.
 
 ## Context
@@ -99,9 +99,8 @@ route succeed in every verified assistant, and showing it first.
 Sprint 857, stories below. Nothing here changes
 product behaviour except story 6.
 
-### 1. One star target (owner decision, open)
-Pick one repo that every link, badge and install line points to. Recommendation:
-`dhnt/bashy`, since it is the published name and the one contribution route. Mirror
+### 1. One star target: dhnt/bashy (owner, 2026-12-13)
+Every link, badge and install line points to `dhnt/bashy`, since it is the published name and the one contribution route. Mirror
 releases there, set description, homepage (dhnt.io), topics (copy the 12 from
 `qiangli/bashy`, add `mcp`, `claude-code`, `codex`, `opencode`, `git-worktree`,
 `multi-agent`) and a social preview image. `qiangli/bashy` README then points to it.
