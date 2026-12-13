@@ -248,9 +248,14 @@ One view document, generated from the JSON, drawn by renderers bashy owns.
    command tool. It reads the view document from `structuredContent`; the text content
    carries the terminal rendering as the fallback. One resource for all tools, so the
    tool list does not grow.
-5. **Shaping**: the generated view is the default. A person's shaped view for a tool
+5. **A tool's own face comes first (owner, 2026-12-13)**: if the tool already has a
+   default UI for the asked surface (for example `today`'s card and page, the sprint
+   board, a command record's `ui:` view), `bashy ui` returns that. A view is generated
+   on the fly only for a surface the tool has no UI for. Order: the person's shaped
+   view, then the tool's own UI for that surface, then the generated view.
+6. **Shaping**: the generated view is the default where the tool has none. A person's shaped view for a tool
    overrides it, stored per person the way `show-app` views are, changed through
-   `bashy shape`. Existing hand-built faces (today, sprint board) stay as they are.
+   `bashy shape`.
 
 ### Stories (one sprint)
 

@@ -12,3 +12,5 @@ sprint_title: 'A face for every bashy tool: generated view per surface, shapeabl
 ---
 
 One ui://bashy/view resource attached to the generic command tool in yoke/mcp/direct.go; it reads the view document from structuredContent, and the text content carries the terminal rendering as the fallback. One resource for all tools, so the tool list does not grow. Standard ui/ messages only. Depends on S856-1 passing and S856-2. Spec: docs/plan-faces-and-promotion-2026-12.md.
+
+Owner 2026-12-13: a tool that already binds its own view (ui://bashy/NAME) keeps it; the generic view is used only where the tool has none.
