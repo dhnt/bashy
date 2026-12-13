@@ -229,6 +229,8 @@ dependencies, acceptance checks and test hosts, resource budget, risks and
 rollback. Keep implementation within the operator-authorized scope. A design
 discussion or audit finding alone does not authorize a migration or mass change.
 
+**Just enough, no spree** (owner rule, 2026-12-13). A *spree* is doing more than the request needs: a coding, planning or spending spree. That covers slop, over-engineering, overkill and over-planning. Every agent, manager and worker alike, plans and delivers *just enough*: the smallest change that closes the item. Larger ideas become backlog todos, never part of the change. One request is one sprint. The heal, improve and learn loops follow the same rule, enforced by the spree check (`docs/design-bashy-fabric.md` D14/D15).
+
 Keep the active sprint focused on its MVP. Put unrelated broader work in a
 separate planned sprint, preserving existing work without activating it.
 Do not silently expand scope or weaken verification to finish sooner.
