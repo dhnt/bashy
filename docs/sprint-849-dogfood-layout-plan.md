@@ -77,3 +77,28 @@ ship. No change to how other apps are shaped.
   safe (clean trees only) and loud about what it leaves.
 - `$BASHY_HOME` is a hidden directory. That is fine for agents, which do
   the work, but docs should name the path once.
+
+## Scope extension, 2026-12-13 (owner)
+
+Owner, 2026-12-13: after this sprint, codex and claude CLI and the vendor
+assistants Duet and Dots can shape as every bashy user would, and the loop's
+intake is ready, so the e2e tests work. Triage pulled only what that MVP needs;
+the rest of Sprints 846 and 851 stays there.
+
+| # | Story | Pri | Why it is in |
+|---|-------|-----|--------------|
+| G1a | 619c3f25 Windows in-use legacy checkout | p0 | closes on the release QA |
+| G1 | bb7625d2 S849.1 layout | p1 | accepted on the release QA |
+| G6 | 67c658ff (from 846) src trees as `shape_*` targets | p1 | without it no front end can shape bashy's own source |
+| G7 | 3dc39254 (from 851) watch intake sink | p1 | the declared-source intake; feedback request, site/app issues and shape-feed already file through `issue.File` |
+| G8 | c0609f3f S849.5 MVP shaping e2e | p1 | one sandbox suite: CLI sequence, fake Duet/Dots, intake |
+| G3 | fdee0e6a S227 contained gate from the managed checkout | p1 | after the release |
+| G4 | 06ef1a85 S849.3 bashy shapes itself | p2 | after the release |
+| G9 | f341dfc3 S849.6 real codex/claude CLI lane | p2 | on the release candidate |
+| G5 | d44a6d1a S849.4 retire the old tree | p3 | last, owner go |
+
+Order: G6 and G7 run in parallel now, then G8. One release from main
+(rc.55) carries them with the layout; its QA closes G1a and G1. G3, G4 and
+G9 run against that release. Deferred: push to fork from chat, fork tier,
+attribution, steering, events/panic/self-heal intake, issue-flow view.
+rc.54 (Latest) is rc.52 plus a podman fix and has none of the layout.

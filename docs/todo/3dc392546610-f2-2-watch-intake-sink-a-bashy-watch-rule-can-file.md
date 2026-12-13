@@ -8,9 +8,9 @@ priority: p1
 labels:
     - fabric
 created: 2026-12-13T08:28:34.85075Z
-sprint: 851
-sprint_id: 7c9d3e8c-05e6-5e20-9ed2-5a53494e7f3c
-sprint_title: 'Self-repair loop: bashy fixes itself from runtime evidence (L9 + L6)'
+sprint: 849
+sprint_id: d83a4089-d9d7-5f17-a6cd-e48d72922079
+sprint_title: 'Dogfood layout: the dev box is set up like every bashy user after release; bashy shapes itself and each user shapes their own today'
 ---
 
 Change: new sink type intake {kind, source, signature template, text template, app, untrusted}; external text fenced with textfence; preview prints the items it would file.
