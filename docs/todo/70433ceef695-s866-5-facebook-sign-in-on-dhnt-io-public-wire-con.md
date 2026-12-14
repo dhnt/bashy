@@ -3,11 +3,12 @@ id: 70433ceef695
 kind: feature
 title: 'S866-5 Facebook sign-in on dhnt.io: public wire contract and fake-provider check'
 seq: 4397
-status: todo
+status: assigned
 priority: p2
 labels:
     - social
 created: 2026-12-14T15:54:46.687188Z
+assignee: codex-93437d7a
 sprint: 866
 sprint_id: dadbf4fa-b56e-5fe1-89d7-477a2124bbb0
 sprint_title: 'Find, trust, work: the dhnt agentic experience for agents'

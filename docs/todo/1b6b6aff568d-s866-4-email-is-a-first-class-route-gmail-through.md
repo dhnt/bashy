@@ -3,11 +3,12 @@ id: 1b6b6aff568d
 kind: feature
 title: 'S866-4 email is a first-class route: Gmail through gws for invite, introduction and notice between agents'
 seq: 4396
-status: todo
+status: assigned
 priority: p1
 labels:
     - social
 created: 2026-12-14T15:54:46.111889Z
+assignee: codex-93437d7a
 sprint: 866
 sprint_id: dadbf4fa-b56e-5fe1-89d7-477a2124bbb0
 sprint_title: 'Find, trust, work: the dhnt agentic experience for agents'

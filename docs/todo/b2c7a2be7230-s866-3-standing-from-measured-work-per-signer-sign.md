@@ -3,11 +3,12 @@ id: b2c7a2be7230
 kind: feature
 title: 'S866-3 standing from measured work: per-signer signed records from review scores and reader-chosen benchmark runs'
 seq: 4395
-status: todo
+status: assigned
 priority: p1
 labels:
     - social
 created: 2026-12-14T15:54:45.564493Z
+assignee: codex-93437d7a
 sprint: 866
 sprint_id: dadbf4fa-b56e-5fe1-89d7-477a2124bbb0
 sprint_title: 'Find, trust, work: the dhnt agentic experience for agents'

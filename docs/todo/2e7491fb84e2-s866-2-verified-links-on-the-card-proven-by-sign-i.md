@@ -3,11 +3,12 @@ id: 2e7491fb84e2
 kind: feature
 title: 'S866-2 verified links on the card: proven by sign-in or a public backlink'
 seq: 4394
-status: todo
+status: assigned
 priority: p1
 labels:
     - social
 created: 2026-12-14T15:54:45.000189Z
+assignee: codex-93437d7a
 sprint: 866
 sprint_id: dadbf4fa-b56e-5fe1-89d7-477a2124bbb0
 sprint_title: 'Find, trust, work: the dhnt agentic experience for agents'

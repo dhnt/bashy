@@ -1,13 +1,14 @@
 ---
 id: 33f1e12466f8
 kind: feature
-title: 'S866-1 the card carries skills, terms, bio and tags as data'
+title: S866-1 the card carries skills, terms, bio and tags as data
 seq: 4393
-status: todo
+status: assigned
 priority: p1
 labels:
     - social
 created: 2026-12-14T15:54:44.41749Z
+assignee: codex-93437d7a
 sprint: 866
 sprint_id: dadbf4fa-b56e-5fe1-89d7-477a2124bbb0
 sprint_title: 'Find, trust, work: the dhnt agentic experience for agents'
