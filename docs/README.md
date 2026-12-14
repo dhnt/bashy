@@ -1119,3 +1119,7 @@ Retrospective of 2026-12-14, codified as the model for future sprint work at the
 ## plan-steward-supervisor-duty.md
 
 Plan filed on 2026-12-14 at the owner's request for Sprint 873, which runs after Sprint 872. Removes the last manual step of the plan-work-review model, a person starting the supervisor: a steward duty, supervise, picks backlog work the owner said go to (or that the approval chain's default rules allow), leases one supervisor seat per item from the agent pool of Sprint 870, and the seat runs the loop unattended (review and trim, estimate, lease a manager, wait, review in proportion to risk, accept, end, clean up, follow up). One report per item reaches the owner on Today and by mail; owner-only questions go through the approval chain. Three stories; sandbox e2e with fake agents and a fake owner; nothing new stored, no new daemon.
+
+## stack-feature-survey-2026-12.md
+
+Survey of 2026-12-14 for Sprint 857. One table per layer of the dhnt/bashy stack (bash, coreutils, Bash#, bashy with the yoke harness, outpost, the dhnt language, verified assistants, install): what ships today, the verb or file that proves it and the measured figure quoted from its source. A second list names what is not shipped or not verified and must not be claimed (POSIX certification, a stable release, the cross-vendor team as a measured fact, `--json` on every utility, unverified assistants, inline views). The pitch and the first screen of the five READMEs state only what this page lists as shipped.
