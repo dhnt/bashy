@@ -3,16 +3,18 @@ id: 4993cc339e74
 kind: feature
 title: S863 N2 Provide an authenticated wait for pending outpost work
 seq: 4338
-status: assigned
+status: done
 priority: p0
 labels:
     - outpost
     - today
 created: 2026-12-13T19:48:37.374805Z
-assignee: codex-gpt6.2-sol
+assignee: claude-opus5.5-s863
 sprint: 863
 sprint_id: b7c6c1df-1fab-5af2-b58e-1f3bd9eb7340
 sprint_title: On-demand Today updates and request delivery for outposts without satellites
+closed: 2026-12-14T11:53:27.553877Z
+closed_by: claude-opus5.5-s863
 ---
 
 Use N1 routing findings. Proposed GET /api/v1/outpost/requests/wait?after=<cursor>&timeout=25 returns pending (boolean) and an opaque server cursor. Wake immediately for available work, otherwise return false at timeout. No client datetime cutoffs. Model it on the chat buffer wait in the public wire contract (docs/chat-delivery-buffer-wire.md; client side yoke/pkg/chatbuffer/client.go). Keep chat payloads in the chat buffer and tool requests in the existing gateway task queue; the wait only signals.

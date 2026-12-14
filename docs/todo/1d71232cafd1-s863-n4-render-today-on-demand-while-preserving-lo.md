@@ -3,16 +3,18 @@ id: 1d71232cafd1
 kind: feature
 title: S863 N4 Render Today on demand while preserving local updates and chat intake
 seq: 4340
-status: assigned
+status: done
 priority: p1
 labels:
     - outpost
     - today
 created: 2026-12-13T19:49:06.999108Z
-assignee: muse-wonder
+assignee: claude-opus5.5-s863
 sprint: 863
 sprint_id: b7c6c1df-1fab-5af2-b58e-1f3bd9eb7340
 sprint_title: On-demand Today updates and request delivery for outposts without satellites
+closed: 2026-12-14T12:28:31.147075Z
+closed_by: claude-opus5.5-s863
 ---
 
 Depends on N1 and N3. Replace the unconditional minute jobs, today-push and today-views (bashy ui push --default --scheduled), only after confirming equivalent intake. The intake pass that today-push runs today moves onto the waiter's wake; its cost is in the response path (see todo 889d8e8d26c0 for the intake pass's own speed-up, tracked separately). Wake for explicit user or vendor assistant refresh, buffered chat, approvals and meaningful local changes. Coalesce bursts of local changes over a proposed 2s window, serialize renders and rerun if dirtied during work. Preserve 15m liveness and old-client compatibility. A healthy idle wait must not trigger rendering. Keep satellite delivery unchanged. Prefer render-on-request (a viewer or assistant asking for Today wakes the outpost through the waiter) over detecting every local change; local-change triggers only where a cheap signal already exists.
