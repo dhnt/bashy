@@ -3,12 +3,13 @@ id: 1d71232cafd1
 kind: feature
 title: S863 N4 Render Today on demand while preserving local updates and chat intake
 seq: 4340
-status: todo
+status: assigned
 priority: p1
 labels:
     - outpost
     - today
 created: 2026-12-13T19:49:06.999108Z
+assignee: muse-wonder
 sprint: 863
 sprint_id: b7c6c1df-1fab-5af2-b58e-1f3bd9eb7340
 sprint_title: On-demand Today updates and request delivery for outposts without satellites
@@ -22,3 +23,9 @@ Done when fixtures prove timestamp-only changes suppress ordinary uploads, meani
 
 
 N1 findings for this story (2026-12-14): a partial render lists slow reads in `updating` in random order, so either do not push a partial page or order that list; idle-unchanged acceptance also depends on todo e33fb643 (feedback intake files a bug per render).
+
+## Delivery (2026-12-14)
+
+- outpost 0ec32199: the request waiter keeps requestwait.alive fresh while the hub answers; removed when paused under a satellite or stopped.
+- bashy 6a2e11eb (muse-wonder) + b9ad90bd (conductor review fix): `today push --scheduled` (now what `today install` registers) and `ui push --default --scheduled` skip their render while the marker is fresh (< 90 s); Today keeps a 20 m floor behind the 15 m heartbeat, views a 15 m floor; the stable digest also ignores the `updating` list. Plain `today push` (the waiter's today wake) and `--heartbeat` never skip. A stale or missing marker (legacy hub, waiter stopped) brings the minute jobs back unchanged.
+- Open for acceptance: idle-unchanged end to end needs p1 todo e33fb643 (Sprint 851 intake files a bug per render); measured in N6 on the gate host.
