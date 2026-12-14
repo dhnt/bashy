@@ -3,12 +3,15 @@ id: b9ca60bbb516
 kind: feature
 title: 'S862.2 bashy sprint plan --schedule: a schedule from dependencies and measured durations (MVP)'
 seq: 4321
-status: todo
+status: done
 priority: p1
 created: 2026-12-13T18:12:34.184948Z
+assignee: codex-s862
 sprint: 862
 sprint_id: 916e2371-8dcd-5f78-8321-1f15f71957df
 sprint_title: 'Measured scheduling: otel-timed stories and shared resources, a schedule from the dependency graph, and a sprint-manager eval'
+closed: 2026-12-14T14:31:05.915357Z
+closed_by: codex-s862
 ---
 
 Problem: a conductor decides order and parallelism by feel. Sprint 849 serialized independent stories for hours while one gate host was the true limit.

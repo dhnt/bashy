@@ -3,12 +3,15 @@ id: cb39698b34b4
 kind: feature
 title: S862.1 measured durations and resource holds, queryable
 seq: 4320
-status: todo
+status: done
 priority: p1
 created: 2026-12-13T18:12:33.619952Z
+assignee: codex-s862
 sprint: 862
 sprint_id: 916e2371-8dcd-5f78-8321-1f15f71957df
 sprint_title: 'Measured scheduling: otel-timed stories and shared resources, a schedule from the dependency graph, and a sprint-manager eval'
+closed: 2026-12-14T14:31:00.745157Z
+closed_by: codex-s862
 ---
 
 Problem: bashy reports ETAs and plans work from guesses. Sprint 849: independent stories ran one after another for hours, a single gate host was the real bottleneck, and collisions on it were never measured. Known numbers were collected by hand (gate 241-299 s, the release build 6-8 min, worker runs 3-48 min with a long tail). Owner rule (2026-12-13): every ETA comes from measured durations, never a model's guess.
