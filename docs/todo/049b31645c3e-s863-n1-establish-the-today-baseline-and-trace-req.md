@@ -3,11 +3,12 @@ id: 049b31645c3e
 kind: spike
 title: S863 N1 Establish the Today baseline and trace request delivery
 seq: 4337
-status: todo
+status: assigned
 labels:
     - outpost
     - today
 created: 2026-12-13T19:48:36.821156Z
+assignee: claude-opus5.5-s863
 sprint: 863
 sprint_id: b7c6c1df-1fab-5af2-b58e-1f3bd9eb7340
 sprint_title: On-demand Today updates and request delivery for outposts without satellites
