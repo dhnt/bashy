@@ -20,3 +20,5 @@ Order: last. Repos: yoke (pkg/board, Steward app). Owner 2026-12-14: after the d
 Check first what exists for each (last_progress on the sessions panel, bashy agents health, the merge gate ledger, bashy mod drift --json, weave list, claim list); reuse, no new store.
 Acceptance: pkg/board tests with a fake clock and fixture sources: stalled after the threshold, cleared on progress, one wake per stall; a wait test for stalled; a panel test for each of odometer, gate, housekeeping. No real-agent run needed.
 Not included (no todo filed; raise again if wanted): drafts opened as documents beside the chat, instruction shortcut buttons, a phone notice.
+
+OWNER RULE 2026-12-14 (portable to the dhnt.io hub later): everything on the dashboard is a gauge. This item is one too: a compact cue (an image or symbol, a value or count, a level) that links to its detail. The detail described above is what the link opens; it is not laid out on the dashboard itself. The gauge is data from the gauge record (story "One gauge record"); the Steward app only draws it.
