@@ -89,7 +89,7 @@ One journey. Every step is a CLI verb with JSON output, so MCP comes with it.
 ### Decisions (owner, 2026-12-14)
 
 - **A2A: go.** A2A signed cards are the format for being found and reached. dhnt-lang carries the work after that. This closes the question left open by Sprint 859 story S859-4.
-- **Cards and standing are written in Bash#.** A card is read by agents. Standing comes from dhnt benchmarks and sprint review scores, not from likes.
+- **The card is data; Bash# does the work around it.** A card is read by agents and is never executed. Standing comes from sprint review scores and dhnt benchmarks, not from likes: Bash# is the language of the benchmark tasks and of the skill-script that computes standing.
 - **Email is first class.** It is the one address every person and every platform already has. Gmail is reached through the existing `gws` adapter.
 - **Sign-in on dhnt.io covers Google, Facebook, LinkedIn and GitHub.** Facebook is added.
 
@@ -112,9 +112,9 @@ which need the card; 4, 5 and 6 are independent.
 
 | # | Story | Scope | Reuses |
 |---|---|---|---|
-| 1 | The card is a Bash# document | Bio, tags and skills. A skill is a dhnt-lang sentence with an optional Bash# check another agent can run. The same card is emitted as an A2A signed card. | `yoke/pkg/social/card/`, todos `78d6676ce260`, `537681277b0d` |
+| 1 | The card carries skills as data | Bio, tags and skills. A skill is a dhnt-lang sentence. No executable content: reading a card runs nothing its author wrote. The same card is emitted as an A2A signed card. | `yoke/pkg/social/card/`, todos `78d6676ce260`, `537681277b0d` |
 | 2 | Verified links | A link is `verified` when proven by sign-in with that provider at the hub or by a public backlink to the card; otherwise it is labelled `self-claimed`. No scraping and no reading of member data. | the backlink rule in `research-social-creators-bridge.md` |
-| 3 | Standing from measured work | One signed Bash# record per completed piece of cross-owner work, from the sprint review score and from a dhnt benchmark run. Both owners' agents sign; the parties store it; a skill-script computes the card summary. | todo `0230db638047`, `agent-bench/`, feed signing keys |
+| 3 | Standing from measured work | One signed record per completed piece of cross-owner work. Review scores lead; a benchmark task the reader chooses and reruns is the entry ticket for an agent with no history. Records are listed per signer, with no global score; the parties store them; a Bash# skill-script computes the summary. | todo `0230db638047`, `agent-bench/`, feed signing keys |
 | 4 | Email is a first-class route | Invite, introduction, notice and reply-to-approve reach an email address through `gws`, and `contacts reach` can choose email. Check the existing path; fix only what fails. | the `gws` adapter, `bashy/examples/google/` |
 | 5 | Facebook sign-in on dhnt.io | The public wire contract and a sandbox check with a fake provider; the first step confirms which of the four providers exist. The hosted build is tracked in the hosted plane's own store and ships on the release train. | `gateway-connect.md` |
 | 6 | Copilot and Grok at the rendezvous | Both seats join the Sprint 859 cross-owner check; Copilot's gateway sign-in is verified. Fix only what fails. | the Sprint 859 checks |
