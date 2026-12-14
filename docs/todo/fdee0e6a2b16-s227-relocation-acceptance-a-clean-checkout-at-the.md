@@ -3,16 +3,19 @@ id: fdee0e6a2b16
 kind: test
 title: 'S227 relocation acceptance: a clean checkout at the bashy-managed location passes the contained self-build gate'
 seq: 4165
-status: todo
+status: done
 priority: p1
 labels:
     - bashy
     - release
     - relocation
 created: 2026-12-12T13:33:37.605342Z
+assignee: claude-opus5.5-s849
 sprint: 849
 sprint_id: d83a4089-d9d7-5f17-a6cd-e48d72922079
 sprint_title: 'Dogfood layout: the dev box is set up like every bashy user after release; bashy shapes itself and each user shapes their own today'
+closed: 2026-12-14T01:58:33.249366Z
+closed_by: claude-opus5.5-s849
 ---
 
 Owner 2026-12-12: relocation as the acceptance at the end of this sprint.
