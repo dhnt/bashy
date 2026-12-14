@@ -1046,6 +1046,10 @@ Plan for Sprint 851 (owner go 2026-12-13): the MVP of the autonomous feedback lo
 
 Plan for Sprint 864 (owner go 2026-12-14), from Sprint 863's annoyances. S1: the commit attribution check compared a commit's Agent with the story's current assignee, so a story taken over for review produced false bypass flags; it will accept prior holders and the sprint's conductor while still flagging missing or foreign identities. S2: sprint end records a successor, and mail to a retired seat is forwarded to it or refused with the fix. Both in yoke; estimate about 1-1.5 h.
 
+## sprint-865-master-execution-plan.md
+
+Plan for Sprint 865 (filed 2026-12-14, in backlog until the owner's go), from the stale managed codex pin that failed inside the vendor screen while bashy reported nothing. S1: a bashy agent-tool session that ends badly (launch failure, non-zero exit, no completed turn) is handed with its evidence to an agent, the tool itself or the next candidate, to diagnose and fix; no per-failure detector. S2: `bashy tool upgrade` moves a managed tool to the vendor's newest checksum-verified release through a host-local overlay, with a daily steward duty. S3, data only: a release seat in the chain of command, a build-release-install workflow starter and a default rule that approves verified upgrades without asking the person. Estimate about 2-2.5 h.
+
 ## outpost-request-wait-wire.md
 
 The public wire contract for Sprint 863: an outpost with no satellite keeps one long-poll wait open to the hub (25 s, 5 s fallback) that answers `pending` for its gateway requests, its chat seats and Today refresh asks; it then fetches only its own queued requests and returns results through the existing task events. Covers errors, legacy hubs and the satellite handover.

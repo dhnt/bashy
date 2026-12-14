@@ -8,6 +8,9 @@ priority: p1
 labels:
     - fleet
 created: 2026-12-14T13:29:32.98677Z
+sprint: 865
+sprint_id: fe415028-0903-5fe4-85cf-9460aac4d368
+sprint_title: Agents fix agent-tool failures; managed tools upgrade themselves
 ---
 
 Owner note (2026-12-14): this is the bug. When a bashy <agent-tool> command (bashy codex, bashy claude, ...) hits an error, bashy asks the agent itself to diagnose and fix it; it does not leave the error on the vendor's screen for a person.
@@ -19,3 +22,5 @@ Cause: an interactive launch hands the screen to the vendor CLI, so bashy never 
 Smallest fix: bashy notices the failed launch or first turn (exit status, known error lines, the existing bad-model probe) and hands the evidence to an agent (a working binding of another tool when the failing tool is the one that cannot start) with the task: find the cause, apply the fix the stack provides, verify, report. The stale-pin case is the first acceptance test. Changing a vendor binary still goes through the approval chain or a standing owner policy.
 
 Related feature: auto learn, a managed tool upgrades itself (todo filed the same day).
+
+Design (owner 2026-12-14, supersedes the sketch above where they differ): docs/sprint-865-master-execution-plan.md. No per-failure detector and no matching of error text; a session that ends badly is handed to an agent.

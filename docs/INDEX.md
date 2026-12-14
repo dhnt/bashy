@@ -281,6 +281,7 @@
 - [sprint-863-master-execution-plan.md](sprint-863-master-execution-plan.md) — Sprint 863 plan: on-demand Today and request delivery for outposts without a satellite; feasibility of the gains, trimmed to five stories
 - [outpost-request-wait-wire.md](outpost-request-wait-wire.md) — wire contract: one long-poll wait per outpost without a satellite (gateway requests, chat, Today refresh), host-scoped fetch, unchanged result events
 - [sprint-864-master-execution-plan.md](sprint-864-master-execution-plan.md) — Sprint 864 plan: no false bypass flags after a story changes hands; a retired sprint seat's work and mail reach a successor
+- [sprint-865-master-execution-plan.md](sprint-865-master-execution-plan.md) — Sprint 865 plan: a failed bashy agent-tool session is handed to an agent to diagnose and fix; managed tools upgrade themselves under a release seat and a default upgrade rule
 - [legal/beta-privacy-notice.md](legal/beta-privacy-notice.md) — DRAFT beta privacy notice for ai.dhnt.io, from the hub's actual data flows (Sprint 839)
 - [legal/beta-terms.md](legal/beta-terms.md) — DRAFT beta terms of service for the hosted hub (Sprint 839)
 - [plan-dhnt-bashy-one-repo-shapeware.md](plan-dhnt-bashy-one-repo-shapeware.md) — plan (2026-12-11, go given, Sprint 845): dhnt/umbrella renamed to dhnt/bashy after a cleanup of cloudbox internals; bashy developed as shapeware by everyone, owner included: shape a copy, agent forks and opens a PR mapped to examples/ or optional/, agents evaluate in a sandbox and merge through the chain of command
