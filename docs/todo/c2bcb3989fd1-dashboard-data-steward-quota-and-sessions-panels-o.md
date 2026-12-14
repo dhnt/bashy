@@ -23,3 +23,8 @@ The page reads only what a command returns. Add panels to the existing `bashy st
 - Attach and steer stay the existing verbs by session id (`bashy chat attach|steer|interrupt ID`, `bashy weave pause|resume|kill`). `chat steer` and `chat interrupt` gain `--json`.
 
 Acceptance: `go test ./pkg/board/...`; `bashy steward dashboard --json --expand steward,quota,sessions` and `bashy steward duties --json` return the fields above.
+
+Added by the supervisor 2026-12-14 (owner: the page must show the way work runs now: the owner talks to one main agent through the steward chat, that agent hands sprints to manager sessions and reviews them):
+- `sessions` rows also carry `role` (supervisor, manager, reviewer, worker) and `sprint`, read from the sprint card's lease and reviewer fields and the story claims; nothing new is stored.
+- New panel `work`: one row per sprint or todo in flight: id, title, supervisor, manager, reviewer, stage (planned, handed off, working, submitted, accepted), time in that stage, and waiting_on (owner, reviewer, manager, nobody). Read from the sprint thread events that `bashy sprint wait` already matches.
+Acceptance adds: `--expand work` returns a handed-off sprint with its manager and reviewer, and a submitted story shows waiting_on reviewer.

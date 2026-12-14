@@ -25,3 +25,6 @@ Owner, 2026-12-14: the chat stays at the bottom, with voice (new). Scope chosen:
 Not included (backlog): spoken replies, hands-free conversation.
 
 Acceptance: endpoint tests with a fake provider command: text returned, a missing provider names its fix, owner-only, size cap; the dock renders with meet down and says how to start it.
+
+Added by the supervisor 2026-12-14 (owner): this chat is the person's primary interface. It reaches the main agent, which is the steward's backing agent acting as supervisor (skill `supervisor`): it reviews and trims a sprint, hands it to a manager session with itself as reviewer, reviews the delivery and reports once. The dock names who answers (seat holder, tool, model). No new chat and no new agent.
+Acceptance adds, sandbox e2e with fake agents and a stand-in person: a message in the dock asking to run a backlog sprint ends with a handoff recorded on the card with a reviewer, and the route on the page shows it.

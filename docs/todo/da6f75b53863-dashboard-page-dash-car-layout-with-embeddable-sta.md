@@ -24,3 +24,10 @@ This page is the person's interface for everyday software shaping across several
 - Tray: one new item, Dashboard, opening `/dash/` in a tray window. The tray still starts and stops nothing itself.
 
 Acceptance: webconsole asset and contract tests pass; with two sessions of different vendors running, attach to each, steer one, pause and resume a weave run. Browser-driven checks run on the gate host, not the dev box.
+
+Added by the supervisor 2026-12-14 (owner: the page must show the way work runs now):
+- Route: the `work` panel as a list between the gauges and the passengers: each sprint or todo in flight with its manager, reviewer, stage and who it waits on. View only; a change is asked for in the chat.
+- Passengers show each session's role (supervisor, manager, reviewer, worker).
+- Two more warning lights: waiting for review (a submitted story with no review yet, with its age) and waiting for you (the existing needs-you).
+- Commands shown with the route: `bashy sprint handoff N --to SEAT --reviewer SEAT`, `bashy sprint wait N --for handback`, `bashy sprint accept N STORY`.
+Acceptance adds: with one sprint handed off and one story submitted, the route shows both stages and the waiting-for-review light is on.
