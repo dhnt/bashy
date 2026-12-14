@@ -3,7 +3,7 @@ id: 43999b5f3049
 kind: bug
 title: 'Steward restarts after a stop: the seat is a driver''s seat'
 seq: 4443
-status: assigned
+status: done
 priority: p1
 labels:
     - steward
@@ -13,6 +13,8 @@ assignee: codex-50458491
 sprint: 874
 sprint_id: 5e04f531-d193-5070-a66c-7f3c666b57a5
 sprint_title: Steward restart after stop and the driver's dashboard
+closed: 2026-12-14T23:35:56.957773Z
+closed_by: claude-fable5.2
 ---
 
 Order: first; ships on its own. Repos: bashy, yoke.

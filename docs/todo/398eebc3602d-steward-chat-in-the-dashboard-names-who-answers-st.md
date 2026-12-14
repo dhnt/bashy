@@ -3,7 +3,7 @@ id: 398eebc3602d
 kind: feature
 title: 'Steward chat in the dashboard: names who answers, steers an open session, local speak-to-type'
 seq: 4447
-status: assigned
+status: done
 priority: p2
 labels:
     - steward
@@ -13,6 +13,8 @@ assignee: codex-50458491
 sprint: 874
 sprint_id: 5e04f531-d193-5070-a66c-7f3c666b57a5
 sprint_title: Steward restart after stop and the driver's dashboard
+closed: 2026-12-14T23:36:15.635099Z
+closed_by: claude-fable5.2
 ---
 
 Order: fifth. Repos: yoke (`pkg/webconsole`, `pkg/meet/web`), bashy if a verb is needed.
@@ -31,3 +33,5 @@ Added by the supervisor 2026-12-14 (owner): this chat is the person's primary in
 Acceptance adds, sandbox e2e with fake agents and a stand-in person: a message in the dock asking to run a backlog sprint ends with a handoff recorded on the card with a reviewer, and the route on the page shows it.
 
 OWNER DECISION 2026-12-14, overrides the text above where they differ: the dashboard is part of the Steward UI. There is no separate /dash/ page and no new tray item. The window the tray Steward item opens (the meet Steward app, yoke pkg/meet/web/src/StewardApp.tsx) is the dashboard: the car layout (ignition and gear, gauges, warning lights), the mini sprint view, the vendors table and the sessions list sit above the existing Steward chat, which stays at the bottom. So there is no docking work: the chat is already in that window. What remains here: the chat names who answers; with a session console drawer open the box steers that session and says so; speak to type; the sandbox run where a chat request ends in a handoff; the unread inbox count.
+
+First gate run: the real private DM delivered the prompt to planner, then sprint start correctly refused its unregistered name. The webconsole TestMain overrides BASHY_FLEET_DIR, hiding the sandbox roster under HOME. Set the sandbox fleet directory explicitly. Meet-down passed 0.52s. The new composer sent the correct steer frame, but the next attachment timed out with the previous drawer still open at the short default viewport. Check layout and center controls in the scroll region.

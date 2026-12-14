@@ -3,13 +3,15 @@ id: eae73ba9eff4
 kind: bug
 title: 'Reviewer cannot accept after sprint take: the session identity is an instance id, not the reserved reviewer name'
 seq: 4448
-status: assigned
+status: done
 priority: p1
 created: 2026-12-14T22:12:04.289853Z
 assignee: codex-50458491
 sprint: 874
 sprint_id: 5e04f531-d193-5070-a66c-7f3c666b57a5
 sprint_title: Steward restart after stop and the driver's dashboard
+closed: 2026-12-14T23:35:52.880805Z
+closed_by: claude-fable5.2
 ---
 
 Order: with story 1 (independent). Repo: yoke (pkg/weave/sprint_review_loop.go, requireSprintReviewer).

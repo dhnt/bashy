@@ -3,7 +3,7 @@ id: da6f75b53863
 kind: feature
 title: 'Steward UI dashboard: car layout, mini sprint view, vendors and sessions above the Steward chat'
 seq: 4446
-status: assigned
+status: done
 priority: p2
 labels:
     - steward
@@ -13,6 +13,8 @@ assignee: codex-50458491
 sprint: 874
 sprint_id: 5e04f531-d193-5070-a66c-7f3c666b57a5
 sprint_title: Steward restart after stop and the driver's dashboard
+closed: 2026-12-14T23:36:11.900626Z
+closed_by: claude-fable5.2
 ---
 
 Order: fourth. Repos: yoke (`pkg/webconsole/artifact`: `dash.html`, `dash.js`, `stats.js`, `agents.js`; route `GET /dash/`), bashy (`examples/tray/main.go`).

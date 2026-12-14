@@ -3,13 +3,15 @@ id: 9b0c475bf14b
 kind: feature
 title: 'A blocker on a sprint card reaches the supervisor: sprint wait --for blocked, and the work panel shows it'
 seq: 4449
-status: assigned
+status: done
 priority: p1
 created: 2026-12-14T23:05:18.045354Z
 assignee: codex-50458491
 sprint: 874
 sprint_id: 5e04f531-d193-5070-a66c-7f3c666b57a5
 sprint_title: Steward restart after stop and the driver's dashboard
+closed: 2026-12-14T23:36:00.677371Z
+closed_by: claude-fable5.2
 ---
 
 Order: with the data story (c2bcb3989fd1); small. Repo: yoke (pkg/weave sprint wait, pkg/board work panel).
