@@ -1048,7 +1048,11 @@ Plan for Sprint 864 (owner go 2026-12-14), from Sprint 863's annoyances. S1: the
 
 ## sprint-865-master-execution-plan.md
 
-Plan for Sprint 865 (filed 2026-12-14, in backlog until the owner's go), from the stale managed codex pin that failed inside the vendor screen while bashy reported nothing. S1: a bashy agent-tool session that ends badly (launch failure, non-zero exit, no completed turn) is handed with its evidence to an agent, the tool itself or the next candidate, to diagnose and fix; no per-failure detector. S2: `bashy tool upgrade` moves a managed tool to the vendor's newest checksum-verified release through a host-local overlay, with a daily steward duty. S3, data only: a release seat in the chain of command, a build-release-install workflow starter and a default rule that approves verified upgrades without asking the person. Estimate about 2-2.5 h.
+Plan for Sprint 865 (filed 2026-12-14, in backlog until the owner's go), from the stale managed codex pin that failed inside the vendor screen while bashy reported nothing. S1: a bashy agent-tool session that ends badly (launch failure, non-zero exit, no completed turn) is handed with its evidence to an agent, the tool itself or the next candidate, to diagnose and fix; no per-failure detector. S2: `bashy tool upgrade` moves a managed tool to the vendor's newest checksum-verified release through a host-local overlay, with a daily steward duty. S3, data only: a release seat in the chain of command, a build-release-install workflow starter and a default rule that approves verified upgrades without asking the person. S4: a critical resource alarm (the watch existed, nothing acted on it) goes through the same handoff. Estimate about 2.5-3 h.
+
+## plan-measured-scheduling.md
+
+Plan for Sprint 862 (filed 2026-12-13, reviewed and trimmed 2026-12-14, in backlog after Sprint 865). bashy plans and reports from guesses; this makes durations and resource holds measured and queryable (`bashy otel query durations`, `holds`: p50 and p90 per kind, repo, size, agent, venue, outcome) and adds an MVP `bashy sprint plan --schedule` (story dependencies as optional data, critical path, lower bound, one valid parallel schedule, every number naming its source). The manager eval, shaped-workflow scheduling and solver extras wait in the backlog.
 
 ## outpost-request-wait-wire.md
 

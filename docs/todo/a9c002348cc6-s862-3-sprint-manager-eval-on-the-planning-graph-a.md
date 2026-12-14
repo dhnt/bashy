@@ -6,7 +6,4 @@ seq: 4322
 status: todo
 priority: p1
 created: 2026-12-13T18:12:34.667209Z
-sprint: 862
-sprint_id: 916e2371-8dcd-5f78-8321-1f15f71957df
-sprint_title: 'Measured scheduling: otel-timed stories and shared resources, a schedule from the dependency graph, and a sprint-manager eval'
 ---
