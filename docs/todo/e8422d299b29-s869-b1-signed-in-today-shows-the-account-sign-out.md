@@ -3,7 +3,7 @@ id: e8422d299b29
 kind: bug
 title: S869-B1 signed-in today shows the account, Sign out, Switch account and All apps
 seq: 4408
-status: assigned
+status: done
 priority: p1
 labels:
     - hosted
@@ -12,6 +12,8 @@ assignee: codex-577dc41b
 sprint: 869
 sprint_id: 0c354a3d-87ba-5744-95df-39514e0c73b6
 sprint_title: 'today: a way out, a stats line and links'
+closed: 2026-12-14T17:50:25.986248Z
+closed_by: claude-opus5.5
 ---
 
 Spec: docs/plan-views-on-request.md.

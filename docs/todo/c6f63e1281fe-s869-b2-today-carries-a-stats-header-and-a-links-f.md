@@ -3,7 +3,7 @@ id: c6f63e1281fe
 kind: feature
 title: S869-B2 today carries a stats header and a links footer as data
 seq: 4409
-status: assigned
+status: done
 priority: p2
 labels:
     - today
@@ -12,6 +12,8 @@ assignee: codex-577dc41b
 sprint: 869
 sprint_id: 0c354a3d-87ba-5744-95df-39514e0c73b6
 sprint_title: 'today: a way out, a stats line and links'
+closed: 2026-12-14T17:50:30.166224Z
+closed_by: claude-opus5.5
 ---
 
 Spec: docs/plan-views-on-request.md.
