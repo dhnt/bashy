@@ -282,7 +282,7 @@ the submitter. Consecutive `--watch` readings measure idle agent-minutes
 while work was pending. A gap between claims is a separate proxy. A missing
 measurement remains null.
 
-## Sprint 872: leases across outposts in a circle (backlog)
+## Sprint 872: leases across outposts in a circle
 
 Each outpost's pool advertises spare capacity (binding, band, quota window,
 the owner's terms from the card, Sprint 866) to members of the same circle or
@@ -294,6 +294,51 @@ pushes a branch; the reviewer reviews it as any other. The hosting owner's
 quota is spent under their terms, and the review leaves a signed standing
 record (Sprint 866) for both seats. Sandbox e2e with two owners and fake
 agents on the Sprint 859 harness.
+
+### Pairing and review
+
+The two paired outposts use the existing circle delivery buffer. The host
+answers capacity queries on demand. Each directive and reply is encrypted
+and authenticated with a separate random 32-byte key per pair and audience.
+Exchange it privately outside the hub. Keep the key out of cards, messages,
+repositories and sprint evidence.
+
+On each outpost create a private (0600) JSON array in
+`$BASHY_HOME/fleet/pool/circles.json`. Each entry names the local and
+remote profile IDs (`Self`, `Peer`), their paired outpost IDs (`Host`,
+`PeerHost`), the same `Circle` and the base64 pairing key in `Secret`.
+Reverse the local and remote IDs on the other side. For `group:NAME`, set
+`TransportCircle` on both sides to a shared circle for message delivery.
+The host still checks group membership.
+
+On the serving side set `Email` to the member's synced contact address,
+`Repo` to the owner-selected Git origin and `Share` to true. Run
+`bashy contacts sync`, grant the member bashy-mcp access and publish
+`agent:BINDING` with skills and terms on that audience's card. Enable the
+same binding in pool settings. A matching host rule in
+`$BASHY_HOME/approve-rules.yaml` and a separate owner decision on the exact
+request are both required. An example for one pair follows.
+
+```yaml
+rules:
+  - id: team-worker
+    match: {kind: approval, labels: [pool-lease, circle:team, member:builder, binding:worker]}
+    allow: approve
+```
+
+Run `bashy sprint pool-serve team builder` on the host. Keep it running
+through release. Turning off sharing withdraws offers and blocks new leases.
+The conductor selects an unclaimed story with
+`bashy sprint handoff N --to band:L4 --circle team --todo STORY --reviewer SEAT -m BRIEF`.
+Keep the brief within the relay's 8 KiB limit including encryption and
+envelope overhead. The host starts the worker in a fresh clone. The handoff
+prints the branch to review. Record the push with normal `sprint submit`
+on the requesting board. The designated reviewer takes the sprint and uses
+`sprint accept` with `--points` and evidence naming the reviewed branch.
+At sprint end both owners sign the rated delivery and keep matching
+`standing-*.json` records in their private pool directories. If the host
+is offline, restore the connection and retry end. The host retains the
+worker clone for inspection.
 
 ## Backlog
 

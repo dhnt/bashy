@@ -3,9 +3,10 @@ id: 8ae74a719ef8
 kind: feature
 title: 'S872.1: a pool advertises spare capacity to its circle'
 seq: 4434
-status: todo
+status: assigned
 priority: p1
 created: 2026-12-14T18:34:05.61139Z
+assignee: codex-d4dab134
 sprint: 872
 sprint_id: 2276da9f-35bf-54d8-9bc3-b6c222482560
 sprint_title: Agent leases across outposts and owners in a circle

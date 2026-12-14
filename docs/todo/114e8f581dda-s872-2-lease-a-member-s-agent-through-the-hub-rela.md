@@ -3,9 +3,10 @@ id: 114e8f581dda
 kind: feature
 title: 'S872.2: lease a member''s agent through the hub relay'
 seq: 4435
-status: todo
+status: assigned
 priority: p1
 created: 2026-12-14T18:34:06.036277Z
+assignee: codex-d4dab134
 sprint: 872
 sprint_id: 2276da9f-35bf-54d8-9bc3-b6c222482560
 sprint_title: Agent leases across outposts and owners in a circle
