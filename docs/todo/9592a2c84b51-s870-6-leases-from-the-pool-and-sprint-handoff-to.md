@@ -3,9 +3,10 @@ id: 9592a2c84b51
 kind: feature
 title: 'S870.6: leases from the pool, and sprint handoff to a band'
 seq: 4433
-status: todo
+status: assigned
 priority: p1
 created: 2026-12-14T18:33:37.948446Z
+assignee: codex-3f22cd15
 sprint: 870
 sprint_id: 8ab00198-884b-5ed7-8349-3148868fbf18
 sprint_title: 'Fleet dispatch: score assignments from quota, host and repo readings'

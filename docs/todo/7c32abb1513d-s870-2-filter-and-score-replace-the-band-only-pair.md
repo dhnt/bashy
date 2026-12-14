@@ -3,11 +3,12 @@ id: 7c32abb1513d
 kind: feature
 title: 'S870.2: filter and score replace the band-only pairing'
 seq: 4415
-status: todo
+status: assigned
 priority: p1
 labels:
     - fleet
 created: 2026-12-14T17:41:29.211143Z
+assignee: codex-3f22cd15
 sprint: 870
 sprint_id: 8ab00198-884b-5ed7-8349-3148868fbf18
 sprint_title: 'Fleet dispatch: score assignments from quota, host and repo readings'

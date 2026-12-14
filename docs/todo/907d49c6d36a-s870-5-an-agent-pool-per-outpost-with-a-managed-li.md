@@ -3,9 +3,10 @@ id: 907d49c6d36a
 kind: feature
 title: 'S870.5: an agent pool per outpost with a managed life cycle'
 seq: 4432
-status: todo
+status: assigned
 priority: p1
 created: 2026-12-14T18:33:37.538482Z
+assignee: codex-3f22cd15
 sprint: 870
 sprint_id: 8ab00198-884b-5ed7-8349-3148868fbf18
 sprint_title: 'Fleet dispatch: score assignments from quota, host and repo readings'
