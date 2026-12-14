@@ -3,12 +3,13 @@ id: da6f75b53863
 kind: feature
 title: 'Steward UI dashboard: car layout, mini sprint view, vendors and sessions above the Steward chat'
 seq: 4446
-status: todo
+status: assigned
 priority: p2
 labels:
     - steward
     - dashboard
 created: 2026-12-14T22:07:15.455587Z
+assignee: codex-50458491
 sprint: 874
 sprint_id: 5e04f531-d193-5070-a66c-7f3c666b57a5
 sprint_title: Steward restart after stop and the driver's dashboard
