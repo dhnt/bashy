@@ -1,0 +1,232 @@
+# Fleet dispatch: one decision over the readings bashy already takes
+
+Design, 2026-12-14. Owner approved the plan the same day. The sprint is in
+backlog; nothing is implemented and nothing starts without a further go.
+
+The request: research the state of the art and design a better way to manage
+the fleet of agents on the outpost as resources, for optimal utilization.
+
+## Summary
+
+bashy already measures nearly everything a scheduler needs: quota per account
+window, idle and busy agents, host pressure, measured durations. Nothing
+joins those readings into a decision, and nothing acts on the one verdict
+that exists. The design adds one scoring function and one consumer. It adds
+no store, no daemon and no queue.
+
+## Why it is critical: heal, repair and learn run unattended
+
+Owner note, 2026-12-14: this feature is critical to the automatic heal,
+repair and learn support of software shaping in the dhnt/bashy stack.
+
+Those loops are one pipeline (`sprint-851-master-execution-plan.md`):
+signal, intake, decide, act, verify, lesson. The act stage hands a fix to an
+agent with no person present to pick one. Without a dispatch decision the
+loop has three ways to fail quietly: the one agent it names is throttled and
+the fix waits; it takes a scarce high band for a small repair; or it spends
+quota a planned sprint needed. So a heal or repair item is a pending item
+like any other, with a priority, and the loop's act stage takes its agent
+from the same decision as an unnamed `bashy sprint assign`. The measure
+(quota lost at reset, idle-while-pending minutes) is also a learn signal.
+
+The direction (owner, 2026-12-14): eventually dhnt/bashy builds and
+maintains tools and apps for their human owners fully autonomously. Then no
+manager session is present to ask for a dispatch, so three things follow,
+none of them in this sprint: the decision is run by a standing loop (the
+existing autopilot), not only by an unnamed assign; a person sets the budget
+once and the limits bind without them; and the measure is what the loop
+learns from. This sprint builds the decision and the measure those need.
+
+For that reason the four stories are p1. Where the act stage picks its agent
+today was not traced; the consumer story confirms it first.
+
+## What the research found
+
+Checked on 2026-12-14. Each item is marked: **read** (the source page was
+read), **snippet** (search result or abstract only), **older** (standard
+work from before 2025, not re-read).
+
+No published system schedules several vendors' agent CLIs against several
+subscription windows. Each product schedules only its own agents, and none
+documents quota-aware pacing.
+
+### How agent fleets are scheduled today
+
+- Claude Code agent teams (experimental): a lead writes a shared task list
+  with dependencies; teammates claim the next unblocked task under a file
+  lock; hooks reject or extend work. Advice in the docs: start with 3-5
+  teammates. **read** https://code.claude.com/docs/en/agent-teams
+- Claude Code background sessions and batch: each session works in its own
+  worktree; a batch splits one change across 5-30 subagents. **read**
+  https://code.claude.com/docs/en/agents
+- Gas Town: work is pushed onto an agent's hook and must run; a patrol
+  watches workers for stuck runs; a daemon keeps them alive; a merge queue
+  serializes merges. The author calls it experimental. **read**
+  https://raw.githubusercontent.com/steveyegge/gastown/HEAD/docs/glossary.md
+- GitHub: one issue can go to several vendors' agents at once, each opens a
+  draft pull request, the person keeps the best. **snippet**
+  https://github.blog/changelog/2026-02-04-claude-and-codex-are-now-available-in-public-preview-on-github/
+- Session managers that give each agent a worktree (several open-source
+  tools) have no scheduler. **snippet**
+
+Not confirmed: how the hosted commercial agents queue work internally.
+
+### Quota signals
+
+- Claude Code gives its status-line script the 5-hour and 7-day used
+  percentage and reset time, for subscribers, after the first response.
+  **read** https://code.claude.com/docs/en/statusline
+- Codex shows 5-hour and weekly percentage left and reset times in its
+  status command; users report the 5-hour window varies by version and plan.
+  **snippet** https://github.com/openai/codex-plugin-cc/issues/102
+- Third-party monitors project burn rate inside a window and infer the limit
+  from the 90th percentile of past windows. **snippet**
+  https://github.com/Maciek-roboblog/Claude-Code-Usage-Monitor
+- No quota metric was found in Gemini CLI telemetry. **snippet**
+  https://geminicli.com/docs/cli/telemetry/
+
+### Routing between cheap and strong models
+
+- The classic routers (FrugalGPT, AutoMix, Hybrid LLM, RouteLLM) are
+  measured on single-turn questions, not agentic coding. **older**
+- A cheap model that scouts the repository and writes a verified handoff
+  matched the best single model on SWE-bench Pro at about a fifth of the cost
+  per solve. Always sending the task to the cheapest fixer with that handoff
+  tied the routed system: the gain came from the handoff, not from the
+  routing decision. **snippet** https://arxiv.org/abs/2608.04804
+- Switching models in the middle of a task loses prompt-cache reuse.
+  **snippet** https://arxiv.org/pdf/2610.15093
+- Bandit routers with a budget pacer exist. **snippet**
+  https://arxiv.org/abs/2508.21141
+
+### Ideas from cluster schedulers that transfer
+
+- Quota queues with borrowing (Kueue): each queue has a nominal quota and
+  may borrow from idle queues in its group. **read**
+  https://kueue.sigs.k8s.io/docs/concepts/cluster_queue
+  Here: a subscription window is a queue whose quota refills on a timer, and
+  metered accounts are the pool to borrow from.
+- Filter, then score (the Kubernetes scheduler). **older**
+- Backfill (Slurm): run short jobs in a gap when that delays nothing.
+  **older** Here: spend a window's remainder before it resets.
+- Add one, halve on trouble (AIMD concurrency limits). **older**
+
+### How many agents
+
+- Independent agents amplify errors 17.2 times, against 4.4 times with a
+  central coordinator. Coordination helps parallelizable tasks by 80.8% and
+  hurts sequential ones by 39-70%. **snippet**
+  https://arxiv.org/abs/2512.08296
+- About 19.8% of concurrent agent pull-request pairs conflict; about 42% of
+  those conflicts are structural. **snippet**
+  https://arxiv.org/abs/2607.04697
+
+### Telemetry
+
+- The OpenTelemetry conventions for agents are still in development.
+  **read** https://opentelemetry.io/docs/specs/semconv/gen-ai/gen-ai-agent-spans/
+- Claude Code exports token, cost, commit and active-time metrics, and no
+  quota metric. **read** https://code.claude.com/docs/en/monitoring-usage
+
+## What bashy has
+
+Inspected 2026-12-14. The first seven rows were read in the code; the
+admission call path, the autopilot loop and the outpost side come from a
+code map and were not traced.
+
+| Reading | Where | State |
+|---|---|---|
+| Quota per account window: used %, reset, headroom, burn rate, exhausts-at, suggested workers | `yoke/pkg/llmbudget/quota.go` (`QuotaRow`), `forecast.go` (`AccountForecast`) | works; seats read it only as a floor |
+| Idle, busy and cooling agents per provider and band | `yoke/pkg/resources/fleet.go` | works |
+| Verdict OPTIMAL, UNDER-UTILIZED or SATURATED, with item and agent pairs | `yoke/pkg/resources/utilization.go` | shown on the board and by `bashy resources utilization`; no caller acts on it |
+| The pairing rule | `matchAssignments`, same file | band only; ignores quota, reset time, lane, priority and repo |
+| Worker pick for a story | `ladder.ScheduleStory` (`yoke/pkg/ladder/scheduler.go`), `seatPool` and `SeatQuotaStatus` (`yoke/pkg/weave/sprint_seats.go`) | rating and track record; quota only as a floor |
+| Admission limits: concurrency, host slots, memory | `llmbudget.Constraint`, `beginWeaveAdmission` (`yoke/pkg/weave/weave_resource_admission.go`) | the mechanism works; a policy file with no constraints binds no limit |
+| Measured durations and holds | `bashy otel query durations`, `holds` (Sprint 862) | works |
+| Throttle detection, cooldowns, stuck-run health | `yoke/pkg/weave` (`weave_throttle.go`, `weave_cooldown.go`, `weave_health.go`, `weave_immune.go`) | works, per queue |
+
+The gap is not a missing scheduler service. It is the decision and its
+consumer.
+
+## Objective
+
+Accepted stories per quota window, within host capacity and a run cap per
+repo. The invariant already in the code stays the test: idle is acceptable
+only when nothing is pending or every qualified agent is busy.
+
+## Design
+
+Four resources, each already recorded:
+
+- **account window**: renewable quota (flat subscription, metered key, local);
+- **host**: bin capacity (slots, memory, pressure);
+- **agent binding** (tool:model): the executor, with a band and a rating;
+- **repo**: the conflict domain.
+
+One decision, filter then score, in place of the band-only pairing.
+
+1. **Filter.** An agent is out for an item when its band is below the item's
+   floor; it is cooling down; its headroom is under the floor
+   (`SeatQuotaStatus`, reused); the host would not admit the run (the
+   existing pressure check); the repo is at its run cap (default 3); or the
+   vendor is at its cap (the existing rule: caps per vendor, no hardcoded
+   vendor list).
+2. **Score** what remains, highest first:
+   - lane: a flat subscription with spare quota, then local, then metered
+     (metered still needs the existing `--allow-premium`);
+   - expiring surplus: the quota the forecast says will be unused at the
+     reset, weighted by how soon the reset is. This is the new signal;
+   - weekly pace: an account ahead of an even weekly pace scores lower, so
+     one day cannot spend the week;
+   - the lowest qualified band (the existing band-floor rule);
+   - ladder rating as the tie-break.
+3. **Order items** by priority, then band, so a scarce high band is kept for
+   work that needs it, as today.
+4. **Output is data.** Each assignment carries its score parts, the source
+   of each, and the command that performs it. A reading with no history says
+   so; it is never guessed.
+
+Limits stay observe-only in this sprint, in line with the existing budget
+experiment. The repo and vendor caps act only inside the scoring, and no new
+admission limit is enforced. Whether derived default limits should bind when
+no policy declares any is the owner's policy decision, asked once the measure
+below has numbers.
+
+## Stories (one sprint, in backlog)
+
+All in `yoke`, in Go, with targeted tests.
+
+- **Quota on the fleet reading.** `CollectFleetResources` joins each idle
+  agent with its account's quota row and forecast: lane, headroom, reset
+  time, expiring surplus, suggested workers. Unknown stays unknown.
+- **Filter and score.** The decision above replaces `matchAssignments`;
+  `PendingItem` gains priority and repo; `bashy resources utilization
+  --json` shows the score parts and the command per assignment.
+- **One consumer.** `bashy sprint assign` with no agent named picks from the
+  same decision, and the existing UNDER-UTILIZED notice to the sprint manager
+  carries the assign command. A named assign is unchanged.
+- **The measure.** `bashy resources utilization --history`: per account
+  window, the quota unused at reset; idle-while-pending minutes; accepted
+  stories per quota-%. It reads the forecast history and the sprint threads.
+  This is the before and after number that says whether the design is better.
+
+## Backlog
+
+- Settle actual usage for vendor CLI runs; admission marks them unknown and
+  never settles.
+- The outpost advertises agent seats and their quota to the sphere, for
+  dispatch across hosts (relates to todo 7f16a82a and Sprint 846 G8).
+- Later mechanisms, each waiting for a measured gap: a scout handoff before
+  escalation; add-one, halve-on-throttle concurrency; several attempts in
+  parallel for hard stories; file-set overlap in place of the flat repo cap;
+  a serialized merge queue.
+
+Noted and not touched: `bashy/docs/band-ladder.md` and Sprint 712 D19 name
+bands L3 and L4 differently.
+
+## Acceptance (for the later implementation)
+
+Each story's tests fail without its change; the three verdicts are unchanged
+for the existing fixtures; on real data, `bashy resources utilization --json`
+shows scored assignments with sources and `--history` gives baseline figures
+from real cycles. No deploy (release train).
