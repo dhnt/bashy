@@ -3,12 +3,13 @@ id: a0334b2dad36
 kind: feature
 title: 'Dashboard web endpoints: session console, steer and steward controls on the apps console'
 seq: 4445
-status: todo
+status: assigned
 priority: p2
 labels:
     - steward
     - dashboard
 created: 2026-12-14T22:07:14.898028Z
+assignee: codex-50458491
 sprint: 874
 sprint_id: 5e04f531-d193-5070-a66c-7f3c666b57a5
 sprint_title: Steward restart after stop and the driver's dashboard
@@ -23,3 +24,5 @@ Same owner-only guard as the existing `POST /api/sprint/needs/{id}`.
 - `POST /api/steward/start|stop` and `POST /api/shape/auto`: reuse meet's steward host (`pkg/meet/steward_control.go`) through the `/meet` mount if it is same-origin; no second implementation.
 
 Acceptance: handler tests with a fake room card and capture file: stream, steer, refused steer on a prompt, owner-only.
+
+TestDashboardSessionConsoleAndControls red in initial run. A different loopback origin upgraded with HTTP 101. Meet permits loopback origins on other ports and the standard cross-origin protection skips GET. Require matching origin for the dashboard websocket in addition to the board owner check.

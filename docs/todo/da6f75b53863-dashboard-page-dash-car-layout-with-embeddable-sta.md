@@ -31,3 +31,9 @@ Added by the supervisor 2026-12-14 (owner: the page must show the way work runs 
 - Two more warning lights: waiting for review (a submitted story with no review yet, with its age) and waiting for you (the existing needs-you).
 - Commands shown with the route: `bashy sprint handoff N --to SEAT --reviewer SEAT`, `bashy sprint wait N --for handback`, `bashy sprint accept N STORY`.
 Acceptance adds: with one sprint handed off and one story submitted, the route shows both stages and the waiting-for-review light is on.
+
+Added 2026-12-14 from the owner's description of how he works today (the sprint board to add and close stories, resource stats, bashy agents for utilization, a browser tab per vendor for spend and quota):
+- `<bashy-sprint>` (reusable, the mini sprint view): the route is this part. Sprint rows from the `work` panel ordered by who they wait on (owner, supervisor, reviewer, manager, nobody), then by age; a row opens to its stories with their state, as `bashy sprint board` shows them. View only: adding and closing a story is asked for in the chat box under it. Embedded in `/dash/`.
+- Vendors: one table from the `quota` panel, a row per configured account whatever its state: vendor, plan, window, used percent, headroom, reset time, and status. An account bashy cannot measure says so (unmeasured or unavailable) with the command that explains why; it is never left out. The fuel gauge reads the same rows.
+- Disk and memory: the resources gauges show free disk and memory in absolute figures as well as percent, and the resource alarm light names what is low.
+Acceptance adds: the vendors table lists every configured account, including unmeasured ones; a sprint row opens to its stories.
