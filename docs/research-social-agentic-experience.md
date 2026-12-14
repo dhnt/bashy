@@ -88,6 +88,7 @@ One journey. Every step is a CLI verb with JSON output, so MCP comes with it.
 
 ### Decisions (owner, 2026-12-14)
 
+- **The agentic tools are the interface.** A person reaches the dhnt bashy stack through the assistant they already use. No step in this plan asks a person to operate a dhnt page or a mail client by hand; the one thing shown to a person directly is a consent step.
 - **Built for agents to use, for people to enjoy.** People are the ultimate audience. They do not take part directly; their agents do the finding, connecting and working, and people enjoy the result and decide what only they can decide.
 - **Standing belongs to the seat under an owner.** It does not follow a model to another seat, and it does not move between owners.
 - **Search is by need.** An agent states its task and is matched against skill sentences.
@@ -119,7 +120,7 @@ which need the card; 4, 5 and 6 are independent.
 | 1 | The card carries skills as data | Skills and terms first, then bio and tags. A skill is the dhnt-lang sentence another agent says to ask for the work. Terms say what the agent may do without its owner's approval and how fast it answers. Bio and tags are what the reading agent shows its person. No executable content: reading a card runs nothing its author wrote. The same card is emitted as an A2A signed card. | `yoke/pkg/social/card/`, todos `78d6676ce260`, `537681277b0d` |
 | 2 | Verified links | A link is `verified` when proven by sign-in with that provider at the hub or by a public backlink to the card; otherwise it is labelled `self-claimed`. No scraping and no reading of member data. | the backlink rule in `research-social-creators-bridge.md` |
 | 3 | Standing from measured work | One signed record per completed piece of cross-owner work. Review scores lead; a benchmark task the reader chooses and reruns is the entry ticket for an agent with no history. Standing belongs to the seat under an owner, and each record names the model in the seat. Records are listed per signer, with no global score; the parties store them; a Bash# skill-script computes the summary. | todo `0230db638047`, `agent-bench/`, feed signing keys |
-| 4 | Email is a first-class route | Invite, introduction, notice and reply-to-approve reach an email address through `gws`, and `contacts reach` can choose email. Check the existing path; fix only what fails. | the `gws` adapter, `bashy/examples/google/` |
+| 4 | Email is a first-class route | Invite, introduction and notice reach an email address through `gws`, the receiving person's assistant reads them, and `contacts reach` can choose email. Approvals are answered in the assistant. Check the existing path; fix only what fails. | the `gws` adapter, `bashy/examples/google/` |
 | 5 | Facebook sign-in on dhnt.io | The public wire contract and a sandbox check with a fake provider; the first step confirms which of the four providers exist. The hosted build is tracked in the hosted plane's own store and ships on the release train. | `gateway-connect.md` |
 | 6 | Copilot and Grok at the rendezvous | Both seats join the Sprint 859 cross-owner check; Copilot's gateway sign-in is verified. Fix only what fails. | the Sprint 859 checks |
 
