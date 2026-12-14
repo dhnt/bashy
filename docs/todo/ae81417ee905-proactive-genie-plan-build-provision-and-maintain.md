@@ -18,4 +18,4 @@ What exists: docs/design-genie-live-agent-auto-activities.md (duties genie could
 
 Decided by the owner the same day: this is not another go/no-go for the person. Zero people in the loop, with one qualifier: the person can revert easily through software shaping. Agents research, design, build, test, and shape the existing app or add a new one; the person is told by a banner at first access (a new feature or app stays dormant until then); a button or a spoken command puts the previous version back at once; what is never used is retired. Software shaping serves agents too.
 
-Plan: docs/plan-proactive-genie.md (six stories, not yet reviewed). No sprint and no build until the owner's go.
+Plan: docs/plan-proactive-genie.md. Filed as Sprint 871 (backlog, seven stories); not started.

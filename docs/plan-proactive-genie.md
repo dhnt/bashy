@@ -1,7 +1,8 @@
 # Plan: the proactive genie
 
-Plan, 2026-12-14, written on the owner's instruction. Not yet reviewed; no
-sprint is created and nothing is built until the owner's go.
+Plan, 2026-12-14, written on the owner's instruction. Filed on the owner's
+go as Sprint 871, in backlog, with seven stories (S871.1 to S871.7 for G1 to
+G7). Nothing is built and the sprint is not started.
 
 ## The direction (owner, 2026-12-14)
 
