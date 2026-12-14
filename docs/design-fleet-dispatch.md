@@ -1,18 +1,15 @@
 # Fleet dispatch: one decision over the readings bashy already takes
 
-Design, 2026-12-14. Owner approved the plan the same day. The sprint is in
-backlog; nothing is implemented and nothing starts without a further go.
+Design approved 2026-12-14. Sprint 870 implementation is pending owner review.
 
 The request: research the state of the art and design a better way to manage
 the fleet of agents on the outpost as resources, for optimal utilization.
 
 ## Summary
 
-bashy already measures nearly everything a scheduler needs: quota per account
-window, idle and busy agents, host pressure, measured durations. Nothing
-joins those readings into a decision, and nothing acts on the one verdict
-that exists. The design adds one scoring function and one consumer. It adds
-no store, no daemon and no queue.
+The board, unnamed assignments, repair starts and agent leases share a
+scoring function. It reads cached account windows, host pressure and live
+runs. The local dispatcher keeps a locked inventory of sessions and leases.
 
 ## Why it is critical: heal, repair and learn run unattended
 
@@ -128,7 +125,7 @@ Not confirmed: how the hosted commercial agents queue work internally.
 - Claude Code exports token, cost, commit and active-time metrics, and no
   quota metric. **read** https://code.claude.com/docs/en/monitoring-usage
 
-## What bashy has
+## Before Sprint 870
 
 Inspected 2026-12-14. The first seven rows were read in the code; the
 admission call path, the autopilot loop and the outpost side come from a
@@ -192,7 +189,7 @@ admission limit is enforced. Whether derived default limits should bind when
 no policy declares any is the owner's policy decision, asked once the measure
 below has numbers.
 
-## Stories (one sprint, in backlog)
+## Sprint 870 dispatch stories
 
 All in `yoke`, in Go, with targeted tests.
 
@@ -244,6 +241,47 @@ Two stories join Sprint 870 for this (the pool life cycle; leases and the
 handoff). Dispatch across outposts and owners in one circle or group is Sprint
 872, below.
 
+### Running the local dispatcher
+
+The outpost owner chooses the bindings in
+`$BASHY_HOME/fleet/pool/settings.json` (default `~/.bashy/fleet/pool/settings.json`).
+The following example uses a catalog binding named `worker` and its tool
+`example`. Replace those names with the local binding and tool.
+
+```json
+{
+  "bindings": ["worker"],
+  "vendors": {"example": {"min": 1, "max": 2}},
+  "total": 8,
+  "memory_bytes": 536870912,
+  "disk_bytes": 268435456,
+  "cpu": 0.25
+}
+```
+
+Only listed bindings can be warmed. The numbers above are defaults. CPU is
+in free cores per instance. The dispatcher runs one pass with
+`bashy fleet pool reconcile` or repeats with `--watch`. Probes can consume
+vendor quota. `bashy fleet pool status --json` reads the inventory and caps
+without starting sessions. A band request also reconciles the pool.
+
+From the repository, a manager can use
+`bashy sprint handoff N --to band:L4 --reviewer SEAT -m "BRIEF"`.
+An optional `--vendor TOOL` states a preference. The handoff names the
+leased instance in the thread. The recipient takes the sprint under that
+name. Handing back to the reviewer or ending the sprint recycles the
+instance. Active leases survive pressure reductions.
+
+### Reading the baseline
+
+`bashy resources utilization --json` reports the score, evidence and command
+for each suggestion. `--history --json` reads completed cycles. Unused
+quota is 100 minus the observed peak. The acceptance rate counts submitted
+work accepted in that cycle where usage identifies a single account for
+the submitter. Consecutive `--watch` readings measure idle agent-minutes
+while work was pending. A gap between claims is a separate proxy. A missing
+measurement remains null.
+
 ## Sprint 872: leases across outposts in a circle (backlog)
 
 Each outpost's pool advertises spare capacity (binding, band, quota window,
@@ -271,7 +309,7 @@ agents on the Sprint 859 harness.
 Noted and not touched: `bashy/docs/band-ladder.md` and Sprint 712 D19 name
 bands L3 and L4 differently.
 
-## Acceptance (for the later implementation)
+## Acceptance
 
 Each story's tests fail without its change; the three verdicts are unchanged
 for the existing fixtures; on real data, `bashy resources utilization --json`
