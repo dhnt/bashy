@@ -82,7 +82,9 @@ One tool may hold both agent roles; the seats must still be distinct
    - add the missing security rule before work starts (hub never triggers a
      run on the machine, 868).
    Link every story to a goal (cards filed elsewhere often list all stories as
-   uncovered).
+   uncovered). Check every owner decision the card or spec cites against the
+   owner's latest word (answered asks, recent owner notes, this conversation):
+   a card filed by another session can carry a decision since reversed.
 3. **Reviewer estimates** from measured data, divided as above, and says it.
 4. **Handoff** with `bashy sprint handoff N --to WORKER --reviewer REVIEWER -m
    BRIEF`. The brief is short and always carries: order and dependencies; the
@@ -166,14 +168,14 @@ there and filed, not argued.
 | Friction | Effect | Status |
 |---|---|---|
 | A worker accepted its own stories within seconds | no independent review; scorecard flags | fixed: reviewer seat refuses self-acceptance (todo 0230db63) |
-| A brief typed into a TUI sat unsent | worker idle until the owner pressed Enter | partly fixed: handoff reports the turn state and the `--enter` fix; the check still reports "unconfirmed" when the worker starts late |
+| A brief typed into a TUI sat unsent | worker idle until the owner pressed Enter | handoff reports the turn state; the false "unconfirmed" is root-caused and fixed in todo ebb4a18f |
 | Owner had to say "it is done" | owner babysitting | fixed: reviewer wake on submit; background board watchers |
-| Finished sessions kept the umbrella claim | 8 min lost on Sprint 868 | manual: reviewer asks for release; candidate for a release-on-idle rule |
-| A missing `Agent:` trailer zeroes the scorecard | scorecards of 0.000 on good sprints | open, owner's decision |
+| Finished sessions kept the umbrella claim | 8 min lost on Sprint 868 | todo ebb4a18f: claims released at handback, submit and todo close; idle time shown |
+| A missing `Agent:` trailer zeroes the scorecard | scorecards of 0.000 on good sprints | owner decision 2026-12-14: a bypass costs points instead (todo ebb4a18f) |
 | A card carried a decision the owner later reversed | stale "A2A: go" in a spec | reviewer reads the spec against the latest owner word before handoff |
 | Hosted code tested on the dev box with a stub overlay | weak evidence for hub changes | the brief now says: hosted tests on the gate host only |
-| The reviewer's watcher filters matched the wrong entries three times | false wake-ups | match on exact thread text or message numbers, not loose patterns |
-| Gate-host cleanup not confirmed by one worker | possible leftovers | ask for a one-line confirmation in the brief itself, not afterwards |
+| The reviewer's watcher filters matched the wrong entries three times | false wake-ups | a `sprint wait` / `todo wait` verb replaces ad hoc watchers (todo ebb4a18f) |
+| Gate-host cleanup not confirmed by one worker | possible leftovers | checked by the reviewer: nothing left; the brief now asks for a one-line confirmation up front |
 
 ## 7. Anti-patterns this session rejected
 
