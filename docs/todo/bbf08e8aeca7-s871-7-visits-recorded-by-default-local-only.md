@@ -3,7 +3,7 @@ id: bbf08e8aeca7
 kind: feature
 title: 'S871.7: visits recorded by default, local only'
 seq: 4428
-status: assigned
+status: done
 priority: p1
 labels:
     - genie
@@ -13,6 +13,8 @@ assignee: codex-12cbb120
 sprint: 871
 sprint_id: 5a0c86d0-e881-5925-9344-b964ddf61461
 sprint_title: 'Proactive genie: act, announce at first access, instant revert, retire what is never used'
+closed: 2026-12-14T19:15:56.289282Z
+closed_by: claude-opus5.5
 ---
 
 Plan: docs/plan-proactive-genie.md (read it first: the rule is act, announce at first access, revert; no question to the person anywhere). Requirement: todo ae81417ee905.
