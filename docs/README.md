@@ -1127,3 +1127,7 @@ Survey of 2026-12-14 for Sprint 857. One table per layer of the dhnt/bashy stack
 ## sprint-874-master-execution-plan.md
 
 Execution plan of 2026-12-14 for Sprint 874. States the working model the dashboard must show (the owner talks to one main agent through the steward chat; that agent hands sprints to manager sessions and reviews them), lists the six stories in order with repositories and the test that proves each, gives the estimate from measured sprints, and names what is left out.
+
+## sprint-875-master-execution-plan.md
+
+Execution plan of 2026-12-14 for Sprint 875, trimmed by the supervisor. States the mechanism (a gauge is one entry in a data table; one evaluator, one local JSON file, one drawing part), lists five stories in order with repositories and proof (the gauge table, the decisions gauge on the existing needs-you cards, the ready-for-test gauge computed from commits, the stalled-session gauge that wakes the supervisor, and the dispatcher route for a manager on request), records what the review found already built, the estimate from Sprint 874, and the items moved to one backlog todo.
