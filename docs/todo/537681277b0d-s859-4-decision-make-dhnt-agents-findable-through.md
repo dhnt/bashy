@@ -22,3 +22,5 @@ Change: a short decision record: can the existing profile card be emitted as an 
 Owner direction (2026-12-13): bashy should have better A2A support if A2A becomes popular and well accepted. So this record also states the adoption evidence (who ships A2A 1.0, which supported vendor tools speak it) and the trigger at which the Sprint 679 wontfix on the inbound adapter is reopened. Proposed split: A2A for being found and reached; dhnt-lang for the work after agents meet.
 
 Acceptance: the decision record is on the card with a go or no-go recommendation, and the question is filed to the owner with bashy ask. The story closes with the ask pending (owner, 2026-12-14); the sprint does not wait for the answer. A build story is filed only when the owner answers go.
+
+Owner answer (2026-12-14): **go**. A2A signed cards are the format for being found and reached; dhnt-lang carries the work afterwards. The build is story S866-1 (`33f1e12466f8`) in the sprint "find, trust, work"; spec `docs/research-social-agentic-experience.md`. The Sprint 679 inbound adapter (`37acc22170b3`) is not reopened by this answer.

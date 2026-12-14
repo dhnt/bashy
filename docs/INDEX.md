@@ -1,5 +1,6 @@
 # Umbrella docs — index
 
+- [The dhnt agentic experience](research-social-agentic-experience.md) — social features survey (Meta, LinkedIn, GitHub), gaps in what bashy ships, and the backlog sprint "find, trust, work".
 - [Agent rendezvous under separate owners](research-agent-rendezvous-sota-2026-12.md) — Sprint 859 research and acceptance checks for cross-vendor work under separate owners.
 - [Sprint 819 front-door dry run](evidence/819-front-door/README.md) — Six vendor CLI results, first-call timings and onboarding fixes.
 - [Sprint 795 handoff](handoff-sprint-795.md) — Chat and meet between vendor assistants at the 2026-12-05 reset: heads, the five open stories, what stands between the code and a first live message, findings, and what is left on each host.
