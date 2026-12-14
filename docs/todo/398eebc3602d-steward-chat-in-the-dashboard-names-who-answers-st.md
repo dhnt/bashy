@@ -1,7 +1,7 @@
 ---
 id: 398eebc3602d
 kind: feature
-title: Dashboard chat dock at the bottom with local speak-to-type
+title: 'Steward chat in the dashboard: names who answers, steers an open session, local speak-to-type'
 seq: 4447
 status: todo
 priority: p2
@@ -28,3 +28,5 @@ Acceptance: endpoint tests with a fake provider command: text returned, a missin
 
 Added by the supervisor 2026-12-14 (owner): this chat is the person's primary interface. It reaches the main agent, which is the steward's backing agent acting as supervisor (skill `supervisor`): it reviews and trims a sprint, hands it to a manager session with itself as reviewer, reviews the delivery and reports once. The dock names who answers (seat holder, tool, model). No new chat and no new agent.
 Acceptance adds, sandbox e2e with fake agents and a stand-in person: a message in the dock asking to run a backlog sprint ends with a handoff recorded on the card with a reviewer, and the route on the page shows it.
+
+OWNER DECISION 2026-12-14, overrides the text above where they differ: the dashboard is part of the Steward UI. There is no separate /dash/ page and no new tray item. The window the tray Steward item opens (the meet Steward app, yoke pkg/meet/web/src/StewardApp.tsx) is the dashboard: the car layout (ignition and gear, gauges, warning lights), the mini sprint view, the vendors table and the sessions list sit above the existing Steward chat, which stays at the bottom. So there is no docking work: the chat is already in that window. What remains here: the chat names who answers; with a session console drawer open the box steers that session and says so; speak to type; the sandbox run where a chat request ends in a handoff; the unread inbox count.

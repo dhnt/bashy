@@ -19,8 +19,8 @@ run workers. The owner decides only; a decision reaches them as needs-you.
 | 1 | `eae73ba9eff4` the reserved reviewer accepts after take | yoke | `go test ./pkg/weave/ -run 'Reviewer|Handoff'` |
 | 2 | `c2bcb3989fd1` dashboard data: steward, quota, sessions with role, work | yoke, bashy | `go test ./pkg/board/...` and the `--expand` output |
 | 3 | `a0334b2dad36` dashboard web endpoints | yoke | handler tests with a fake room card |
-| 4 | `da6f75b53863` the `/dash/` page with the route and the lights | yoke, bashy | asset and contract tests; browser check on the gate host |
-| 5 | `398eebc3602d` chat dock with local speak-to-type | yoke | endpoint tests; sandbox run where a chat request ends in a handoff |
+| 4 | `da6f75b53863` the dashboard inside the Steward app (owner 2026-12-14: no separate page or tray item) | yoke, bashy | asset and contract tests; browser check on the gate host |
+| 5 | `398eebc3602d` Steward chat: names who answers, steers a session, speak-to-type | yoke | endpoint tests; sandbox run where a chat request ends in a handoff |
 
 The two stories at order 1 are independent. Stories 2 to 5 form a chain.
 

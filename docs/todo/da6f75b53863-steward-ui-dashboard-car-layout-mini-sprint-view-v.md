@@ -1,7 +1,7 @@
 ---
 id: da6f75b53863
 kind: feature
-title: 'Dashboard page /dash/: car layout with embeddable stats and agents parts'
+title: 'Steward UI dashboard: car layout, mini sprint view, vendors and sessions above the Steward chat'
 seq: 4446
 status: todo
 priority: p2
@@ -37,3 +37,5 @@ Added 2026-12-14 from the owner's description of how he works today (the sprint 
 - Vendors: one table from the `quota` panel, a row per configured account whatever its state: vendor, plan, window, used percent, headroom, reset time, and status. An account bashy cannot measure says so (unmeasured or unavailable) with the command that explains why; it is never left out. The fuel gauge reads the same rows.
 - Disk and memory: the resources gauges show free disk and memory in absolute figures as well as percent, and the resource alarm light names what is low.
 Acceptance adds: the vendors table lists every configured account, including unmeasured ones; a sprint row opens to its stories.
+
+OWNER DECISION 2026-12-14, overrides the text above where they differ: the dashboard is part of the Steward UI. There is no separate /dash/ page and no new tray item. The window the tray Steward item opens (the meet Steward app, yoke pkg/meet/web/src/StewardApp.tsx) is the dashboard: the car layout (ignition and gear, gauges, warning lights), the mini sprint view, the vendors table and the sessions list sit above the existing Steward chat, which stays at the bottom. The reusable parts (stats, sprint, agents) stay reusable and are also embedded in /sprint/ as written. If work on /dash/ has started, move its content into the Steward app and drop the route. Acceptance as above, read against the Steward window; the browser check on the gate host opens the Steward app.
