@@ -142,6 +142,13 @@ Then one line: "You are caught up", with the time of the next check.
 
 News and entertainment are sources the person follows. Nothing is injected.
 
+Amended 2026-12-14 (owner): today also carries one stats line above the
+sections (machines online; processor, memory and disk) and one line of links
+below the last line (all apps and the three sites); the signed-in page on the
+hosted site shows the account with Sign out and Switch account. Nothing else
+is added: a richer view is asked of the assistant, which draws it with
+`bashy ui`. See [plan-views-on-request.md](plan-views-on-request.md).
+
 ### How it would be built
 
 - A Bash# skill-script in `bashy/examples/today/`, registered by
