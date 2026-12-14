@@ -81,9 +81,12 @@ Where: `yoke/pkg/chat` (chat.go, interact.go), `bashy` toolshortcut.
 
 1. Keep the exit status. `chat -i` returns the vendor's exit status and the
    launcher exits with it.
-2. A session "ended badly" when the launch failed, the exit status is
-   non-zero, or the session ended with no completed agent turn (the existing
-   turn detection). That is the whole test; no error text is matched.
+2. A session "ended badly" when the launch failed or the exit status is
+   non-zero. That is the whole test; no error text is matched. A session
+   that ended with no completed agent turn (the existing turn detection) is
+   not handed off automatically, because a person who opens a tool and
+   closes it would start a paid fixer run: bashy prints the `bashy fix
+   --session` line for it and stops.
 3. One verb does the handoff, `bashy fix`, and it takes its evidence from a
    session (`bashy fix --session [ID]`, default the last session of this
    terminal), from an alarm (S4) or from a file. For a session it gathers
@@ -97,15 +100,18 @@ Where: `yoke/pkg/chat` (chat.go, interact.go), `bashy` toolshortcut.
    plain words. The fixer is the failed tool's own binding when
    `ProbeAgent` answers, otherwise the first `cligw.Candidates` entry that
    is not the failed binding and answers a probe.
-4. A bad end calls the same verb automatically and prints what it is doing.
+4. A bad end (failed launch or non-zero exit) calls the same verb
+   automatically and prints what it is doing.
    `BASHY_FIX=off` turns the automatic call off; the verb stays.
 5. Every bad end also goes to `feedback.Capture` (class `self-heal`), so the
    existing drain and triage route file it and the baseline gets fixed, not
    only this host.
 6. The cause is often the host, not the tool (owner, 2026-12-14): a
    misbehaving tool that used up disk, memory or CPU, or a system bug, on
-   any OS. That is why "ended badly" includes a session that simply stopped,
-   and why the host's state and the telemetry of the window are in the
+   any OS. A tool killed by the host (out of memory, a full disk) exits
+   non-zero and is handed off; a session that stopped with no turn gets the
+   printed `bashy fix --session` line. That is why the host's state and the
+   telemetry of the window are in the
    evidence: the fixer can then free space or stop the offender with the
    stack's own tools instead of blaming the vendor CLI. Deleting anything
    carries the `delete` tag and reaches the person.
@@ -114,8 +120,9 @@ Where: `yoke/pkg/chat` (chat.go, interact.go), `bashy` toolshortcut.
 
 Tests (pkg/chat, fake vendor binaries, a fake fixer; no real account):
 - exit status of the vendor reaches the launcher;
-- non-zero exit, launch failure and no-completed-turn each trigger one
-  handoff; a normal session triggers none;
+- non-zero exit and launch failure each trigger one handoff; a normal
+  session triggers none; a session with no completed turn triggers none and
+  prints the `bashy fix --session` line;
 - fixer choice: own binding when its probe answers, next candidate when not,
   the error with its fix when none;
 - the brief carries the evidence and no secret (redaction as in feedback);
@@ -133,7 +140,9 @@ one steward duty in `bashy/internal/agentos`.
      (`binmgr` already resolves `latest` for GitHub releases);
    - read the vendor's published checksums from a `checksums:` URL template
      in the recipe (data; codex gets one in this sprint, a recipe without
-     one is refused with the fix: add the template);
+     one is refused with the fix: add the template). Checked 2026-12-14:
+     codex publishes `codex-package_SHA256SUMS` on each `rust-vX.Y.Z`
+     release, the source of the 0.177.4 digests in yoke 5c05aadf;
    - raise a need of kind `upgrade` (S3) and wait for the chain's answer;
    - write the sparse host-local overlay, fetch and digest-verify, run the
      live verify of one binding;
@@ -169,7 +178,10 @@ All data; no engine code.
    beside `auto-issue-resolution` (roles, links, steps, budget, escalation).
 3. Default rule shipped with bashy, applied when the host has no rule that
    matches: a need of kind `upgrade` whose evidence carries a verified
-   vendor checksum is `allow: approve`. The person is told what changed and
+   vendor checksum is `allow: approve`. A checksum read from the vendor's
+   own release proves the download is intact, not who made it; that is the
+   owner's accepted policy, and this rule is the one diff in the sprint
+   that gets a full review. The person is told what changed and
    how to undo it (remove the overlay). `allow: owner` in the host rules
    file turns asking back on. A need with a non-delegable tag reaches the
    person under any rule.
@@ -243,36 +255,42 @@ agent is built: the fixer is whatever binding the host has.
    the workflow starter in bashy); S4 after S1 merges. Brief: no VMs or containers on the dev
    box; targeted tests only; the trailer block exactly once; regenerate the
    embedded examples mirror when `examples/` changes.
-3. Conductor review of each diff (assertions first), merge.
-4. Closing test: a fake agent tool pinned to a version that fails is
+3. Review in proportion to risk: a few minutes per diff, reading the
+   assertions; a full read only for the S3 default rule and S2's checksum
+   and overlay path. Merge.
+4. Closing test, on the dev box (a Go test with fake binaries and a fake
+   release server, no containers): a fake agent tool pinned to a version that fails is
    repaired unattended (capture, delegate, upgrade need approved by the
    release seat under the default rule, verify passes, overlay written,
    feedback record filed); the same with `allow: owner` stops at the person.
 5. Pin cascade: bashy go.mod and `srcModulePins`, ycode's yoke pin, the
-   umbrella gitlinks. Builds and the closing test on a gate host, not the
-   dev box.
+   umbrella gitlinks; `bashy update` so the installed CLI and its cached
+   adapters carry the change.
 6. Close stories, cleanup checklist with host git, `sprint end`, report.
 
 ## Estimate
 
-Measured worker times from Sprints 863 and 864 (3 to 5 point stories took 3
-to 30 minutes of worker time).
+Measured, not guessed: Sprint 864 (two stories, 3 and 5 points) took 7
+minutes including the pin cascade; its follow-up fix took 5.5 minutes;
+Sprint 863's 3-5 point stories took 3-8 minutes of worker time. Review is
+minutes, scaled to risk.
 
-| Story | Points | Worker time | Review + merge |
-|---|---|---|---|
-| S1 handoff on a bad end | 5 | 20-40 min | 20-30 min |
-| S2 tool upgrade + duty | 5 | 20-40 min | 20-30 min |
-| S3 release seat, rule, workflow | 3 | 10-20 min | 10-15 min |
-| S4 alarm to handoff | 3 | 10-20 min | 10-15 min |
-| Closing test, pin cascade, close | - | - | 30-45 min |
+| Story | Points | Worker + review |
+|---|---|---|
+| S1 handoff on a bad end | 5 | 10-15 min |
+| S2 tool upgrade + duty | 5 | 10-15 min |
+| S3 release seat, rule, workflow | 3 | about 5 min (data), plus the rule's full review |
+| S4 alarm to handoff | 3 | 5-10 min, after S1 |
+| Closing test, pin cascade, close | - | about 10 min |
 
-About 2.5 to 3 hours wall time: three in parallel, then S4.
+About 35 to 45 minutes wall time with S1, S2 and S3 in parallel, then S4;
+45 to 60 minutes run one after another.
 
 ## Risks
 
-- Turn detection differs per vendor screen; "no completed turn" may misfire
-  on a session the person simply closed. The handoff then costs one probe
-  and one short agent run; `BASHY_FIX=off` is the stop.
+- Turn detection differs per vendor screen; that is why "no completed
+  turn" only prints the `bashy fix` line and never starts a fixer on its
+  own. `BASHY_FIX=off` stops the automatic handoff for the rest.
 - An automatic fixer run spends tokens. It runs once per bad end, under the
   delegate budget flags.
 - A vendor release can be broken. The live verify and the overlay removal
@@ -282,6 +300,6 @@ About 2.5 to 3 hours wall time: three in parallel, then S4.
 ## Acceptance
 
 The four stories' tests green and failing without their change; the closing
-test passes unattended on a gate host; the codex 0.171.0 case is one fixture
+test passes unattended on the dev box; the codex 0.171.0 case is one fixture
 of the closing test, not a special path in the code; pins current; cleanup
 verified. No deploy (release train).

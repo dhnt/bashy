@@ -24,3 +24,5 @@ Smallest fix: bashy notices the failed launch or first turn (exit status, known 
 Related feature: auto learn, a managed tool upgrades itself (todo filed the same day).
 
 Design (owner 2026-12-14, supersedes the sketch above where they differ): docs/sprint-865-master-execution-plan.md. No per-failure detector and no matching of error text; a session that ends badly is handed to an agent.
+
+Trim (owner go, 2026-12-14): the automatic handoff fires only on a failed launch or a non-zero exit. A session that ended with no completed turn prints the `bashy fix --session` line and starts no fixer, so opening and closing a tool costs nothing.
