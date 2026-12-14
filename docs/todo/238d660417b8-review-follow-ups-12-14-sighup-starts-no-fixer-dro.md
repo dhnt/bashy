@@ -3,12 +3,13 @@ id: 238d660417b8
 kind: bug
 title: 'Review follow-ups 12-14: SIGHUP starts no fixer; drop bookkeeping durations; longer handoff turn check; skip bad standing records; peer notice never dropped; no redundant end wake'
 seq: 4413
-status: todo
+status: done
 priority: p2
 labels:
     - sprint
     - chat
 created: 2026-12-14T17:16:11.139531Z
+closed: 2026-12-14T17:24:15.725637Z
 ---
 
 Remaining follow-ups from the 2026-12-14 post-merge reviews (Sprints 862, 865,
@@ -40,3 +41,18 @@ failing without each fix.
 6. Redundant reviewer wake on sprint end. yoke pkg/weave: with a reviewer
    seat, only the reviewer can end the sprint, so the end-of-sprint wake goes
    to the agent that just ended it. Drop it (the submit wake stays).
+
+Closed with yoke f85d3b21, bashy 8fefa5da and ycode fe2a4ca in umbrella
+08ec97b511. Each regression failed before its fix and passed afterward.
+
+- TestInteractiveFixHandoff/hangup covers the missing exit 129 guard.
+- TestStoryDurationBookkeeping excludes a 350 ms submission and keeps the
+  60 second boundary. TestDurationQueryFixture checks both count formats.
+- TestSteerTurnReceipt covers a turn starting after 50 seconds and a timeout.
+- TestStandingSeatHistoryAndReaderTrust and TestStandingCLICountersignAndVerify
+  cover invalid signatures, conflicting versions and surviving valid work.
+- TestRoomRequestVacantChain checks one durable steward notice across two reads.
+- TestSprintReviewLoop checks the submit wake and absence of a self-wake on end.
+
+Standalone agentos tests and the ycode dependency check passed. Verified
+the installed build's duration counts and standing-summary skip diagnostics.
