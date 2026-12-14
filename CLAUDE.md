@@ -145,6 +145,26 @@ for people in browsers.
 The guideline is for new work; it does not authorize removing existing
 pages or integrations (see mass changes below).
 
+## One UI part, every tool
+
+Owner rule (2026-12-14), for every view bashy draws for a person: UI is
+reusable and composable, and every tool gets it.
+
+- **A part is built once.** A gauge, a list, a card or a console is one
+  part in the shared kit. A page embeds it; no page or tool keeps its own
+  copy. A second implementation of a part that exists is sent back at
+  review.
+- **A part draws data, nothing else.** It reads a record that a CLI verb
+  returns (`--json`) or a local file that verb writes. No markup in the
+  data, so the same record serves the terminal, a web page, an assistant's
+  view and, later, the hub.
+- **Every tool, with no view code of its own.** A tool that returns the
+  record gets the part through `bashy ui`. A page is a composition of
+  parts, each linking to its detail.
+
+The rule is for new and changed views; it does not authorize rewriting
+existing pages (see mass changes below).
+
 ## Agents do the work; people decide
 
 Owner rule of thumb (2026-12-04): in the agentic era no agent assumes a
