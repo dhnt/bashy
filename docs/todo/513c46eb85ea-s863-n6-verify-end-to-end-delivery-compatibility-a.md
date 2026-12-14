@@ -4,6 +4,7 @@ kind: test
 title: S863 N6 Verify end-to-end delivery, compatibility and rollback before release
 seq: 4342
 status: todo
+priority: p2
 labels:
     - outpost
     - today

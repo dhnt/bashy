@@ -4,6 +4,7 @@ kind: feature
 title: S863 N3 Run one outbound waiter per non-satellite outpost and recover interrupted work
 seq: 4339
 status: todo
+priority: p0
 labels:
     - outpost
     - today

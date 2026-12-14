@@ -4,6 +4,7 @@ kind: feature
 title: S863 N4 Render Today on demand while preserving local updates and chat intake
 seq: 4340
 status: todo
+priority: p1
 labels:
     - outpost
     - today
@@ -18,3 +19,6 @@ Depends on N1 and N3. Replace the unconditional minute jobs, today-push and toda
 Compare stable content without generated_at while retaining the wire timestamp and meaningful freshness fields. Check hub digest validation before changing any wire digest. Acknowledge explicit refreshes even if identical, advance saved state only after success, retry failed sends and preserve the last good snapshot. Profile slow reads and distinguish cached or partial output from a fresh result.
 
 Done when fixtures prove timestamp-only changes suppress ordinary uploads, meaningful edits propagate, forced heartbeats still work, local changes arrive with no viewer request, and no chat, approval or tool intake depends on an abandoned minute job. Verify installation, upgrade, rollback and repeated install without duplicate jobs. Report end-to-end timings against N1.
+
+
+N1 findings for this story (2026-12-14): a partial render lists slow reads in `updating` in random order, so either do not push a partial page or order that list; idle-unchanged acceptance also depends on todo e33fb643 (feedback intake files a bug per render).

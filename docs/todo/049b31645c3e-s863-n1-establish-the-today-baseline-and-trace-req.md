@@ -3,7 +3,8 @@ id: 049b31645c3e
 kind: spike
 title: S863 N1 Establish the Today baseline and trace request delivery
 seq: 4337
-status: assigned
+status: done
+priority: p1
 labels:
     - outpost
     - today
@@ -12,6 +13,8 @@ assignee: claude-opus5.5-s863
 sprint: 863
 sprint_id: b7c6c1df-1fab-5af2-b58e-1f3bd9eb7340
 sprint_title: On-demand Today updates and request delivery for outposts without satellites
+closed: 2026-12-14T11:30:57.832985Z
+closed_by: claude-opus5.5-s863
 ---
 
 Goal agreed for planning on 2026-12-13. An online outpost without a satellite should learn of a user or vendor assistant request promptly, fetch it, do the work locally and return the result. Leave satellite delivery instant. No implementation or rollout was requested during filing.
@@ -38,3 +41,20 @@ Trace from the code (where each request type lives, how it is acknowledged):
 - Approvals: gateway `needs-approval` state events, shown on Today.
 
 Left for N1: Today render and push counts with Today installed (baseline vs N4a), and the hub-side receipt timings (move to N6, which runs a hub).
+
+## Evidence (2026-12-14, gate host = the Windows fleet host's Linux distro; closes N1)
+
+Sandbox HOME, Today installed by `bashy-defaults apply` (installs today-push 1m, today-views 1m, today-heartbeat 15m), fake hub on loopback, fakes only. Builds 4e90bc58 (baseline), 2bc02153 (N4a), fa916942 (N4a + sprint:status time fix).
+
+| Step | wall | CPU (user+sys) | hub traffic |
+|---|---|---|---|
+| `today --json` render | 2.3-35 s (cold reads), 2.3-4.3 s typical | 1.5-4.3 s | none |
+| `today push` (render + chat intake + upload) | 3.5-23 s | 4.5-8.2 s | ~4 profile GETs + 1 PUT (1.8-2.2 KB) per run |
+| `ui push --default --scheduled` (today-views) | 1.3-2.6 s (first run 67-110 s compile) | 1.2-2.2 s | profile GETs; PUTs only when changed |
+| `bashy-defaults apply` first run | 67 s | ~324 s | |
+
+Idle cost per outpost from the two 1 m jobs: about 6.5 CPU-s per minute, ~9,400 CPU-s/day (~11% of a core), plus ~5 hub requests per minute. Higher than the plan's dev-box estimate, so the N4 gain is larger.
+
+Unchanged-suppression: baseline uploaded 5/5; N4a 5/5; N4a + fa916942 6/6. Two-render diffs found the causes: `generated_at` (fixed, N4a), `sprint:status.time` (fixed, bashy fa916942), the `updating` list of slow reads still in flight (random order; partial renders: N4 must not upload a partial page or must order it), and new feedback todos filed by every render (Sprint 851 intake regression, p1 todo e33fb643, owner notified). N4 acceptance (idle push unchanged) depends on e33fb643.
+
+Hub-side receipt and per-step request timings (enqueue, wake, fetch, result) need a hub with the N2 endpoint and move to N6.

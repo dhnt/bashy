@@ -3,11 +3,13 @@ id: 4993cc339e74
 kind: feature
 title: S863 N2 Provide an authenticated wait for pending outpost work
 seq: 4338
-status: todo
+status: assigned
+priority: p0
 labels:
     - outpost
     - today
 created: 2026-12-13T19:48:37.374805Z
+assignee: codex-gpt6.2-sol
 sprint: 863
 sprint_id: b7c6c1df-1fab-5af2-b58e-1f3bd9eb7340
 sprint_title: On-demand Today updates and request delivery for outposts without satellites
