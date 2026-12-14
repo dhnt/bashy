@@ -3,12 +3,13 @@ id: ebb4a18f287b
 kind: bug
 title: 'Model friction: truthful turn check; release claims at handback; sprint/todo wait verb; bypass costs points not the whole score'
 seq: 4429
-status: todo
+status: done
 priority: p1
 labels:
     - sprint
     - workflow
 created: 2026-12-14T18:17:29.713285Z
+closed: 2026-12-14T18:32:49.396556Z
 ---
 
 Friction from the 2026-12-14 session (docs/model-plan-work-review-session.md
