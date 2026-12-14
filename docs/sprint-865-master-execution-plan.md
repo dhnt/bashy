@@ -79,7 +79,9 @@ Where: `yoke/pkg/chat` (chat.go, interact.go), `bashy` toolshortcut.
 3. One verb does the handoff, `bashy chat fix [SESSION]` (default: the last
    session of this terminal). It gathers the evidence (exit status, the last
    screen as text from the capture log, the launch line, tool, pin and
-   override state), picks the fixer, and runs `bashy delegate FIXER` with a
+   override state, and the host's state at the end of the session: free
+   disk, memory and load, plus `bashy otel failed` for the session's time
+   window), picks the fixer, and runs `bashy delegate FIXER` with a
    brief built like `sourceFixBrief`: find the cause, apply a fix the stack
    provides, verify by a headless probe of the failed binding, report in
    plain words. The fixer is the failed tool's own binding when
@@ -90,7 +92,14 @@ Where: `yoke/pkg/chat` (chat.go, interact.go), `bashy` toolshortcut.
 5. Every bad end also goes to `feedback.Capture` (class `self-heal`), so the
    existing drain and triage route file it and the baseline gets fixed, not
    only this host.
-6. Errors follow the house rule: no fixer answers a probe -> non-zero exit
+6. The cause is often the host, not the tool (owner, 2026-12-14): a
+   misbehaving tool that used up disk, memory or CPU, or a system bug, on
+   any OS. That is why "ended badly" includes a session that simply stopped,
+   and why the host's state and the telemetry of the window are in the
+   evidence: the fixer can then free space or stop the offender with the
+   stack's own tools instead of blaming the vendor CLI. Deleting anything
+   carries the `delete` tag and reaches the person.
+7. Errors follow the house rule: no fixer answers a probe -> non-zero exit
    naming the sign-in or install command that would give one.
 
 Tests (pkg/chat, fake vendor binaries, a fake fixer; no real account):
@@ -100,6 +109,8 @@ Tests (pkg/chat, fake vendor binaries, a fake fixer; no real account):
 - fixer choice: own binding when its probe answers, next candidate when not,
   the error with its fix when none;
 - the brief carries the evidence and no secret (redaction as in feedback);
+- a session that stopped on a full disk (fake host state): the evidence
+  names the free space and the fixer's brief includes it;
 - `BASHY_CHAT_FIX=off` prints the verb to run and does not delegate.
 
 ### S2 (feature 5d9a6760): a managed tool upgrades itself
@@ -152,10 +163,10 @@ All data; no engine code.
    how to undo it (remove the overlay). `allow: owner` in the host rules
    file turns asking back on. A need with a non-delegable tag reaches the
    person under any rule.
-4. Scope of "all app upgrades": the rule and the seat are generic over the
-   kind. In this sprint the only caller is `bashy tool upgrade`. bashy's own
-   update (fetch only today) and outpost's upgrade adopt the same kind in
-   follow-up todos.
+4. Scope of "all app upgrades": bashy provides the rod. The rule, the seat
+   and the need kind are generic, for any app or tool builder (an agent, or
+   a person with agents) to call. In this sprint the one caller is `bashy
+   tool upgrade`; that is enough (owner, 2026-12-14).
 
 Tests (pkg/ask, pkg/team; fake person and seats):
 - defaults: an `upgrade` need is approved by the release seat, the person
@@ -181,8 +192,9 @@ agent is built: the fixer is whatever binding the host has.
 
 ## Out of scope (backlog todos, not this sprint)
 
-- bashy self-update apply mode and auto-revert on the same `upgrade` kind;
-- outpost upgrade adopting the kind;
+- host resource signals in bashy otel (disk, memory, CPU over time, and
+  which command used them) so recovery can start before a session ends
+  (todo filed 2026-12-14);
 - checksum templates for every vendor recipe beyond codex and claude;
 - fixing failures of headless workers (the gateway already classifies
   those);
