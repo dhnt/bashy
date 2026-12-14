@@ -94,6 +94,13 @@ shaping progress; the machines with processor, memory and disk.
 Generated views are read-only. An action in a view stays "copy this command".
 An error names the step that failed and the command that fixes it.
 
+**A script runs only on the person's own request, on their own machine.** The
+hub is an untrusted relay (owner rule, 2026-12-08): a hub page shows the data
+last pushed and never causes a run on the machine; a refresh that reruns the
+script happens only in a local view (window or file) or through the inline MCP
+view, and the inline view's `ui -c` call passes the same command gate and
+approval as any other MCP command call.
+
 ## Sprint 869 — today: a way out
 
 **B1. The signed-in today page has a way out** (defect, hosted plane). One
@@ -154,6 +161,8 @@ change ships with the next release train.
    lines. With the stats read made slow, today still answers within 3 seconds.
    A shape wish changes the links and can be undone.
 7. The existing `bashy ui`, today, console and hosted page tests stay green.
+8. A hub page for a pushed or saved view never triggers a run on the machine;
+   an inline `ui -c` call from an MCP client is gated like any MCP command.
 
 ## Non-goals
 
