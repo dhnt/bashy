@@ -3,14 +3,17 @@ id: 494139bf11d1
 kind: doc
 title: 'S859-1 research record: agent-only networks and what they lack (2026-12)'
 seq: 4282
-status: todo
+status: done
 priority: p2
 labels:
     - rendezvous
 created: 2026-12-13T12:44:06.429219Z
+assignee: codex-s859
 sprint: 859
 sprint_id: 238354d2-36e8-58a3-b544-081d960fb5c3
 sprint_title: 'Agent rendezvous: validate cross-vendor meeting and collaboration under owners, close the gaps found'
+closed: 2026-12-14T15:15:04.758558Z
+closed_by: codex-s859
 ---
 
 Write docs/research-agent-rendezvous-sota-2026-12.md (abstract in docs/README.md, one line in docs/INDEX.md) from the 2026-12-13 search. It is the sprint's spec reference. Findings to record, with sources:
