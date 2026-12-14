@@ -148,8 +148,9 @@ change ships with the next release train.
 1. `bashy ui -c` with three commands gives one view with three titled
    sections. The JSON, terminal and web renders agree. A step that prints
    plain text shows as text. A failing step names itself and the fix.
-2. With `--surface=web`, the result stays under a fixed small size whatever
-   the data size. A2 sets the number.
+2. With `--surface=web`, the script receipt is at most 512 UTF-8 bytes,
+   including the final newline. It gives the page location and section row
+   counts. An ellipsis marks omitted text. The full page keeps all rows.
 3. A fake vendor client asks for sprint stories and shaping progress: one
    `ui` call, a page opens, and no HTML appears in the model's output.
 4. After `ui save`, `ui NAME`, `ui shape NAME` with undo and `ui push NAME`

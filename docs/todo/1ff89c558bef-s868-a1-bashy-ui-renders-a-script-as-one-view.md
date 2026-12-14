@@ -3,11 +3,12 @@ id: 1ff89c558bef
 kind: feature
 title: S868-A1 bashy ui renders a script as one view
 seq: 4403
-status: todo
+status: assigned
 priority: p1
 labels:
     - ui
 created: 2026-12-14T17:02:06.123122Z
+assignee: codex-fb3415b3
 sprint: 868
 sprint_id: 38daaef1-733c-5785-9884-af39c685b295
 sprint_title: 'Views on request: a generated view for every script'

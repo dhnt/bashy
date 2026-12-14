@@ -3,11 +3,12 @@ id: e9205f1f0315
 kind: feature
 title: S868-A4 save a script view by name
 seq: 4406
-status: todo
+status: assigned
 priority: p2
 labels:
     - ui
 created: 2026-12-14T17:02:08.125363Z
+assignee: codex-fb3415b3
 sprint: 868
 sprint_id: 38daaef1-733c-5785-9884-af39c685b295
 sprint_title: 'Views on request: a generated view for every script'

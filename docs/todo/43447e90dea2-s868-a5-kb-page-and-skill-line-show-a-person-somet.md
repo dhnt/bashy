@@ -3,11 +3,12 @@ id: 43447e90dea2
 kind: doc
 title: 'S868-A5 kb page and skill line: show a person something with bashy ui'
 seq: 4407
-status: todo
+status: assigned
 priority: p2
 labels:
     - kb
 created: 2026-12-14T17:02:08.667564Z
+assignee: codex-fb3415b3
 sprint: 868
 sprint_id: 38daaef1-733c-5785-9884-af39c685b295
 sprint_title: 'Views on request: a generated view for every script'
