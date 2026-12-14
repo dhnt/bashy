@@ -33,11 +33,16 @@ Authorization: Bearer <outpost pairing token>
 GET /api/v1/outpost/requests?limit=<n>
 ```
 
-200 `{"requests": [{"task_id", "verb", "args", "idempotency_key", "created"}]}`:
+200 `{"requests": [{"task_id": "...", "event": <directive task event>}]}`:
 only this host's gateway requests that are queued and not yet acknowledged,
-oldest first, at most `limit` (default 20). Chat is fetched as today through
-the chat buffer read; a `today` kind means render and push Today
-(`PUT /api/v1/content/today`).
+oldest first, at most `limit` (default 20). `event` is the original directive
+event exactly as the task event feed serves it (`id`, `seq`, `author`, `kind`,
+`detail`). The outpost applies it through the same checks as `weave conduct`:
+host, the gateway's authenticity stamp, bashy-mcp admission (owner or member)
+and approval gating. The hub is an untrusted relay for anything that runs on
+the machine, so the fetch never carries a pre-digested request. Chat is
+fetched as today through the chat buffer read; a `today` kind means render and
+push Today (`PUT /api/v1/content/today`).
 
 ## Acknowledge and result
 
