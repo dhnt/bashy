@@ -189,3 +189,42 @@ python3 script/v8-connect-discovery.py https://dhnt.io \
 
 The probe reads the server card, follows its OAuth resource metadata and
 skill index, and checks the served V5 skill against the advertised digest.
+
+## Linking a sign-in provider to a profile
+
+The [public privacy notice](legal/beta-privacy-notice.md) lists Google,
+GitHub and LinkedIn. This client contract adds Facebook to the provider
+set. The sandbox checks use a fake provider. Availability on a hosted
+candidate and real-account checks belong to the release train.
+
+The owner's assistant runs `bashy profile sign-in facebook --json`, passes
+only the returned provider consent URL to the person and retrieves the
+result with `bashy profile sign-in facebook --request ID --json`. A person
+confirms identity at the provider. No additional hub form is involved.
+Use the configured profile hub over HTTPS and the existing profile bearer.
+The hub authenticates the owner from that bearer.
+
+1. `POST /api/v1/profile/sign-in` with JSON `{"provider":"facebook"}`
+   returns `{"id":"ID","provider":"facebook","status":"pending","consent_url":"https://www.facebook.com/…"}`.
+   Provider names and allowed HTTPS consent hosts are `facebook`
+   (`www.facebook.com`), `google` (`accounts.google.com`), `github`
+   (`github.com`) and `linkedin` (`www.linkedin.com`).
+2. The hub binds a short-lived, single-use OAuth state to that request,
+   provider and owner. It validates the callback and exchanges the code
+   with the provider. Only the provider-confirmed account can supply a
+   canonical profile URL. A typed URL or matching email proves nothing.
+   Neither the code nor provider tokens appear in assistant responses.
+3. `GET /api/v1/profile/sign-in?provider=facebook&id=ID` under the same
+   owner returns the pending response until consent completes, then
+   `{"id":"ID","provider":"facebook","status":"linked","link":"https://www.facebook.com/example"}`.
+   Terminal `denied` and `expired` responses carry only ID, provider and
+   status. An unavailable provider returns an API error. Linking never
+   publishes a URL to an audience.
+4. To check an existing card link, the reader sends
+   `POST /api/v1/profile/link-proof` with JSON
+   `{"owner":"PROFILE_ID","provider":"facebook","link":"https://www.facebook.com/example"}`.
+   The hub echoes those three fields and adds a boolean `verified`.
+   True requires a current binding for **that exact tuple** and a link
+   visible to that reader. No other account details are returned. Removal
+   or revocation invalidates the binding. A mismatched response or a claim
+   embedded by the card author cannot verify a link.
