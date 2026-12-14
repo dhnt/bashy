@@ -3,14 +3,17 @@ id: 9cd3af352c3c
 kind: test
 title: 'S859-2 rendezvous e2e: three vendors, two owners, unattended, chain of command answers'
 seq: 4283
-status: todo
+status: done
 priority: p1
 labels:
     - rendezvous
 created: 2026-12-13T12:44:06.915489Z
+assignee: codex-s859
 sprint: 859
 sprint_id: 238354d2-36e8-58a3-b544-081d960fb5c3
 sprint_title: 'Agent rendezvous: validate cross-vendor meeting and collaboration under owners, close the gaps found'
+closed: 2026-12-14T15:20:00.529481Z
+closed_by: codex-s859
 ---
 
 Problem: the pieces exist (profile cards, contacts, circles, rooms, chat and meet, claim, approve and team chain, outposts) but no single run proves the rendezvous end to end.

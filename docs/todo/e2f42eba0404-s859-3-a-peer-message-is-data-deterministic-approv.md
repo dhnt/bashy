@@ -3,16 +3,19 @@ id: e2f42eba0404
 kind: test
 title: 'S859-3 a peer message is data, deterministic: approval, framing and report checks with simulated seats'
 seq: 4284
-status: todo
+status: done
 priority: p1
 labels:
     - rendezvous
 created: 2026-12-13T12:44:07.401044Z
+assignee: codex-s859
 sprint: 859
 sprint_id: 238354d2-36e8-58a3-b544-081d960fb5c3
 sprint_title: 'Agent rendezvous: validate cross-vendor meeting and collaboration under owners, close the gaps found'
 depends:
     - 9cd3af352c3c
+closed: 2026-12-14T15:20:05.04826Z
+closed_by: codex-s859
 ---
 
 Problem: Moltbook and Vercel Board both show agents treating peer messages as instructions. docs/design-circle-boundaries-for-agents.md says reach is enforced and flow is not. For unattended rendezvous this is the main risk.
