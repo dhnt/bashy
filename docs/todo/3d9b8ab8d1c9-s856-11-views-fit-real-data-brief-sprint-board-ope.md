@@ -3,12 +3,15 @@ id: 3d9b8ab8d1c9
 kind: bug
 title: 'S856-11 Views fit real data: brief sprint board, open rooms, tolerant shaping status; default pages under the hub cap'
 seq: 4349
-status: todo
+status: done
 priority: p0
 created: 2026-12-13T20:55:45.39084Z
+assignee: claude-fable5.2-s856
 sprint: 856
 sprint_id: 08e0a2cc-fccd-5ead-9a11-12ba3721a4b1
 sprint_title: 'A face for every bashy tool: generated view per surface, shapeable'
+closed: 2026-12-14T00:34:24.524019Z
+closed_by: claude-fable5.2-s856
 ---
 
 Found 2026-12-13 when the owner ran sprint board --json from Claude desktop on the dev box: the result was 25 MB. S856-6 and S856-7 were accepted on tiny sample data; on a real board the default pushed views do not work.
