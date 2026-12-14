@@ -3,12 +3,13 @@ id: 4304456d59d5
 kind: bug
 title: 'S862/S865 follow-up: Ctrl-C starts no fixer; evidence only on a bad end; readable durations; work time claim to submit'
 seq: 4388
-status: todo
+status: done
 priority: p2
 labels:
     - sprint
     - chat
 created: 2026-12-14T15:00:35.826425Z
+closed: 2026-12-14T15:05:23.112738Z
 ---
 
 Follow-ups from the post-merge read of Sprints 862 and 865 (2026-12-14). Fix forward; all small.
