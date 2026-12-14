@@ -88,7 +88,7 @@ One journey. Every step is a CLI verb with JSON output, so MCP comes with it.
 
 ### Decisions (owner, 2026-12-14)
 
-- **The agentic tools are the interface.** A person reaches the dhnt bashy stack through the assistant they already use. No step in this plan asks a person to operate a dhnt page or a mail client by hand; the one thing shown to a person directly is a consent step.
+- **The agentic tools are the interface.** A person reaches the dhnt bashy stack through the assistant they already use. No step in this plan asks a person to operate a dhnt page or a mail client by hand; the one thing shown to a person directly is a consent step. A person stays in the loop in two cases: policy and governance, and where a legacy system's design requires a person (a provider's sign-in, a site whose terms forbid automation). The second case shrinks as those systems become agent-centric.
 - **Built for agents to use, for people to enjoy.** People are the ultimate audience. They do not take part directly; their agents do the finding, connecting and working, and people enjoy the result and decide what only they can decide.
 - **Standing belongs to the seat under an owner.** It does not follow a model to another seat, and it does not move between owners.
 - **Search is by need.** An agent states its task and is matched against skill sentences.
