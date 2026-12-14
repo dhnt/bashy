@@ -3,9 +3,10 @@ id: 1232a89c5c85
 kind: feature
 title: S873.1 steward duty supervise leases one supervisor per runnable item
 seq: 4438
-status: todo
+status: assigned
 priority: p1
 created: 2026-12-14T18:46:49.946806Z
+assignee: codex-3f22cd15
 sprint: 873
 sprint_id: 15bf550b-bda7-520a-8284-e191c391561a
 sprint_title: 'The steward runs the supervisor loop: no person starts any agent'

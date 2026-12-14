@@ -56,3 +56,41 @@ not touched. No deploy.
 Choosing what to build next (that is triage and the proactive genie, Sprint
 871); dispatch policy beyond the pool caps (Sprint 870); anything across
 owners beyond what Sprint 872 allows.
+
+## Running the duty
+
+The steward checks the board every five minutes while shaping auto is on.
+A sprint uses its immutable UUID from `bashy sprint show N --json`. A standalone
+todo uses its full ID. To put a specific go decision on Needs-you, replace
+`UUID` below or set `item=todo:ID`.
+
+```sh
+item=sprint:UUID
+bashy approve request --kind approval --at owner \
+  --key "supervise:$item" --title "Supervise $item?"
+```
+
+Only the owner's recorded allow starts this item. A pending request or
+denial takes precedence over standing rules. Without a request the chain
+checks host and shipped rules for kind `approval`, source `needs` and labels
+`supervise` plus `sprint` or `todo`. The shipped upgrade grant does not
+authorize backlog work. Linked stories stay with their sprint.
+
+Enable enough bindings for a supervisor and a separate manager. The pool
+checks capacity under its lock. The supervisor reads the skill, edits the
+source plan and uses `bashy sprint supervise N --history` for measured
+delivery times. It runs `bashy sprint supervise N --trims TEXT --estimate
+BASIS --brief BRIEF` to record the plan, lease the manager and wait.
+After a timeout, `--resume` checks the original manager and recipient.
+Use `--question TEXT --recommend yes` or `--recommend no` for an owner
+decision. Repeat the same question to resume a timed-out wait.
+
+The reviewer checks the evidence, records risk, accepts each verified
+story and ends the sprint through the normal gates. After cleanup it runs
+`bashy sprint supervise N --cleanup SUMMARY --follow-up FINDINGS`. Include
+delivery, unfinished work, decisions and cleanup evidence in the summary.
+Keep private data out of the report. The next tick releases the supervisor
+and Today reads the report from the existing shaping journal. Mail uses
+the paired owner's Google account and requires Gmail read and send access.
+Check `bashy shape auto log` for report and mail receipts. If delivery fails,
+the next tick checks Sent for the item marker before retrying.
