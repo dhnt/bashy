@@ -1,0 +1,17 @@
+---
+id: 9b0c475bf14b
+kind: feature
+title: 'A blocker on a sprint card reaches the supervisor: sprint wait --for blocked, and the work panel shows it'
+seq: 4449
+status: todo
+priority: p1
+created: 2026-12-14T23:05:18.045354Z
+sprint: 874
+sprint_id: 5e04f531-d193-5070-a66c-7f3c666b57a5
+sprint_title: Steward restart after stop and the driver's dashboard
+---
+
+Order: with the data story (c2bcb3989fd1); small. Repo: yoke (pkg/weave sprint wait, pkg/board work panel).
+Found 2026-12-14 on this sprint: the manager recorded a blocker and yielded its story at 22:25 UTC; the supervisor was waiting with 'sprint wait --for handback' and learned of it 40 minutes later, when the owner asked for status. Owner, same day: the tray and steward chat will replace the terminal session for managing sprints and stories, so the main agent must hear of a stop without a person asking.
+Change: 'bashy sprint wait N --for blocked' matches a blocker event or a story yielded with a reason; '--for' accepts a comma list so one wait covers handback,submitted,blocked. A blocker event wakes the reserved reviewer the way a submit does (wakeSprintReviewer). The work panel row for that sprint shows stage blocked and waiting_on supervisor, which lights the existing blocked-runs warning light on /dash/.
+Acceptance: tests in pkg/weave for the wait matching a blocker and for the comma list; a pkg/board test that a card with a blocker event yields stage blocked. go test ./pkg/weave/ -run 'Wait' and ./pkg/board/ -run 'Work'.

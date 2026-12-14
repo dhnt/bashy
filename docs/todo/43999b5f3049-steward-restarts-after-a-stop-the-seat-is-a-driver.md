@@ -3,12 +3,13 @@ id: 43999b5f3049
 kind: bug
 title: 'Steward restarts after a stop: the seat is a driver''s seat'
 seq: 4443
-status: todo
+status: assigned
 priority: p1
 labels:
     - steward
     - dashboard
 created: 2026-12-14T22:07:13.788905Z
+assignee: codex-50458491
 sprint: 874
 sprint_id: 5e04f531-d193-5070-a66c-7f3c666b57a5
 sprint_title: Steward restart after stop and the driver's dashboard
@@ -34,3 +35,7 @@ Change:
 Accepted risk (owner approved the plan): with a kept seat, `bashy steward start` succeeds unattended, including for an agent. No new epoch is minted.
 
 Acceptance: tests for start, stop, start on the CLI and window paths; a kept seat lost to a takeover falls back to the attended path; the outcome field in `pkg/meet/steward_control_test.go`. `go test -short ./internal/agentos/ -run Steward` (bashy) and `go test ./pkg/meet/ -run Steward` (yoke) pass.
+
+Confirmed product defect on 398035fa6f8f. TestStewardRestartAfterStop/window and /cli both red after real app claim and supervisor stand-down with a stub launch. Journal vacant=true epoch=1. stewardStandDown released the seat, stewardAppStartCheck demanded epoch 1 and acquireStewardSeat required authorize/claim. The panel disables Start without confirmation. Window claims precede CLI launch preflight and asynchronous failures only reach chat. Baseline Steward suite green (7.078s).
+
+Additional reproductions. Changing the launcher episode and name after stop made both TestStewardRestartAfterStop heartbeats fail despite epoch 1 remaining nonvacant. Heartbeat and release still use the new launcher identity rather than the journal holder. TestCLIReleaseKeptSeat failed without an exported epoch because release only checked the flag and environment. Scope the fallback to the matching nonvacant kept epoch and retain the final journal fence.
