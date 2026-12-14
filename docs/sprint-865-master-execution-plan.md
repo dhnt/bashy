@@ -1,6 +1,6 @@
 # Sprint 865 master execution plan: agents fix agent-tool failures; managed tools upgrade themselves
 
-Filed 2026-12-14 at the owner's request. Three stories in yoke and bashy, then
+Filed 2026-12-14 at the owner's request. Four stories in yoke and bashy, then
 the pin cascade. No hub change, no migration, no deploy. The sprint is in
 backlog; it starts on the owner's go.
 
@@ -47,6 +47,12 @@ agent the owner called in reproduced it, re-pinned to 0.177.4 by hand (yoke
   access); owner rules as YAML (`yoke/pkg/ask/rules.go`, host file
   `approve-rules.yaml` in the bashy home); seats in `yoke/pkg/team`
   (templates are data); workflows as YAML (`bashy/examples/workflow`).
+- Host resources: `bashy resources system` (live CPU, memory, disk),
+  `resources watch` (threshold alarms with persisted state; it was alarming
+  on disk the day this was filed), `resources pressure evaluate` (a
+  policy-gated reclamation pass) and workload and directory observations
+  (`yoke/pkg/resources`). No steward duty runs them and nothing acts on an
+  alarm.
 - Managed pins: `yoke/pkg/fleet/managed.go`; a host-local sparse overlay
   (`overlay: true`, `cli.managed.version` and the platform digest) already
   merges over the baseline. Nothing writes that overlay for a version bump,
@@ -54,11 +60,13 @@ agent the owner called in reproduced it, re-pinned to 0.177.4 by hand (yoke
 
 ## Design
 
-One path, three small parts. Each works alone.
+One path, four small parts. Each works alone.
 
 ```
-bashy <agent-tool> session ends badly
-   -> S1: evidence (exit status, end of screen, launch line, pin)
+bashy <agent-tool> session ends badly          a resource alarm stays critical
+   -> S1: evidence (exit status, end of        -> S4: evidence (alarm, live system
+      screen, launch line, pin, host state)       view, workloads, failed commands)
+   \_________________________  one handoff  ____________________________/
    -> an agent gets the evidence and the brief: diagnose, fix, verify, report
         the same tool if a headless probe of it answers, else the next candidate
    -> the agent uses the stack's own tools; for a stale pin: S2 `bashy tool upgrade`
@@ -76,19 +84,21 @@ Where: `yoke/pkg/chat` (chat.go, interact.go), `bashy` toolshortcut.
 2. A session "ended badly" when the launch failed, the exit status is
    non-zero, or the session ended with no completed agent turn (the existing
    turn detection). That is the whole test; no error text is matched.
-3. One verb does the handoff, `bashy chat fix [SESSION]` (default: the last
-   session of this terminal). It gathers the evidence (exit status, the last
+3. One verb does the handoff, `bashy fix`, and it takes its evidence from a
+   session (`bashy fix --session [ID]`, default the last session of this
+   terminal), from an alarm (S4) or from a file. For a session it gathers
+   the evidence (exit status, the last
    screen as text from the capture log, the launch line, tool, pin and
-   override state, and the host's state at the end of the session: free
-   disk, memory and load, plus `bashy otel failed` for the session's time
-   window), picks the fixer, and runs `bashy delegate FIXER` with a
+   override state, and the host's state at the end of the session from
+   `bashy resources system`, plus `bashy otel failed` for the session's
+   time window), picks the fixer, and runs `bashy delegate FIXER` with a
    brief built like `sourceFixBrief`: find the cause, apply a fix the stack
    provides, verify by a headless probe of the failed binding, report in
    plain words. The fixer is the failed tool's own binding when
    `ProbeAgent` answers, otherwise the first `cligw.Candidates` entry that
    is not the failed binding and answers a probe.
 4. A bad end calls the same verb automatically and prints what it is doing.
-   `BASHY_CHAT_FIX=off` turns the automatic call off; the verb stays.
+   `BASHY_FIX=off` turns the automatic call off; the verb stays.
 5. Every bad end also goes to `feedback.Capture` (class `self-heal`), so the
    existing drain and triage route file it and the baseline gets fixed, not
    only this host.
@@ -111,7 +121,7 @@ Tests (pkg/chat, fake vendor binaries, a fake fixer; no real account):
 - the brief carries the evidence and no secret (redaction as in feedback);
 - a session that stopped on a full disk (fake host state): the evidence
   names the free space and the fixer's brief includes it;
-- `BASHY_CHAT_FIX=off` prints the verb to run and does not delegate.
+- `BASHY_FIX=off` prints the verb to run and does not delegate.
 
 ### S2 (feature 5d9a6760): a managed tool upgrades itself
 
@@ -175,10 +185,37 @@ Tests (pkg/ask, pkg/team; fake person and seats):
 - a non-delegable tag escalates under both;
 - no release seat defined: the need climbs to the steward as today.
 
-## Why three stories
+### S4 (bug 27e63952): a resource alarm reaches an agent that recovers the host
 
-One per todo plus the policy the owner asked for. They touch different
-packages (chat; fleet and binmgr; ask and team data) and run in parallel.
+Where: one steward duty in `bashy/internal/agentos`; the alarm source in
+`yoke/pkg/resources`; the handoff from S1.
+
+1. A steward duty samples on a schedule: `bashy resources watch --once`
+   (state and hysteresis already persist) and, on pressure, `bashy
+   resources pressure evaluate`.
+2. A critical alarm that the reclamation pass did not clear goes to `bashy
+   fix` with the alarm, the live system view, the workloads and directories
+   the existing observations attribute, and the failed commands of the
+   window.
+3. Freeing a cache the pressure policy already allows is the release seat's
+   call. Any other delete carries the `delete` tag and reaches the person as
+   go/no-go with the sizes named.
+4. One alarm, one handoff: a re-notify of a resource that is still alarming
+   starts no second agent.
+
+No new store and no new metrics.
+
+Tests (fake observations, fake fixer, nothing really deleted): a critical
+disk alarm starts one handoff with the evidence; a warning, a cleared alarm
+and a re-notify start none; a delete outside the policy stops at the
+person.
+
+## Why four stories
+
+One per problem plus the policy the owner asked for. They touch different
+packages (chat; fleet and binmgr; ask and team data; resources and one
+duty) and run in parallel. S4 is S1's handoff with a second evidence
+source, so it starts when S1's verb exists.
 S1 is useful without S2 (the fixer still diagnoses and reports); S2 is
 useful without S1 (the duty upgrades before anything fails); S3 is data both
 read. The closing test joins them.
@@ -192,9 +229,8 @@ agent is built: the fixer is whatever binding the host has.
 
 ## Out of scope (backlog todos, not this sprint)
 
-- host resource signals in bashy otel (disk, memory, CPU over time, and
-  which command used them) so recovery can start before a session ends
-  (todo filed 2026-12-14);
+- measured durations and holds in the otel store and a schedule from them:
+  Sprint 862 (`plan-measured-scheduling.md`), which runs after this one;
 - checksum templates for every vendor recipe beyond codex and claude;
 - fixing failures of headless workers (the gateway already classifies
   those);
@@ -204,7 +240,7 @@ agent is built: the fixer is whatever binding the host has.
 
 1. Heads current; claims on yoke and bashy; announce on the board.
 2. S1, S2, S3 as parallel weave runs (S1 and S2 in yoke; S3 in yoke with
-   the workflow starter in bashy). Brief: no VMs or containers on the dev
+   the workflow starter in bashy); S4 after S1 merges. Brief: no VMs or containers on the dev
    box; targeted tests only; the trailer block exactly once; regenerate the
    embedded examples mirror when `examples/` changes.
 3. Conductor review of each diff (assertions first), merge.
@@ -227,15 +263,16 @@ to 30 minutes of worker time).
 | S1 handoff on a bad end | 5 | 20-40 min | 20-30 min |
 | S2 tool upgrade + duty | 5 | 20-40 min | 20-30 min |
 | S3 release seat, rule, workflow | 3 | 10-20 min | 10-15 min |
+| S4 alarm to handoff | 3 | 10-20 min | 10-15 min |
 | Closing test, pin cascade, close | - | - | 30-45 min |
 
-About 2 to 2.5 hours wall time with the three in parallel.
+About 2.5 to 3 hours wall time: three in parallel, then S4.
 
 ## Risks
 
 - Turn detection differs per vendor screen; "no completed turn" may misfire
   on a session the person simply closed. The handoff then costs one probe
-  and one short agent run; `BASHY_CHAT_FIX=off` is the stop.
+  and one short agent run; `BASHY_FIX=off` is the stop.
 - An automatic fixer run spends tokens. It runs once per bad end, under the
   delegate budget flags.
 - A vendor release can be broken. The live verify and the overlay removal
@@ -244,7 +281,7 @@ About 2 to 2.5 hours wall time with the three in parallel.
 
 ## Acceptance
 
-The three stories' tests green and failing without their change; the closing
+The four stories' tests green and failing without their change; the closing
 test passes unattended on a gate host; the codex 0.171.0 case is one fixture
 of the closing test, not a special path in the code; pins current; cleanup
 verified. No deploy (release train).
