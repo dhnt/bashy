@@ -3,12 +3,13 @@ id: 0230db638047
 kind: feature
 title: 'Plan-work-review loop: handoff to a seat, wake the reviewer on done, no self-accept, workflow starter (A/O/C)'
 seq: 4389
-status: todo
+status: done
 priority: p1
 labels:
     - sprint
     - workflow
 created: 2026-12-14T15:16:06.979536Z
+closed: 2026-12-14T15:27:33.638002Z
 ---
 
 Owner request 2026-12-14: bashy supports the loop used all day today in a
@@ -43,3 +44,15 @@ Tests with fake seats, no real accounts: handoff recorded and an unstarted
 turn reported; submit and end wake the reviewer; accept by the worker is
 refused with the fix when a reviewer seat exists; the starter runs end to end
 with one tool in both seats.
+
+Delivered in yoke 70222add and bashy a6593c75, pinned by bf94b16d28.
+Use `bashy sprint handoff N --to WORKER --reviewer REVIEWER -m BRIEF`
+with optional `--todo STORY`. The worker hands the lease back after submit.
+A new structured turn start confirms delivery. For an unconfirmed turn,
+check the input box before using the suggested Enter command.
+
+Fake-seat Go tests passed in weave, chat, bus and examples/workflow.
+Removing the reviewer checks or wake path reproduced the expected failures.
+The installed workflow passed its contract check. The separate sprint
+adapter TestStandaloneHelpAndDeps failed on both 8c66ba3c and a6593c75
+because pkg/chat/fix_session.go imports coreutils/cmds/tty (55464aeb).
