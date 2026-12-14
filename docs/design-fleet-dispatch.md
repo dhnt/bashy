@@ -326,6 +326,24 @@ rules:
     allow: approve
 ```
 
+### Circle worker isolation
+
+The host currently offers only Codex on macOS with native containment.
+Other bindings and platforms fail closed. Set a credential-free HTTPS origin
+readable by the host clone step. Supply dedicated `BASHY_CIRCLE_OPENAI_KEY`
+and `BASHY_CIRCLE_GIT_TOKEN` to the serving process only. Scope them to
+the lending budget and the one repository. Neither goes to the worker.
+The host brokers the Responses API and Git smart HTTP on one temporary
+loopback port. A push may only create the assigned review branch once.
+
+The worker receives one brief over stdin with Codex workspace-write and
+approvals disabled. The outer sandbox confines persistent writes to the
+clone, supplies a disposable home and temp directory, and denies other
+network destinations. Recognized requests for secrets, deletion or
+privilege changes are refused before cloning and reported to the local
+supervisor or steward. The sandbox applies regardless of wording.
+Local pool launches keep their usual configuration.
+
 Run `bashy sprint pool-serve team builder` on the host. Keep it running
 through release. Turning off sharing withdraws offers and blocks new leases.
 The conductor selects an unclaimed story with
