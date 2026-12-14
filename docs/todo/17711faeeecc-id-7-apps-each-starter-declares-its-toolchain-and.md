@@ -4,7 +4,7 @@ kind: feature
 title: 'ID.7 apps: each starter declares its toolchain and dependency closure; a created or adopted app carries it; a shaped today builds sealed'
 seq: 4178
 status: todo
-priority: p2
+priority: p1
 labels:
     - independence
     - bashy

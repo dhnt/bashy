@@ -4,7 +4,7 @@ kind: feature
 title: 'ID.2 L2 closure for dist: nfpm, govulncheck, a vulnerability DB snapshot, cosign and the signed runners preloaded; dist and the receipt run sealed'
 seq: 4173
 status: todo
-priority: p1
+priority: p2
 labels:
     - independence
     - bashy
