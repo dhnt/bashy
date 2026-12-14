@@ -1123,3 +1123,7 @@ Plan filed on 2026-12-14 at the owner's request for Sprint 873, which runs after
 ## stack-feature-survey-2026-12.md
 
 Survey of 2026-12-14 for Sprint 857. One table per layer of the dhnt/bashy stack (bash, coreutils, Bash#, bashy with the yoke harness, outpost, the dhnt language, verified assistants, install): what ships today, the verb or file that proves it and the measured figure quoted from its source. A second list names what is not shipped or not verified and must not be claimed (POSIX certification, a stable release, the cross-vendor team as a measured fact, `--json` on every utility, unverified assistants, inline views). The pitch and the first screen of the five READMEs state only what this page lists as shipped.
+
+## sprint-874-master-execution-plan.md
+
+Execution plan of 2026-12-14 for Sprint 874. States the working model the dashboard must show (the owner talks to one main agent through the steward chat; that agent hands sprints to manager sessions and reviews them), lists the six stories in order with repositories and the test that proves each, gives the estimate from measured sprints, and names what is left out.
