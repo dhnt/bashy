@@ -19,3 +19,11 @@ Sprint 850 verification on fdeb555d. Product defect in scratch packaging. cf30cb
 Contained preflight on a8f8e7f1 failed the source cleanliness check. Pin update 9a0eb8a2 omitted four nested yoke module checksums (core, llmgw, oci, provider) in tools/releaseeligibility. The warm step writes them to go.sum. This is a dependency metadata defect. Verify repeated downloads leave the tree unchanged.
 
 Bashy 55601b8c, gate host linux/amd64. All 55 named verbs passed --help under --network=none --read-only --cap-drop=ALL. Product overlay, standalone adapter and release eligibility tests passed. Contained dist preflight, sealed build/vet/tests and smoke passed. Measured rows=446 works=368 present=6 offline-by-design=46 optional=25 fail=0. Document matches the measurement.
+
+Review measurement on the gate host, linux/amd64. Both revisions used dag build-bashy-scratch and self image. Bytes from stat on the executable and podman image inspect .Size on the local FROM-scratch image.
+
+| Revision | Scratch binary bytes | Image bytes |
+| --- | ---: | ---: |
+| cbb82e87 (parent) | 246007895 | 246019086 |
+| a8f8e7f1 | 246290967 | 246302222 |
+| Increase | 283072 | 283136 |
