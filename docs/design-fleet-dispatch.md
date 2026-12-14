@@ -210,6 +210,53 @@ All in `yoke`, in Go, with targeted tests.
   stories per quota-%. It reads the forecast history and the sprint threads.
   This is the before and after number that says whether the design is better.
 
+## Agent pool and leases (owner, 2026-12-14)
+
+Owner direction, added after the plan-work-review session
+(`model-plan-work-review-session.md`), where the one manual step left was a
+person starting a worker session: **the dispatcher manages live agent
+instances and their life cycle, separately from their use.** A supervisor or a
+sprint manager never starts or stops an agent itself; it requests one from the
+dispatcher.
+
+- **The pool is per outpost.** It holds instances of an agent binding
+  (tool:model) at a band, started as steerable background sessions (`bashy chat
+  -i --agent` on a pty), so nobody opens a window and a person can still attach.
+- **Sizing.** Per vendor a minimum and a maximum of warm instances (default 1
+  and 2), clamped by host pressure (memory, CPU and disk per instance), by the
+  vendor account's quota window (no warm instance for a window with no
+  headroom) and by a total cap. Under pressure the pool shrinks toward 0, not
+  toward the minimum.
+- **Leases.** A request states the band floor, a vendor preference, the repo
+  and the role (manager or worker). The filter-and-score decision above picks a
+  warm instance or starts one within the caps. A lease is exclusive (one agent,
+  one run).
+- **Recycle on release.** When the lease ends (the sprint ends or the lease is
+  handed back), the instance stops and a fresh one is started to keep the
+  minimum: fresh context per sprint, no context carried between sprints.
+- **Health.** Idle instances are probed with the existing headless probe; a
+  signed-out or hung instance is replaced and reported as a venue state.
+- **Handoff uses it.** `bashy sprint handoff N --to band:L4 --reviewer SEAT -m
+  BRIEF` leases an instance and hands off to it; the lease ends with the
+  sprint.
+
+Two stories join Sprint 870 for this (the pool life cycle; leases and the
+handoff). Dispatch across outposts and owners in one circle or group is Sprint
+872, below.
+
+## Sprint 872: leases across outposts in a circle (backlog)
+
+Each outpost's pool advertises spare capacity (binding, band, quota window,
+the owner's terms from the card, Sprint 866) to members of the same circle or
+group only. `handoff --to band:L4 --circle NAME` may lease a member's instance.
+The request travels as a directive through the hub relay with the existing
+checks (authenticity, membership admission, the hosting owner's approval rule;
+the hub is an untrusted relay). The remote worker works in its own clone and
+pushes a branch; the reviewer reviews it as any other. The hosting owner's
+quota is spent under their terms, and the review leaves a signed standing
+record (Sprint 866) for both seats. Sandbox e2e with two owners and fake
+agents on the Sprint 859 harness.
+
 ## Backlog
 
 - Settle actual usage for vendor CLI runs; admission marks them unknown and
