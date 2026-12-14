@@ -1042,6 +1042,10 @@ Plan for Sprint 840 (owner request 2026-12-11): the follow-up to Sprint 837. Thr
 
 Plan for Sprint 851 (owner go 2026-12-13): the MVP of the autonomous feedback loop that runs dhnt/bashy and the apps it shapes on autopilot. One pipeline serves three loops: heal (panics, self-heal events), learn (OTel failed and anomaly spans, lessons read back) and improve (research with citations in the decide step, and a GitHub/arXiv idea feed that earns a spike only for a measured gap). Reuses the Sprint 825 links; adds the missing captures, the research step, the bashy-source consumer and the idea feed. One sandbox end-to-end run on the gate host is the acceptance; dashboards and the computed spree check are backlog.
 
+## sprint-864-master-execution-plan.md
+
+Plan for Sprint 864 (owner go 2026-12-14), from Sprint 863's annoyances. S1: the commit attribution check compared a commit's Agent with the story's current assignee, so a story taken over for review produced false bypass flags; it will accept prior holders and the sprint's conductor while still flagging missing or foreign identities. S2: sprint end records a successor, and mail to a retired seat is forwarded to it or refused with the fix. Both in yoke; estimate about 1-1.5 h.
+
 ## outpost-request-wait-wire.md
 
 The public wire contract for Sprint 863: an outpost with no satellite keeps one long-poll wait open to the hub (25 s, 5 s fallback) that answers `pending` for its gateway requests, its chat seats and Today refresh asks; it then fetches only its own queued requests and returns results through the existing task events. Covers errors, legacy hubs and the satellite handover.
