@@ -3,12 +3,13 @@ id: a03a2bc8f744
 kind: bug
 title: 'S864 follow-up: retired-seat mail for reused manager names; successor dropped from the board'
 seq: 4385
-status: todo
+status: done
 priority: p1
 labels:
     - sprint
     - mb
 created: 2026-12-14T14:00:37.762413Z
+closed: 2026-12-14T14:05:41.34811Z
 ---
 
 Follow-up to Sprint 864 S2 (yoke 34f8ed06), found in a post-merge read. Fix forward.
@@ -50,3 +51,10 @@ Follow-up to Sprint 864 S2 (yoke 34f8ed06), found in a post-merge read. Fix forw
   an isolated two-card board with that adapter removed 864's steward field.
   The same edit with the S864 adapter preserved it. Refresh the host and
   adapter pins together. No board schema change is needed.
+
+Installed Bashy 9793e7f5 with Yoke d9657bbc and refreshed the cached
+sprint, weave and mb executables. The installed sprint edit preserved
+864's successor on the isolated board. The mb adapter forwarded agreement
+to steward and refused disagreement with both conductor commands and exit 1.
+Restored only 864's missing field from its end entry under the queue lock.
+Targeted bus, weave and source pin tests passed.
