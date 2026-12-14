@@ -52,8 +52,7 @@ Two consequences for the design:
   vendor assistant, or reading done in a browser outside bashy. Each use
   case is as good as that signal: the today case is well covered now; the
   reading case is covered for content read through bashy, and for the rest
-  it depends on the visit memory of the personal layer, which is planned and
-  not built (see the decisions).
+  it depends on a record of visits, which is story G7.
 
 ## What the qualifier decides
 
@@ -178,12 +177,15 @@ setting, not a question.
 |---|---|---|
 | G1 | Fast revert: `shape undo` to the last known good version switches without re-verifying when its verification is on record and the data schema is unchanged; the time is recorded | a test reverts with no check run and the recorded time is reported; a target that fails either condition takes today's path |
 | G2 | The notice at first access: the app page shows the banner with Keep and Put it back from `State.Notices`; the app's MCP tool result carries the same notice; first access is recorded | a browser test sees the banner once, each control works, and nothing is added to today |
-| G3 | The `genie` source: under it an activation never raises an approval; a candidate that breaks a rule is dropped with a reason; `shape-lint`, and `conform` where a contract exists, join the gate, with the starter bar (a CLI verb and MCP for every operation); one unseen change per app | tests for each rule; a second genie wish for an app with an unseen change waits |
+| G3 | The `genie` source, on for every shaped app: under it an activation never raises an approval; a candidate that breaks a rule is dropped with a reason; `shape-lint`, and `conform` where a contract exists, join the gate, with the starter bar (a CLI verb and MCP for every operation); one unseen change per app | tests for each rule; a second genie wish for an app with an unseen change waits |
 | G4 | The idea duty: on the steward's tick, read the local signals, require a repeat, write one wish with evidence; dispatched at the lowest priority. First signals: what is opened and asked on today, and what is fetched, searched or read through bashy tools | a fixture command log with a repeated step yields one wish with that evidence; a single sighting yields none; a precedent against the idea yields none |
 | G5 | Retire and learn: an unreached change is undone after the window; Keep and Put it back write lessons; `bashy shape auto log` reports kept, reverted and retired counts and the revert time | fixture tests for each outcome |
 | G6 | A new app: the same loop when the idea is an app that does not exist; it is registered dormant, announced on first open, removed if never opened | a fixture idea yields a registered app; first open shows the banner; unopened past the window, it is gone |
+| G7 | Visits recorded by default, local only: pages read through the browser extension and bashy's browser tools are kept as a local record (address, title, time) that the idea duty reads; the README of the download says in plain words what is recorded, that it stays on the machine, and that `bashy shape auto off` stops it | a fixture visit appears in the record and yields an idea after a repeat; a test proves no part of the record is sent off the machine; the README text is present |
 
-Order: G1, G2 and G3 are independent; G4 needs G3; G5 needs G2; G6 last.
+Order: G1, G2 and G3 are independent; G4 needs G3; G5 needs G2; G6 and G7
+last. G7 reuses the visit memory design of the personal layer
+(`plan-shapeware-facets-surfaces-runtime.md`) and replaces its opt-in.
 G4's dispatch uses Sprint 870 when it lands; until then it runs when the
 fleet is idle.
 
@@ -215,20 +217,22 @@ No deploy (release train). Heavy and browser tests run on the gate host.
   (`plan-shapeware-facets-surfaces-runtime.md`).
 - A held-out gate for genie's own skill at picking ideas.
 
-## Decisions for the owner
+## Decisions
 
-1. The retire windows above (five opens; 30 days for a new app).
-2. Whether the first build is on for every shaped app, or only for apps
-   whose level the person already set to `auto`. My recommendation is every
-   app, since anything else is a go/no-go by another name.
+Decided by the owner, 2026-12-14:
 
-3. Visit memory for the interests use case. The personal layer plans it as
-   opt-in (`plan-shapeware-facets-surfaces-runtime.md`). An opt-in is a
-   question to the person; without it genie sees only what is read through
-   bashy tools. Either keep it opt-in and accept the narrower signal, or
-   record visits by default, on the person's machine only, with the same
-   off switch. This is a policy decision about what is recorded, so it is
-   the owner's.
+- **On for every shaped app.** Not only for apps a person had set to `auto`.
+- **Visits are recorded by default, on the person's machine only.** Nothing
+  recorded leaves the machine.
+- **One blanket opt-in, if any is needed at all.** Everything here is done
+  for the owner, so dhnt/bashy does all of it under a single consent given
+  by installing it; fine print in the README of the download is enough. No
+  prompt per feature and no prompt per app.
+
+Open:
+
+- The retire windows (proposed: five opens of the app without reaching the
+  feature; 30 days for a new app never opened).
 
 ## Estimate
 
