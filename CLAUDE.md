@@ -162,6 +162,12 @@ reusable and composable, and every tool gets it.
   record gets the part through `bashy ui`. A page is a composition of
   parts, each linking to its detail.
 
+- **A different UI is a surface or a facet, never a second app.** Where a
+  view is shown is its **surface** (terminal, web, mobile, desktop,
+  embedded); who it is shaped for is its **facet** (owner, member,
+  visitor). One record, one part, drawn per surface and per facet
+  (`docs/plan-shapeware-facets-surfaces-runtime.md`).
+
 The rule is for new and changed views; it does not authorize rewriting
 existing pages (see mass changes below).
 
