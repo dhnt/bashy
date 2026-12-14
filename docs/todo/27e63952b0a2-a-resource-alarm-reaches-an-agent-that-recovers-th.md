@@ -3,14 +3,17 @@ id: 27e63952b0a2
 kind: bug
 title: a resource alarm reaches an agent that recovers the host
 seq: 4383
-status: todo
+status: done
 priority: p1
 labels:
     - otel
 created: 2026-12-14T13:46:39.679066Z
+assignee: claude-fable5.2
 sprint: 865
 sprint_id: fe415028-0903-5fe4-85cf-9460aac4d368
 sprint_title: Agents fix agent-tool failures; managed tools upgrade themselves
+closed: 2026-12-14T14:50:29.995373Z
+closed_by: codex-gpt6.2-sol
 ---
 
 Problem (seen 2026-12-14 on the dev box): the disk went to 1.1 GB free and builds failed with 'no space left on device'. bashy already had the facts: 'bashy resources watch' was alarming on disk use (warning at 85 percent, value 94 percent), 'bashy resources system' shows live CPU, memory and disk, and 'bashy resources pressure evaluate' runs a policy-gated reclamation pass. Nothing ran them on a schedule and nothing acted on the alarm; a person had to call an agent in.

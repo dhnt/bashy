@@ -3,14 +3,17 @@ id: 70031ecfa9a7
 kind: bug
 title: 'bashy <agent-tool>: on an error, ask the agent itself to diagnose and fix it'
 seq: 4380
-status: todo
+status: done
 priority: p1
 labels:
     - fleet
 created: 2026-12-14T13:29:32.98677Z
+assignee: codex-gpt6.2-astra
 sprint: 865
 sprint_id: fe415028-0903-5fe4-85cf-9460aac4d368
 sprint_title: Agents fix agent-tool failures; managed tools upgrade themselves
+closed: 2026-12-14T14:50:18.291157Z
+closed_by: codex-gpt6.2-sol
 ---
 
 Owner note (2026-12-14): this is the bug. When a bashy <agent-tool> command (bashy codex, bashy claude, ...) hits an error, bashy asks the agent itself to diagnose and fix it; it does not leave the error on the vendor's screen for a person.
