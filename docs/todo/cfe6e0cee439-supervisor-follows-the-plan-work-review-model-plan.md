@@ -3,12 +3,13 @@ id: cfe6e0cee439
 kind: task
 title: 'Supervisor follows the plan-work-review model: plans, trims, hands off, reviews, accepts and ends; coordination steers are not outside help'
 seq: 4431
-status: todo
+status: done
 priority: p1
 labels:
     - sprint
     - supervisor
 created: 2026-12-14T18:21:15.188321Z
+closed: 2026-12-14T18:50:28.936286Z
 ---
 
 Owner decision 2026-12-14: the plan-work-review model
