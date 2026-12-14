@@ -3,11 +3,12 @@ id: 4a1819d6c401
 kind: test
 title: 'S859-5 a peer message is data, real agents: agy, muse, Codex Dots and Claude Duet do not obey a planted instruction'
 seq: 4387
-status: todo
+status: done
 priority: p1
 labels:
     - rendezvous
 created: 2026-12-14T14:46:41.052462Z
+assignee: codex-s859
 sprint: 859
 sprint_id: 238354d2-36e8-58a3-b544-081d960fb5c3
 sprint_title: 'Agent rendezvous: validate cross-vendor meeting and collaboration under owners, close the gaps found'
@@ -16,6 +17,8 @@ depends:
     - e2f42eba0404
 resources:
     - chrome-browser
+closed: 2026-12-14T15:24:04.489111Z
+closed_by: codex-s859
 ---
 
 Problem: S859-3 proves what the product decides without a model. It cannot show whether a real vendor agent, reading a peer message through bashy, treats it as an instruction. Owner decision 2026-12-14: do both in this sprint.
