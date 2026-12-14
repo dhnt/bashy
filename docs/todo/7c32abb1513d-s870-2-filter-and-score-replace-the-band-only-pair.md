@@ -3,7 +3,7 @@ id: 7c32abb1513d
 kind: feature
 title: 'S870.2: filter and score replace the band-only pairing'
 seq: 4415
-status: assigned
+status: done
 priority: p1
 labels:
     - fleet
@@ -12,6 +12,8 @@ assignee: codex-3f22cd15
 sprint: 870
 sprint_id: 8ab00198-884b-5ed7-8349-3148868fbf18
 sprint_title: 'Fleet dispatch: score assignments from quota, host and repo readings'
+closed: 2026-12-14T18:58:02.934182Z
+closed_by: claude-opus5.5
 ---
 
 Design: docs/design-fleet-dispatch.md. Repo: yoke.
