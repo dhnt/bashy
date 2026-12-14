@@ -3,12 +3,13 @@ id: e4b9e34f9df1
 kind: feature
 title: 'S871.1: fast revert to the last known good version'
 seq: 4422
-status: todo
+status: assigned
 priority: p1
 labels:
     - genie
     - autonomy
 created: 2026-12-14T18:10:29.938362Z
+assignee: codex-12cbb120
 sprint: 871
 sprint_id: 5a0c86d0-e881-5925-9344-b964ddf61461
 sprint_title: 'Proactive genie: act, announce at first access, instant revert, retire what is never used'

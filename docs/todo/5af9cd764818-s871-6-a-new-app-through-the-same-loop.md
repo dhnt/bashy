@@ -3,12 +3,13 @@ id: 5af9cd764818
 kind: feature
 title: 'S871.6: a new app through the same loop'
 seq: 4427
-status: todo
+status: assigned
 priority: p1
 labels:
     - genie
     - autonomy
 created: 2026-12-14T18:10:32.446816Z
+assignee: codex-12cbb120
 sprint: 871
 sprint_id: 5a0c86d0-e881-5925-9344-b964ddf61461
 sprint_title: 'Proactive genie: act, announce at first access, instant revert, retire what is never used'

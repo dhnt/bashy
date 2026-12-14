@@ -3,9 +3,10 @@ id: 11cbc1d646a7
 kind: feature
 title: S871.8 checkpoints bound every revert; keep at most three
 seq: 4437
-status: todo
+status: assigned
 priority: p1
 created: 2026-12-14T18:46:25.099729Z
+assignee: codex-12cbb120
 sprint: 871
 sprint_id: 5a0c86d0-e881-5925-9344-b964ddf61461
 sprint_title: 'Proactive genie: act, announce at first access, instant revert, retire what is never used'
