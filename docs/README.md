@@ -1042,6 +1042,10 @@ Plan for Sprint 840 (owner request 2026-12-11): the follow-up to Sprint 837. Thr
 
 Plan for Sprint 851 (owner go 2026-12-13): the MVP of the autonomous feedback loop that runs dhnt/bashy and the apps it shapes on autopilot. One pipeline serves three loops: heal (panics, self-heal events), learn (OTel failed and anomaly spans, lessons read back) and improve (research with citations in the decide step, and a GitHub/arXiv idea feed that earns a spike only for a measured gap). Reuses the Sprint 825 links; adds the missing captures, the research step, the bashy-source consumer and the idea feed. One sandbox end-to-end run on the gate host is the acceptance; dashboards and the computed spree check are backlog.
 
+## sprint-863-master-execution-plan.md
+
+Plan for Sprint 863 (trimmed with owner go 2026-12-13): an online outpost with no satellite learns of user and vendor assistant requests through one long-poll wait (5 s fallback) and renders Today on request instead of every minute. Evaluates the intended gains first: detection under 1 s and about 94-99.9% less idle CPU are achievable; a fresh Today stays bound by its 3.5-11 s render. The full capacity and cost study moved to backlog; one 1k sizing point stays in the verification story.
+
 ## legal/beta-privacy-notice.md and legal/beta-terms.md
 
 Plain-language drafts of the public-beta privacy notice and terms of service for the hosted hub, written on 2026-12-11 from an inventory of what the hub actually collects, stores and shares. Owner-review drafts (items marked [OWNER] are open decisions); formal attorney review follows after funding.
