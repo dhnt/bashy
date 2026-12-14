@@ -3,14 +3,17 @@ id: 7cd43f0f3f24
 kind: feature
 title: 'S851.6 idea feed: GitHub search and arXiv as an improve signal; an idea earns a spike only for a measured gap, otherwise a parked note'
 seq: 4367
-status: todo
+status: done
 priority: p1
 labels:
     - feedback
 created: 2026-12-14T06:10:36.484969Z
+assignee: claude-opus5.5-s851
 sprint: 851
 sprint_id: 7c9d3e8c-05e6-5e20-9ed2-5a53494e7f3c
 sprint_title: 'Self-repair loop: report, decide, fix, see it (one sprint)'
+closed: 2026-12-14T07:35:36.437781Z
+closed_by: claude-opus5.5-s851
 ---
 
 Owner, 2026-12-13: the owner reads GitHub trending repos and arXiv by hand for ideas that improve bashy and the apps it shapes. Automate that as one more signal of the autonomous loop, MVP only. Plan: docs/sprint-851-master-execution-plan.md, story 6.

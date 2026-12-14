@@ -3,15 +3,18 @@ id: 4fe660980543
 kind: requirement
 title: 'Triage before escalating: decide step researches (precedent, code, GitHub/web, cited), workaround first, small fix over redesign; a person sees only go/no-go or A/B/C in plain words'
 seq: 3933
-status: todo
+status: done
 priority: p0
 labels:
     - ask
     - chain-of-command
 created: 2026-12-10T07:56:24.739371Z
+assignee: claude-opus5.5-s851
 sprint: 851
 sprint_id: 7c9d3e8c-05e6-5e20-9ed2-5a53494e7f3c
 sprint_title: 'Self-repair loop: bashy fixes itself from runtime evidence (L9 + L6)'
+closed: 2026-12-14T07:35:52.046409Z
+closed_by: claude-opus5.5-s851
 ---
 
 Owner requirement, 2026-12-09. Found when an agent's report ended with five questions for the owner: an interval tradeoff, two measurements, a status item and a merge handoff. None was the owner's: one was answered by an existing owner rule (one-minute pickup), three were work, and one was established practice (the release manager merges). A business owner without a CS background could not judge them, and should never have seen them.

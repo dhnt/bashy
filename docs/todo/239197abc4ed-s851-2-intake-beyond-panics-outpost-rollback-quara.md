@@ -3,14 +3,17 @@ id: 239197abc4ed
 kind: task
 title: 'S851.2 intake beyond panics: outpost rollback/quarantine and weave needs-steward self-heal events, plus an OTel sweep of failed and anomaly spans, file through feedback.Capture'
 seq: 4213
-status: todo
+status: done
 priority: p1
 labels:
     - feedback
 created: 2026-12-13T03:21:36.420736Z
+assignee: claude-opus5.5-s851
 sprint: 851
 sprint_id: 7c9d3e8c-05e6-5e20-9ed2-5a53494e7f3c
 sprint_title: 'Self-repair loop: bashy fixes itself from runtime evidence (L9 + L6)'
+closed: 2026-12-14T07:35:20.756452Z
+closed_by: claude-opus5.5-s851
 ---
 
 Problem: self-healing acts but leaves no defect: outpost internal/agent/upgrade (pending_confirm auto-revert, quarantine) and internal/agent/selfcheck report only to the heartbeat; yoke/pkg/weave/weave_reaper.go needs-steward flags and bashy steward_maintenance.go healthFindings never create issues. A heal that keeps recurring is a defect nobody sees.

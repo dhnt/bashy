@@ -3,14 +3,17 @@ id: 7c61e354d953
 kind: task
 title: 'S851.0 codify ''just enough, no spree'' as a built-in standing rule every agent carries: manager briefs, worker briefs and shaping briefs, for every shapeware app'
 seq: 4259
-status: todo
+status: done
 priority: p0
 labels:
     - fabric
 created: 2026-12-13T09:49:01.10663Z
+assignee: claude-opus5.5-s851
 sprint: 851
 sprint_id: 7c9d3e8c-05e6-5e20-9ed2-5a53494e7f3c
 sprint_title: 'Self-repair loop: report, decide, fix, see it (one sprint)'
+closed: 2026-12-14T07:34:55.553755Z
+closed_by: claude-opus5.5-s851
 ---
 
 Owner, 2026-12-13: the rule must be part of software shaping, so worker and manager agents alike always follow it. Today it reaches agents only through per-sprint directives or by chance in the KB.md search.
