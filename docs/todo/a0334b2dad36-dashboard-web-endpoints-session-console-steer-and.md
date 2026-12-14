@@ -26,3 +26,5 @@ Same owner-only guard as the existing `POST /api/sprint/needs/{id}`.
 Acceptance: handler tests with a fake room card and capture file: stream, steer, refused steer on a prompt, owner-only.
 
 TestDashboardSessionConsoleAndControls red in initial run. A different loopback origin upgraded with HTTP 101. Meet permits loopback origins on other ports and the standard cross-origin protection skips GET. Require matching origin for the dashboard websocket in addition to the board owner check.
+
+Positive detached resume test needs the existing toolchain in its private HOME fixture. A cold download of the toolchain exceeded wrapper registration time. Preserve installed Go cache paths and prohibit downloads for this test. Owner, stream, prompt refusal and scoped control checks passed.
