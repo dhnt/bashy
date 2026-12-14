@@ -53,6 +53,46 @@ Verdict: the detection and idle-cost gains are achievable with the trimmed
 design; the end-to-end Today response is render-bound at about 4-12 s and
 is reported as such.
 
+## Near-real-time path (verified against the code, 2026-12-13)
+
+The request path for an outpost with no satellite, with the new design:
+
+| Step | Mechanism | Expected time |
+|---|---|---|
+| assistant call enqueues a directive | existing gateway pull route, durable task row | tens of ms |
+| wake the outpost's wait | new: signal from the enqueuing hub process to the wait owner, wait returns `pending` | one network round trip |
+| fetch the directive | new: this host's pending work only | one round trip |
+| execute | the outpost runs the bashy command | the command's own time |
+| return the result | existing task events | one round trip |
+| assistant sees the result | existing: the pull route re-reads task state every 200 ms for up to 25 s, from any hub process | ≤ 200 ms |
+
+Overhead outside execution is about 0.5-1 s on a healthy network, so the
+design gives close to real-time responses for work that finishes inside the
+assistant's 25 s window; longer work returns `queued` with a task id, as it
+does now. Today the same request reaches the outpost only if a
+`bashy weave conduct` loop happens to run (3 s poll over every task); by
+default it is never picked up.
+
+Conditions the stories must hold, or the path degrades:
+
+1. **Cross-process wake (N2).** Assistant calls are handled by any hub front
+   end, while long-poll waits are held by one owner process. Without the
+   signal, a request waits for the next renewal (up to 25 s). With it, a lost
+   signal still costs at most one wait period.
+2. **Host-scoped fetch (N3).** The fetch must read only this host's pending
+   directives, so its cost does not grow with task history.
+3. **Always-on waiter (N3).** The wait lives in the outpost's own daemon, not
+   a scheduled CLI, and the 25 s renewal sits under common NAT idle timeouts.
+4. **Today stream (N2, N4).** A fresh Today on request uses the separate
+   Today pull stream, which completes only in the hub process that took the
+   call; another process answers with a conflict and the outpost retries.
+   That works with a single front end; with more, route the Today result
+   through the task-event path above.
+
+Cost: the owner accepts the planning cost estimates as valid (2026-12-13).
+The wake signal and the host-scoped fetch add per-request work only; idle
+cost stays as estimated.
+
 ## Phases
 
 | Phase | Story | Repo | Host (role) | Depends on | Output |
