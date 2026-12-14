@@ -28,18 +28,23 @@ bashy plans and reports from guesses.
   `bashy claim` for hosts.
 - `bashy sprint estimate` (blind estimates) and `bashy sprint monitor`
   (shared host and account resources).
-- Missing: the planning keys on spans (kind, repo, size, venue); spans for
-  story lifecycle, gate runs and release stages; hold and wait time as
-  queryable data; a p50/p90 query per key; dependencies between stories; any
-  schedule.
+- The sprint board threads: timestamped claim, takeover, submit and accept
+  entries for every story (`yoke/pkg/weave/weave_story_claim.go`).
+- Missing: the planning keys on spans (kind, repo, size, venue); story
+  durations as queryable data; hold and wait time as queryable data; a
+  p50/p90 query per key; dependencies between stories; any schedule.
 
 ## What bashy needs to do
 
 ### S862.1 (cb39698b): measured durations and resource holds, queryable
 
-1. Complete the keys on the spans that exist and add the missing spans:
-   story lifecycle (claimed to accepted), gate run, release stage. Keys:
-   kind, repo, size (points), agent and band, venue (host by role), outcome.
+1. Story durations come from data the board already has: every sprint
+   thread records `<who> claimed story <id>` (or `TOOK story`), `submitted
+   story` and `accepted story` with timestamps (Sprints 863 and 864 have
+   them). The query reads them from the board, so history exists on the
+   first day; no new story span is needed. Complete the keys on the
+   `weave.run` spans that exist. Keys: kind, repo, size (points), agent and
+   band, venue (host by role), outcome.
 2. Record holds: holder, wait time and hold time for a capacity-limited
    resource (a gate host, a QA host, any registered resource), taken from
    the queue and claim events that already exist.
@@ -49,8 +54,9 @@ bashy plans and reports from guesses.
 4. Bounded, agent-readable, and no prompt, path or secret in an attribute,
    like the other otel verbs.
 
-Tests: keys present on the spans; a hold records wait and hold time; p50 and
-p90 from a fixture store; a key with no history names the closest one; the
+Tests: story durations from a fixture board thread (claim, takeover,
+accept); keys present on the weave run spans; a hold records wait and hold
+time; p50 and p90 from a fixture store; a key with no history names the closest one; the
 existing redaction test covers the new attributes.
 
 ### S862.2 (b9ca60bb): `bashy sprint plan --schedule` (MVP)
@@ -94,6 +100,7 @@ alarm).
 | cabb9cec | The same planner for shaped workflows | S862.2 in use |
 | c987b91d | Exact solver, split advice, replan on an event | a measured gap in the MVP |
 | 1d43ddcd | Mid-run check against history and sibling lanes | S862.1 |
+| (in c987b91d) | Gate run and release stage spans: they run on remote hosts, and their spans do not reach this host's store yet | a route for remote spans |
 
 ## Shaping and composition
 
@@ -107,21 +114,30 @@ Nothing here is required of a project.
 2. S862.1 and the graph half of S862.2 as parallel weave runs in yoke;
    targeted tests only; no VMs or containers on the dev box.
 3. Review, merge, join S862.2 to the real query.
-4. Check on real data: `bashy otel query durations --by kind,venue` on a
-   host with history, and `bashy sprint plan --schedule` on a closed sprint,
+4. Check on real data on the dev box: `bashy otel query durations --by
+   kind,agent` answers from the closed sprints' threads and the existing
+   weave run spans, and `bashy sprint plan --schedule` on Sprint 863 is
    compared by hand with what happened.
 5. Pin cascade, close, cleanup, report.
 
 ## Estimate
 
-No measured history for stories of this kind and size yet, which is the gap
-this sprint closes. Closest measured: 3 to 5 point stories took 3 to 30
-minutes of worker time in Sprints 863 and 864. S862.1 touches several
-emitters and is the larger one (8 points); S862.2 MVP is 5.
+Measured, not guessed: Sprint 864 (two stories, 3 and 5 points) took 7
+minutes including the pin cascade; its follow-up fix took 5.5 minutes;
+Sprint 863's 3-5 point stories took 3-8 minutes of worker time.
+
+| Story | Points | Worker + review |
+|---|---|---|
+| S862.1 durations and holds | 8 | 15-20 min (several readers and two verbs) |
+| S862.2 schedule MVP | 5 | 10-15 min, in parallel against fixture durations |
+| Join, real-data check, pins, close | - | about 10 min |
+
+About 30 to 40 minutes wall time.
 
 ## Acceptance
 
 Both stories' tests green and failing without their change; the two queries
-answer from real spans on a host with history; a schedule for a closed
+answer from real data on the dev box (closed sprints' threads, existing weave
+run spans); a schedule for a closed
 sprint is valid and every number names its source; pins current; cleanup
 verified. No deploy (release train).
