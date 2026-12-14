@@ -3,7 +3,7 @@ id: a5300cd73af4
 kind: feature
 title: S868-A3 a script view opens as a window, a hub page or an inline view
 seq: 4405
-status: assigned
+status: done
 priority: p1
 labels:
     - ui
@@ -12,6 +12,8 @@ assignee: codex-fb3415b3
 sprint: 868
 sprint_id: 38daaef1-733c-5785-9884-af39c685b295
 sprint_title: 'Views on request: a generated view for every script'
+closed: 2026-12-14T17:40:10.196876Z
+closed_by: claude-opus5.5
 ---
 
 Spec: docs/plan-views-on-request.md.

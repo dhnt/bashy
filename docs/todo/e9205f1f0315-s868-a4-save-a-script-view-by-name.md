@@ -3,7 +3,7 @@ id: e9205f1f0315
 kind: feature
 title: S868-A4 save a script view by name
 seq: 4406
-status: assigned
+status: done
 priority: p2
 labels:
     - ui
@@ -12,6 +12,8 @@ assignee: codex-fb3415b3
 sprint: 868
 sprint_id: 38daaef1-733c-5785-9884-af39c685b295
 sprint_title: 'Views on request: a generated view for every script'
+closed: 2026-12-14T17:40:14.27565Z
+closed_by: claude-opus5.5
 ---
 
 Spec: docs/plan-views-on-request.md.
