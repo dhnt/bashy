@@ -3,12 +3,13 @@ id: d5f8a08ef650
 kind: feature
 title: S863 N3 Run one outbound waiter per non-satellite outpost and recover interrupted work
 seq: 4339
-status: todo
+status: assigned
 priority: p0
 labels:
     - outpost
     - today
 created: 2026-12-13T19:48:37.912759Z
+assignee: muse-wonder
 sprint: 863
 sprint_id: b7c6c1df-1fab-5af2-b58e-1f3bd9eb7340
 sprint_title: On-demand Today updates and request delivery for outposts without satellites
