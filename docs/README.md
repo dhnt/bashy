@@ -1038,6 +1038,10 @@ Plan for Sprint 837 (owner request 2026-12-10): make every shipped starter work 
 
 Plan for Sprint 840 (owner request 2026-12-11): the follow-up to Sprint 837. Three goals: the typical team scenario (an owner and two members, one vendor each) as named rows in the hosted-starters runner, including parallel wishes, the owner offline and the data and view rows; a member never handed a preview address they cannot open, after the owner decides what a remote member gets; and the loose ends of the 837 evidence run. Tests and e2e run on the gate host with fakes; no new verifier or starter.
 
+## sprint-851-master-execution-plan.md
+
+Plan for Sprint 851 (owner go 2026-12-13): the MVP of the autonomous feedback loop that runs dhnt/bashy and the apps it shapes on autopilot. One pipeline serves three loops: heal (panics, self-heal events), learn (OTel failed and anomaly spans, lessons read back) and improve (research with citations in the decide step, and a GitHub/arXiv idea feed that earns a spike only for a measured gap). Reuses the Sprint 825 links; adds the missing captures, the research step, the bashy-source consumer and the idea feed. One sandbox end-to-end run on the gate host is the acceptance; dashboards and the computed spree check are backlog.
+
 ## legal/beta-privacy-notice.md and legal/beta-terms.md
 
 Plain-language drafts of the public-beta privacy notice and terms of service for the hosted hub, written on 2026-12-11 from an inventory of what the hub actually collects, stores and shares. Owner-review drafts (items marked [OWNER] are open decisions); formal attorney review follows after funding.

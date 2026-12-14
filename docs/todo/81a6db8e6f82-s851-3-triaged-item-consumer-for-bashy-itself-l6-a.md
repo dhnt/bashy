@@ -18,3 +18,5 @@ Change: after RaiseTriage, an item whose component is bashy source is routed by 
 Acceptance (sandbox, fake owner): fixture p0 issue at auto -> one weave item linked to the todo; at approve -> one ask card, no weave item; at observe -> log line only; a PR without a root-cause section is refused by the brief check.
 
 Addendum (owner, 2026-12-13): KISS/MVP is part of the fix agent's brief. The brief says to make the minimal change that closes this item, with no refactors, no new features and no extra stories. Anything else it notices goes in as a backlog todo. Review rejects a change whose diff reaches beyond the item, and the change is redone smaller. Acceptance adds: the brief contains the rule, and a fixture over-scoped diff is rejected with that reason.
+
+Plan (2026-12-13): story 3 (act) of docs/sprint-851-master-execution-plan.md. The over-scope rejection uses the brief rule (7c61e354) and review for the MVP; the computed spree check (413d3d0b) is backlog, so the fixture over-scoped diff is rejected by review with the reason recorded.

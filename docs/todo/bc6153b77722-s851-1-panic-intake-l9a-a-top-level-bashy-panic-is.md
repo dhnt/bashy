@@ -17,3 +17,5 @@ Problem: the front-door recover() in bashy/internal/agentos/agentos.go (ExecHand
 Change: before panic(v), call yoke feedback.Capture with class panic: redacted stack signature (top frames, no paths under a home directory), bashy version, verb. Exit behaviour is unchanged.
 Acceptance: unit test forces a panic in a front-door verb -> exactly one outbox record of class panic; a second identical panic dedupes by signature (issue.File repeat count 2); exit status and stderr unchanged versus before. Regression: existing agentos tests green.
 Survey: docs/survey-self-improving-bashy.md.
+
+Plan (2026-12-13): story 1 (intake) of docs/sprint-851-master-execution-plan.md, together with 239197ab.

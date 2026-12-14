@@ -8,9 +8,6 @@ priority: p1
 labels:
     - fabric
 created: 2026-12-13T08:49:06.4376Z
-sprint: 851
-sprint_id: 7c9d3e8c-05e6-5e20-9ed2-5a53494e7f3c
-sprint_title: 'Self-repair loop: report, decide, fix, see it (one sprint)'
 ---
 
 Owner, 2026-12-13: the KISS/MVP rule for the auto loops (D14) needs a deterministic, computed check against slop, over-engineering and overkill, not only instructions.
@@ -50,4 +47,3 @@ Addendum (terms, 2026-12-13, D15): this gate is the **spree check**. Its verdict
 - **a bit much**: a reason is recorded, 1.5-3x;
 - **spree**: redo smaller or split, over 3x, or a smell (new dependency, duplicated block, swallowed error, cost at 2x).
 The --json report carries the numbers. Acceptance adds a kb page for all users, "spree and just enough", in the shipped defaults. It explains both words with one example each.
-

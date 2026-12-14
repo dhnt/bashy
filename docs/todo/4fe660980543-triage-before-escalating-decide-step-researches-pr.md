@@ -1,7 +1,7 @@
 ---
 id: 4fe660980543
 kind: requirement
-title: 'Triage before escalating: every question is sorted and answered at the lowest level of the chain; a person sees only go/no-go or A/B/C in plain words'
+title: 'Triage before escalating: decide step researches (precedent, code, GitHub/web, cited), workaround first, small fix over redesign; a person sees only go/no-go or A/B/C in plain words'
 seq: 3933
 status: todo
 priority: p0
@@ -58,3 +58,5 @@ Addendum (2026-12-13):
 Owner, 2026-12-13: this is the norm for the feedback loop of every bashy shapeware app, not only bashy. The owner of an app needs no computer science background. Agents follow the chain of command and decide technical questions from research (state of the art) and common best practice. They never hand those questions to the human owner. A person is asked only go/no-go, credentials, policy and budget, in plain words. Recorded as D12 in docs/design-bashy-fabric.md. Linked to Sprint 853 so every declared source's items are triaged this way. Raised to p0.
 
 Addendum (owner, 2026-12-13, "very very very important"): the auto loops (heal, improve, learn) must always plan KISS/MVP. Among sound answers, the decide step picks the smallest change that closes the item, and records the larger options only as backlog notes. It never plans a bloated or overblown solution. Acceptance adds: given a fixture item with a small fix and a sweeping redesign both available, the decision picks the small fix and files no extra stories.
+
+Scope (2026-12-13, MVP re-plan of Sprints 848/851; plan docs/sprint-851-master-execution-plan.md): Sprint 825 delivered L1-L5 and L8 (precedent lookup, shape-check refusal, write-back, one triage path, local intake, measures). This item now closes on the three open parts only: (1) the decide step researches before acting on a new signature: precedent -> code -> GitHub issues and the web, with cited sources (a Bash# skill-script, shipped in kb defaults); (2) workaround first for a user blocked by a runtime error, proper fix filed as a linked todo (L7); (3) the small-fix choice: given a small fix and a sweeping redesign, the decision picks the small fix and files no extra stories. Acceptance: those three cases in the sandbox e2e (story 5 of the plan).

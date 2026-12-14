@@ -9,8 +9,13 @@ labels:
     - otel
     - bashy
 created: 2026-11-30T17:02:14.541697Z
+sprint: 851
+sprint_id: 7c9d3e8c-05e6-5e20-9ed2-5a53494e7f3c
+sprint_title: 'Self-repair loop: report, decide, fix, see it (one sprint)'
 ---
 
 Observed 2026-11-30 on the dev box: the supervised service runs bashy otel serve and exits 1 with 'go: go.mod file not found in current directory or any parent directory'; bashy otel --help fails the same way from every directory tried. The collector store holds partitions for 2026-11-21..22 only, so traces since then exist only in the local span spool, which keeps about 5 hours. Impact: the planned self-learning loop treats OTel as the primary training source; none is being kept. Likely the same family as bbbb3b54a44e (first-use adapter and source checkout not refreshed when the binary changes) and cbce9995d70e (embedded adapter extracted without its Go source), not yet proved. Root cause before any fix (CLAUDE.md): name the failing step, check the venue, bisect against the binary update around 11-22, record the cause here.
 
 Taken off Sprint 762 on 2026-11-30 (owner: descope to an MVP). Not cancelled: it stays an open item with no sprint, and nothing in it changed. The sprint does not wait for it: D2 keeps its records in a local file. It remains a p1 bug on its own, since no traces are being kept.
+
+Re-observed 2026-12-13 on the dev box: 'bashy otel failed --since 168h' returns 0 matches during a week with known failing commands (for example a command-not-found and a refused flag, both exit 2), so failed spans are still not kept. Linked to Sprint 851 as story 0b of docs/sprint-851-master-execution-plan.md: the OTel sweep (239197ab) needs kept traces. Root cause before any fix, as above.

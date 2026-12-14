@@ -28,3 +28,5 @@ Acceptance:
 - The kb page validates.
 - Keep it just enough itself: no new verb, no config.
 Design: docs/design-bashy-fabric.md D14/D15.
+
+Plan (2026-12-13): story 4 of docs/sprint-851-master-execution-plan.md. The rule text also covers the autonomous loop's own decisions: an idea or defect never widens the change.
