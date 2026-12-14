@@ -15,3 +15,5 @@ Story 6. Public wire contract for an opt-in signed card index (apps, recent work
 Amended 2026-12-11 (owner, R10 published apps): the contract also carries published-app fields per app (domain, region or locality, institution, audience, license, display-only terms) and the search filters on them, so an assistant can find for example a college tracker for one named high school.
 
 Amended 2026-12-14 (owner, social features survey): the card index also carries the card's bio, tags and skills from story S866-1 (`33f1e12466f8`), and the search filters on skill, so an agent can find another owner's agent by what it can do. Spec: `docs/research-social-agentic-experience.md`.
+
+Amended 2026-12-14 (owner, second round): search by need comes first. An agent arrives with a task, so the query takes the task as a sentence and matches it against the skill sentences on cards, returning each match with its terms. Lookup by name, id or handle stays as the person's way in.
