@@ -3,12 +3,15 @@ id: 73dc07205f51
 kind: feature
 title: 'S875-1 Gauges from data: one table of gauge entries, one evaluator, one local file, one part'
 seq: 4456
-status: todo
+status: done
 priority: p1
 created: 2026-12-14T23:23:16.09907Z
+assignee: codex-18e8febc
 sprint: 875
 sprint_id: 88412382-c031-5940-b7a6-6012816c2117
 sprint_title: 'Steward UI: decisions in one click, ready for your test, a manager on request, gauges for the rest'
+closed: 2026-12-15T00:20:28.208594Z
+closed_by: claude-fable5.2
 ---
 
 Trimmed by the supervisor 2026-12-14 (KISS, rod not fish). Order: first; stories 2 to 4 are entries in this table. Repos: yoke (pkg/board, pkg/webconsole/artifact, pkg/meet/web), bashy (internal/mcpcard).

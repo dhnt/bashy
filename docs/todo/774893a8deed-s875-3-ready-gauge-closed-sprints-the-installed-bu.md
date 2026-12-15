@@ -3,12 +3,15 @@ id: 774893a8deed
 kind: feature
 title: 'S875-3 Ready gauge: closed sprints the installed build contains and the owner has not tested'
 seq: 4455
-status: todo
+status: done
 priority: p1
 created: 2026-12-14T23:21:25.355019Z
+assignee: codex-18e8febc
 sprint: 875
 sprint_id: 88412382-c031-5940-b7a6-6012816c2117
 sprint_title: 'Steward UI: decide in one click, a manager on request from the dispatcher, see a stalled session'
+closed: 2026-12-15T00:20:36.22706Z
+closed_by: claude-fable5.2
 ---
 
 Trimmed by the supervisor 2026-12-14. Order: after S875-1; parallel with 2 and 4. Repos: yoke (pkg/board), bashy.

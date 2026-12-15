@@ -3,12 +3,15 @@ id: de0c4c30c8d5
 kind: feature
 title: 'S875-2 Decisions gauge: a count of what waits on the owner, opening the existing needs-you cards'
 seq: 4452
-status: todo
+status: done
 priority: p1
 created: 2026-12-14T23:16:22.770667Z
+assignee: codex-18e8febc
 sprint: 875
 sprint_id: 88412382-c031-5940-b7a6-6012816c2117
 sprint_title: 'Steward UI: decide in one click, lease a manager, see a stalled session'
+closed: 2026-12-15T00:20:32.575462Z
+closed_by: claude-fable5.2
 ---
 
 Trimmed by the supervisor 2026-12-14. Order: after S875-1; parallel with 3 and 4. Repo: yoke.

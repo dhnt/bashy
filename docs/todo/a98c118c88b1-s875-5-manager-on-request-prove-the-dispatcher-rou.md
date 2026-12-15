@@ -3,12 +3,15 @@ id: a98c118c88b1
 kind: feature
 title: 'S875-5 Manager on request: prove the dispatcher route end to end and close its gaps'
 seq: 4453
-status: todo
+status: done
 priority: p2
 created: 2026-12-14T23:16:23.178899Z
+assignee: codex-18e8febc
 sprint: 875
 sprint_id: 88412382-c031-5940-b7a6-6012816c2117
 sprint_title: 'Steward UI: decide in one click, lease a manager, see a stalled session'
+closed: 2026-12-15T00:20:43.405177Z
+closed_by: claude-fable5.2
 ---
 
 Trimmed by the supervisor 2026-12-14. Order: independent; last. Repo: yoke.
