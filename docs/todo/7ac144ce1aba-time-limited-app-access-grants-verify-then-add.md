@@ -11,3 +11,5 @@ sprint_title: 'Published apps: a developer''s app is the upstream for many owner
 ---
 
 R10 item 5. Profile write grants carry an expiry; app audience grants show none at source. Verify on current heads; if missing, add an expiry to app access grants matched by alias or email so a developer can sell time-based access off-platform. Acceptance: expired grant denies, renewal restores, no payment code. Close as verification if it already holds. Spec: docs/plan-shapeware-facets-surfaces-runtime.md R10.
+
+Amended 2026-12-15 (owner): the developer is assumed to have the knowledge of a computer science student: a terminal, git and a git host account, one programming language, an assistant they already use. No release engineering, key management, hosting or packaging experience is assumed. The workflow stays general for anyone who wants to be a developer; this sets the knowledge level only, and nothing is coded for students. For this story: one verb grants and renews access by alias with a plain duration (for example 30d); its help carries one worked example.

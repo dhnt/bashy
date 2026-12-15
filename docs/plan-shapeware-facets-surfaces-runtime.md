@@ -357,6 +357,19 @@ cannot carry the step.
 
 ### R10. Published apps: a developer's app is the upstream for many owners
 
+**Assumed developer (owner, 2026-12-15).** The developer is assumed to have
+the knowledge of a computer science student: a terminal, git and a git
+host account, one programming language, and an assistant they already use.
+No experience of release engineering, key management, hosting or packaging
+is assumed. bashy therefore does those parts: it keeps the signing key
+from the card key and signs on publish, the default host for a signed data
+pack is the git host the developer already has, and every refusal names
+the next command. The workflow stays general for anyone who wants to be a
+developer; this sets the knowledge level and nothing else, and nothing is
+coded for students. The scenario run (Sprint 842) gains one row: a
+developer who starts from nothing reaches a published, signed app by
+following the errors and help alone.
+
 Owner direction (2026-12-11). This is the developer's side of shaping. A
 developer, often someone with expert knowledge of a field or a place,
 publishes a shapeable app that strangers can take. Examples are a college
