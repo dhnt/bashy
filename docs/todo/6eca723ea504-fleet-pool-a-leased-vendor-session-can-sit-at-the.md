@@ -3,12 +3,13 @@ id: 6eca723ea504
 kind: bug
 title: 'fleet pool: a leased vendor session can sit at the tool''s folder trust prompt while the handoff reports it delivered'
 seq: 4464
-status: todo
+status: done
 priority: p1
 labels:
     - fleet
 reporter: claude-fable5.2
 created: 2026-12-15T05:24:15.097249Z
+closed: 2026-12-15T06:18:58.609168Z
 ---
 
 Found 2026-12-14 on the dev box, installed bashy 2332f4a, isolated BASHY_HOME with the real codex sign-in, binding codex:gpt-6.3-astra (model entry added in the sandbox store; the embedded catalog has no gpt6.3-astra yet although the codex CLI default is gpt-6.3-astra).
