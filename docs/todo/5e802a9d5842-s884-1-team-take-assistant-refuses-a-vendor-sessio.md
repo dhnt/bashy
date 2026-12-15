@@ -3,12 +3,13 @@ id: 5e802a9d5842
 kind: bug
 title: 'S884.1: team take assistant refuses a vendor session bashy did not launch (no instance); accept it by ad hoc session identity and the person''s recorded words'
 seq: 4489
-status: todo
+status: assigned
 priority: p0
 labels:
     - chain
 reporter: claude-fable5.2
 created: 2026-12-15T16:57:02.4412Z
+assignee: pool-wohhmx5mejkrob4h
 sprint: 884
 sprint_id: 429e1d6c-50c4-52f5-9cca-cabf4aad32b1
 sprint_title: Assistant takeover from a person's own vendor session
