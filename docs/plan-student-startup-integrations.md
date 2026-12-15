@@ -59,6 +59,38 @@ The standing dhnt bashy policy applies to everything in this plan.
 
 Review sends back an example with an unrecorded source or licence.
 
+#### Before an example is bundled in a release (owner, 2026-12-15)
+
+A skill-script that ships inside a dhnt bashy release is something we
+distribute, so the vendor's own terms apply to it as well as our licence.
+Stripe and PayPal are the first cases. An example is **not bundled until
+its compliance record passes**; until then it stays in the repository,
+unlisted for release, and a member's agent can still build its own with
+the rod.
+
+The record, one per vendor, kept beside the example:
+
+| Check | What passes |
+|---|---|
+| Developer or API terms | read at the source, with the URL, the document's date and the date read; nothing in them forbids distributing a client that calls the public API with the member's own account |
+| Credentials | none shipped, none in tests; the member's key lives only in their secret store. PayPal's developer agreement forbids passing credentials to third parties |
+| Vendor code | no SDK, sample or generated client copied in; written here from the public API reference |
+| Name and marks | the vendor's name is used only to say what the script works with; no logo, no vendor button art, nothing that suggests partnership or endorsement, and the name is not part of our product, company or domain names. Stripe's mark usage terms restrict those uses; PayPal's branding guidelines require authorised buttons only |
+| Card data | the script never sees a card number or bank detail: payment links, invoices and hosted pages only, so no card-data duty falls on the member or on dhnt |
+| Test data | stand-in servers and anonymous data only; PayPal allows only anonymous, non-live data in its sandbox |
+| Recheck | a date after which the record is stale and the example leaves the bundle until reread |
+
+Read on 2026-12-15 from search summaries only, not from the documents:
+Stripe's mark usage terms and app developer agreement, and PayPal's
+developer agreement (last updated 2024-11-18) and its policies and
+guidelines page. That is enough to write the checks, and not enough to
+pass any of them. Nothing here is legal advice. Where a term is unclear
+the example stays out of the bundle and the question goes to the owner.
+
+The same record applies to every bundled example of any kind; payment
+comes first because the terms are strictest there.
+
+
 ### A few verified examples (owner, 2026-12-15, later)
 
 dhnt bashy still ships a few examples, to verify the rod works and to be
@@ -291,6 +323,10 @@ by dhnt, or anything coded for one kind of member.
 - [Moss: cloud infrastructure spend, January to May 2026](https://www.getmoss.com/vendor-market-spend/cloud-infrastructure)
 - [Better Stack: startup cloud credit programmes 2026](https://betterstack.com/community/comparisons/best-startup-cloud-credit-programs/)
 - [AWS Activate, Microsoft and Google for startups compared](https://guptadeepak.com/aws-activate-vs-microsoft-for-startups-vs-google-for-startups/)
+- [Stripe: mark usage terms](https://stripe.com/legal/marks)
+- [Stripe: apps developer agreement](https://stripe.com/en-be/legal/app-developer-agreement)
+- [PayPal: developer agreement](https://www.paypal.com/us/legalhub/paypal/devterms-full)
+- [PayPal: policies and guidelines for developers](https://developer.paypal.com/api/rest/reference/policiesandguidelines)
 - [Lenny's Newsletter: what's in your stack, 2025](https://www.lennysnewsletter.com/p/whats-in-your-stack-the-state-of)
 - [The Pragmatic Engineer 2025 survey](https://newsletter.pragmaticengineer.com/p/the-pragmatic-engineer-2025-survey)
 - [Supabase: State of Startups 2026, key takeaways](https://www.producthunt.com/p/supabase/the-state-of-startups-2026-key-takeaways)
@@ -310,3 +346,4 @@ by dhnt, or anything coded for one kind of member.
 | 2026-12-15 | Owner: keep a few verified examples and a researched shortlist as data; stories S4 and S5 added to 891 |
 | 2026-12-15 | Owner: three examples per kind so agents learn by example; S4 widened to nine, S6 added (the rod returns the nearest examples) |
 | 2026-12-15 | Owner: open source first and licence compliance stated for every example and shortlist record |
+| 2026-12-15 | Owner: a bundled example must not breach the vendor's terms; compliance record required before bundling, Stripe and PayPal first |
