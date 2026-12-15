@@ -25,13 +25,30 @@ The rod already exists in two parts:
   tool or a Bash# skill-script from a public API reference.
 - `bashy commands`: add, set, edit, show, verify, rm, list, schema.
 
-So the work is one sprint, 891, with three stories:
+So the work is one sprint, 891. Three stories on the rod itself, then two
+on verified examples (next section):
 
 | # | Story |
 |---|---|
 | S1 | Friction run. A fresh agent adds three services of different kinds (an application, a payment service, a cloud service) with the existing verbs only, against local stand-ins: find, guide, add, use, show, update, verify, remove. It records the number of commands, the time, and every place it had to leave bashy, read source or write code by hand. Nothing is built |
 | S2 | Fix what the run found, highest first, until each step is one command whose error names the next command. Anything large is filed, not built |
 | S3 | A registered command contributes Today rows through its record, with no code |
+
+### A few verified examples (owner, 2026-12-15, later)
+
+dhnt bashy still ships a few examples, to verify the rod works and to be
+ready. Members know best which tools they use; we should know from
+research which are likely, and have those integrate smoothly.
+
+| # | Story |
+|---|---|
+| S4 | Three verified examples in `examples/`, one per kind: Slack (application), Stripe (payment), object storage on the S3 API (cloud). Each is the skill-script the rod produced in the friction run, with its contract, a stand-in server test and a catalog entry. Made with the rod, not by hand |
+| S5 | Prepared, as data: one file that `bashy apps suggest` and `guide` read, with a record per researched service: API reference, how a token is obtained, terms on automated access, effects, and the date checked. The next service is one record away |
+
+The three were chosen as the top of each research table that has no
+example yet (Google Workspace and GitHub already ship). More examples are
+added the same way, a few at a time, when the shortlist or a member's
+request calls for one.
 
 Sprints 892, 893 and 894 are closed as superseded. Their twenty-one
 per-service stories are in the backlog at p3 with no sprint: they are
@@ -232,3 +249,4 @@ by dhnt, or anything coded for one kind of member.
 | 2026-12-15 | First version |
 | 2026-12-15 | Sprint 894 added: cloud services for startups, with its research |
 | 2026-12-15 | Owner correction: rod not fish, made for agents. One sprint (891, three stories); 892 to 894 closed as superseded; per-service stories to backlog |
+| 2026-12-15 | Owner: keep a few verified examples and a researched shortlist as data; stories S4 and S5 added to 891 |
