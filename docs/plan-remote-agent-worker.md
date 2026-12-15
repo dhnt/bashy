@@ -31,6 +31,18 @@ Tested in the sandbox with two owners and stand-in agents.
 | B | a small team: two or three members, one circle, one outpost each | a startup's team |
 | C | mixed operating systems: the story's system decides the serving outpost (Windows work on Windows, macOS work on a Mac, heavy suites off the laptop) | the owner's stated preference |
 
+## We are the first startup to test it on (owner, 2026-12-15)
+
+dhnt bashy is itself a startup with one owner and several outposts: the
+dev box, a Linux build and gate host, a Windows host, and others. That is
+setup A for real. The real test is therefore our own sprint work: managers
+on the dev box, workers on the owner's other outposts, with real stories
+from the board. It also takes load off the dev box, which was at 98% disk
+on the day this was written and is not meant to run builds or tests.
+
+Several owners (setup B) must work too; it is covered in the sandbox with
+stand-in owners first, since we have one owner today.
+
 ## Known limits to confirm, from the existing design text
 
 These are read from the document, not yet observed:
@@ -57,7 +69,7 @@ These are read from the document, not yet observed:
 |---|---|
 | S1 | Run the existing cross-outpost lease in setups A and B on the sandbox harness with stand-in agents: offer, request, approval, work, pushed branch, review, record, refusal of a non-member. Record each step as passed or failed, and how many hand steps the setup took |
 | S2 | Confirm or refute the four limits above at the source and by test, and file each real gap as its own story against this sprint with its evidence. Build nothing |
-| S3 | With the owner's go, one real story worked from the dev box's manager on a second outpost of the owner, by whatever the current machinery supports; the dev box's disk and processor use for that story recorded |
+| S3 | On our own outposts, by the owner's direction: real sprint stories worked from managers on the dev box by workers on the owner's other outposts (the Linux host first, then the Windows host for Windows work). Each serving outpost's steward or owner rule approves. Record per story: where it ran, the hand steps of setup, and the dev box's disk and processor use. Where the current machinery refuses a host, that refusal is the finding |
 
 The gaps S2 files are then ranked like any other work. Nothing new is
 designed before the test says what is missing.
@@ -65,8 +77,9 @@ designed before the test says what is missing.
 ## Acceptance
 
 S1's step table and S2's findings are on the stories; every limit is
-either refuted or filed. S3 runs only with the owner's go and is not
-required to close S1 and S2.
+either refuted or filed. S3: at least one real story of ours is worked on
+another outpost of the owner and merged, or the refusal that prevents it
+is filed with evidence and ranked.
 
 ## Not in this plan
 
