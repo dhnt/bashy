@@ -55,6 +55,26 @@ roll back) and research then run under the stop rules below. A detection
 that cannot run (source unreachable, format changed) is a finding too, after
 three consecutive failures, never on the first.
 
+### When an upgrade needs a code change
+
+Some upgrades cannot be applied as they are: a new Go version breaks a
+build, a vendor tool renames a flag, a new model needs a catalog or adapter
+change. The loop never edits source itself. At step 7 (or at step 5, when
+the release notes or a trial build already show it) the run settles as
+`needs-change`: the old version stays in place, the new one is **held**, not
+quarantined, and one finding is filed with the run as its parent and the
+evidence attached. From there the chain of command sizes and routes it:
+
+- **Small** (one module, tests exist, within the root budget): triage marks
+  it fix, and the supervise duty starts it under the stop rules.
+- **Large** (several modules, a design choice, or over the root budget): it
+  goes up the chain as a sprint proposal. The steward plans and starts it
+  within its rights; only a policy or budget change reaches the owner.
+
+When the fix merges, the held version is released and the next tick applies
+it. A held version is reported by `upkeep status` with the item it waits on,
+and it is not retried in between.
+
 ### Detection per target
 
 - **bashy.** The release page's latest-tag redirect, as today. Compare as
@@ -144,7 +164,7 @@ Nothing is inferred.
 | | Story | Depends on |
 |---|---|---|
 | S1 | Core: target record, settings and precedence, `bashy upkeep status/run/log`, run ledger, steward duty `upkeep` | — |
-| S2 | Budget record with inheritance, repeat check, cool-down; a failed run files a finding with its parent | S1, Sprints 879 and 880 |
+| S2 | Budget record with inheritance, repeat check, cool-down; a failed run files a finding with its parent; `needs-change` holds a version until its fix merges | S1, Sprints 879 and 880 |
 | S3 | Target bashy: `apply` with rollback | S1 |
 | S4 | Target Go: latest detection, provisioned upgrade, a filed todo for the source pins | S1 |
 | S5 | Target fleet tools: a verifiable latest source in each managed tool's record; the `tool-upgrade` duty becomes this target | S1 |
@@ -163,7 +183,10 @@ For each target: a newer fake version is detected, staged, applied and
 verified with no person involved, and `upkeep status` shows it. A version
 whose probe fails is rolled back and quarantined, one finding is filed with
 the run as its parent, and the next tick does not retry it. A run that
-would exceed any limit stops and sends one summary. `mode off` by file, by
+would exceed any limit stops and sends one summary. A version that needs a
+code change is held, one finding is filed, a small one is fixed under the
+stop rules and a large one goes up the chain as a sprint proposal, and the
+version applies on the tick after the fix merges. `mode off` by file, by
 variable and by flag each stop a target, and the flag wins. An unverifiable
 source is never applied. Each rule has a test that fails without it.
 
