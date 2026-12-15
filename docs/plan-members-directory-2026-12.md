@@ -36,6 +36,12 @@ or eligibility; those stay with the two parties.
 | Who takes part | registered members and shapeware adopters; what is listed is shaping work and shapeware apps |
 | Hub | holds the index and relationship data only; a card's content stays with its owner |
 
+**General, not special-cased (owner, 2026-12-15).** Every feature here works
+for any member and any team. Nothing is coded, named or gated for students
+or startups: no such role, field, flag or branch. CS students and funded
+startups are one use case, the first one. They decide the order of work,
+who is in the seed and what the test scenario looks like, and nothing else.
+
 Who lists: contractors, computer science students and freelance workers who
 shape apps with bashy, each on their own outpost or satellite. Who searches:
 small business owners and early startups, solo founders first.

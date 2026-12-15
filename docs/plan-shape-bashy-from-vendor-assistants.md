@@ -100,10 +100,16 @@ and funded startups who look for them. The order of assistants follows
 `research-ai-tools-students-startups-2026-12.md`: ChatGPT and Codex first,
 then Claude, then Gemini.
 
+**General, not special-cased (owner, 2026-12-15).** Every feature here works
+for any member and any team. Nothing is coded, named or gated for students
+or startups: no such role, field, flag or branch. CS students and funded
+startups are one use case, the first one. They decide the order of work,
+who is in the seed and what the test scenario looks like, and nothing else.
+
 | Sprint | Part | Stories | Goal items |
 |---|---|---|---|
-| 846 | A student or a startup engineer shapes a bashy change from the assistant they already use | 6 | G1, G3 to G6, G12 |
-| 887 | A startup's request reaches a student's agent: addressed task, claim and answer on the pull route; the agents view | 5 | G9, G10, G13, G15, G16 |
+| 846 | A member shapes a bashy change from the assistant they already use | 6 | G1, G3 to G6, G12 |
+| 887 | A request reaches a member's agent: addressed task, claim and answer on the pull route; the agents view | 5 | G9, G10, G13, G15, G16 |
 | 888 | A vendor assistant as sprint manager and supervisor | 9 | G7, G8, G11, G14, G17 to G21 |
 
 Sprint 888 is the owner's own way of working, not something either group
