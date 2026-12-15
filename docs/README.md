@@ -1173,3 +1173,12 @@ joining need an account. Four record types (person, app, tool, offer), with
 person and app as the first slice: eight rows, six of them existing stories
 from Sprints 841, 842 and 876, plus an act gate and a seed. Lists what is
 left out, five acceptance checks on sandbox e2e, and the risks.
+
+## research-ai-tools-students-startups-2026-12.md
+
+Research (2026-12-15, a quick pass for Sprint 886, to be revisited). Which
+AI tools US computer science students and funded startups use most, from
+student surveys, startup spend reports and developer surveys. The same four
+vendors lead both groups: OpenAI, Anthropic, Cursor and GitHub Copilot.
+Each figure carries its source and the date of its data; a section says
+how far to trust it and what to check on the next visit.
