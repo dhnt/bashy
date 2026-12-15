@@ -1,6 +1,6 @@
 # Plan: everyday integrations for the student and startup use case
 
-Owner request, 2026-12-15: three side efforts. Sprints 891, 892 and 893,
+Owner request, 2026-12-15: side efforts. Sprints 891, 892, 893 and 894,
 all in backlog. They run beside the main path (Sprints 886, 887, 846, 839,
 842, 890), never ahead of it.
 
@@ -115,6 +115,46 @@ one sighting:
   a figure the founder enters;
 - a study group or a standup as a room that opens at the calendar time.
 
+## Sprint 894: cloud services for startups
+
+Added 2026-12-15 on the owner's request, with its own quick research pass
+(three searches, read from summaries, about 19:20 UTC).
+
+| Question | What was found | Source and date |
+|---|---|---|
+| Clouds developers use | AWS 41.8%, Azure 25.1%, Cloudflare 24.6%, Google Cloud 24.5% of respondents; a free account counts the same as a large one | Stack Overflow survey, 2026, via a news summary |
+| Market share by spend | AWS 28%, Azure 21%, Google Cloud 14%; Google and Azure growing faster | Synergy, first quarter of 2026, via a vendor blog |
+| How startups choose | most begin on one cloud through its credit programme and add others as they grow; AWS slipped from 33% to 30% among AI startups | CB Insights, 2026 |
+| Startup hosting and database | Supabase and Vercel lead startup hosting; Supabase gained as the primary database, with Postgres; Supabase Auth at 72% of those who answered | Supabase's own survey of 2,000 builders, 2026; the publisher is one of the products ranked |
+| Fast risers | Railway adoption up eleven times in a year, from a small base | Moss spend report, January to May 2026 |
+| Credits | AWS Activate from 1,000 dollars up to 100,000 or 200,000 depending on the source; Google up to 200,000, or 350,000 for AI-first startups; Microsoft in milestones up to 150,000; Cloudflare a 10,000 tier without an investor | blog posts and vendor pages, 2026, figures conflict |
+| Object storage | not searched. From general knowledge, unverified: S3 is the reference; Cloudflare R2 speaks the same API and charges nothing for data going out | none |
+
+What ships already: `bashy aws`, `bashy gcloud` and `bashy doctl`, and
+`gh`. Not found on this install: an Azure command (the repository's tier
+table names one), and anything for Cloudflare, Supabase, Railway or Fly.
+
+**Vercel is left out.** It leads the startup hosting survey, but the owner
+ruled on 2026-11-24 that bashy avoids Vercel products entirely. That
+ruling was about bashy's own dependencies. Whether a member's own Vercel
+account may have an example is the owner's call; nothing is planned.
+
+Every provider command line stays what it is today: a registry record that
+installs the vendor's own tool on the member's machine, never vendored.
+Deploying is one of the risks only the person may allow, so every verb
+that deploys, deletes or changes access waits for the person's go.
+
+| # | Story | Why |
+|---|---|---|
+| S1 | Azure: confirm the command exists and works from a bare install, or add its record | the second cloud by share; named in the tier table, missing here |
+| S2 | Cloudflare record and skill-script: Workers and Pages deploy with a go, DNS read, R2 buckets | third in developer use; a credit tier with no investor needed |
+| S3 | Supabase skill-script: projects, database status, auth users count, storage buckets; migration with a go | leads startup database and auth in its own survey |
+| S4 | Object storage, one skill-script for any store that speaks the S3 API (S3, R2, Spaces, Google's interoperable mode): list, get, presign; put and delete with a go | one script, four providers, as data |
+| S5 | Cloud spend and credits as Today rows: month to date per provider, credits left and their expiry date | startups run on credits, and an expiry is a date nobody watches |
+| S6 | A startup's first deploy from a starter: one worked route from a shipped starter to a running app on the member's own cloud account, by the errors and help alone | the knowledge level assumed is a computer science student's |
+
+Later, each one more record: Railway, Fly, Render, Neon, Firebase.
+
 ## Acceptance (each sprint)
 
 Each story's script passes its contract and its stand-in server tests, is
@@ -131,6 +171,13 @@ by dhnt, or anything coded for one kind of member.
 
 ## Sources
 
+- [Stack Overflow survey 2026, via Virtualization Review](https://virtualizationreview.com/articles/2026/10/06/stack-overflow-survey-aws-leads-cloud-usage-azure-and-google-nearly-tied.aspx)
+- [CloudZero: cloud service providers, Synergy figures](https://www.cloudzero.com/blog/cloud-service-providers/)
+- [CB Insights on AI startups and cloud providers](https://www.cbinsights.com/research/?p=176382)
+- [Supabase: State of Startups](https://supabase.com/state-of-startups)
+- [Moss: cloud infrastructure spend, January to May 2026](https://www.getmoss.com/vendor-market-spend/cloud-infrastructure)
+- [Better Stack: startup cloud credit programmes 2026](https://betterstack.com/community/comparisons/best-startup-cloud-credit-programs/)
+- [AWS Activate, Microsoft and Google for startups compared](https://guptadeepak.com/aws-activate-vs-microsoft-for-startups-vs-google-for-startups/)
 - [Lenny's Newsletter: what's in your stack, 2025](https://www.lennysnewsletter.com/p/whats-in-your-stack-the-state-of)
 - [The Pragmatic Engineer 2025 survey](https://newsletter.pragmaticengineer.com/p/the-pragmatic-engineer-2025-survey)
 - [Supabase: State of Startups 2026, key takeaways](https://www.producthunt.com/p/supabase/the-state-of-startups-2026-key-takeaways)
@@ -145,3 +192,4 @@ by dhnt, or anything coded for one kind of member.
 | Date | Change |
 |---|---|
 | 2026-12-15 | First version |
+| 2026-12-15 | Sprint 894 added: cloud services for startups, with its research |
