@@ -99,6 +99,17 @@ the example stays out of the bundle and the question goes to the owner.
 Payment is read first only because its terms are the strictest; the record
 is required for every bundled example the rule above covers.
 
+**A hard requirement, enforced by the existing gate (owner, 2026-12-15).**
+dhnt bashy is distributed, so every licence requirement of what it
+distributes must be met; this is not a guideline. The release already has
+a blocking licence gate (`receipt-license`, which runs
+`scripts/verify-license-gate.sh` in the bashy repository) for the Go
+modules it ships. That gate does not yet look at bundled skill-scripts or
+at the terms of a service they call. Story S7 extends the same gate rather
+than adding a second check: a bundled example with a missing, failed or
+stale compliance record fails the release, exactly as an unaccepted
+dependency licence does today.
+
 
 ### A few verified examples (owner, 2026-12-15, later)
 
