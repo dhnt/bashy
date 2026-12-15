@@ -77,6 +77,18 @@ Backlog, not planned here: test health on the main branch, resource and
 cost trends, sprint retrospectives, stale items. Left out for now:
 documentation drift, vendor notices that are not versions, usage signals.
 
+### Sprint 881 implementation scope
+
+Use the existing steward duty scheduler and call issue.File directly with a
+stable target/tag signature. No watch adapter is needed for this in-process
+source. The upgrade todo identifies the root across retries. Its child bugs
+use the same store and todo reference. Use the ledger for durable run state
+and the existing supervision limits for agent work. Mechanical checks spend
+no model tokens. Keep model admission and daily spend in their existing gates.
+For bashy, use the latest-tag redirect and filter it by channel. Stage with
+the verified member cache and activate only at a later start. Dynamic ordering
+and starvation prevention belong to S9.
+
 ### The loop (same for every target)
 
 ```
