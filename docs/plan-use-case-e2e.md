@@ -1,57 +1,71 @@
-# Plan: each use case runs end to end
+# Plan: the student and startup use case runs end to end
 
 Owner request, 2026-12-15. Sprint 889.
 
-## Why
+## What exists
 
-The work for a use case is spread over several sprints, each accepted on
+Two of the three use cases already have sandbox end-to-end coverage, on
+the gate host, with stand-in accounts and no person present:
+
+| Use case | Existing coverage |
+|---|---|
+| Solo creator with followers | the blogger row of the four-use-case validation (Sprint 832, story S7): the owner on a satellite, followers on a web assistant with no outpost; `tests/hosted-starters-e2e` runs all six shipped starters, the artisan starter among them, across three stand-in vendors (Sprint 837) |
+| Small business: Riverside Bikes | the retailer row of the same validation on the storefront starter; `tests/starter-gate-e2e` runs the Riverside Bikes visitor request through to the owner, with approval, delegation and negative cases (Sprints 794 and 812) |
+
+Related suites that stay green by name: `circle-chat-e2e`,
+`contact-card-e2e`, `group-shaping-e2e`, `collaboration-e2e`, `taas-e2e`,
+`field-loop-e2e`.
+
+## The gap
+
+The third use case, a CS student and a startup, is new and has no
+end-to-end test. Its work is spread over four sprints, each accepted on
 its own: store listings (839), the members' directory (886), shaping from
-a vendor assistant (846), reaching a member's agent (887). Nothing runs the
-whole path a person takes. A use case can pass every sprint and still stop
-halfway.
+a vendor assistant (846), reaching a member's agent (887). It can pass
+every sprint and still stop halfway.
 
-## What
+## Change
 
-One test per use case that walks the whole path in the sandbox, with
-stand-in accounts, stand-in vendor assistants and no person present. Each
-runs in minutes. A step that cannot be done yet fails by name; it is never
-skipped, and the failure is filed against the sprint that owns it.
+One more row in the existing harness, not a new runner. It reuses the
+stand-in satellite, accounts and vendor program of `hosted-starters-e2e`
+and `starter-gate-e2e`.
 
-The scenarios are data: a scenario file names the parties, the starter
-app, the request and the expected result. The product code under test is
-the same for all three. Nothing is coded for one kind of member
-(owner rule, 2026-12-15); a fourth use case is a fourth scenario file.
+Parties: a student lister and a startup searcher. Path:
 
-| # | Use case | Parties | Path |
-|---|---|---|---|
-| 1 | Solo creator with followers | one creator, two followers | the creator sets up from a vendor assistant, starts from the artisan or professional starter, shapes one change, publishes; a follower finds it from a bare link, joins with an account, sees the creator's update in their own view |
-| 2 | Small business: Riverside Bikes | the shop owner, a co-owner, a customer | the owner sets up, runs the storefront starter as Riverside Bikes, asks for one change in plain words, the change is shaped and approved by the co-owner, the customer places a request on the shop page and the owner sees it |
-| 3 | CS student and startup (current focus) | a student lister, a startup searcher | the student lists a person card and an app; the startup finds both by need from a bare link with no account, is refused contact with an error that names sign-up, signs up, addresses a request to the student's agent; the student's agent claims it, shapes the app from the student's vendor assistant, the student approves, the startup installs a running copy |
+1. the student lists a person card and an app;
+2. the startup finds both by need from a bare link, with no account;
+3. contact is refused with an error that names sign-up;
+4. the startup signs up and addresses a request to the student's agent;
+5. the student's agent claims it;
+6. the app is shaped from the student's vendor assistant and the student
+   approves;
+7. the startup installs a running copy.
 
-Scenario 3 is the focus: it is built first and it is the one whose every
-step must pass before the directory is announced. Scenarios 1 and 2 use
-the starters and the fixture that exist (`dhnt/riverside-bikes`).
+The row is data: the parties, the starter, the request and the expected
+result. The product code under test is the same as for the other use
+cases, and nothing is coded for one kind of member (owner rule,
+2026-12-15).
 
-## Stories
+A step that cannot be done yet fails by name. It is never skipped, and the
+failure is filed against the sprint that owns the step. The row can
+therefore be written now: its first result is the list of steps still
+missing.
+
+## Story
 
 | # | Story | Priority |
 |---|---|---|
-| S1 | The scenario runner: a scenario file, stand-in parties and assistants, a step list with a named result per step, one command to run a scenario; scenario 3 written and run, each failing step filed against its owning sprint | p0 |
-| S2 | Scenario 2, Riverside Bikes | p1 |
-| S3 | Scenario 1, solo creator with followers | p1 |
-
-S1 can start now: the report of which steps fail is the first useful
-result, before Sprints 839, 846, 886 and 887 are done. A scenario is
-accepted when every step passes.
+| S1 | The student and startup row in the existing harness; each failing step filed against Sprint 839, 846, 886 or 887 | p0 |
 
 ## Acceptance
 
-`bashy` runs each scenario with one command in a sandbox home; the result
-lists every step as passed or failed by name; all steps of scenario 3
-pass; scenarios 1 and 2 pass or each failing step has a filed story. No
-real account, no person, no container on the dev box.
+The row runs with the existing suites on the gate host, in minutes, with
+no real account and no person. Every step is reported as passed or failed
+by name. The sprint is accepted when all seven pass; until then each
+failing step has a filed story. The existing rows for the creator and for
+Riverside Bikes stay green by name.
 
 ## Not in this plan
 
-New features. This sprint builds the runner and the scenarios only; a gap
-it finds belongs to the sprint that owns that step.
+A new runner, new features, or new tests for the two use cases that are
+already covered.

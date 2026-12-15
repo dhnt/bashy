@@ -1185,11 +1185,11 @@ how far to trust it and what to check on the next visit.
 
 ## plan-use-case-e2e.md
 
-Plan (2026-12-15, owner request, Sprint 889). The work for a use case is
-spread over several sprints, and nothing runs the whole path a person
-takes. This adds one sandbox test per use case, with stand-ins and no
-person present: a solo creator with followers, a small business (Riverside
-Bikes), and a CS student with a startup, the current focus. Scenarios are
-data files; the product code under test is the same for all three. A step
-that does not work yet fails by name and is filed against the sprint that
-owns it.
+Plan (2026-12-15, owner request, Sprint 889). Two use cases already have
+sandbox end-to-end coverage: a solo creator with followers, and a small
+business (Riverside Bikes); the plan lists the suites. The third, a CS
+student and a startup, is new and spread over four sprints, so nothing
+runs its whole path. This adds one row to the existing harness for it. The
+row is data; the product code under test is the same for every use case.
+A step that does not work yet fails by name and is filed against the
+sprint that owns it.
