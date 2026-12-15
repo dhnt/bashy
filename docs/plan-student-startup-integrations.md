@@ -50,6 +50,39 @@ example yet (Google Workspace and GitHub already ship). More examples are
 added the same way, a few at a time, when the shortlist or a member's
 request calls for one.
 
+### Three examples per kind (owner, 2026-12-15, later still)
+
+The owner's point: research on language models finds that a few worked
+examples help an agent do a new task of the same kind. That is well
+established (in-context, or few-shot, learning), with two cautions that
+shape this section:
+
+- the examples should differ in the ways that matter, or the agent copies
+  one instance and misapplies it;
+- an example helps only if the agent is shown it at the moment of the
+  task.
+
+So Sprint 891 ships three examples per kind, nine in all, chosen to differ
+in pattern, and the rod hands the nearest ones to the agent that is adding
+a service.
+
+| Kind | Example | What it teaches |
+|---|---|---|
+| Application | Slack | a bot token, paged lists with a cursor, an acting verb (post) behind a go |
+| Application | Notion | an integration token, a version header, nested content |
+| Application | Linear | one GraphQL endpoint instead of many REST paths |
+| Payment | Stripe | a secret key, the money effect, a repeat-safe request key |
+| Payment | PayPal | exchanging client credentials for a short-lived token first |
+| Payment | a person-to-person request (Venmo, Zelle, Cash App) | no API at all: prepare a request the person sends, record that it was sent |
+| Cloud | object storage on the S3 API | signed requests; one script, several providers as data |
+| Cloud | Cloudflare | a REST API with a deploy effect behind a go |
+| Cloud | a vendor's own command line (AWS or Google Cloud) | wrapping an installed tool instead of calling HTTP |
+
+| # | Story |
+|---|---|
+| S4 | The nine examples (replaces the three listed above; the first three are the ones from the friction run). Each is thin: two or three read verbs and one acting verb |
+| S6 | The rod hands over the nearest examples: `bashy apps guide` and `build` return the two or three closest shipped examples as data, by kind, sign-in pattern and effect. Proof: a fresh agent adds a tenth service of each kind that is not among the examples, with fewer commands and hand edits than in the friction run |
+
 Sprints 892, 893 and 894 are closed as superseded. Their twenty-one
 per-service stories are in the backlog at p3 with no sprint: they are
 candidates an agent adds with the rod when a member asks, and they are the
@@ -250,3 +283,4 @@ by dhnt, or anything coded for one kind of member.
 | 2026-12-15 | Sprint 894 added: cloud services for startups, with its research |
 | 2026-12-15 | Owner correction: rod not fish, made for agents. One sprint (891, three stories); 892 to 894 closed as superseded; per-service stories to backlog |
 | 2026-12-15 | Owner: keep a few verified examples and a researched shortlist as data; stories S4 and S5 added to 891 |
+| 2026-12-15 | Owner: three examples per kind so agents learn by example; S4 widened to nine, S6 added (the rod returns the nearest examples) |
