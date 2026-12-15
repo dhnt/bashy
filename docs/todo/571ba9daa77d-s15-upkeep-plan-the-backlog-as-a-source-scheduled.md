@@ -11,4 +11,4 @@ reporter: owner
 created: 2026-12-15T16:40:59.294837Z
 ---
 
-Owner, 2026-12-15. Spec: docs/plan-self-upkeep-loop.md, The intake's sources, the backlog paragraph, story S15. Same intake, same budget and stop rules; a steward duty leases one low-band seat per pass.
+Owner, 2026-12-15. Spec: docs/plan-self-upkeep-loop.md, The intake's sources, the backlog paragraphs, story S15. Same intake, same budget and stop rules; a steward duty leases one low-band seat per pass. The grooming agent coordinates with the live manager of a sprint for any change that touches it: it proposes over the bus and never edits a managed sprint itself.
