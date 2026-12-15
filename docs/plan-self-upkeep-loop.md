@@ -30,7 +30,8 @@ is called through that record; it is not rewritten.
 ### The loop (same for every target)
 
 ```
-on each tick, for each target whose mode is not off:
+on each tick, order the targets (see Priority), then for each target
+whose mode is not off, while budget remains:
   1. gate      skip if cooling down, quarantined, or its budget is spent
   2. detect    current = installed version; latest = newest in the channel
                record both; if latest <= current, stop
@@ -54,6 +55,36 @@ Step 8's finding enters the triage queue of Sprint 879. Heal (repair or
 roll back) and research then run under the stop rules below. A detection
 that cannot run (source unreachable, format changed) is a finding too, after
 three consecutive failures, never on the first.
+
+### Priority: which target goes first
+
+A tick rarely has budget for everything, so targets are worked in priority
+order and the rest wait for the next tick. The order is decided per
+installation by the steward, from a shipped default and what this
+installation knows:
+
+- **Shipped rank.** bashy and outpost first, then the tools an agent session
+  needs to start, then custom commands and apps, then the rest. It ships
+  with bashy and is the order of a fresh install.
+- **Local rank.** A `priority` value on a target in the settings file, set
+  by the owner or by the steward. It replaces the shipped rank for that
+  target.
+- **What this installation shows.** How much the target is used here (the
+  tools and models with leases and sessions), what depends on it, whether
+  the release is marked a security fix, how long the update has been
+  waiting, and how much it costs to apply against the budget left.
+
+The steward combines them into one order each tick and records the order
+and the reason for each place in the run ledger; `upkeep status` shows it.
+The combination is the steward's call, kept in its own memory for this
+installation, so two installations may order the same targets differently.
+Two fixed rules bound that call: a security fix is never placed below a
+non-security update of the same target class, and waiting raises a target's
+place each tick, so nothing is starved.
+
+When the budget runs out mid-order the tick stops cleanly: targets already
+started finish or roll back, the rest are recorded as `deferred` with their
+place.
 
 ### When an upgrade needs a code change
 
@@ -118,6 +149,7 @@ from.
 | `mode` | `off`, `notify`, `fetch`, `apply` | `apply` (cloudbox: `notify`) |
 | `channel` | `patch`, `minor`, `major` | `minor` (Go: `patch`) |
 | `interval` | duration | 24h (outpost: its own 10m) |
+| `priority` | number, lower goes first | the shipped rank |
 | `budget` | see below | see below |
 
 `BASHY_UPKEEP=off` turns the whole loop off for a process;
@@ -163,7 +195,7 @@ Nothing is inferred.
 
 | | Story | Depends on |
 |---|---|---|
-| S1 | Core: target record, settings and precedence, `bashy upkeep status/run/log`, run ledger, steward duty `upkeep` | — |
+| S1 | Core: target record, settings and precedence, shipped and local priority, `bashy upkeep status/run/log`, run ledger, steward duty `upkeep` | — |
 | S2 | Budget record with inheritance, repeat check, cool-down; a failed run files a finding with its parent; `needs-change` holds a version until its fix merges | S1, Sprints 879 and 880 |
 | S3 | Target bashy: `apply` with rollback | S1 |
 | S4 | Target Go: latest detection, provisioned upgrade, a filed todo for the source pins | S1 |
@@ -171,10 +203,11 @@ Nothing is inferred.
 | S6 | Target fleet models: detect, candidate binding, live probe, activate | S1, S2 |
 | S7 | Target commands and apps: update for a download command; scheduled incoming and pull | S1 |
 | S8 | Target outpost, satellites, cloudbox: one switch and one record; cloudbox notify only | S1 |
-| S9 | Sandbox e2e with fakes | all |
+| S9 | The steward orders targets from local use, dependency, security and waiting time, and records why | S1, S2 |
+| S10 | Sandbox e2e with fakes | all |
 
-Order: S1 → S2 → (S3 ∥ S4 ∥ S5 ∥ S7 ∥ S8) → S6 → S9. Sprint 881 is S1 to
-S3. S4 to S9 are the next sprints, one lease each, so each stays small.
+Order: S1 → S2 → (S3 ∥ S4 ∥ S5 ∥ S7 ∥ S8) → S6 → S9 → S10. Sprint 881 is S1
+to S3, with the shipped and local rank only. S4 to S10 are the next sprints, one lease each, so each stays small.
 
 ## Acceptance
 
@@ -187,7 +220,10 @@ would exceed any limit stops and sends one summary. A version that needs a
 code change is held, one finding is filed, a small one is fixed under the
 stop rules and a large one goes up the chain as a sprint proposal, and the
 version applies on the tick after the fix merges. `mode off` by file, by
-variable and by flag each stop a target, and the flag wins. An unverifiable
+variable and by flag each stop a target, and the flag wins. With budget for
+one target, the higher-ranked one runs and the other is recorded as
+deferred; a local rank overrides the shipped one; a deferred target rises
+and runs on a later tick. An unverifiable
 source is never applied. Each rule has a test that fails without it.
 
 ## Not in this plan
