@@ -1193,3 +1193,14 @@ runs its whole path. This adds one row to the existing harness for it. The
 row is data; the product code under test is the same for every use case.
 A step that does not work yet fails by name and is filed against the
 sprint that owns it.
+
+## plan-student-startup-integrations.md
+
+Plan (2026-12-15, owner request, Sprints 891 to 893). Three side efforts
+for the student and startup use case, each an ordinary example any member
+can use: skill-scripts for the applications people already use (Slack,
+Discord, Linear and Jira, Notion, Canvas), skill-scripts for payment
+services on the member's own account (Stripe, PayPal, and a prepared
+request where no API exists), and Today rows drawn from them. It records a
+quick research pass with dates and gaps, what examples/ already ships, the
+shape every integration follows, and that dhnt never holds or moves money.
