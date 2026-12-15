@@ -61,9 +61,18 @@ Review sends back an example with an unrecorded source or licence.
 
 #### Before an example is bundled in a release (owner, 2026-12-15)
 
+**The rule is general.** It covers every bundled example that touches
+anything not under a permissive licence: a proprietary service of any
+kind, and any open-source project under a non-permissive licence
+(copyleft, source-available, or one with field-of-use limits). Stripe and
+PayPal are only the owner's two examples of it.
+
 A skill-script that ships inside a dhnt bashy release is something we
-distribute, so the vendor's own terms apply to it as well as our licence.
-Stripe and PayPal are the first cases. An example is **not bundled until
+distribute, so the other party's terms apply to it as well as our licence.
+For non-permissive open source the record adds one check: nothing of that
+project is copied, linked or bundled; the script only calls a copy the
+member installed, the same way a non-permissive command line is a
+registry record and never vendored. An example is **not bundled until
 its compliance record passes**; until then it stays in the repository,
 unlisted for release, and a member's agent can still build its own with
 the rod.
@@ -87,8 +96,8 @@ guidelines page. That is enough to write the checks, and not enough to
 pass any of them. Nothing here is legal advice. Where a term is unclear
 the example stays out of the bundle and the question goes to the owner.
 
-The same record applies to every bundled example of any kind; payment
-comes first because the terms are strictest there.
+Payment is read first only because its terms are the strictest; the record
+is required for every bundled example the rule above covers.
 
 
 ### A few verified examples (owner, 2026-12-15, later)
@@ -347,3 +356,4 @@ by dhnt, or anything coded for one kind of member.
 | 2026-12-15 | Owner: three examples per kind so agents learn by example; S4 widened to nine, S6 added (the rod returns the nearest examples) |
 | 2026-12-15 | Owner: open source first and licence compliance stated for every example and shortlist record |
 | 2026-12-15 | Owner: a bundled example must not breach the vendor's terms; compliance record required before bundling, Stripe and PayPal first |
+| 2026-12-15 | Owner: the rule is general, for any proprietary service and any non-permissive open source; Stripe and PayPal were examples |
