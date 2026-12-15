@@ -3,12 +3,13 @@ id: 70a867784cce
 kind: feature
 title: 'S879.2: steward duty triage leases one triage seat per pass and gives each queued item one outcome'
 seq: 4469
-status: todo
+status: assigned
 priority: p1
 labels:
     - fleet
 reporter: owner
 created: 2026-12-15T09:30:01.784203Z
+assignee: pool-7k2hpbkewo4sppdy
 sprint: 879
 sprint_id: 1d3497e2-fd87-52be-a6c2-8a426299d554
 sprint_title: 'Steward closes the feedback loop: triage duty and stop rules'

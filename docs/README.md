@@ -1116,6 +1116,17 @@ Plan written on 2026-12-14 on the owner's instruction, not yet reviewed. Records
 
 Retrospective of 2026-12-14, codified as the model for future sprint work at the owner's request. Measured: eight sprints (859, 862, 864 to 869; 28 stories) and four follow-up todos, each handed to a worker session and reviewed by a separate reviewer agent, with worker times of 5 to 35 minutes against estimates about three times longer. Defines the roles (owner, reviewer, worker; personas, not people), the ten-step loop (review and trim the plan at source, estimate from measured data, hand off with a short brief, wake on handback, review in proportion to risk, accept, end, clean up, fix forward in one follow-up todo, report once), what only the owner decides, the review table by risk class, the coordination rules for parallel sessions (umbrella claim for pin bumps, sequencing shared tests, never committing another session's files, installed binary and adapters moving together), the cleanup checklist, and the friction found with its status.
 
+## plan-self-upkeep-loop.md
+
+Plan (2026-12-15, owner request, Sprint 881). One loop, `bashy upkeep`, for
+every thing bashy runs on: detect the latest version, stage, apply, verify,
+roll back and quarantine on failure. It covers bashy, the Go toolchain,
+fleet tools and models, commands and apps, outpost and satellites, with
+cloudbox notify only. Settings by file, variable and flag, on by default. A
+failure is a finding for the heal and research loop, and one budget per root
+(depth, attempts, children, repeat check, cool-down, tokens, time, dollars,
+machine resources) stops the recursion.
+
 ## plan-steward-triage-duty.md
 
 Plan (2026-12-15, owner request, Sprint 879). A finding an agent makes while

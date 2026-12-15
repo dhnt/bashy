@@ -1,0 +1,174 @@
+# Plan: self upkeep, detect and upgrade everything bashy runs on
+
+Filed 2026-12-15 at the owner's request. Sprint 881. Goal: dhnt/bashy keeps
+itself current with no person involved: it detects a newer version of each
+thing it depends on, upgrades, verifies, rolls back on failure, and treats a
+failure as a finding for the heal and research loop (Sprints 879 and 880).
+On by default. Every limit is a setting.
+
+## Targets and what exists (surveyed 2026-12-15)
+
+| # | Target | Detect today | Upgrade today | Gap |
+|---|---|---|---|---|
+| 0 | bashy | daily check of the latest release tag; default mode `fetch` downloads and verifies | `bashy self update`, started by a person or agent | applying on its own with rollback (todo 334a8f4c) |
+| 1 | Go toolchain | none; the version is a constant pinned by hand | `gotoolchain.Ensure` downloads a requested version by sha256 | latest detection, upgrade, the source pins |
+| 2a | Fleet tools (vendor CLIs) | `bashy tool upgrade --check` | steward duty `tool-upgrade` daily, with approval rule, live verify and rollback | only 1 of 11 managed tools qualifies; the rest lack a checksum or use a vendor URL |
+| 2b | Fleet models | none | none; `bashy model add` by hand | detect a vendor's newest model, add it, verify, bind |
+| 3 | Commands and apps | shaped apps: `bashy shape incoming` lists newer tags; download commands: none | `bashy shape pull`; download commands: none | nothing is scheduled; no update verb for a download command |
+| 4 | Outpost, satellites, cloudbox | outpost polls every 10 minutes; satellites follow a target set by the master | outpost applies, watches and rolls back on its own | no switch, not in one record; cloudbox is hosted and ships by release train |
+
+Each target already has its own partial mechanism and its own switch, or
+none. No steward duty can be turned off by file, flag or variable.
+
+## Change (MVP; one loop, existing upgraders behind it)
+
+One command, `bashy upkeep`, and one steward duty of the same name. A target
+is a small record: how to read the current version, how to read the latest,
+how to stage, apply, verify and roll back. The existing code for each target
+is called through that record; it is not rewritten.
+
+### The loop (same for every target)
+
+```
+on each tick, for each target whose mode is not off:
+  1. gate      skip if cooling down, quarantined, or its budget is spent
+  2. detect    current = installed version; latest = newest in the channel
+               record both; if latest <= current, stop
+  3. decide    mode notify: record and report once, stop
+               version on the quarantine list: stop
+               approval rule (release seat) says ask: raise it once, stop
+  4. preflight free disk, memory, CPU and network within the run budget;
+               target not in use (no leased session on that tool); take a
+               claim on the target
+  5. stage     download to a staging path; verify checksum or signature
+               no verifiable source: stop and file one finding
+               mode fetch: stop here, staged
+  6. apply     swap atomically; keep the previous version
+  7. verify    run the target's own probe (version reads back, one real use)
+  8. settle    pass: record, release the claim, drop the kept copy later
+               fail: roll back, quarantine that version, record, and file a
+               finding whose parent is this run
+```
+
+Step 8's finding enters the triage queue of Sprint 879. Heal (repair or
+roll back) and research then run under the stop rules below. A detection
+that cannot run (source unreachable, format changed) is a finding too, after
+three consecutive failures, never on the first.
+
+### Detection per target
+
+- **bashy.** The release page's latest-tag redirect, as today. Compare as
+  semver. Skips stay: development build, sealed or offline install,
+  certification profile, package-manager install.
+- **Go.** The official release index (the same one `gotoolchain` reads for
+  checksums). Latest = newest stable in the channel: `patch` stays on the
+  pinned minor line, `minor` moves to the newest stable line. The provisioned
+  toolchain is upgraded by the loop. The `toolchain` lines in the source
+  `go.mod` files are source: the loop files one todo for the bump, and that
+  goes through a sprint like any change.
+- **Fleet tools.** The tool's catalog record names where its latest version
+  and checksum are read: a tagged release with a checksum file, or the
+  vendor's own version endpoint. A record without a verifiable source is
+  reported as `unverifiable` and is never applied.
+- **Fleet models.** The tool's catalog record names how to list the vendor's
+  models (the vendor tool's own listing, or the vendor's public list). A
+  model id not in the catalog, in a family the catalog already has, is a
+  candidate. Upgrade = add the model record and a candidate binding, run one
+  live probe through it, then mark it active. The band comes from the
+  family's existing record. Nothing is removed; the older binding stays
+  until the vendor retires it. The probe is paid, so it draws on the budget.
+- **Commands and apps.** A download command: the newest tag at its recorded
+  source, staged as a new pinned record with its own sha256, swapped after
+  its probe. A shaped app: `shape incoming`, then `shape pull`, on the tick.
+- **Outpost and satellites.** The outpost puller and watchdog stay as they
+  are and report into the same record; the loop's switch and channel reach
+  them. A satellite follows the target its master sets. **Cloudbox** is
+  detect and notify only: a hosted change ships with the release train on
+  the operator's go, and the loop never deploys it.
+
+### Settings
+
+`$BASHY_HOME/upkeep/settings.json`, with a default block and one block per
+target. Precedence: flag, then environment variable, then file, then the
+shipped default. `bashy upkeep status` shows each value and where it came
+from.
+
+| Setting | Values | Default |
+|---|---|---|
+| `mode` | `off`, `notify`, `fetch`, `apply` | `apply` (cloudbox: `notify`) |
+| `channel` | `patch`, `minor`, `major` | `minor` (Go: `patch`) |
+| `interval` | duration | 24h (outpost: its own 10m) |
+| `budget` | see below | see below |
+
+`BASHY_UPKEEP=off` turns the whole loop off for a process;
+`BASHY_UPKEEP_<TARGET>` sets one target's mode. `bashy upkeep run
+[--target T] [--mode M] [--channel C] [--dry-run]` runs one pass by hand.
+The existing switches (`BASHY_UPDATE_CHECK`, the stored update mode,
+`BASHY_GO_VERSION`) keep working and are read as that target's setting.
+
+### Stop rules: one budget per root
+
+Every tick of a target starts one root run with one budget record. Anything
+that run causes (a repair, a research task, a retry, a finding and its fix)
+is a child and draws on the parent's remainder, so a chain can only shrink
+its budget. Before each step the remainder is checked. When any one limit is
+spent the whole chain stops, the state is recorded and one summary goes up
+the chain of command.
+
+| Limit | Default | Kind |
+|---|---|---|
+| depth below the root | 2 | structure |
+| attempts per item | 3, then one escalation | structure |
+| children per root | 5 | structure |
+| same target, version and failure | merged as a repeat, never a new item | structure |
+| cool-down after a failure | 24h for that target and version | structure |
+| tokens, dollars | the steward's daily allowance | cost |
+| wall-clock time per run | 30m | cost |
+| disk, memory, CPU, network per run | the existing resource caps | cost |
+
+Depth, attempts and the root budget are the Sprint 880 stop rules; this plan
+adds the repeat check, the cool-down and the cost limits to the same record.
+Questions follow the chain of command: an agent decides what is within its
+rights, and only a policy or budget change reaches the owner.
+
+### Evident
+
+Every detect, stage, apply, verify, rollback, skip and stop appends one line
+to `$BASHY_HOME/upkeep/runs.jsonl`. `bashy upkeep status [--json]` shows, per
+target: current, latest, mode and its source, last run and result, next run,
+quarantined versions, budget left. `bashy upkeep log` shows the lines.
+Nothing is inferred.
+
+## Stories
+
+| | Story | Depends on |
+|---|---|---|
+| S1 | Core: target record, settings and precedence, `bashy upkeep status/run/log`, run ledger, steward duty `upkeep` | — |
+| S2 | Budget record with inheritance, repeat check, cool-down; a failed run files a finding with its parent | S1, Sprints 879 and 880 |
+| S3 | Target bashy: `apply` with rollback | S1 |
+| S4 | Target Go: latest detection, provisioned upgrade, a filed todo for the source pins | S1 |
+| S5 | Target fleet tools: a verifiable latest source in each managed tool's record; the `tool-upgrade` duty becomes this target | S1 |
+| S6 | Target fleet models: detect, candidate binding, live probe, activate | S1, S2 |
+| S7 | Target commands and apps: update for a download command; scheduled incoming and pull | S1 |
+| S8 | Target outpost, satellites, cloudbox: one switch and one record; cloudbox notify only | S1 |
+| S9 | Sandbox e2e with fakes | all |
+
+Order: S1 → S2 → (S3 ∥ S4 ∥ S5 ∥ S7 ∥ S8) → S6 → S9. Sprint 881 is S1 to
+S3. S4 to S9 are the next sprints, one lease each, so each stays small.
+
+## Acceptance
+
+Sandbox e2e with fake release sources, fake vendor tools and a fake owner.
+For each target: a newer fake version is detected, staged, applied and
+verified with no person involved, and `upkeep status` shows it. A version
+whose probe fails is rolled back and quarantined, one finding is filed with
+the run as its parent, and the next tick does not retry it. A run that
+would exceed any limit stops and sends one summary. `mode off` by file, by
+variable and by flag each stop a target, and the flag wins. An unverifiable
+source is never applied. Each rule has a test that fails without it.
+
+## Not in this plan
+
+Deploying cloudbox; editing source pins outside a sprint; removing a model
+or tool the vendor still serves; a new accounting system (the cost limits
+reuse the steward allowance and the resource caps); any release.
