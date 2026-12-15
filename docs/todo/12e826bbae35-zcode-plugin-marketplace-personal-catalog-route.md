@@ -4,7 +4,7 @@ kind: task
 title: 'ZCode: plugin marketplace (Personal catalog route)'
 seq: 4082
 status: todo
-priority: p2
+priority: p3
 labels:
     - discovery
     - store

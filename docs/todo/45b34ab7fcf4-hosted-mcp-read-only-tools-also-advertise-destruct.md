@@ -4,7 +4,7 @@ kind: task
 title: 'hosted MCP read-only tools also advertise destructive (Gemini shows app_open, apps_list, apps_discover, apps_host_list as Destructive + Read-only): set destructiveHint=false explicitly on read-only tools; Google Connected Apps review checks readOnlyHint/destructiveHint'
 seq: 4098
 status: todo
-priority: p2
+priority: p1
 created: 2026-12-11T17:15:15.394867Z
 sprint: 839
 sprint_id: 9d741984-c54d-57c4-a4ba-d666dd7e18e6

@@ -4,7 +4,7 @@ kind: enhancement
 title: 'Atlas effects for sprint verbs over the gateway: tick read-only, assign/submit/accept/reject/checkpoint/comment audited writes'
 seq: 4148
 status: todo
-priority: p1
+priority: p2
 labels:
     - fleet
     - steering

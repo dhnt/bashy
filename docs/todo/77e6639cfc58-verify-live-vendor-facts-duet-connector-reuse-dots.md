@@ -4,7 +4,7 @@ kind: spike
 title: 'Verify live vendor facts: Duet connector reuse, Dots/Spark scheduled tool calls, tool-call limits'
 seq: 4141
 status: todo
-priority: p2
+priority: p1
 labels:
     - shapeware
     - vendor-assistants

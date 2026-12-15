@@ -4,7 +4,7 @@ kind: feature
 title: 'delegate runs as a weave run tied to the story: isolated workspace, lease, Agent trailer'
 seq: 4151
 status: todo
-priority: p1
+priority: p2
 labels:
     - fleet
     - steering

@@ -4,7 +4,7 @@ kind: task
 title: 'OpenCode ecosystem listing: PR the bashy entry (public beta)'
 seq: 4070
 status: todo
-priority: p1
+priority: p2
 labels:
     - discovery
     - store

@@ -4,7 +4,7 @@ kind: task
 title: 'Meta: Meta AI Connectors developer preview'
 seq: 4081
 status: todo
-priority: p2
+priority: p3
 labels:
     - discovery
     - store

@@ -4,7 +4,7 @@ kind: task
 title: 'OpenAI: ChatGPT and Codex universal plugin directory (platform.openai.com)'
 seq: 4077
 status: todo
-priority: p1
+priority: p0
 labels:
     - discovery
     - store

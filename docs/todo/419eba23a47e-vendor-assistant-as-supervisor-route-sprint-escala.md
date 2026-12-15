@@ -4,7 +4,7 @@ kind: feature
 title: 'Vendor assistant as supervisor: route sprint escalations and approvals to the person''s assistant'
 seq: 4142
 status: todo
-priority: p1
+priority: p2
 labels:
     - shapeware
     - vendor-assistants

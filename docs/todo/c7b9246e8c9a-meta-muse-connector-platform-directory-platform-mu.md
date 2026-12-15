@@ -4,7 +4,7 @@ kind: task
 title: 'Meta: Muse connector platform directory (platform.muse.ai)'
 seq: 4080
 status: todo
-priority: p2
+priority: p3
 labels:
     - discovery
     - store

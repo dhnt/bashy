@@ -74,6 +74,39 @@ verified assistants" (`e6865745cdf0`) names OpenCode, ZCode, Gemini CLI and
 Cursor CLI. Not checked here: which assistants bashy already verifies, so
 this does not yet say whether there is a gap.
 
+## Triage applied from this finding (2026-12-15)
+
+Priorities only; no story was closed, moved or rewritten. Asked for by the
+owner; applied by claude-fable5.2.
+
+Sprint 839 (store listings):
+
+| Story | Was | Now | Reason |
+|---|---|---|---|
+| OpenAI directory for ChatGPT and Codex (`032ba2db`) | p1, held | p0, held | OpenAI is first for students and for startups; it is the one leading vendor with no listing |
+| Read-only tools also flagged destructive (`45b34ab7`) | p2 | p1 | small, and it gates the Google review; Gemini is the next tool for students |
+| OpenCode listing (`5abca4b9`) | p1 | p2 | waits on the vendor; not in any of the data |
+| Meta AI connectors (`449715b2`), Muse (`c7b9246e`), ZCode (`12e826bb`) | p2 | p3 | absent from every source |
+
+Unchanged: the Anthropic and MCP Registry listings (reported live on
+2026-12-11, waiting to be closed), Gemini Connected Apps (p2, on a vendor
+waitlist), the sign-in page with no context (p1), the chat buffer on the
+hub (p1), the name change per store (p3).
+
+Sprint 846 (shaping and managing from vendor assistants):
+
+| Group | Was | Now | Reason |
+|---|---|---|---|
+| Shape a change from the chat: the requirement, propose upstream, fork setup, mid-task steering | p1, p2 | unchanged | this is what a student lister does from the assistant they already use |
+| Found and reached through the directory: agents view (`e3ca2045`), a task addressed to a member's agent (`5c40de2d`), identity for agents that cannot be spawned (`4ca3b34c`) | p1 | unchanged | these are how a searcher's request reaches a lister, which Sprint 886 needs |
+| Verify live vendor facts (`77e6639c`) | p2 | p1 | it decides what is possible with the students' default assistant before the rest is built |
+| Assistant as sprint manager or supervisor: kick-off, status view, parity test, continuity, long-running verbs, verb effects, supervisor routing (seven stories) | p1 | p2 | the owner's own way of working; neither group needs it to list or to find |
+| Delegate as a weave run (`8f3d94b2`) | p1 | p2 | same |
+
+Filed, not built: a p1 question on what the Cursor and Copilot agents
+offer for listing (`ab97d6ca`), under the owner's rule that an editor gets
+no listing of its own.
+
 ## To do on the next visit
 
 1. Open the primary reports: the JetBrains survey post, the a16z report's
@@ -106,3 +139,4 @@ this does not yet say whether there is a gap.
 | Date | Change |
 |---|---|
 | 2026-12-15 | First version |
+| 2026-12-15 | Triage of Sprints 839 and 846 recorded |
