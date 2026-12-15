@@ -81,6 +81,32 @@ by name. The sprint is accepted when all eight pass; until then each
 failing step has a filed story. The existing rows for the creator and for
 Riverside Bikes stay green by name.
 
+## First result (2026-12-15)
+
+The row is in `tests/starter-gate-e2e` (bashy `63b2c4e5`). One command,
+72 seconds on the native lane, no step skipped:
+
+```sh
+bashy dag -f tests/starter-gate-e2e/dag.md native-members
+```
+
+| # | Step | Result | Filed against |
+|---|---|---|---|
+| 1 | list a person card and an app | fails | Sprint 886 (`b4a7f7bd`), Sprint 839 (`9c8b37d5`) |
+| 2 | find both by need, no account | fails | Sprint 886 (`db4d4ca0`) |
+| 3 | refused contact names sign-up | fails | Sprint 886 (`af0f9a91`) |
+| 4 | sign up and address a request | fails | Sprint 887 (`fa6cae3c`) |
+| 5 | the agent claims the request | fails | Sprint 887 (`d4acb8c6`) |
+| 6 | team set up on GitHub, no manual step | fails | Sprint 890 (`c5bfa633`) |
+| 7 | shape from the assistant and approve | passes | |
+| 8 | install a running copy | fails | Sprint 842 (`2c0a94bd`) |
+
+One of eight passes. The existing rows of the same suite still pass on the
+native lane. The container lane on the gate host has not been run.
+
+Step 3 fails in a telling way: contact is refused, but as an unknown
+recipient, with no mention of signing up.
+
 ## Not in this plan
 
 A new runner, new features, or new tests for the two use cases that are
