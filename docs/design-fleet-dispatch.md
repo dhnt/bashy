@@ -397,6 +397,26 @@ trust gate: yolo off fails with the fix named and leaves no process; the flag
 and the setting each let the brief through; the flag overrides the setting.
 `bashy fleet pool --help` documents both.
 
+## Sprint 878: clean handback and session files in the active home
+
+Two gaps found on Sprint 877, the first real dispatch run.
+
+- **Handback from a leased manager.** When the leased manager hands the
+  sprint back, the release runs inside the session being stopped. The
+  process exits but the pool still records the session as leased until a
+  later reconcile, and a vendor at max 1 refuses the next lease until then.
+  After the fix a handback from inside the leased session leaves no leased
+  record and no process, with no reconcile in between, and the next lease
+  for that vendor succeeds at once.
+- **Session files follow the active home.** `bashy chat` writes its session
+  records, capture logs and control sockets under the login home even when
+  `BASHY_HOME` names another one, so an isolated run leaves files in the
+  real home. After the fix they are written under `BASHY_HOME` when it is
+  set. With it unset nothing moves. The control socket path stays short
+  enough for a unix socket address.
+
+Each fix has a test that fails without it.
+
 ## Backlog
 
 - Settle actual usage for vendor CLI runs; admission marks them unknown and
