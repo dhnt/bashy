@@ -374,6 +374,12 @@ nothing saying why (todo 6eca723ea504).
 The fix is one setting, `yolo`, the same word `bashy chat --yolo` already
 uses, and it works the same way for every tool:
 
+- **One word, translated per tool** (owner, 2026-12-14). `yolo` is the
+  dhnt/bashy flag for "override". No tool is assumed to share it: bashy
+  translates it into each tool's own flags and settings from the tool's
+  catalog entry (its approval kill-switch, its trust preseed), as
+  `pkg/agentlaunch` already does for `bashy chat --yolo`. A tool with no
+  declared translation gets the visible gate answered, never a guessed flag.
 - **Command flag.** `--yolo` on the commands that start a pool session
   (`bashy sprint handoff ... --to band:LN` and `bashy fleet pool reconcile`).
 - **Configuration.** `"yolo": true` in `fleet/pool/settings.json` makes it the
