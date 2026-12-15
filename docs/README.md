@@ -1160,3 +1160,16 @@ so the steward's reports and questions reach the agent the person is
 talking to. The previous holder is saved and gets the seat back when the
 session releases it, ends or lapses. Taking the seat grants no new
 authority: requests only the person may allow still reach the person.
+
+## plan-members-directory-2026-12.md
+
+Plan decided by the owner on 2026-12-15. bashy runs without an account, so
+this gives a person a reason to hold one: a directory on the hub where
+registered members and shapeware adopters find each other and each other's
+work. It is an opt-in index of signed cards searched by need, never a
+browsable store; dhnt stays out of payment and the hub holds only the index.
+Anyone and any agent may read a card; listing, contacting, installing and
+joining need an account. Four record types (person, app, tool, offer), with
+person and app as the first slice: eight rows, six of them existing stories
+from Sprints 841, 842 and 876, plus an act gate and a seed. Lists what is
+left out, five acceptance checks on sandbox e2e, and the risks.
