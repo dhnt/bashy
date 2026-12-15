@@ -103,6 +103,11 @@ Sprint 846 (shaping and managing from vendor assistants):
 | Assistant as sprint manager or supervisor: kick-off, status view, parity test, continuity, long-running verbs, verb effects, supervisor routing (seven stories) | p1 | p2 | the owner's own way of working; neither group needs it to list or to find |
 | Delegate as a weave run (`8f3d94b2`) | p1 | p2 | same |
 
+Later the same day, on the owner's instruction: Sprint 846 was split into
+Sprints 846, 887 and 888 (see `plan-shape-bashy-from-vendor-assistants.md`,
+"Split and focus"), and the titles, goals and acceptance of Sprints 839,
+846 and 887 were rewritten around the two groups.
+
 Filed, not built: a p1 question on what the Cursor and Copilot agents
 offer for listing (`ab97d6ca`), under the owner's rule that an editor gets
 no listing of its own.
@@ -140,3 +145,4 @@ no listing of its own.
 |---|---|
 | 2026-12-15 | First version |
 | 2026-12-15 | Triage of Sprints 839 and 846 recorded |
+| 2026-12-15 | Split of Sprint 846 and refocus of 839, 846 and 887 recorded |

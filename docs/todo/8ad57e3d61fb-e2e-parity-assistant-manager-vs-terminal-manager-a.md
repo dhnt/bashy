@@ -6,9 +6,9 @@ seq: 4295
 status: todo
 priority: p2
 created: 2026-12-13T13:26:12.627824Z
-sprint: 846
-sprint_id: 6d737219-a3f7-577c-9839-959ae3e1f27b
-sprint_title: 'Shape bashy from vendor assistants: validate the route from Duet, Dots and Spark and add the missing pieces'
+sprint: 888
+sprint_id: e4f4f10b-e6b8-51f1-b25f-8492d6c688c6
+sprint_title: Vendor assistant as sprint manager and supervisor
 ---
 
 Transport (owner 12-13): a TUI conductor calls the bashy CLI on the outpost; Duet or Dots call the same registered verbs as MCP tools over TaaS (hosted gateway, one inbound gateway check, the person's outpost). Same verbs and records; only transport and presentation differ. Plan: docs/plan-shape-bashy-from-vendor-assistants.md, section "Sprint manager from a vendor assistant".

@@ -9,9 +9,9 @@ labels:
     - shapeware
     - vendor-assistants
 created: 2026-12-12T04:34:36.499135Z
-sprint: 846
-sprint_id: 6d737219-a3f7-577c-9839-959ae3e1f27b
-sprint_title: 'Shape bashy from vendor assistants: validate the route from Duet, Dots and Spark and add the missing pieces'
+sprint: 888
+sprint_id: e4f4f10b-e6b8-51f1-b25f-8492d6c688c6
+sprint_title: Vendor assistant as sprint manager and supervisor
 ---
 
 Plan section 'Sprint manager'. The outpost keeps the lease and the loop (sprint tick/foreman or genie); each tick's brief goes to the assistant, whose answer the outpost carries out. Pilot on one small sprint with Dots or Duet as the named manager. Acceptance: lease never lapses, decisions on the thread, scorecard without bypass; non-delegable atoms still reach the person.

@@ -90,3 +90,24 @@ working + card 7c474639, G20 continuity between turns f22bedb5, G21 e2e
 parity 8ad57e3d. G21 is the acceptance: the same fixture sprint, driven once
 through the CLI and once by a fake Duet client over MCP/TaaS, gives equal
 results.
+
+## Split and focus (owner, 2026-12-15)
+
+Sprint 846 held twenty stories. On the owner's instruction it was split in
+three, and the first two parts are aimed at the two groups the members'
+directory serves (Sprint 886): computer science students who shape apps,
+and funded startups who look for them. The order of assistants follows
+`research-ai-tools-students-startups-2026-12.md`: ChatGPT and Codex first,
+then Claude, then Gemini.
+
+| Sprint | Part | Stories | Goal items |
+|---|---|---|---|
+| 846 | A student or a startup engineer shapes a bashy change from the assistant they already use | 6 | G1, G3 to G6, G12 |
+| 887 | A startup's request reaches a student's agent: addressed task, claim and answer on the pull route; the agents view | 5 | G9, G10, G13, G15, G16 |
+| 888 | A vendor assistant as sprint manager and supervisor | 9 | G7, G8, G11, G14, G17 to G21 |
+
+Sprint 888 is the owner's own way of working, not something either group
+needs in order to list or to find. It runs after the other two.
+
+Goal items keep their original ids. Nothing in the sections above changed;
+they describe all three parts.
