@@ -37,3 +37,17 @@ Rules: the credential is created on the outpost that uses it and is never copied
 Acceptance: sandbox test with a stand-in vendor tool on a headless stand-in outpost: sign-in started from another outpost, link and code delivered, an agent confirms for the person, status ok; a tool without a headless route fails with the fix named. Then once for real on the owner's Windows host.
 
 Not in scope: storing or syncing credentials, a browser on the outpost.
+
+## Proven by hand, 2026-12-15
+
+On the owner's Windows host, started from the dev box through the remote shell:
+
+| Tool | Vendor command | Result |
+|---|---|---|
+| codex | `login --device-auth` | signed in; `agent verify --live` answers ok |
+| gh | `auth login --hostname github.com --git-protocol https --web`, stdin closed | signed in, scopes gist, read:org, repo |
+
+Findings for the verb:
+- the remote shell returns output only when the command ends, so a waiting sign-in shows nothing; the sign-in was run detached and its prompt read from a file;
+- the agent had to find the managed binary's cache path to run the vendor command; the verb resolves it from the tool definition;
+- gh's headless sign-in is not in any contract yet and belongs in the data with the others.
