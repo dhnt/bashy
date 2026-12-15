@@ -66,6 +66,19 @@ and wontfix states for park, known and reject. Leave the app workflow's
 shaping step and the supervisor policy alone. Give the second sighting a
 distinct question so the first park decision cannot answer it by precedent.
 
+## Sprint 880 implementation trim
+
+Keep the existing board, supervisor lease and approval chain. The board
+already reads closed stories and sprint specs. Count distinct cards linked
+by story or `--spec todo:ID` across the same-list parent tree. Reserve a
+slot for a leased supervisor until its card appears. No budget ledger.
+
+Use the host supervision policy in `$BASHY_HOME/approve-rules.yaml`.
+Only an eligible fix gets a default grant. Item decisions and matching
+host rules retain precedence. Count rejected fix deliveries and recurrences
+after completion on the todo. A repeat while open costs no attempt. Route
+one keyed retry decision to the owner even if the story is still assigned.
+
 ## Stories
 
 | | Story | Depends on |
