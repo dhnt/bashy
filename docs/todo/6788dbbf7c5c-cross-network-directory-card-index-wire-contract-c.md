@@ -4,6 +4,7 @@ kind: task
 title: 'Cross-network directory: card index wire contract, client and verbs'
 seq: 4107
 status: todo
+priority: p1
 created: 2026-12-11T18:55:17.51045Z
 sprint: 886
 sprint_id: b34f1d9f-50e4-5e02-9d47-405753d923e0

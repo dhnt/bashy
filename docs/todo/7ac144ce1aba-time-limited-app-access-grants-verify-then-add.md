@@ -4,6 +4,7 @@ kind: task
 title: Time-limited app access grants (verify, then add)
 seq: 4111
 status: todo
+priority: p1
 created: 2026-12-11T19:15:43.863495Z
 sprint: 842
 sprint_id: 748b4fe4-c444-5f07-9950-06571759f838

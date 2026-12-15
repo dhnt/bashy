@@ -4,6 +4,7 @@ kind: task
 title: 'Published-app manifest: terms, discovery fields, declared effects'
 seq: 4109
 status: todo
+priority: p1
 created: 2026-12-11T19:15:41.527312Z
 sprint: 886
 sprint_id: b34f1d9f-50e4-5e02-9d47-405753d923e0

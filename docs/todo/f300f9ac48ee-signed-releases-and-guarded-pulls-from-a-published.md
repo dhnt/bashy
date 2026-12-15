@@ -4,6 +4,7 @@ kind: task
 title: Signed releases and guarded pulls from a published upstream
 seq: 4110
 status: todo
+priority: p1
 created: 2026-12-11T19:15:42.680596Z
 sprint: 842
 sprint_id: 748b4fe4-c444-5f07-9950-06571759f838

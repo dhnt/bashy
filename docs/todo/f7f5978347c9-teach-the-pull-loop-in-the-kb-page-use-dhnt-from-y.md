@@ -4,7 +4,7 @@ kind: doc
 title: Teach the pull loop in the kb page use-dhnt-from-your-vendor-assistant
 seq: 4152
 status: todo
-priority: p2
+priority: p1
 labels:
     - fleet
     - steering

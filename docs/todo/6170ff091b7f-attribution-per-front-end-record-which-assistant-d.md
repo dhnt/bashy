@@ -4,7 +4,7 @@ kind: enhancement
 title: 'Attribution per front end: record which assistant drove each shaped change'
 seq: 4140
 status: todo
-priority: p2
+priority: p1
 labels:
     - shapeware
     - vendor-assistants

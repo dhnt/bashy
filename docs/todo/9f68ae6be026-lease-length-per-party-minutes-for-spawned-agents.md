@@ -4,7 +4,7 @@ kind: enhancement
 title: 'Lease length per party: minutes for spawned agents, schedule period plus slack for pull agents'
 seq: 4150
 status: todo
-priority: p2
+priority: p1
 labels:
     - fleet
     - steering

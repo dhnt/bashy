@@ -4,6 +4,7 @@ kind: task
 title: 'Published-app scenario run: three domains from data'
 seq: 4112
 status: todo
+priority: p1
 created: 2026-12-11T19:15:45.042566Z
 sprint: 842
 sprint_id: 748b4fe4-c444-5f07-9950-06571759f838

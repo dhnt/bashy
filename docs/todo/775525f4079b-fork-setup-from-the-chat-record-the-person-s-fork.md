@@ -4,7 +4,7 @@ kind: feature
 title: 'Fork setup from the chat: record the person''s fork tier with one go'
 seq: 4139
 status: todo
-priority: p2
+priority: p1
 labels:
     - shapeware
     - vendor-assistants
