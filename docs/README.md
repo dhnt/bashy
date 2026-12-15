@@ -1214,3 +1214,15 @@ work gets the same ladder at every level: nudge, step in, reassign. The
 plan records the 41-minute stall that prompted it, the four gaps, a
 progress record per assignment, and six stories including a rule that an
 unattended caller cannot create a seat that needs a person.
+
+## plan-remote-agent-worker.md
+
+Plan (2026-12-15, owner request, Sprint 896). A sprint's manager and
+workers run on one outpost today, which becomes the limit while the
+owner's other machines sit idle. This separates a worker's agent, which
+stays with the manager, from its workspace, which is placed on another
+paired outpost of the same owner. The place is acquired through the chain
+of command in reverse: the remote outpost's steward grants it, with limits
+and an expiry. Results return as pushed commits. Six stories, a design
+proposal to be checked against the code first, and a sandbox test with two
+stand-in outposts.
