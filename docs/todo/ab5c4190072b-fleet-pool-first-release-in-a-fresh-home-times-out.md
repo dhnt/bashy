@@ -3,12 +3,13 @@ id: ab5c4190072b
 kind: bug
 title: 'fleet pool: first release in a fresh home times out and leaves a dead session recorded as leased'
 seq: 4463
-status: todo
+status: done
 priority: p2
 labels:
     - fleet
 reporter: claude-fable5.2
 created: 2026-12-15T05:07:48.222516Z
+closed: 2026-12-15T05:24:11.82073Z
 ---
 
 Found 2026-12-14 on the dev box with installed bashy fc709f7 (lease fix yoke 6c4ae162), isolated BASHY_HOME, fake tool:model binding.
