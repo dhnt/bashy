@@ -4,6 +4,44 @@ Owner request, 2026-12-15: side efforts. Sprints 891, 892, 893 and 894,
 all in backlog. They run beside the main path (Sprints 886, 887, 846, 839,
 842, 890), never ahead of it.
 
+## The rod comes first (owner, 2026-12-15)
+
+Correction to the first version of this plan, which listed twenty-one
+integrations to build across four sprints. That was a spree, and it built
+fish. The owner's rule: KISS and MVP, rod not fish. The way to find and
+add a service matters more than any one service, and dhnt bashy must make
+that simple and painless.
+
+**Made for agents.** bashy's commands and tools are made for agents. The
+caller of every step is an agent, the output is data an agent reads, and
+what gets added is a Bash# skill-script. Nothing here is designed for a
+person to operate; a person gives a go or a credential through the
+approval chain and nothing more.
+
+The rod already exists in two parts:
+
+- `bashy apps` (`examples/apps/apps.bsh`): discover, suggest, guide, add,
+  build, shape, list, check, remove. `build` can produce a read-only HTTP
+  tool or a Bash# skill-script from a public API reference.
+- `bashy commands`: add, set, edit, show, verify, rm, list, schema.
+
+So the work is one sprint, 891, with three stories:
+
+| # | Story |
+|---|---|
+| S1 | Friction run. A fresh agent adds three services of different kinds (an application, a payment service, a cloud service) with the existing verbs only, against local stand-ins: find, guide, add, use, show, update, verify, remove. It records the number of commands, the time, and every place it had to leave bashy, read source or write code by hand. Nothing is built |
+| S2 | Fix what the run found, highest first, until each step is one command whose error names the next command. Anything large is filed, not built |
+| S3 | A registered command contributes Today rows through its record, with no code |
+
+Sprints 892, 893 and 894 are closed as superseded. Their twenty-one
+per-service stories are in the backlog at p3 with no sprint: they are
+candidates an agent adds with the rod when a member asks, and they are the
+test data for the friction run. The research and the lists below stay as
+reference for which services to try first. The rules on money and
+deploying stay: such a verb waits for the person's go.
+
+No per-service code is added to bashy.
+
 **General, not special-cased (owner, 2026-12-15).** Each integration is an
 ordinary example that any member can use. The student and startup use case
 decides which ones come first, nothing else.
@@ -193,3 +231,4 @@ by dhnt, or anything coded for one kind of member.
 |---|---|
 | 2026-12-15 | First version |
 | 2026-12-15 | Sprint 894 added: cloud services for startups, with its research |
+| 2026-12-15 | Owner correction: rod not fish, made for agents. One sprint (891, three stories); 892 to 894 closed as superseded; per-service stories to backlog |
