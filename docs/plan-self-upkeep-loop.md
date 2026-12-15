@@ -64,6 +64,7 @@ for an outside tool is a Bash# skill-script. Nothing here adds an engine.
 | Security advisories for modules and tools in use | upgrades or bugs | p0 or p1 by severity | next |
 | Pin drift between our own repositories | upgrades | p1 | next; `bashy mod drift` is the detector |
 | Flag wishes that recur | features | p2, raised by count | next; the counts exist |
+| **The backlog itself** (owner, 2026-12-15) | grooming: stale sprints, stories and todos | p2; an item waiting past its age limit is raised | next; a scheduled pass, see below |
 
 The user-request source is a rod, not a fish: bashy ships the adapter
 contract (read new entries since a mark, return records with a stable id,
@@ -73,8 +74,18 @@ contract with `bashy source add`. A request from a person is depth 0 and a
 root with its own budget. An interactive request outranks every queued item
 because the person is waiting.
 
+The backlog is a source of its own, and the loop is recursive here too: on
+a schedule one low-band seat reads the open sprints, stories and todos and
+proposes, per item, one of merge (a duplicate), close (done or overtaken),
+reprioritise, split, or group into a new sprint. Each proposal is a record
+in the same intake with the items it names as its key, so a second pass
+over an unchanged backlog files nothing. The steward applies the proposals
+that are within its rights and sends the rest up the chain. A pass has the
+same budget and stop rules as any root: a bounded number of items per
+pass, and an item it has already judged is skipped until it changes.
+
 Backlog, not planned here: test health on the main branch, resource and
-cost trends, sprint retrospectives, stale items. Left out for now:
+cost trends, sprint retrospectives. Left out for now:
 documentation drift, vendor notices that are not versions, usage signals.
 
 ### Sprint 881 implementation scope
@@ -276,6 +287,7 @@ Nothing is inferred.
 | S12 | Source: security advisories | S1, S5 |
 | S13 | Source: pin drift, applied by the upkeep worker | S1 |
 | S14 | Source: recurring flag wishes | S1 |
+| S15 | Source: the backlog itself; a scheduled grooming pass that proposes merge, close, reprioritise, split or a new sprint | S1, Sprint 879 |
 
 Order: S1 → S2 → (S3 ∥ S4 ∥ S5 ∥ S7 ∥ S8) → S6 → S9 → S10, with S11 to
 S14 after S1 in any order. Sprint 881 is S1
