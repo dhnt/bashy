@@ -101,10 +101,12 @@ and funded startups who look for them. The order of assistants follows
 then Claude, then Gemini.
 
 **General, not special-cased (owner, 2026-12-15).** Every feature here works
-for any member and any team. Nothing is coded, named or gated for students
-or startups: no such role, field, flag or branch. CS students and funded
-startups are one use case, the first one. They decide the order of work,
-who is in the seed and what the test scenario looks like, and nothing else.
+for any member and any team. Nothing is coded, named or gated for one kind
+of member: no such role, field, flag or branch. The use cases in view are
+CS students, funded startups and small business owners. They are use
+cases, not the limit of what dhnt bashy supports, and more will follow. A
+use case decides the order of work, who is in the seed and what a test
+scenario looks like, and nothing else.
 
 | Sprint | Part | Stories | Goal items |
 |---|---|---|---|

@@ -77,10 +77,12 @@ this does not yet say whether there is a gap.
 ## Triage applied from this finding (2026-12-15)
 
 **General, not special-cased (owner, 2026-12-15).** Every feature here works
-for any member and any team. Nothing is coded, named or gated for students
-or startups: no such role, field, flag or branch. CS students and funded
-startups are one use case, the first one. They decide the order of work,
-who is in the seed and what the test scenario looks like, and nothing else.
+for any member and any team. Nothing is coded, named or gated for one kind
+of member: no such role, field, flag or branch. The use cases in view are
+CS students, funded startups and small business owners. They are use
+cases, not the limit of what dhnt bashy supports, and more will follow. A
+use case decides the order of work, who is in the seed and what a test
+scenario looks like, and nothing else.
 
 Priorities only; no story was closed, moved or rewritten. Asked for by the
 owner; applied by claude-fable5.2.
@@ -120,6 +122,9 @@ no listing of its own.
 
 ## To do on the next visit
 
+0. Small business owners are a use case too (owner, 2026-12-15) and this
+   note has no data on them: find which assistants they use.
+
 1. Open the primary reports: the JetBrains survey post, the a16z report's
    full top 50, and the Lumina and Gallup study.
 2. Find a CS-specific student survey; the MDPI *Computers* paper of 2026
@@ -153,3 +158,4 @@ no listing of its own.
 | 2026-12-15 | Triage of Sprints 839 and 846 recorded |
 | 2026-12-15 | Split of Sprint 846 and refocus of 839, 846 and 887 recorded |
 | 2026-12-15 | Owner's rule added: features stay general; the two groups are one use case |
+| 2026-12-15 | Small business owners named as a further use case; this note has no data on the tools they use |
