@@ -8,9 +8,9 @@ priority: p1
 labels:
     - release
 created: 2026-12-15T00:01:40.704497Z
-sprint: 876
-sprint_id: 06325c19-d55c-5cb8-97bc-4a4b6b893cb1
-sprint_title: 'Ready for launch: a repository worth a star and a front door that ends in an account'
+sprint: 886
+sprint_id: b34f1d9f-50e4-5e02-9d47-405753d923e0
+sprint_title: 'Members'' directory, first slice: find a person or an app by need'
 ---
 
 Problem: it is assumed, not checked, that the two routes to an account work end to end: (1) the bare-link setup (tell your assistant: set up bashy from dhnt.io) in each verified assistant, and (2) an invitation to a shared app or room. A star does not produce an account, because bashy runs without one.

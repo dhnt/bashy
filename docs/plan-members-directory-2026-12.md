@@ -57,8 +57,9 @@ In the first slice the listed apps come from dhnt and the pilot group only.
 Publishing by anyone waits for signed releases (story `f300f9ac48ee`).
 
 Rows 1 and 3 to 5 move from Sprints 841 and 842, which stay in backlog with
-their remaining stories. Rows 7 and 8 reuse two Sprint 876 stories without
-moving them.
+their remaining stories. Rows 7 and 8 are two stories moved here from Sprint
+876, which was closed as superseded by this sprint (owner, 2026-12-15); its
+four launch-preparation stories went back to the backlog with no sprint.
 
 ## Not in the first slice
 

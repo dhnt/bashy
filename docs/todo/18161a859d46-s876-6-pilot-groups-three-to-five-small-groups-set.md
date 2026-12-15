@@ -8,9 +8,9 @@ priority: p1
 labels:
     - release
 created: 2026-12-15T00:01:41.250596Z
-sprint: 876
-sprint_id: 06325c19-d55c-5cb8-97bc-4a4b6b893cb1
-sprint_title: 'Ready for launch: a repository worth a star and a front door that ends in an account'
+sprint: 886
+sprint_id: b34f1d9f-50e4-5e02-9d47-405753d923e0
+sprint_title: 'Members'' directory, first slice: find a person or an app by need'
 ---
 
 Problem: no group outside the owner's own has used a shared app through their assistants. A launch to strangers should not be the first use of the invitation route.
