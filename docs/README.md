@@ -1150,3 +1150,13 @@ Execution plan of 2026-12-14 for Sprint 874. States the working model the dashbo
 ## sprint-875-master-execution-plan.md
 
 Execution plan of 2026-12-14 for Sprint 875, trimmed by the supervisor. States the mechanism (a gauge is one entry in a data table; one evaluator, one local JSON file, one drawing part), lists five stories in order with repositories and proof (the gauge table, the decisions gauge on the existing needs-you cards, the ready-for-test gauge computed from commits, the stalled-session gauge that wakes the supervisor, and the dispatcher route for a manager on request), records what the review found already built, the estimate from Sprint 874, and the items moved to one backlog todo.
+
+## plan-assistant-seat-takeover.md
+
+Plan (2026-12-15, owner request, Sprint 882). The chain of command already
+has an `assistant` link between the steward and the person. This adds one
+verb: the agent in an attended, interactive session takes over that seat,
+so the steward's reports and questions reach the agent the person is
+talking to. The previous holder is saved and gets the seat back when the
+session releases it, ends or lapses. Taking the seat grants no new
+authority: requests only the person may allow still reach the person.
