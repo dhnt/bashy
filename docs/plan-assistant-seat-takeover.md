@@ -57,6 +57,28 @@ Settings follow the usual precedence (flag, environment variable, settings
 file, shipped default): whether takeover is allowed on this host (default
 on) and the expiry of an idle session's hold.
 
+## A person's own vendor session (Sprint 884)
+
+Found when Sprint 882 was accepted: the verb refused the session it was
+asked for. A person's own vendor tool is not launched by bashy, so it has
+no instance record, and its commands have no terminal to type at.
+
+1. **Identity.** Such a session is identified the way messaging already
+   identifies it (`yoke/pkg/bus/adhoc.go`): from the vendor's own session
+   id in the environment, or else the harness process by pid and start
+   time. `take` derives that instance and registers it. The switch that
+   keeps this identity off other authority-bearing verbs stays as it is;
+   only this verb uses it, and only behind the attended proof below.
+2. **Attended proof.** Either the typed terminal line (Sprint 882), or the
+   person's own words, passed as `--on-instruction "..."` and recorded
+   with the takeover, the same form `bashy approve` accepts from the
+   person's assistant. Both are audit-grade and are labelled so.
+3. **Who is refused.** A session bashy launched without a person (a pool
+   lease, a sprint worker, a scheduled run) cannot use `--on-instruction`.
+   It is told to go through its chain.
+4. **Liveness.** The hold ends when the vendor session's harness process
+   is gone, or at the idle expiry, whichever comes first.
+
 ## Stories
 
 | # | Story |
