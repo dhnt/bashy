@@ -52,6 +52,20 @@ to the work that surfaced it, and nothing bounds the chain.
 The loop is three commands on ticks: file, triage, supervise. No new daemon
 and no new store.
 
+## Sprint 879 implementation trim
+
+Use `feedback request --ref todo:ID` for a parent in the same list. Other
+references keep their existing meaning. An agent uses `todo add --parent ID
+--no-sprint` to feed that same queue. The pending triage requests already
+read by `team-triage` identify the work. Keep the list location on the
+request so the steward can find it from a different working directory.
+
+Reuse the steward schedule and pool. Record one outcome on the existing
+todo, using priority and points for a fix and the existing blocked, known
+and wontfix states for park, known and reject. Leave the app workflow's
+shaping step and the supervisor policy alone. Give the second sighting a
+distinct question so the first park decision cannot answer it by precedent.
+
 ## Stories
 
 | | Story | Depends on |
