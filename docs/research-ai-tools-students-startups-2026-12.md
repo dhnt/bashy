@@ -78,11 +78,16 @@ this does not yet say whether there is a gap.
 
 **General, not special-cased (owner, 2026-12-15).** Every feature here works
 for any member and any team. Nothing is coded, named or gated for one kind
-of member: no such role, field, flag or branch. The use cases in view are
-CS students, funded startups and small business owners. They are use
-cases, not the limit of what dhnt bashy supports, and more will follow. A
-use case decides the order of work, who is in the seed and what a test
-scenario looks like, and nothing else.
+of member: no such role, field, flag or branch.
+
+- **Use cases, all still supported:** CS students; funded startups; small
+  business owners; solo creators such as an influencer with followers; a
+  small shop for an artisan's work. None is dropped, and the list is not
+  the limit of what dhnt bashy supports.
+- **Current focus:** CS students and startups. Focus means their workflow
+  is the one made to work first and made to work smoothly from start to
+  finish: it sets the order of work, who is in the seed and the test
+  scenario. It changes no feature and removes no other use case.
 
 Priorities only; no story was closed, moved or rewritten. Asked for by the
 owner; applied by claude-fable5.2.
@@ -159,3 +164,4 @@ no listing of its own.
 | 2026-12-15 | Split of Sprint 846 and refocus of 839, 846 and 887 recorded |
 | 2026-12-15 | Owner's rule added: features stay general; the two groups are one use case |
 | 2026-12-15 | Small business owners named as a further use case; this note has no data on the tools they use |
+| 2026-12-15 | Creators and artisans' shops named as use cases that stay supported; focus defined as the students and startups workflow working smoothly end to end |

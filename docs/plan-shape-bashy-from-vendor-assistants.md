@@ -102,11 +102,16 @@ then Claude, then Gemini.
 
 **General, not special-cased (owner, 2026-12-15).** Every feature here works
 for any member and any team. Nothing is coded, named or gated for one kind
-of member: no such role, field, flag or branch. The use cases in view are
-CS students, funded startups and small business owners. They are use
-cases, not the limit of what dhnt bashy supports, and more will follow. A
-use case decides the order of work, who is in the seed and what a test
-scenario looks like, and nothing else.
+of member: no such role, field, flag or branch.
+
+- **Use cases, all still supported:** CS students; funded startups; small
+  business owners; solo creators such as an influencer with followers; a
+  small shop for an artisan's work. None is dropped, and the list is not
+  the limit of what dhnt bashy supports.
+- **Current focus:** CS students and startups. Focus means their workflow
+  is the one made to work first and made to work smoothly from start to
+  finish: it sets the order of work, who is in the seed and the test
+  scenario. It changes no feature and removes no other use case.
 
 | Sprint | Part | Stories | Goal items |
 |---|---|---|---|
