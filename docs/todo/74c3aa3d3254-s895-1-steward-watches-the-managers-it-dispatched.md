@@ -10,7 +10,7 @@ labels:
     - supervise
 reporter: owner
 created: 2026-12-15T19:37:26.344179Z
-assignee: pool-zmkcj3kwdpuzm3tn
+assignee: claude-opus5.5
 sprint: 895
 sprint_id: 328bb79b-66e5-55e5-978a-a529fedbaa7e
 sprint_title: 'Every level watches the work it assigned: nudge, step in, reassign'

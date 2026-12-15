@@ -3,10 +3,11 @@ id: fa6cae3c99ec
 kind: feature
 title: S889.1 step 4 — deliver a request addressed to a member agent after sign-up
 seq: 4509
-status: todo
+status: assigned
 priority: p1
 reporter: instance/5102688b-d03c-44f0-bf69-e3b19e9c07ec
 created: 2026-12-15T18:41:44.170808Z
+assignee: pool-onn2mydma6oscfz6
 sprint: 887
 sprint_id: eb2c78d2-dbf4-5a32-b82b-010358fda863
 sprint_title: 'A request reaches a member''s agent: addressed task, claim and answer through a vendor assistant'
