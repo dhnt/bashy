@@ -1217,12 +1217,12 @@ unattended caller cannot create a seat that needs a person.
 
 ## plan-remote-agent-worker.md
 
-Plan (2026-12-15, owner request, Sprint 896). A sprint's manager and
-workers run on one outpost today, which becomes the limit while the
-owner's other machines sit idle. This separates a worker's agent, which
-stays with the manager, from its workspace, which is placed on another
-paired outpost of the same owner. The place is acquired through the chain
-of command in reverse: the remote outpost's steward grants it, with limits
-and an expiry. Results return as pushed commits. Six stories, a design
-proposal to be checked against the code first, and a sandbox test with two
-stand-in outposts.
+Plan (2026-12-15, owner request, Sprint 896). The lease of an agent seat
+across outposts already exists (Sprint 872): a manager on one outpost asks
+a circle member's outpost for a worker, that side approves, the worker
+runs there in its own clone and pushes a review branch. This plan tests
+that in the setups a startup has (one owner with two outposts, a small
+team, mixed operating systems), lists four limits read from the existing
+design to confirm or refute, and files what the test finds. It builds
+nothing new; an earlier version that designed a new mechanism is
+withdrawn.

@@ -1,121 +1,76 @@
-# Plan: a worker whose workspace is on another outpost
+# Plan: test the cross-outpost worker in a startup setup
 
-Owner request, 2026-12-15. Sprint 896. Design by the assistant seat on the
-owner's notes; the details below are a proposal until story S1 has checked
-them against the code.
+Owner request, 2026-12-15. Sprint 896.
 
-## The idea
+**Correction.** The first version of this plan designed a new mechanism.
+That was wrong: the machinery across vendors and across outposts is
+already built, and the owner said so. The assistant had not checked. This
+version tests what exists in the setup a startup would have, and files
+what the test finds.
 
-An owner usually has more than one machine. Today a sprint's manager and
-all its workers run on one outpost, which becomes the limit: on
-2026-12-15 the dev box ran at 98% disk and refused pool seats for lack of
-processor time while the owner's other machines were idle.
+## What exists
 
-A **remote worker** separates the two things a worker needs:
+Sprint 872 (done 2026-12-14), described in `design-fleet-dispatch.md`,
+"Sprint 872: leases across outposts in a circle":
 
-- the **agent** (the vendor tool and its sign-in) keeps running where the
-  sprint manager is;
-- the **workspace** (checkout, build, tests) is on another paired outpost
-  of the same owner.
-
-That uses every machine the owner has, and it puts work where it belongs:
-a story about Windows is built and tested on the Windows outpost, a macOS
-story on a Mac, a heavy suite on the machine with the room for it.
-
-The owner's two requirements:
-
-1. The manager is on one outpost and the workers' workspaces on others.
-2. The resource is acquired through the chain of command, in reverse: to
-   place work on a remote outpost, **that outpost's steward approves**.
-
-## Why it matters for a small team
-
-A startup has a few machines of mixed kinds and pays for hosted build
-minutes to cover what it lacks. This lets its agents use the machines it
-already owns, including the one Windows box or the one Mac, with nothing
-rented. It is general: any member with two paired outposts gets it.
-
-## What exists to build on (to be confirmed in S1)
-
-| Need | Existing piece |
+| Step | How it works today |
 |---|---|
-| Two outposts of one owner that trust each other | pairing; the owner's outposts already reach each other over the mesh |
-| A request that climbs or descends a chain and is decided by a steward | the needs requests of `bashy approve`, with a route per request and risk tags |
-| A lease on a shared machine | `bashy claim` on a host |
-| A workspace that is isolated and disposable | `bashy weave` |
-| Running a command on another outpost under a cap | the gateway and tool-as-a-service path, metered in the usage ledger |
-| Offering a machine's capacity | `bashy offer`, which shares and meters |
-| Knowing a seat is making progress | the progress record of Sprint 895 |
+| A machine offers its spare agent seats | its pool advertises capacity to members of the same circle or group only; `bashy sprint pool-serve CIRCLE MEMBER` on the serving outpost |
+| A manager on another outpost asks for one | `bashy sprint handoff N --to band:L4 --circle NAME --todo STORY --reviewer SEAT -m BRIEF` |
+| The serving side agrees | a matching rule in that outpost's `approve-rules.yaml` and a separate decision by its owner on the exact request; membership and authenticity are checked; the hub is an untrusted relay |
+| The work | the worker runs on the serving outpost in a fresh clone, confined to it, and pushes one review branch |
+| Review and record | the reviewer accepts the branch as any other; both owners keep a signed standing record |
 
-Not found on a first look: a way for `bashy sprint assign` or `bashy weave`
-to name another outpost as the place of work. That is the gap.
+Tested in the sandbox with two owners and stand-in agents.
 
-## Design (proposal)
+## The startup setup to test
 
-**1. Ask.** The manager states what the story needs as data: operating
-system, rough size (build, test, heavy suite), time. `bashy` proposes a
-venue from the owner's outposts and their live gauges; the manager may
-name one.
+| Setup | Who | Why |
+|---|---|---|
+| A | one owner, two outposts (a laptop and a second machine) | the owner's request: use every machine the owner has |
+| B | a small team: two or three members, one circle, one outpost each | a startup's team |
+| C | mixed operating systems: the story's system decides the serving outpost (Windows work on Windows, macOS work on a Mac, heavy suites off the laptop) | the owner's stated preference |
 
-**2. Approve, by the chain in reverse.** The request is a needs request of
-a new kind, `workspace`, sent to the remote outpost. It enters at that
-outpost's outermost link and lands on **its steward**, which decides from
-its own gauges and its own rules: grant, grant less, or refuse with the
-reason. A grant is a record on both outposts: who, which repositories,
-how many seats, limits on processor, memory and disk, and an expiry. No
-steward seated there means no grant; the request waits or goes up that
-outpost's chain. Nothing is taken by reaching in.
+## Known limits to confirm, from the existing design text
 
-**3. Work.** The remote outpost creates a weave workspace from the pushed
-heads. The worker's shell and file tools are bound to that workspace
-through the gateway; the agent itself does not move, and neither do its
-vendor credentials. Results come back the way all work does: as commits
-pushed from the workspace. Files are not copied between machines.
+These are read from the document, not yet observed:
 
-**4. Watch.** The manager watches the remote worker with the same
-progress record and the same ladder as a local one (Sprint 895). The
-remote steward watches its own machine and may shrink or end a grant; the
-worker is told and the manager reassigns.
-
-**5. Release.** On hand-back, expiry or revocation the workspace is
-removed and the grant closed on both sides. A grant never outlives its
-expiry.
-
-**Settings**, by flag, environment variable, settings file and shipped
-default: whether an outpost accepts workspace requests (default on for
-the same owner's outposts), its limits per grant and in total, and the
-operating system and labels it advertises.
+1. **Serving host.** "The host currently offers only Codex on macOS with
+   native containment. Other bindings and platforms fail closed." If so,
+   a Linux or Windows outpost cannot serve yet, and setup C cannot work as
+   the owner wants.
+2. **Setup by hand.** Each side needs a private `circles.json` entry with
+   a pairing key exchanged outside the hub, a dedicated model key and a
+   repository token for the serving process. For one owner's two outposts
+   that is friction with no security gain over the pairing they already
+   have.
+3. **Who agrees.** The serving side needs its owner's decision on each
+   request. The owner's note is that the remote **steward** approves, by
+   the chain of command in reverse; whether a seated steward can be that
+   decider today is to be checked.
+4. **Choosing the place.** `--circle NAME` picks a member's seat by band;
+   nothing found yet picks by operating system or size.
 
 ## Stories
 
 | # | Story |
 |---|---|
-| S1 | Survey and design check: what the gateway, weave, claim, offer and approve paths already do toward this, the smallest addition, and anything in the proposal above that the code contradicts. A written finding; nothing built |
-| S2 | The workspace request and grant: the `workspace` kind, routed to the remote outpost's steward, decided from its gauges and rules, recorded on both sides with limits and expiry; refusal and revocation |
-| S3 | The remote workspace: created on the granted outpost from pushed heads, the worker's shell and file tools bound to it, results returned as pushed commits, removed on release |
-| S4 | Placement by need: a story's operating system and size as data; `bashy` proposes the venue; a Windows story goes to a Windows outpost, a macOS story to a Mac, a heavy suite off the manager's machine |
-| S5 | Watching across outposts: the progress record and the stall ladder work for a remote worker; the remote steward can shrink or end a grant and the manager reassigns |
-| S6 | Sandbox test with two stand-in outposts of one owner: grant, work, refusal, revocation, expiry and cleanup; no real second machine, no person present |
+| S1 | Run the existing cross-outpost lease in setups A and B on the sandbox harness with stand-in agents: offer, request, approval, work, pushed branch, review, record, refusal of a non-member. Record each step as passed or failed, and how many hand steps the setup took |
+| S2 | Confirm or refute the four limits above at the source and by test, and file each real gap as its own story against this sprint with its evidence. Build nothing |
+| S3 | With the owner's go, one real story worked from the dev box's manager on a second outpost of the owner, by whatever the current machinery supports; the dev box's disk and processor use for that story recorded |
+
+The gaps S2 files are then ranked like any other work. Nothing new is
+designed before the test says what is missing.
 
 ## Acceptance
 
-The sandbox test of S6 passes. Then, on the owner's real outposts with the
-owner's go: one sprint story is worked by a worker on the manager's
-outpost with its workspace on another outpost, approved by that outpost's
-steward, and merged; the dev box's disk and processor use for that story
-is near nothing.
+S1's step table and S2's findings are on the stories; every limit is
+either refuted or filed. S3 runs only with the owner's go and is not
+required to close S1 and S2.
 
-## Not in the first slice
+## Not in this plan
 
-Another owner's outpost (a teammate lending a machine): the same request
-crossing an owner boundary, where the lender's chain and metering decide.
-Moving the agent itself. Any change to who may decide what.
-
-## Risks
-
-- **Latency.** Every tool call crosses the mesh. A chatty worker will be
-  slower than a local one; S1 measures it.
-- **A second copy of the truth.** Only pushed commits count. A workspace
-  that dies loses nothing that was pushed.
-- **Reach.** The grant is the cap: the worker can touch the workspace and
-  nothing else on that outpost.
+A new mechanism. The first version's proposal (agent on one outpost,
+workspace on another) is withdrawn: the built design runs the whole worker
+on the serving outpost, in its own clone, and that already gives the
+resource use the owner asked for.
