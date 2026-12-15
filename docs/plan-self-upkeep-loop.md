@@ -59,22 +59,26 @@ three consecutive failures, never on the first.
 ### Priority: which target goes first
 
 A tick rarely has budget for everything, so targets are worked in priority
-order and the rest wait for the next tick. The order is decided per
+order and the rest wait for the next tick. Priority works as it does for
+any sprint and story: the same `p0` to `p3` scale, worked priority first
+(p0 before p1 and so on), with a lower-priority pick needing a recorded
+reason. No second scale is added. The order is decided per
 installation by the steward, from a shipped default and what this
 installation knows:
 
-- **Shipped rank.** bashy and outpost first, then the tools an agent session
-  needs to start, then custom commands and apps, then the rest. It ships
+- **Shipped priority.** bashy and outpost are p0, the tools an agent session
+  needs to start are p1, custom commands and apps p1, the rest p2. It ships
   with bashy and is the order of a fresh install.
-- **Local rank.** A `priority` value on a target in the settings file, set
-  by the owner or by the steward. It replaces the shipped rank for that
+- **Local priority.** A `priority` value on a target in the settings file,
+  set by the owner or by the steward. It replaces the shipped one for that
   target.
 - **What this installation shows.** How much the target is used here (the
   tools and models with leases and sessions), what depends on it, whether
   the release is marked a security fix, how long the update has been
   waiting, and how much it costs to apply against the budget left.
 
-The steward combines them into one order each tick and records the order
+The steward sets each target's priority from them and orders targets of
+equal priority each tick and records the order
 and the reason for each place in the run ledger; `upkeep status` shows it.
 The combination is the steward's call, kept in its own memory for this
 installation, so two installations may order the same targets differently.
@@ -149,7 +153,7 @@ from.
 | `mode` | `off`, `notify`, `fetch`, `apply` | `apply` (cloudbox: `notify`) |
 | `channel` | `patch`, `minor`, `major` | `minor` (Go: `patch`) |
 | `interval` | duration | 24h (outpost: its own 10m) |
-| `priority` | number, lower goes first | the shipped rank |
+| `priority` | `p0` to `p3`, as for a story | the shipped priority |
 | `budget` | see below | see below |
 
 `BASHY_UPKEEP=off` turns the whole loop off for a process;
@@ -207,7 +211,7 @@ Nothing is inferred.
 | S10 | Sandbox e2e with fakes | all |
 
 Order: S1 → S2 → (S3 ∥ S4 ∥ S5 ∥ S7 ∥ S8) → S6 → S9 → S10. Sprint 881 is S1
-to S3, with the shipped and local rank only. S4 to S10 are the next sprints, one lease each, so each stays small.
+to S3, with the shipped and local priority only. S4 to S10 are the next sprints, one lease each, so each stays small.
 
 ## Acceptance
 
@@ -222,7 +226,7 @@ stop rules and a large one goes up the chain as a sprint proposal, and the
 version applies on the tick after the fix merges. `mode off` by file, by
 variable and by flag each stop a target, and the flag wins. With budget for
 one target, the higher-ranked one runs and the other is recorded as
-deferred; a local rank overrides the shipped one; a deferred target rises
+deferred; a local priority overrides the shipped one; a deferred target rises
 and runs on a later tick. An unverifiable
 source is never applied. Each rule has a test that fails without it.
 
