@@ -1226,3 +1226,7 @@ team, mixed operating systems), lists four limits read from the existing
 design to confirm or refute, and files what the test finds. It builds
 nothing new; an earlier version that designed a new mechanism is
 withdrawn.
+
+## plan-dogfood-release-assistant-from-phone.md
+
+Plan (2026-12-15) for a release the owner can test from a vendor assistant on a phone: what is live and what is not, what already works through the gateway, eight gaps with evidence, two stages (deploy what is merged; then the assistant seat from the phone, Sprint 898), the owner's checklist and three decisions.
