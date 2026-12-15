@@ -30,7 +30,10 @@ One more row in the existing harness, not a new runner. It reuses the
 stand-in satellite, accounts and vendor program of `hosted-starters-e2e`
 and `starter-gate-e2e`.
 
-Parties: a student lister and a startup searcher. Path:
+Parties: a student lister and a startup searcher. This use case requires a
+GitHub account for both (owner, 2026-12-15); in the sandbox a stand-in git
+host plays GitHub. The requirement belongs to the use case, stated in the
+row's data. The workflow stays general: the host is a setting. Path:
 
 1. the student lists a person card and an app;
 2. the startup finds both by need from a bare link, with no account;

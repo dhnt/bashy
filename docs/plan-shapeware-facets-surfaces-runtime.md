@@ -366,7 +366,15 @@ from the card key and signs on publish, the default host for a signed data
 pack is the git host the developer already has, and every refusal names
 the next command. The workflow stays general for anyone who wants to be a
 developer; this sets the knowledge level and nothing else, and nothing is
-coded for students. The scenario run (Sprint 842) gains one row: a
+coded for students.
+
+A use case may state what it requires (owner, 2026-12-15). For the student
+and startup use case a GitHub account is required: the fork, the signed
+data pack and the pull request all use it, and the default host is GitHub,
+not "any git host". The workflow itself stays general: the host is a
+setting, and another use case may name another host or none.
+
+The scenario run (Sprint 842) gains one row: a
 developer who starts from nothing reaches a published, signed app by
 following the errors and help alone.
 

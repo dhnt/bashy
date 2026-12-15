@@ -16,3 +16,5 @@ sprint_title: 'Each use case runs end to end: creator and followers, Riverside B
 ---
 
 Spec: docs/plan-use-case-e2e.md. One row in the existing harness (tests/hosted-starters-e2e, tests/starter-gate-e2e), not a new runner. Current focus. Can start now: the first result is the list of failing steps, each filed against Sprint 839, 846, 886 or 887.
+
+Amended 2026-12-15, later (owner): the student and startup use case requires a GitHub account. GitHub is the default host here, not any git host; the host stays a setting so the workflow is general. Both parties in the row have one; in the sandbox a stand-in git host plays GitHub.
