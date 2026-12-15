@@ -1204,3 +1204,13 @@ services on the member's own account (Stripe, PayPal, and a prepared
 request where no API exists), and Today rows drawn from them. It records a
 quick research pass with dates and gaps, what examples/ already ships, the
 shape every integration follows, and that dhnt never holds or moves money.
+
+## plan-accountability-chain.md
+
+Plan (2026-12-15, owner rule, Sprint 895, p0). Whoever assigns work is
+responsible for it until it is done: the person's assistant watches its
+stewards, a steward its sprint managers, a manager its workers. Stalled
+work gets the same ladder at every level: nudge, step in, reassign. The
+plan records the 41-minute stall that prompted it, the four gaps, a
+progress record per assignment, and six stories including a rule that an
+unattended caller cannot create a seat that needs a person.

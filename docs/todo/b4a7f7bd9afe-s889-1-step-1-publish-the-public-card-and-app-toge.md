@@ -3,10 +3,11 @@ id: b4a7f7bd9afe
 kind: bug
 title: S889.1 step 1 — publish the public card and app together in the signed directory
 seq: 4505
-status: todo
+status: assigned
 priority: p1
 reporter: instance/5102688b-d03c-44f0-bf69-e3b19e9c07ec
 created: 2026-12-15T18:41:25.740086Z
+assignee: pool-oixgmlaoovcgjf7b
 sprint: 886
 sprint_id: b34f1d9f-50e4-5e02-9d47-405753d923e0
 sprint_title: 'Members'' directory, first slice: find a person or an app by need'
