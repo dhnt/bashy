@@ -9,6 +9,9 @@ labels:
     - fleet
 reporter: claude-fable5.2
 created: 2026-12-15T21:44:18.904123Z
+sprint: 897
+sprint_id: 0c4fc4e3-402f-5783-a91f-26c3eb789de9
+sprint_title: Linux and Windows outposts serve sprint workers
 ---
 
 Found 2026-12-15 on the Windows host while preparing it to serve workers (S896.2, 9e0ad5cd).
