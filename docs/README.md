@@ -1182,3 +1182,14 @@ student surveys, startup spend reports and developer surveys. The same four
 vendors lead both groups: OpenAI, Anthropic, Cursor and GitHub Copilot.
 Each figure carries its source and the date of its data; a section says
 how far to trust it and what to check on the next visit.
+
+## plan-use-case-e2e.md
+
+Plan (2026-12-15, owner request, Sprint 889). The work for a use case is
+spread over several sprints, and nothing runs the whole path a person
+takes. This adds one sandbox test per use case, with stand-ins and no
+person present: a solo creator with followers, a small business (Riverside
+Bikes), and a CS student with a startup, the current focus. Scenarios are
+data files; the product code under test is the same for all three. A step
+that does not work yet fails by name and is filed against the sprint that
+owns it.

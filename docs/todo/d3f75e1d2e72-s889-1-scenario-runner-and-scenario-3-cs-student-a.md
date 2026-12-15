@@ -1,0 +1,18 @@
+---
+id: d3f75e1d2e72
+kind: test
+title: 'S889.1: scenario runner and scenario 3 (CS student and startup): list, find by need, sign-up gate, addressed request, claim, shape from the assistant, approve, install'
+seq: 4502
+status: todo
+priority: p0
+labels:
+    - e2e
+    - usecase
+reporter: owner
+created: 2026-12-15T18:23:20.329408Z
+sprint: 889
+sprint_id: f7bd14da-9256-5fd3-a2e9-b0ce6270bde8
+sprint_title: 'Each use case runs end to end: creator and followers, Riverside Bikes, student and startup'
+---
+
+Spec: docs/plan-use-case-e2e.md, story S1 and scenario 3. Current focus. Can start now: the first result is the list of failing steps, each filed against Sprint 839, 846, 886 or 887.
