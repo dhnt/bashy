@@ -27,6 +27,26 @@ is a small record: how to read the current version, how to read the latest,
 how to stage, apply, verify and roll back. The existing code for each target
 is called through that record; it is not rewritten.
 
+### One intake, one loop (owner, 2026-12-15)
+
+Upkeep is not a second loop beside the feedback loop. It is one more
+**source** for the same intake, and its items are one more **category**:
+
+- A newer version found by detection is filed into the intake that already
+  takes feature requests, bugs and runtime errors, with kind `upgrade`,
+  deduplicated by target and version. Triage, priority (p0 to p3), parent
+  and depth, the stop rules and the chain of command then apply to it as to
+  any other item.
+- The steps below are how an `upgrade` item is worked. A mechanical upgrade
+  needs no agent: the upkeep worker applies it. One that needs a code change
+  becomes a fix item under the same root, worked by a leased agent like any
+  bug.
+- A failed detection or upgrade is a child item of kind `bug` under that
+  upgrade, so heal and research are the same loop, one level down.
+
+What differs per category is only the source that files the item and the
+worker that closes it.
+
 ### The loop (same for every target)
 
 ```
@@ -35,6 +55,7 @@ whose mode is not off, while budget remains:
   1. gate      skip if cooling down, quarantined, or its budget is spent
   2. detect    current = installed version; latest = newest in the channel
                record both; if latest <= current, stop
+               else file or refresh the intake item (kind upgrade)
   3. decide    mode notify: record and report once, stop
                version on the quarantine list: stop
                approval rule (release seat) says ask: raise it once, stop
