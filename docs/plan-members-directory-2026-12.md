@@ -21,6 +21,11 @@ shop"). It is a directory, never a browsable store: no category pages, no
 featured items, no ranking by dhnt. This keeps the 2026-12-03 ruling against
 a traditional app catalog.
 
+dhnt serves as a bulletin board, if a capable one (owner, 2026-12-15): it
+carries the notices and helps people find them. It is not a party to any
+engagement between members, takes no payment and gives no advice on terms
+or eligibility; those stay with the two parties.
+
 | Decision | Value |
 |---|---|
 | Record types | person, app, tool, offer (model or compute) |
