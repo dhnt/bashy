@@ -34,6 +34,31 @@ on verified examples (next section):
 | S2 | Fix what the run found, highest first, until each step is one command whose error names the next command. Anything large is filed, not built |
 | S3 | A registered command contributes Today rows through its record, with no code |
 
+### Open source first, and licence compliance (owner, 2026-12-15)
+
+The standing dhnt bashy policy applies to everything in this plan.
+
+- **Favour open source.** Where an open-source service or tool does the
+  job, it is listed first in the shortlist and an example works with it.
+  Several of the nine do so as data, with no second script: the object
+  storage example runs against any open-source store that speaks the S3
+  API, and the stand-in servers used in tests are open source or written
+  here. Each shortlist record states whether the service is open source
+  and under which licence.
+- **Any code we release is licence-clean.** An example is written here, by
+  the rod, from the service's public API reference; a reference is fact,
+  not code to copy. No vendor SDK or sample is pasted in. A third-party
+  package is used only inside a Bash# fenced block and only under a
+  licence the repository accepts; a vendor command line stays a registry
+  record that installs the vendor's own tool and is never vendored. Each
+  example records what it was built from and under what licence, and
+  third-party notices are updated in the same change.
+- **A service's terms are checked too.** The shortlist record carries the
+  terms on automated access. Where terms forbid automation the example
+  prepares and the person acts (the person-to-person payment example).
+
+Review sends back an example with an unrecorded source or licence.
+
 ### A few verified examples (owner, 2026-12-15, later)
 
 dhnt bashy still ships a few examples, to verify the rod works and to be
@@ -284,3 +309,4 @@ by dhnt, or anything coded for one kind of member.
 | 2026-12-15 | Owner correction: rod not fish, made for agents. One sprint (891, three stories); 892 to 894 closed as superseded; per-service stories to backlog |
 | 2026-12-15 | Owner: keep a few verified examples and a researched shortlist as data; stories S4 and S5 added to 891 |
 | 2026-12-15 | Owner: three examples per kind so agents learn by example; S4 widened to nine, S6 added (the rod returns the nearest examples) |
+| 2026-12-15 | Owner: open source first and licence compliance stated for every example and shortlist record |
