@@ -3,10 +3,11 @@ id: db4d4ca0144f
 kind: feature
 title: S889.1 step 2 — find both a person and an app by need without an account
 seq: 4507
-status: todo
+status: assigned
 priority: p1
 reporter: instance/5102688b-d03c-44f0-bf69-e3b19e9c07ec
 created: 2026-12-15T18:41:43.19794Z
+assignee: pool-oixgmlaoovcgjf7b
 sprint: 886
 sprint_id: b34f1d9f-50e4-5e02-9d47-405753d923e0
 sprint_title: 'Members'' directory, first slice: find a person or an app by need'
