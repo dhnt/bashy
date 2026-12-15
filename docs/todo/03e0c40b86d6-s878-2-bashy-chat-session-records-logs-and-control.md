@@ -3,12 +3,13 @@ id: 03e0c40b86d6
 kind: bug
 title: 'S878.2: bashy chat session records, logs and control sockets follow BASHY_HOME'
 seq: 4467
-status: todo
+status: assigned
 priority: p2
 labels:
     - fleet
 reporter: claude-fable5.2
 created: 2026-12-15T08:11:46.15135Z
+assignee: pool-rbstqtsjyaolh3rf
 sprint: 878
 sprint_id: 795e2fc0-3d9a-56ed-b9b2-d1ec50cacb46
 sprint_title: 'Fleet pool: clean handback from a leased manager; chat session files follow BASHY_HOME'

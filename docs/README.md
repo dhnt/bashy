@@ -1116,6 +1116,14 @@ Plan written on 2026-12-14 on the owner's instruction, not yet reviewed. Records
 
 Retrospective of 2026-12-14, codified as the model for future sprint work at the owner's request. Measured: eight sprints (859, 862, 864 to 869; 28 stories) and four follow-up todos, each handed to a worker session and reviewed by a separate reviewer agent, with worker times of 5 to 35 minutes against estimates about three times longer. Defines the roles (owner, reviewer, worker; personas, not people), the ten-step loop (review and trim the plan at source, estimate from measured data, hand off with a short brief, wake on handback, review in proportion to risk, accept, end, clean up, fix forward in one follow-up todo, report once), what only the owner decides, the review table by risk class, the coordination rules for parallel sessions (umbrella claim for pin bumps, sequencing shared tests, never committing another session's files, installed binary and adapters moving together), the cleanup checklist, and the friction found with its status.
 
+## plan-steward-triage-duty.md
+
+Plan (2026-12-15, owner request, Sprint 879). A finding an agent makes while
+working is filed with its parent item and depth, a steward `triage` duty
+leases one triage seat per pass to give each queued item one outcome, and
+stop rules (priority floor, depth cap, root budget, three strikes) decide
+which triaged items the `supervise` duty may start, so the loop always ends.
+
 ## plan-steward-supervisor-duty.md
 
 Plan filed on 2026-12-14 at the owner's request for Sprint 873, which runs after Sprint 872. Removes the last manual step of the plan-work-review model, a person starting the supervisor: a steward duty, supervise, picks backlog work the owner said go to (or that the approval chain's default rules allow), leases one supervisor seat per item from the agent pool of Sprint 870, and the seat runs the loop unattended (review and trim, estimate, lease a manager, wait, review in proportion to risk, accept, end, clean up, follow up). One report per item reaches the owner on Today and by mail; owner-only questions go through the approval chain. Three stories; sandbox e2e with fake agents and a fake owner; nothing new stored, no new daemon.
