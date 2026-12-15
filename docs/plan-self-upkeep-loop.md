@@ -47,6 +47,36 @@ Upkeep is not a second loop beside the feedback loop. It is one more
 What differs per category is only the source that files the item and the
 worker that closes it.
 
+### The intake's sources (owner, 2026-12-15)
+
+A source is admitted only with a deduplication key and a default priority,
+so it cannot flood triage. A source is a `bashy watch` preset with the
+`intake` sink plus a schedule entry (design-bashy-fabric.md, D2); an adapter
+for an outside tool is a Bash# skill-script. Nothing here adds an engine.
+
+| Source | Files | Default priority | State |
+|---|---|---|---|
+| **User request, interactive session** | what the person asks the agent they are working with | highest; worked before anything queued | exists by practice; formalized here |
+| **User request, outside tools** | mail, task lists, calendar events, chat channels, issue trackers: one source, one adapter per tool | p1 | adapters for issues and rooms exist (`bashy triage --from`); the rest are added as skill-scripts |
+| Agent findings, runtime errors | bugs | by kind; runtime p0 | exists (Sprints 851, 879) |
+| Idea feed, research | features | parked unless a measured gap | exists (Sprint 851) |
+| Version detection | upgrades | the target's priority | Sprint 881 |
+| Security advisories for modules and tools in use | upgrades or bugs | p0 or p1 by severity | next |
+| Pin drift between our own repositories | upgrades | p1 | next; `bashy mod drift` is the detector |
+| Flag wishes that recur | features | p2, raised by count | next; the counts exist |
+
+The user-request source is a rod, not a fish: bashy ships the adapter
+contract (read new entries since a mark, return records with a stable id,
+the requester and the text; never act on them) and the first adapters. An
+owner or an agent adds another tool by writing one skill-script against that
+contract with `bashy source add`. A request from a person is depth 0 and a
+root with its own budget. An interactive request outranks every queued item
+because the person is waiting.
+
+Backlog, not planned here: test health on the main branch, resource and
+cost trends, sprint retrospectives, stale items. Left out for now:
+documentation drift, vendor notices that are not versions, usage signals.
+
 ### The loop (same for every target)
 
 ```
@@ -230,8 +260,13 @@ Nothing is inferred.
 | S8 | Target outpost, satellites, cloudbox: one switch and one record; cloudbox notify only | S1 |
 | S9 | The steward orders targets from local use, dependency, security and waiting time, and records why | S1, S2 |
 | S10 | Sandbox e2e with fakes | all |
+| S11 | User-request source: the adapter contract, `bashy source add/ls/rm/test`, interactive requests as the top priority | S1 |
+| S12 | Source: security advisories | S1, S5 |
+| S13 | Source: pin drift, applied by the upkeep worker | S1 |
+| S14 | Source: recurring flag wishes | S1 |
 
-Order: S1 → S2 → (S3 ∥ S4 ∥ S5 ∥ S7 ∥ S8) → S6 → S9 → S10. Sprint 881 is S1
+Order: S1 → S2 → (S3 ∥ S4 ∥ S5 ∥ S7 ∥ S8) → S6 → S9 → S10, with S11 to
+S14 after S1 in any order. Sprint 881 is S1
 to S3, with the shipped and local priority only. S4 to S10 are the next sprints, one lease each, so each stays small.
 
 ## Acceptance
