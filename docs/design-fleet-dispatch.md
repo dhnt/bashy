@@ -219,10 +219,13 @@ dispatcher.
 - **The pool is per outpost.** It holds instances of an agent binding
   (tool:model) at a band, started as steerable background sessions (`bashy chat
   -i --agent` on a pty), so nobody opens a window and a person can still attach.
-- **Sizing.** Per vendor a minimum and a maximum of warm instances (default 1
-  and 2), clamped by host pressure (memory, CPU and disk per instance), by the
-  vendor account's quota window (no warm instance for a window with no
-  headroom) and by a total cap. Under pressure the pool shrinks toward 0, not
+- **Sizing.** Per vendor a minimum and a maximum of instances. The default is
+  0 and 1 (owner, 2026-12-14): used as a command the pool keeps nothing warm,
+  starts one instance on demand for a lease and stops it on release. An
+  outpost that runs the dispatcher as a background service sets its own bounds
+  for its bound vendors, such as 1 and 3. Both are clamped by host pressure
+  (memory, CPU and disk per instance), by the vendor account's quota window
+  (no warm instance for a window with no headroom) and by a total cap. Under pressure the pool shrinks toward 0, not
   toward the minimum.
 - **Leases.** A request states the band floor, a vendor preference, the repo
   and the role (manager or worker). The filter-and-score decision above picks a
@@ -251,7 +254,7 @@ The following example uses a catalog binding named `worker` and its tool
 ```json
 {
   "bindings": ["worker"],
-  "vendors": {"example": {"min": 1, "max": 2}},
+  "vendors": {"example": {"min": 1, "max": 3}},
   "total": 8,
   "memory_bytes": 536870912,
   "disk_bytes": 268435456,
@@ -259,7 +262,9 @@ The following example uses a catalog binding named `worker` and its tool
 }
 ```
 
-Only listed bindings can be warmed. The numbers above are defaults. CPU is
+Only listed bindings can be started. The `vendors` entry is a service
+setting that keeps one instance warm; leave it out and the default (min 0,
+max 1) starts one only for a lease. The other numbers are defaults. CPU is
 in free cores per instance. The dispatcher runs one pass with
 `bashy fleet pool reconcile` or repeats with `--watch`. Probes can consume
 vendor quota. `bashy fleet pool status --json` reads the inventory and caps
