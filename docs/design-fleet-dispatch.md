@@ -363,6 +363,34 @@ At sprint end both owners sign the rated delivery and keep matching
 is offline, restore the connection and retry end. The host retains the
 worker clone for inspection.
 
+## Pool sessions and a tool's trust prompt (yolo)
+
+Owner direction, 2026-12-14, after a real lease check with a Codex binding: a
+pool session started in a folder its tool had not seen stopped at the tool's
+"Trust this folder?" dialog. The handoff still reported the brief delivered
+and the session leased, so an unattended lease in a new checkout stalls with
+nothing saying why (todo 6eca723ea504).
+
+The fix is one setting, `yolo`, the same word `bashy chat --yolo` already
+uses, and it works the same way for every tool:
+
+- **Command flag.** `--yolo` on the commands that start a pool session
+  (`bashy sprint handoff ... --to band:LN` and `bashy fleet pool reconcile`).
+- **Configuration.** `"yolo": true` in `fleet/pool/settings.json` makes it the
+  outpost's default; the flag overrides the setting for one call.
+- **With yolo on**, the pool clears the tool's first-run trust gate for the
+  folder the session starts in, by the tool's declared trust preseed where it
+  has one and otherwise by answering the visible gate, so the brief reaches
+  the model with no person present.
+- **With yolo off** (the default), a session that is sitting at a trust gate
+  is not reported ready: the start fails loudly, stops the session, and the
+  error names the command that fixes it (`--yolo`, or the setting).
+
+Acceptance: tests that fail without the change, with a fake tool that shows a
+trust gate: yolo off fails with the fix named and leaves no process; the flag
+and the setting each let the brief through; the flag overrides the setting.
+`bashy fleet pool --help` documents both.
+
 ## Backlog
 
 - Settle actual usage for vendor CLI runs; admission marks them unknown and
