@@ -84,6 +84,13 @@ that are within its rights and sends the rest up the chain. A pass has the
 same budget and stop rules as any root: a bounded number of items per
 pass, and an item it has already judged is skipped until it changes.
 
+A sprint that has a live manager belongs to that manager (owner,
+2026-12-15). The grooming pass never edits such a sprint or its stories. It
+sends the proposal to the manager's seat on the bus and records the answer;
+the manager applies it, declines it with a reason, or asks for it after the
+sprint ends. Only items with no live manager are changed directly, and a
+lapsed lease counts as no manager only after the steward has reclaimed it.
+
 Backlog, not planned here: test health on the main branch, resource and
 cost trends, sprint retrospectives. Left out for now:
 documentation drift, vendor notices that are not versions, usage signals.
