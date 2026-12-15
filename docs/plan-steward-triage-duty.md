@@ -22,7 +22,10 @@ to the work that surfaced it, and nothing bounds the chain.
    feedback request`, naming the item it was working on. The filed item
    records that parent and its depth: 0 for a request from a person, the
    parent's depth plus 1 otherwise. A repeat merges and raises the count as
-   today. Filing never starts work.
+   today. Filing never starts work. Agents mostly file with `bashy todo
+   add`, so a todo also enters the triage queue when an agent filed it, it
+   has no sprint and it names a parent item. A todo a person or a planner
+   files (a story, a backlog idea) is already triaged and is left alone.
 2. **A steward duty, `triage`,** beside `supervise`. On its tick, when the
    queue holds untriaged items, it leases one triage seat from the pool,
    briefs it with the queue and releases it when the pass ends. The seat is
@@ -30,7 +33,8 @@ to the work that surfaced it, and nothing bounds the chain.
    vendor from the reporter. An empty queue leases nothing. The seat gives
    each item exactly one outcome: **fix** (priority and size set), **park**
    (waits for more sightings), **known** (known issue with a workaround) or
-   **reject**. Triage never fixes.
+   **reject**. Triage never fixes. A parked item is promoted for another
+   look on its second sighting.
 3. **Stop rules decide what `supervise` may start.** A triaged **fix** item
    is allowed without asking only when all of these hold; otherwise it stays
    parked, and a person or the chain decides:
@@ -56,9 +60,20 @@ and no new store.
 | S2 | Steward duty `triage` leases one triage seat per pass and gives each queued item one outcome | S1 |
 | S3 | Stop rules gate which triaged items `supervise` starts: priority floor, depth cap, root budget, three strikes | S1, S2 |
 
+S1 and S2 are Sprint 879. S3 is Sprint 880, after triage passes have been
+seen on real items: until it lands nothing triaged starts on its own, so the
+first two are safe alone.
+
 ## Acceptance
 
-Sandbox e2e with fake agents and a fake owner, shaping auto on: a finding
+Sprint 879: a finding filed by a fake worker with a parent shows that parent
+and depth 1; an agent's parented todo with no sprint enters the queue and a
+sprint story does not; on the next tick one triage seat is leased, each
+queued item gets one outcome, and the seat is released; a second sighting
+promotes a parked item; an empty queue leases nothing; shaping auto off runs
+nothing. Each has a test that fails without the change.
+
+Sprint 880: sandbox e2e with fake agents and a fake owner, shaping auto on: a finding
 filed by a fake worker at depth 1, p1, is triaged on the next tick and
 supervised to done with no person starting anything. A p2 finding is parked.
 A depth 3 finding is parked. A fourth sprint under one root is not started.
