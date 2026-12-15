@@ -3,12 +3,13 @@ id: aa4932d4524a
 kind: feature
 title: 'S879.1: a filed finding records its parent item and depth'
 seq: 4468
-status: todo
+status: assigned
 priority: p1
 labels:
     - fleet
 reporter: owner
 created: 2026-12-15T09:30:01.352093Z
+assignee: pool-7k2hpbkewo4sppdy
 sprint: 879
 sprint_id: 1d3497e2-fd87-52be-a6c2-8a426299d554
 sprint_title: 'Steward closes the feedback loop: triage duty and stop rules'
