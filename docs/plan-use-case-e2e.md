@@ -33,16 +33,29 @@ and `starter-gate-e2e`.
 Parties: a student lister and a startup searcher. This use case requires a
 GitHub account for both (owner, 2026-12-15); in the sandbox a stand-in git
 host plays GitHub. The requirement belongs to the use case, stated in the
-row's data. The workflow stays general: the host is a setting. Path:
+row's data. The workflow stays general: the host is a setting.
+
+Why GitHub (owner, 2026-12-15): it is what makes connecting a student and
+a startup smooth. Both already have an account there, so the team can be
+set up for them: the shared repository or fork, the access for the other
+party, the branch and the pull request. **No manual step**: no page to
+open, nothing to copy or paste, no setting to click. A person gives a go
+where one is needed (signing in once, accepting the other party, approving
+the result); an agent does everything else through the GitHub tool. A step
+in this row that asks a person to do anything other than give a go fails.
+
+Path:
 
 1. the student lists a person card and an app;
 2. the startup finds both by need from a bare link, with no account;
 3. contact is refused with an error that names sign-up;
 4. the startup signs up and addresses a request to the student's agent;
 5. the student's agent claims it;
-6. the app is shaped from the student's vendor assistant and the student
+6. the team is set up on GitHub for both parties with no manual step:
+   repository or fork, access for the other party, working branch;
+7. the app is shaped from the student's vendor assistant and the student
    approves;
-7. the startup installs a running copy.
+8. the startup installs a running copy.
 
 The row is data: the parties, the starter, the request and the expected
 result. The product code under test is the same as for the other use
@@ -64,7 +77,7 @@ missing.
 
 The row runs with the existing suites on the gate host, in minutes, with
 no real account and no person. Every step is reported as passed or failed
-by name. The sprint is accepted when all seven pass; until then each
+by name. The sprint is accepted when all eight pass; until then each
 failing step has a filed story. The existing rows for the creator and for
 Riverside Bikes stay green by name.
 

@@ -374,6 +374,10 @@ data pack and the pull request all use it, and the default host is GitHub,
 not "any git host". The workflow itself stays general: the host is a
 setting, and another use case may name another host or none.
 
+The reason is friction: with GitHub on both sides the team can be set up
+for the two parties (repository or fork, access, branch, pull request)
+with no manual step. A person only gives a go; an agent does the rest.
+
 The scenario run (Sprint 842) gains one row: a
 developer who starts from nothing reaches a published, signed app by
 following the errors and help alone.
