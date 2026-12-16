@@ -26,3 +26,18 @@ What remains, just enough:
 3. 'bashy commands' shows where each command came from (this outpost, another outpost of mine, a member).
 
 Acceptance: sandbox with two outposts of one owner and one member's outpost: a command registered on the first is usable on the second with no copy step; a non-portable record is flagged at registration; a member can call a group-scoped command on the owner's outpost and is refused an owner-scoped one; an offered copy is installed only after the member's yes and shows its origin.
+
+## Part of auto evolve (owner, 2026-12-16)
+
+"This could be part of self improve too?" Yes: it is the learn part of auto evolve, and it reuses what is there.
+
+Inspected: bashy already counts what agents reach for and do not find. A refused flag is recorded with its count ("asked of this command 4 times on this host; the count is in the wishes file"), unknown commands print a recommendation to register one, and the three-strikes rule says: once ad hoc, twice a candidate, the third time write the reusable thing.
+
+So, on the same records:
+1. Notice: when agents on an outpost write a script for the same kind of question a second time (seen from the commands they run and, once Sprint 906 lands, from the OTel stores), auto evolve suggests registering it and offers the command to do so.
+2. Count: each registered command's use is counted, by whom and on which outpost.
+3. Promote: a registered command used often, or on several outposts or by several members, becomes a candidate story to build it into bashy or ship it as an example; one that nobody uses is offered for removal.
+4. Spread: what one outpost learned reaches the owner's other outposts and, by the owner's choice, the circle (the two sections above).
+Everything through the normal path: a story, a review, the owner's rules. Nothing installs or promotes itself.
+
+Acceptance addition: a stand-in agent writing the same script twice gets the suggestion with the command; a registered command's uses are counted; one used on two outposts is filed as a candidate once.
