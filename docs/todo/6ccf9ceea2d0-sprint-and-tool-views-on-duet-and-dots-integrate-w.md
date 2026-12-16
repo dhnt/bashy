@@ -1,7 +1,7 @@
 ---
 id: 6ccf9ceea2d0
 kind: story
-title: 'A simple view of any tool for a person with no satellite: a compact sprint board, kept fresh, with a link to the full view or a standard ''needs a satellite'' page'
+title: 'Sprint and tool views on Duet and dots: integrate what Sprint 856 built; the standard needs-a-satellite page'
 seq: 4671
 status: todo
 priority: p0
@@ -30,3 +30,13 @@ What remains, just enough:
 5. In a vendor assistant that shows views, the same pushed view appears there; where it does not, the link.
 
 Acceptance: sandbox with a stand-in hub and no satellite: the compact sprint view is pushed under the limit and opens for the owner; a change to a sprint appears without a timer; the full-view link without a satellite gives the standard page; a second tool gets the same with no code of its own.
+
+## Triage after the owner's reminder, 2026-12-16: mostly built; this story is integration only
+
+The owner: "we worked on it in the previous version, just need to integrate and make it right with Duet/dots." Checked: docs/plan-faces-and-promotion-2026-12.md (Sprint 856, amendment of 2026-12-13) already specifies and built this: three views kept on the hub beside Today (the sprint board, who is in a room, the active shaping stage), 'bashy ui push TOOL', "the hub page is the dependable face; the in-chat card is the bonus", every tool result ending with one link to its hub page, and a default push on the Today schedule. 'bashy ui push --default --dry-run' on the dev box lists sprint (114,523 bytes), sprint-done, meet and shape, all under the limit; so points 1, 2 and 4 of the section above are done and are withdrawn.
+
+What remains:
+1. The hub side, "a person's pushed views beside today" (story 9 of that plan), is in the hub release waiting for the owner's deploy approval (Sprint 899). Until it is live an assistant cannot list the views; the page link works.
+2. After that deploy, check on Duet and dots, by an automated stand-in first: asking for sprints returns the summary and ends with the link to the hub page; the page opens with no satellite; where the assistant shows cards the view appears inline.
+3. The default push of 'shape' fails when run from an agent session with no claimed identity ("unattributed agent session"); it must push as the outpost.
+4. The standard "this view needs a satellite" page for a full app link opened without one.
