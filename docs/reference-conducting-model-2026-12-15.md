@@ -101,6 +101,35 @@ the oldest unanswered question. And for each sprint it dispatches, the
 table at the top of this page, filled in. A row slower than the targets
 names the step to fix.
 
+## Any premium pair, not one pair (owner, 2026-12-16)
+
+The reference day used one pair: Claude Fable 5.2 conducting, Codex
+gpt-6.3-astra working. The workflow must do as well with other premium
+models in either seat; a mixed-vendor team is the point of the product.
+Nothing in the loop or the brief may lean on one vendor's habits.
+
+It is proven on real work, not on a separate trial. As the queued sprints
+run, the conductor and worker seats are rotated across the five vendors
+and each sprint's row of the yardstick is recorded with its pair:
+
+| Conductor | Worker | Sprint | Start to end | Submit to accept | Replaced? | Notes |
+|---|---|---|---|---|---|---|
+| Claude Fable 5.2 | Codex gpt-6.3-astra | 882 to 885, 889 | 9 to 49 min | 4 to 9 min | once | the reference |
+| Codex gpt-6.3-astra | (rows added as sprints run) | | | | | |
+| Claude Opus 5.5 | | | | | | |
+| Gemini (agy) | | | | | | |
+| Muse Spark | | | | | | |
+| GLM (opencode) | | | | | | |
+
+Rules for the rotation: the reviewer is a different vendor from the
+worker; a pair that misses the targets twice is looked at for the cause
+(the brief, the tool's launch, the model's band) and the cause is fixed in
+the product where it is one; a vendor that cannot take a seat today is
+recorded with the reason, not skipped silently. Known at the start: the
+pooled GLM seat fails to launch (a model flag the tool rejects), and a
+Claude readiness probe reported a sign-in needed while the worker check
+said signed in.
+
 ## Limits of the reference
 
 Five small sprints, one conductor, one day, one vendor for most workers.

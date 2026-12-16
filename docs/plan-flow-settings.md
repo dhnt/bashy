@@ -101,7 +101,7 @@ and changeable in plain words through the assistant.
 | F3 | what a machine may run | everything | per outpost: heavy tests, builds, containers each allowed or not; work is routed only to machines that allow it. "No tests on the dev box" is this setting on one machine |
 | F4 | how much to verify when | per story: the tests of what it touched; per sprint: the full gate once at close, on the queued stories together as they will land | stories stop queueing for the full gate; a failing story is dropped and those behind it retested |
 | F5 | small work takes the short path | a change under a set size goes worker, one reviewer of another vendor, merge | no manager for work that needs none |
-| F6 | flow numbers | on | per story: wait for a lane, wait for review, dispatch to merged; the steward reports them daily and they set the time limit of each kind of run |
+| F6 | flow numbers | on | per story: wait for a lane, wait for review, dispatch to merged, each recorded with the tool and model in the conductor, worker and reviewer seats; the steward reports them daily and they set the time limit of each kind of run |
 
 Two things need no new setting:
 
