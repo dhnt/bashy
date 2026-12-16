@@ -1,0 +1,59 @@
+---
+id: 566ad7154d78
+kind: story
+title: 'S902.7 Sprint hygiene and the water mark: close what is done, chase what waits, and at the mark re-evaluate, merge and drop'
+seq: 4689
+status: ready
+priority: p0
+labels:
+    - flow
+reporter: claude-fable5.2
+created: 2026-12-16T17:08:39.833152Z
+sprint: 902
+sprint_id: 8586785d-6077-51a8-b301-870fa0ab49c9
+sprint_title: 'Work flows at the speed an outpost can verify: flow settings with shipped defaults'
+prepared_by: claude-fable5.2
+prepared: 2026-12-16T17:15:11.404193Z
+prepared_digest: sha256:0ccba206b72536ce57ed520f950d5feac2d7050f751e3cbe71028677d93950bb
+---
+
+Owner, 2026-12-16: 'there are a lot of sprints created since the start of this session, but none or a few closed. The steward or some agent should be responsible for closing sprints that are submitted or done. Clean up. Occasionally consolidate or supersede sprints to move forward.'
+
+Measured that day on the dev box: 32 sprints created in two days; before a hand cleanup 8 were closed. Four sprints had every story accepted and merged and still read 'doing' (906, 907, 908, 911); one integration sprint was finished and open (909); two overlapped others and were folded by hand (896 into 897, 895 into 902).
+
+Inspected: the steward's duties are gauges, genie, health, resource-alarm, supervise, temp-prune, triage, upkeep, wakeup. None closes or tidies sprints. 'sprint end' and 'sprint move N done' exist; the upkeep plan lists a backlog pass (S15) that was never sprinted.
+
+Just enough, one duty, on the steward's existing schedule:
+1. Close: a sprint whose stories are all done and whose work is merged and pinned is ended by its manager; if no manager holds it, the steward ends it and records why. Under the closing rule this needs no person.
+2. Chase: a sprint with submitted stories and no review after the stall time, or with no holder and open stories, gets a manager or is parked with the reason.
+3. Propose: sprints that overlap (same plan document, same stories' files, one waiting on another) or have had no progress for a set time are listed with a proposal: merge into, supersede by, split, or drop. The steward applies a merge or supersede itself when both are its own outpost's and no story is in progress; otherwise it goes up one level. Every move is recorded on both cards.
+4. Report: the hourly line gains open sprints, closed today, ready to close, idle.
+Reuse the board's records and the existing verbs; no new store.
+
+Acceptance: sandbox with stand-in sprints: a finished sprint is closed without a person; a sprint with an unreviewed submission is chased; two overlapping sprints produce one proposal and, when idle, are merged with both cards saying so; nothing with a story in progress is moved.
+
+## The water mark (owner agreed, 2026-12-16)
+
+The owner: "The water mark was what I have been doing since the beginning of bashy/dhnt. When the number of sprints and stories grew too big, I started to consolidate and close what was superseded, based on the priority and positioning of the features, to keep the stories manageable. This water mark would force a re-evaluation of the goals and features, and replanning, triage and prioritization, and remove some stories that could have become irrelevant."
+
+So the duty does by rule what the owner has done by hand. The purpose is the re-evaluation, not the number: when the mark is reached, the goals and positioning are looked at again and the work is replanned to fit them.
+
+Marks, as settings per outpost, team and organization, derived from measured capacity (stories closed per day, from the flow numbers), with these shipped defaults:
+
+| Mark | Default |
+|---|---|
+| in progress | as many sprints as there are places to verify (flow setting F1) |
+| ready queue | about 3 days of capacity |
+| total open stories | high mark about 20 days of capacity; low mark about 10 |
+| open sprints | about twice the number in progress |
+
+At the high mark:
+1. Intake narrows: a new story that is not a bug or blocker names what it replaces, or goes to a holding list whose entries expire.
+2. A wrap-up pass runs until the low mark is reached. It starts from the current goals and positioning (the focus use case, the owner's standing priorities, the open plans): what no longer serves them is the first to go. Then: merge duplicates, close what is superseded, re-scope or merge sprints, reprioritize, and mark non-essential stories won't-do with the reason 'water mark' and what it was weighed against.
+3. Order of removal: agent-filed before person-filed; never touched before recently worked; seen once before seen repeatedly. Never removed by the pass, only proposed upward: bugs and blockers, the focus use case, anything a person filed.
+4. Reversible: a story closed by the pass keeps its reason and can be reopened; the person can restore anything.
+5. Report: one line per pass: open against the marks, merged, closed, proposed for a decision; and the goals it was weighed against, so the re-evaluation is on record.
+
+Measured when this was written: 729 open stories against about 25 closed that day, roughly a month of capacity; 32 sprints created in two days.
+
+Acceptance addition: sandbox with stand-in stories above the high mark: the pass brings the count to the low mark; a bug, a focus story and a person-filed story are untouched and listed as proposals; a closed story carries the reason and reopens; a new non-bug story above the mark is held unless it names what it replaces.
