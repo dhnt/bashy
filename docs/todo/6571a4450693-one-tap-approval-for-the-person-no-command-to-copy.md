@@ -3,12 +3,13 @@ id: 6571a4450693
 kind: story
 title: 'One-tap approval for the person: no command to copy or type'
 seq: 4605
-status: todo
+status: assigned
 priority: p0
 labels:
     - approval
 reporter: claude-fable5.2
 created: 2026-12-16T03:16:36.202341Z
+assignee: claude-opus5.5-s562
 sprint: 898
 sprint_id: 252bba6b-f15e-5bf1-87b2-265f53eb69d7
 sprint_title: 'The assistant seat from a phone: steer stewards through the gateway'
@@ -33,3 +34,7 @@ Acceptance: sandbox test with a stand-in presence check and a stand-in device ke
 "It is fine for me to get and approve such requests but I want a more human user friendly way, e.g. via the needs you/approval, which should be available from remote phone/vendor assistants too."
 
 So: the Needs-you entry is the place a person answers, on the machine and from a phone or a vendor assistant alike, deploy-risk requests included. Route 2 is confirmed, with the device-signed answer that the outpost verifies. This story is first in Sprint 898.
+
+## Security design
+
+Acceptance now includes every row of the validation table in `docs/design-remote-approval-security.md` (owner question, 2026-12-16), the hold on deploy-risk plans, the notice on every device, the per-risk machine-only setting, and a security review by a different vendor with the hub assumed hostile.
