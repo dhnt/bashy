@@ -1,0 +1,86 @@
+# The workflow: chain of command and how work flows
+
+Owner direction, 2026-12-16: document this workflow and ensure it is
+followed. This page is the one place that states it. It is general: any
+owner, team or organization, any vendor's agents.
+
+What makes it followed is the last column of each table: a gate, a
+contract or a duty in bashy, not this text. Where that is not built yet,
+the page says so.
+
+## The chain
+
+    owner  <-  personal assistant  <-  steward (one per outpost)  <-  sprint manager  <-  worker
+
+| Property | Enforced by |
+|---|---|
+| The assistant is a seat of the owner, held by whichever of the owner's sessions is active, on any tool, device or surface | the identity rule (a session started by the person is the person); contract in progress (Sprint 913) |
+| One seat, many channels at once | contract in progress |
+| The seat directs and decides technical questions; it cannot give a person-only approval | the approval chain refuses it today, even on instruction |
+| The seat is not in the delivery path | acceptance needs a reviewer of another vendor and the sprint's own manager (built, Sprint 907) |
+| One root per outpost: its steward; all stewards report to the one seat | `bashy team` chain; contract in progress |
+| Every chain on an outpost ends at its steward: delivery, standing duties, release, rooms, deputies, requests from other owners | contract in progress |
+| Chains of different owners never merge; they meet as requests | the hub is a relay only; the gateway refuses a command on a host the caller does not own |
+| With nobody present, escalations wait in Needs-you and stewards continue | built; delivery of reports to the next session is in the contract story |
+
+## Who is who
+
+| Started by | Is | Enforced by |
+|---|---|---|
+| the person | the person, with the tool as a channel note | built (Sprint 912); contract in progress (Sprint 913) |
+| the dispatcher | a named roster member with a stable id | built (Sprint 912) |
+| the outpost's service manager | the outpost | built (Sprint 912, after a regression) |
+| none of these | unattributed, refused with the fix | built |
+
+## How a piece of work flows
+
+| Step | Rule | Enforced by |
+|---|---|---|
+| 1 Prepare | read the story, check what exists inside bashy and outside, triage, prioritize (blockers first; bugs weighed with features), cut to about half an hour of agent work, write the brief with its decisions | the `ready` state and the gate at dispatch (built, Sprint 908); the tool doing the lookup itself is not built |
+| 2 Spec first | a change to a surface with a contract changes the contract and its assertions first | rule in the project instructions; a check at dispatch is not built |
+| 3 Dispatch | one worker for a small sprint; only when there is a place to verify; never unattended without approvals | unattended refusal built (Sprint 895); the limit by free lanes is not built (Sprint 902) |
+| 4 Watch | claim within five minutes or replace; whoever assigned it watches it: nudge, step in, reassign | the manager's ladder is built; real progress in `bashy agent` is not (Sprint 902) |
+| 5 Verify | the story's own automated tests; the full gate once per sprint | by brief today; routing by what a machine may run is not built |
+| 6 Review | short: spec, design, security, tests present and passing; another vendor; about ten minutes; one round | reviewer of another vendor is enforced (Sprint 907); the time and round limits are not |
+| 7 Accept | by the sprint's manager on that review; the story shows `submitted` until then | built (Sprints 907, 908) |
+| 8 Merge | accepting is merging; unreviewed work never sits on a shared main line | not built (Sprint 903, in review); today the manager must push and pin after accepting |
+| 9 Close | a sprint closes when its stories are done; checks that need a person are rows in the one UAT sprint, after deploy | by rule; the steward's hygiene duty is not built (Sprint 902) |
+| 10 Fix forward | a defect is fixed on top; taken back only for harm that cannot be undone or a system its owner marked critical | by rule; the delivery policy record is not built |
+
+One driver runs steps 3 to 9 for a sprint (`bashy sprint drive`, Sprint
+905, core accepted, being adapted to steps 1, 6 and 7).
+
+## Who decides what
+
+| Level | Decides | Sends up |
+|---|---|---|
+| worker | how to do its story | a blocker |
+| sprint manager | every technical step of its sprint; accepts on review; closes | a lane conflict, a stall it cannot clear, budget, security |
+| steward | dispatch, lanes, stalls, disputes, hygiene and the water mark | budget, security, a go reserved for the person |
+| assistant | technical questions from stewards; direction | budget, security, a reserved go, asked alone as one yes or no |
+| owner | goals, budget, policy, security, reserved gos | |
+
+## Keeping it in balance
+
+| Rule | Enforced by |
+|---|---|
+| Open work stays under a water mark sized to measured capacity; at the mark, re-evaluate the goals, then merge, supersede and drop | not built (Sprint 902) |
+| Work growing with nothing delivered triggers the same re-evaluation | not built (Sprint 902) |
+| The numbers come from `bashy otel`, never from an agent's script | durations and holds built (Sprint 906); delivered, growth and capacity not built |
+| A fix to how we work lands in the product as a setting, gate or command | by rule |
+
+## What is not yet enforced, in one list
+
+Sprint 902: lanes limit, real progress in `bashy agent`, hygiene duty,
+water mark, the numbers. Sprint 903: accept is the merge. Sprint 905: the
+driver doing prepare and review as above. Sprint 913: the identity and
+chain contracts. Until each lands, that row is followed because agents
+read this page and the steward is told, which this week showed is not
+enough.
+
+## Where the detail is
+
+`reference-conducting-model-2026-12-15.md` (the loop that worked, with a
+real brief), `plan-flow-settings.md`, `plan-team-roster-and-rooms.md`,
+`design-remote-approval-security.md`, `plan-session-consolidation-2026-12-16.md`,
+and the project instructions.

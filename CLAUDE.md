@@ -252,6 +252,14 @@ A change to a contracted surface with no contract change, or with its
 judge not run, is sent back at review. Where a behaviour has no surface
 yet and a defect shows it needed one, the fix adds the assertions.
 
+## The workflow, in one page
+
+`docs/workflow-chain-of-command.md` states the chain of command and the
+ten steps a piece of work goes through, and for each rule what in bashy
+enforces it. Every agent that plans, dispatches, reviews, accepts or
+closes work follows it. A step that is not yet enforced by a gate is
+still the rule; say on the card when you could not follow it and why.
+
 ## Source of truth for work
 
 **`bashy sprint` is the source of requests, plans and details for every

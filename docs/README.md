@@ -1258,3 +1258,7 @@ Plan for Sprint 912 after the owner's room test of 2026-12-16: the inventory of 
 ## plan-session-consolidation-2026-12-16.md
 
 Record of the consolidation of 2026-12-16: the four goals of the session, where each sprint from 882 to 913 went, the rule used (nothing in progress moved, nothing deleted), and the sprints of other managers that were left alone.
+
+## workflow-chain-of-command.md
+
+The one page that states the workflow: owner, assistant seat, steward per outpost, sprint manager, worker; identity by who started a session; the ten steps a piece of work goes through; who decides what; the water mark. Every rule names the gate, contract or duty that enforces it, or says it is not built and which sprint builds it.
