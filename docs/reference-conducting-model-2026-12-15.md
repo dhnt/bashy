@@ -121,6 +121,16 @@ and each sprint's row of the yardstick is recorded with its pair:
 | Muse Spark | | | | | | |
 | GLM (opencode) | | | | | | |
 
+What "as well" means (owner, 2026-12-16): the best that can be achieved
+for that pair of models, not the same figure for every pair. Models differ
+in capability and speed. So each pair is compared first with itself: its
+rows over time should improve and settle, and the workflow is doing its
+job when no time in a pair's row is lost to waiting, an unclear brief, a
+late review or a launch fault. The reference targets are the mark to aim
+at; a pair that settles short of them with nothing left to remove has
+shown its best, and that is recorded as what to expect from it in that
+seat.
+
 Rules for the rotation: the reviewer is a different vendor from the
 worker; a pair that misses the targets twice is looked at for the cause
 (the brief, the tool's launch, the model's band) and the cause is fixed in
