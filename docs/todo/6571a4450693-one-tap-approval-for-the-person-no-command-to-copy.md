@@ -1,0 +1,29 @@
+---
+id: 6571a4450693
+kind: story
+title: 'One-tap approval for the person: no command to copy or type'
+seq: 4605
+status: todo
+priority: p1
+labels:
+    - approval
+reporter: claude-fable5.2
+created: 2026-12-16T03:16:36.202341Z
+sprint: 898
+sprint_id: 252bba6b-f15e-5bf1-87b2-265f53eb69d7
+sprint_title: 'The assistant seat from a phone: steer stewards through the gateway'
+---
+
+Owner, 2026-12-16: 'are there better ways to get the approvals from the human owner than copying/running a terminal command?' It followed a deploy go that took two spoken yeses, one refused command and a second terminal (defect dc3991348bc0). Rule already standing: no agent hands a person a command to type.
+
+What exists: a pending request is listed in Today's Needs-you and read by the hosted feed; the owner is notified on the bus; 'approve allow --always' gives a standing allow for a token; the gateway has a per-call confirmation for its own tasks. What is missing: a way for the person to answer a person-only request (deploy, spend, access) with one act, from where they are.
+
+Just enough, three routes on one mechanism:
+1. On the machine: the request raises a system prompt (tray or notification) showing what, why, risk and the option; the person confirms with the machine's own presence check (fingerprint, face or account password). No terminal.
+2. On a phone or browser: the Needs-you entry in Today and in the vendor assistant has Allow and Deny. The confirmation is signed on the person's device by a key registered from one of their outposts (a passkey), and the outpost verifies that signature itself. The hub only carries it: a forged or replayed allow from the hub does not verify.
+3. Standing rules for recurring, low-risk kinds, set once by the person, listed and revocable; never for deploy, spend above a limit, or access.
+In every route the request shows the exact plan and its digest, and the answer is bound to that digest, as today.
+
+Not weaker than today: an agent session still cannot answer a person-only request, even on instruction.
+
+Acceptance: sandbox test with a stand-in presence check and a stand-in device key: one confirmation settles a deploy-risk request from each route; a hub-forged allow, a replay and an allow for a changed plan are refused; the refusal of an agent's attempt names these routes. Then the owner settles one real request from the phone and one from the tray.
