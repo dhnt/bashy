@@ -3,7 +3,7 @@ id: 5fb03ac38bfc
 kind: story
 title: S902.5 Flow numbers per story, a daily line from the steward, run time limits read from them
 seq: 4641
-status: todo
+status: ready
 priority: p0
 labels:
     - flow
@@ -12,6 +12,9 @@ created: 2026-12-16T04:35:59.250114Z
 sprint: 902
 sprint_id: 8586785d-6077-51a8-b301-870fa0ab49c9
 sprint_title: 'Work flows at the speed an outpost can verify: flow settings with shipped defaults'
+prepared_by: claude-fable5.2
+prepared: 2026-12-16T17:24:54.007975Z
+prepared_digest: sha256:68f6544082af944c8b5da1f746150c88447f4298219a43413d0dd2001b831db8
 ---
 
 See docs/plan-flow-settings.md, story S5.
@@ -72,3 +75,23 @@ So this story adds no new command. It makes `bashy agent` answer the question: l
 Guidance to ship with it: to check agents' work, run `bashy agent`; to check the machine, `bashy resource pressure`; an agent may still write its own script for something bashy does not do out of the box. The rod, not the fish (owner, 2026-12-16): the advice is to make that script reusable by registering it with the command verbs (`bashy commands add NAME --set script=... --set effects.0=read`, then `commands set`, `show`, `verify`, `rm`), so the next agent finds and runs it, by name and over MCP, in place of writing another. A script that recurs is then the evidence for building it in (three strikes). Done for the hand script of this story: registered on the dev box as `sprint-flow N [N...]` on 2026-12-16; it is the interim tool until `bashy agent` answers the question.
 
 Acceptance addition: on a recorded fixture of that day, the tool reports Sprint 905's worker as not producing for an hour, Sprint 907's as submitted at 07:11, and lists all five leased seats.
+
+## The water mark's numbers come from bashy otel (owner, 2026-12-16)
+
+"We must ensure OTel can provide the numbers accurately and that they are easily compiled and supported by bashy otel, so managing agents do not need to come up with the numbers with ad hoc scripts."
+
+Inspected after Sprint 906 landed (dev box, build 27a49e3): 'bashy otel query durations' returns real per-agent story times (p50, p90); 'bashy otel query holds' returns use and wait per claimed resource; 'bashy otel query flow --sprint N' exists but returned nothing for Sprint 912 and has no all-sprints form; 'bashy otel cost' still returns '0 matches'. Nothing reports delivered, growth or capacity.
+
+Add, as queries with --json and a stable schema, each over a window (--window 1d, 7d) and per outpost, team or organization:
+| Query | Returns | Definition |
+|---|---|---|
+| delivered | count and list | stories of kind feature or story accepted AND merged in the window (the accept and merge events of Sprint 906) |
+| growth | open stories and open sprints at start and end, and the difference | from the story and sprint state events; created, closed and won't-do shown apart |
+| capacity | stories closed per day, by kind | measured over the window; the figure the marks are derived from |
+| marks | the four marks, the current counts against them, and whether either trigger is raised | one line an agent can act on |
+| flow (all sprints) | per sprint: idle share, longest gap, time with no holder, stall flags acted on, slowest answer, review wait | the table of 'the simple check', without --sprint |
+And repair: flow for one sprint returns its rows; cost returns token use.
+
+Accuracy is part of the story: each query is checked in a test against a recorded board (the same stories counted from the board files must give the same numbers), and a query whose source events are missing for part of the window says so with the covered span, never a silent zero. '0 matches' for a day with agent runs is a defect, not an answer.
+
+The steward's hourly line, the water mark duty (566ad7154d78) and the assistant read these queries; a script that recomputes them is the signal that a query is missing.
