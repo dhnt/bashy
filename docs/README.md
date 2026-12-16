@@ -1262,3 +1262,7 @@ Record of the consolidation of 2026-12-16: the four goals of the session, where 
 ## workflow-chain-of-command.md
 
 The one page that states the workflow: owner, assistant seat, steward per outpost, sprint manager, worker; identity by who started a session; the ten steps a piece of work goes through; who decides what; the water mark. Every rule names the gate, contract or duty that enforces it, or says it is not built and which sprint builds it.
+
+## design-feedback-loop-graph.md
+
+The feedback loop drawn as a state graph (2026-12-16): intake, triage, backlog, ready, in progress, submitted, merged, closed, in use, with stalled, parked, hold and supersede as the control states. Tables give the event that enters each state, who acts and what enforces it today, the exits, the balance of flows, and five gaps.
