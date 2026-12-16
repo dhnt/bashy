@@ -3,18 +3,23 @@ id: 531d7ff0841d
 kind: story
 title: 'S913.1 Agent identity contract: the rule by who started it, and an assertion for every kind of caller'
 seq: 4687
-status: ready
+status: done
 priority: p0
 labels:
     - shapeware
 reporter: claude-fable5.2
 created: 2026-12-16T16:59:57.370939Z
+assignee: pool-l7ibuf4k4upz4ao6
 sprint: 913
 sprint_id: 97f94cb6-ff56-5890-a973-839e819d2aa4
 sprint_title: The agent identity contract says who every caller is, with an assertion per case
+closed: 2026-12-16T17:53:38.050074Z
+closed_by: pool-l7ibuf4k4upz4ao6
 prepared_by: claude-fable5.2
 prepared: 2026-12-16T16:59:57.848074Z
 prepared_digest: sha256:608fd9bd992e39a477ab9d4ea6226482a63b5435103df3308ff045c76655311f
+submitted_by: pool-l7ibuf4k4upz4ao6
+submitted: 2026-12-16T17:50:37.424059Z
 ---
 
 Owner, 2026-12-16: 'shapeware specs: we are missing the specs/assertions for the case.' The case: build 80015c8 (Sprint 912, S912.2) changed who a caller is and refused the outpost's own services, the gateway polling loop and the owner's own attended session for about three hours on the dev box.
