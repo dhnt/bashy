@@ -13,8 +13,8 @@ sprint: 902
 sprint_id: 8586785d-6077-51a8-b301-870fa0ab49c9
 sprint_title: 'Work flows at the speed an outpost can verify: flow settings with shipped defaults'
 prepared_by: claude-fable5.2
-prepared: 2026-12-16T17:15:11.404193Z
-prepared_digest: sha256:0ccba206b72536ce57ed520f950d5feac2d7050f751e3cbe71028677d93950bb
+prepared: 2026-12-16T17:18:26.674337Z
+prepared_digest: sha256:5bb6281fe1334ea626055d1c4a97393d667a16767bc9d3384c40db6771536900
 ---
 
 Owner, 2026-12-16: 'there are a lot of sprints created since the start of this session, but none or a few closed. The steward or some agent should be responsible for closing sprints that are submitted or done. Clean up. Occasionally consolidate or supersede sprints to move forward.'
@@ -48,12 +48,22 @@ Marks, as settings per outpost, team and organization, derived from measured cap
 | open sprints | about twice the number in progress |
 
 At the high mark:
-1. Intake narrows: a new story that is not a bug or blocker names what it replaces, or goes to a holding list whose entries expire.
+1. Intake narrows: a new story that is not a blocker names what it replaces, or goes to a holding list whose entries expire.
 2. A wrap-up pass runs until the low mark is reached. It starts from the current goals and positioning (the focus use case, the owner's standing priorities, the open plans): what no longer serves them is the first to go. Then: merge duplicates, close what is superseded, re-scope or merge sprints, reprioritize, and mark non-essential stories won't-do with the reason 'water mark' and what it was weighed against.
-3. Order of removal: agent-filed before person-filed; never touched before recently worked; seen once before seen repeatedly. Never removed by the pass, only proposed upward: bugs and blockers, the focus use case, anything a person filed.
+3. Order of removal: agent-filed before person-filed; never touched before recently worked; seen once before seen repeatedly. Never removed by the pass, only proposed upward: blockers (something does not work at all), the focus use case, anything a person filed.
 4. Reversible: a story closed by the pass keeps its reason and can be reopened; the person can restore anything.
 5. Report: one line per pass: open against the marks, merged, closed, proposed for a decision; and the goals it was weighed against, so the re-evaluation is on record.
 
 Measured when this was written: 729 open stories against about 25 closed that day, roughly a month of capacity; 32 sprints created in two days.
 
-Acceptance addition: sandbox with stand-in stories above the high mark: the pass brings the count to the low mark; a bug, a focus story and a person-filed story are untouched and listed as proposals; a closed story carries the reason and reopens; a new non-bug story above the mark is held unless it names what it replaces.
+Acceptance addition: sandbox with stand-in stories above the high mark: the pass brings the count to the low mark; a blocker, a focus story and a person-filed story are untouched and listed as proposals; an ordinary bug made irrelevant by a landed feature is closed as superseded with the feature named; a closed story carries the reason and reopens; a new non-bug story above the mark is held unless it names what it replaces.
+
+## Bugs are weighed, not automatically first (owner, 2026-12-16)
+
+"Bugs do not always have the highest priority unless they are blockers, i.e. apps will not work. For some, key features could have priority too. And new features could automatically fix some of the bugs, and the bugs would not exist or become irrelevant."
+
+So in the pass and in every prioritization:
+- A blocker comes first: something that stops an app or a workflow from working at all.
+- An ordinary bug is weighed with features against the goals. A key feature may rank above it.
+- Before a bug is worked, and at every pass, ask whether a planned or landed feature removes it. If a landed one does, close the bug as superseded and name the feature. If a planned one will, link the bug to that feature and do not fix it separately.
+- The intake rule above reads 'not a blocker', not 'not a bug'.
