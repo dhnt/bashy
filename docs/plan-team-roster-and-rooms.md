@@ -75,6 +75,15 @@ a member can be added, removed or updated by the same verbs; only the id
 (and for a person the email) is fixed. Session, pool and instance names
 never appear as names; they are in a details view.
 
+**Two kinds of identity, decided by who started it** (owner, 2026-12-16).
+Started by the person: it is the person, whatever the tool, surface or
+device, with the tool as a channel note; a seat that session holds is a
+role, not another name. Started by the dispatcher: a roster member's name.
+bashy decides which from the process tree (a dispatcher launch above the
+caller, or an attended harness with none), not from environment variables,
+and for remote assistants from the signed-in account. Details and tests:
+story `ea4b5a1d910e`.
+
 **Rooms that answer.**
 
 - A message to `@Bob` gets Bob, through the room's address call; a message
