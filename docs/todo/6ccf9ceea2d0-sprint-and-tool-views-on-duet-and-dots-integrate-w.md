@@ -40,3 +40,11 @@ What remains:
 2. After that deploy, check on Duet and dots, by an automated stand-in first: asking for sprints returns the summary and ends with the link to the hub page; the page opens with no satellite; where the assistant shows cards the view appears inline.
 3. The default push of 'shape' fails when run from an agent session with no claimed identity ("unattributed agent session"); it must push as the outpost.
 4. The standard "this view needs a satellite" page for a full app link opened without one.
+
+## A room shown in Duet and dots on request (owner question, 2026-12-16)
+
+Yes, as part of the same integration; mostly existing pieces:
+- as data in the chat: the gateway's room tools (list, read, post) and room card tools (list, read, post, ack, wait) for the owner on their outpost;
+- as a page: the pushed 'meet' view beside Today (it lists rooms and who is in them); a view of ONE room's conversation is not pushed today;
+- embedded in the assistant: the generic view on the command tool, where the assistant shows cards; whether a card renders inline in Claude and ChatGPT is still the open proof a6bf3dddfb40.
+To add here: 'show me room N' from an assistant returns the recent conversation and participants as text, ends with the link to that room's own pushed view, and shows the same view inline where the assistant supports it. The room page defect 54f4777e2c02 (missing messages, missing participants) applies to that view too.
