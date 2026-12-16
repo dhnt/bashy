@@ -107,6 +107,27 @@ native lane. The container lane on the gate host has not been run.
 Step 3 fails in a telling way: contact is refused, but as an unknown
 recipient, with no mention of signing up.
 
+## The real case: dhnt inc. (owner, 2026-12-16)
+
+The sandbox row above uses stand-ins. The real-world example of the
+startup use case is dhnt inc. itself, and its owner is the first user:
+
+| What a startup has | At dhnt inc. |
+|---|---|
+| A founder who directs and decides, often away from the desk | the owner, from a vendor assistant on a phone or in a browser |
+| Several machines, mixed systems | a macOS dev box, a Windows host with a Linux subsystem, a Linux build and gate host |
+| Seats in the vendors' plans, not metered keys | subscription sign-ins for five agent tools |
+| GitHub for the team's code | yes |
+| Agents doing the work under a chain of command | stewards per outpost, sprint managers, workers, the owner's assistant |
+| A real budget | a metered link and plan quotas |
+
+A startup feature is not done on the sandbox alone: it must also work for
+dhnt inc. in daily use. A requirement that dhnt inc. meets in real work
+(a native Windows machine serving a worker, a worker on a subscription
+sign-in, signing in a tool on a machine with no screen, steering from a
+phone) is a requirement of the use case. The features stay general for
+any member or team.
+
 ## Not in this plan
 
 A new runner, new features, or new tests for the two use cases that are
