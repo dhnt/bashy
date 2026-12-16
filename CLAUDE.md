@@ -260,6 +260,14 @@ enforces it. Every agent that plans, dispatches, reviews, accepts or
 closes work follows it. A step that is not yet enforced by a gate is
 still the rule; say on the card when you could not follow it and why.
 
+For every story touching yoke `pkg/bus`, `pkg/principal` or the bashy
+front door (including adapters), include the agent-identity judge in
+the story checks. On a claimed gate lane, from the bashy checkout run
+`cd shapeware/agent-identity`, then `bashy dag -f dag.md source`,
+`bashy dag -f dag.md build` and `bashy dag -f dag.md test` against the
+candidate pins. Record the revisions and all assertion results with
+the submission. A failed or inconclusive assertion blocks acceptance.
+
 ## Source of truth for work
 
 **`bashy sprint` is the source of requests, plans and details for every
