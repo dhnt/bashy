@@ -45,3 +45,7 @@ Acceptance now includes every row of the validation table in `docs/design-remote
 - Always on, not settings: the device signature checked by the outpost, enrolment at the outpost, bashy's own summary, the notice on every device.
 - First use: one plain notice at first enrolment and first remote answer (what it is, what protects it, what it cannot protect against, how to turn it off and back on). Off is one step from anywhere; back on only at an outpost with the person present.
 - The outpost's check is specified step by step in `docs/design-remote-approval-security.md`, "How the outpost checks". The acceptance tests there are this story's acceptance.
+
+## Lost or stolen phone
+
+In scope (design section of the same name): emergency off without the phone, key revocation from any outpost, a second-channel notice for every allowed request, the recommendation in the first-use notice, and the optional daily limit. The threat is reduced, not removed, and the first-use notice says so.

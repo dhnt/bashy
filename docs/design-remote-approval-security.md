@@ -159,3 +159,26 @@ a misleading confirmation in front of the person. The notice on every device
 tells the person afterwards; the hold and the machine-only setting, when
 turned on, reduce it further. None removes it. A person who wants none of
 it turns remote approval off, or sets deploy to machine-only.
+
+## A lost or stolen phone that can be unlocked (owner question, 2026-12-16)
+
+This threat is real and is not removed. Someone who holds the phone and
+can pass its check (knows the code, or forces the person's finger or face)
+can answer as the person. With the vendor assistant on the same phone they
+can also ask an agent to raise a request and then allow it. That is the
+same exposure as the person's banking and vendor accounts on that phone.
+
+What limits it:
+
+| Measure | Effect |
+|---|---|
+| The device checks the person for every answer | a phone found unlocked is not enough; the code or the body is needed each time |
+| Emergency off without the phone | remote approval is turned off from any other signed-in device, or by asking any agent on any of the person's outposts; turning off needs no signature because it only makes things stricter |
+| Revoke the lost device's key | from any outpost; honoured at once, pending challenges for that key die |
+| Notice on a second channel | each allowed request is also announced on the person's other devices and by mail, so a theft is seen even when the phone is gone |
+| The phone maker's own protection | remote lock and erase; the first-use notice recommends turning on the maker's stolen-device protection |
+| Optional settings | a daily limit on remote answers; machine-only for access and for spending above a limit |
+
+Added to the validation table: a revoked key is refused within seconds on
+every outpost; emergency off from a second device works with the first
+device absent; the second-channel notice is sent for every allowed request.
