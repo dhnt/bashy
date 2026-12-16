@@ -30,7 +30,13 @@ workers for lack of memory and disk while another outpost of the same
 owner sat idle with a signed-in agent tool. In the ideal, the dispatch
 would have placed that worker there by itself.
 
-What "seamless" requires beyond what is filed: when a machine has no room
+**Correction, same day.** The table above and the paragraph below were
+written without inspecting the code, and the owner corrected it: work
+across vendors, outposts and owners in a circle or group has been
+supported for some time. The "State" column is to be replaced by an
+inventory of what exists; nothing here is to be built until then.
+
+What "seamless" was said to require beyond what is filed (unverified): when a machine has no room
 or does not fit the work, the dispatch places the seat on another machine
 of the circle that does, without the manager choosing or asking, inside
 each owner's approval rule and limits; and a manager sees one supply of

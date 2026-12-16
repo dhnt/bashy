@@ -4,7 +4,7 @@ kind: bug
 title: 'One supply for the circle: seats are placed by themselves on the outpost that has room and fits the work (system, size)'
 seq: 4570
 status: todo
-priority: p0
+priority: p1
 labels:
     - remote-worker
 reporter: instance/5804e751-b7b5-4b9a-8da8-ba15ace628e5
@@ -35,3 +35,7 @@ Add to this story:
 Order of placement: the same machine, then the same owner's outposts, then other members.
 
 Acceptance: sandbox with two stand-in outposts of one owner and one of another owner: a full first outpost spills to the second with no manager action; work that needs another system goes to the outpost that has it; the other owner's outpost is used only under that owner's rule; the supply view shows all three; with every outpost full the refusal names what is short where.
+
+## HOLD, 2026-12-16: do not build from the section above
+
+The owner corrected it the same hour: cross-vendor, cross-outpost and cross-owner work in a circle or group is NOT a new feature; it has been supported for some time. The section "Widened and raised to p0" was written without inspecting the code. An inventory of what exists is being taken now. This story is not to be dispatched until the inventory is recorded here and the story is rewritten as what remains: testing, configuration, or a specific gap with its evidence.
