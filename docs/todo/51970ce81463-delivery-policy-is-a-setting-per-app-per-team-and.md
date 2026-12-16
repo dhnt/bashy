@@ -46,3 +46,17 @@ Blue/green here: the new version (green) is brought up beside the running one (b
 An agent that sets or reads a policy with one of those three values and an in-place deploy says so and recommends blue/green; it does not refuse. Regular apps keep the simple in-place deploy and the fix-forward default.
 
 Added to the acceptance: a stand-in app with blue/green set deploys green beside blue, switches only after the checks pass, and switches back in one step; an agent recommends blue/green when a policy is critical with an in-place deploy.
+
+## Review depth joins the policy (owner, 2026-12-16)
+
+"KISS/MVP should apply to all workflows. Minimize cost and the tradeoff, favor e2e tests over reviews. This should apply to all dhnt/bashy tools unless the owner requests differently."
+
+So the shipped default everywhere is the cheapest step that proves the thing, with automated end-to-end tests preferred to review, and the policy record is where an owner asks for more:
+
+| Setting | Shipped default | Other values |
+|---|---|---|
+| review of a story | light: spec, design, security, tests present and passing; about ten minutes; one round | deep: an independent read by another vendor; named reviewers; more rounds |
+| what must pass before a story is accepted | its own automated tests | plus the sprint's end-to-end row; plus a person's check |
+| cost limits | a token and time budget per story and per review in proportion to its size, reported | the owner's own figures |
+
+Each tool and workflow reads the same record; none hard-codes a heavier process. Rule text: umbrella CLAUDE.md, "Least cost that proves it".

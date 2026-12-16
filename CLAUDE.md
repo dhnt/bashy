@@ -278,6 +278,8 @@ discussion or audit finding alone does not authorize a migration or mass change.
 
 **Just enough, no spree** (owner rule, 2026-12-13). A *spree* is doing more than the request needs: a coding, planning or spending spree. That covers slop, over-engineering, overkill and over-planning. Every agent, manager and worker alike, plans and delivers *just enough*: the smallest change that closes the item. Larger ideas become backlog todos, never part of the change. One request is one sprint. The heal, improve and learn loops follow the same rule, enforced by the spree check (`docs/design-bashy-fabric.md` D14/D15).
 
+**Least cost that proves it** (owner rule, 2026-12-16). KISS and MVP apply to every workflow, not only to code: planning, dispatch, review, verification, release and the loops that improve bashy itself. For each step weigh what it costs (tokens, time, money, a person's attention) against what it proves, and take the cheapest step that proves the thing. Prefer an automated end-to-end test to a review: a test proves behaviour every time it runs, a review is one reader's opinion once. So a review is short (does it meet the story, is the design sound, is security kept, do the tests exist and pass) and a doubt becomes a test. This is the shipped default for every dhnt bashy tool and workflow; the owner of an app, team or organization may ask for more (a deeper review, a person's check before deploy) through the delivery policy, and then that is done.
+
 Keep the active sprint focused on its MVP. Put unrelated broader work in a
 separate planned sprint, preserving existing work without activating it.
 Do not silently expand scope or weaken verification to finish sooner.
