@@ -3,11 +3,12 @@ id: cfaf8e7f2795
 kind: enhancement
 title: todo status wontfix takes a required reason, kept on the item
 seq: 4704
-status: todo
+status: done
 priority: p2
 labels:
     - todo
 created: 2026-12-16T19:03:56.56531Z
+closed: 2026-12-16T19:44:37.075683Z
 ---
 
 Owner decision 2026-12-16, after a review of the sprint and todo states: keep every existing state and stored field (KISS); the one change is that a won't-fix carries a reason, so it is told apart from done and from an unexplained close. Owner's model: todo -> ready (story) -> in progress -> submitted -> done, or defer (which also means won't do if deferred for ever) -> ready.
