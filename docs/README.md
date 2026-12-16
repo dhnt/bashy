@@ -1238,3 +1238,7 @@ Security design (2026-12-16) for answering a person-only request from Needs-you 
 ## plan-flow-settings.md
 
 Plan (2026-12-16) for Sprint 902. Evidence from a day when nine sprints were open and almost nothing closed, the six causes, and the fix for each as a dhnt bashy setting with a shipped default that any person, team or organization can steer. Owner rule: our own process is dogfooding, so no fix lives only in a message to our steward.
+
+## plan-retro-gems-2026-12-16.md
+
+Plan for Sprint 903 from the retro of 2026-12-16: four findings, each with what was seen, the change and its test. Accepting a story is the merge, so a rejection leaves nothing to undo; one verb answers whether bashy already does something; a status line names what it checked; the fix an error names is run by a test.
