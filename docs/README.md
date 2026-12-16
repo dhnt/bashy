@@ -1234,3 +1234,7 @@ Plan (2026-12-15) for a release the owner can test from a vendor assistant on a 
 ## design-remote-approval-security.md
 
 Security design (2026-12-16) for answering a person-only request from Needs-you through a third-party vendor assistant: a tool call is never an approval; the answer is a signature from the person's own device, verified by the outpost, with the hub only a carrier. Lists thirteen concerns with their prevention, the settings, the sandbox validation tests and the known limit.
+
+## plan-flow-settings.md
+
+Plan (2026-12-16) for Sprint 902. Evidence from a day when nine sprints were open and almost nothing closed, the six causes, and the fix for each as a dhnt bashy setting with a shipped default that any person, team or organization can steer. Owner rule: our own process is dogfooding, so no fix lives only in a message to our steward.

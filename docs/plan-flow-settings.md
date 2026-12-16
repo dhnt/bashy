@@ -1,0 +1,75 @@
+# Plan: work flows at the speed an outpost can verify
+
+Owner direction, 2026-12-16. Sprint 902.
+
+## Why
+
+On 2026-12-16, with a steward, managers and a fleet of five vendors
+running, nine sprints were open at once and almost nothing closed in two
+hours: 0 of 15, 0 of 20, 1 of 14, 4 of 12, 0 of 1, 0 of 9. The day before,
+small sprints handed to one worker each closed in minutes. Causes found:
+
+| Cause | Evidence |
+|---|---|
+| More started than could be verified | one test gate, held by one sprint; other managers alive and waiting |
+| Sprints grew while running | 8 stories became 20; others reached 14 and 15 |
+| Every story wanted the full gate | queue at the gate for work a package's own tests would cover |
+| Many hands per small change | manager, worker, reviewer and steward for a three-file text change |
+| A run with no time limit | a review ran two hours with an empty output |
+| Rule changes sent to running work | managers re-edited sprint cards twice in two hours |
+
+## The rule for this plan (owner, 2026-12-16)
+
+What we do on our own outposts is dogfooding. A process fix that lives
+only in a message to our steward helps nobody else. Every improvement here
+is a **setting with a shipped default** in dhnt bashy, so that any person,
+team or organization gets it and can steer it. Our own limits (no tests on
+the dev box, a metered link) are our values for those settings, never the
+product's behaviour.
+
+## Settings
+
+Each follows the usual pattern: flag, environment variable, settings file,
+shipped default; set per outpost, per team or per organization; readable
+and changeable in plain words through the assistant.
+
+| # | Setting | Shipped default | What it does |
+|---|---|---|---|
+| F1 | active sprints | as many as there are places to verify work (lanes) | the steward starts a sprint only when a lane is free; a waiting sprint holds no seat |
+| F2 | sprint and story size | a story fits about 30 minutes of agent work; a sprint about five stories | checked at dispatch; a manager cannot add stories to a running sprint, extras go to backlog |
+| F3 | what a machine may run | everything | per outpost: heavy tests, builds, containers each allowed or not; work is routed only to machines that allow it. "No tests on the dev box" is this setting on one machine |
+| F4 | how much to verify when | per story: the tests of what it touched; per sprint: the full gate once at close | stories stop queueing for the full gate |
+| F5 | small work takes the short path | a change under a set size goes worker, one reviewer of another vendor, merge | no manager for work that needs none |
+| F6 | flow numbers | on | per story: wait for a lane, wait for review, dispatch to merged; the steward reports them daily and they set the time limit of each kind of run |
+
+Two things need no new setting:
+
+- **A time limit on every run**: Sprint 895 (the stall ladder) already
+  owns it; F6 supplies the measured durations it uses.
+- **Guidance changes apply to new work**: a change to the shipped rules
+  takes effect at the next dispatch and at close; running sprints are not
+  re-edited. This is one line in the steward's instructions.
+
+## Stories
+
+| # | Story |
+|---|---|
+| S1 | F1: the steward starts sprints up to the number of free lanes; a waiting sprint is parked with no seat; the board shows the queue and why |
+| S2 | F2: size check at dispatch with the fix named (cut the story, move extras to backlog); a manager's attempt to add a story to a running sprint is refused with the backlog command |
+| S3 | F3 and F4: a per-outpost record of what the machine may run; routing honours it; a story's own tests run on an allowed machine at once, the full gate once per sprint at close |
+| S4 | F5: the short path for small changes, with the size limit as the setting |
+| S5 | F6: the three numbers recorded from what the board and run log already hold; a daily line from the steward; run time limits read from them |
+
+## Acceptance
+
+Sandbox, stand-in agents and two stand-in outposts, no person: with one
+lane, a second sprint waits without a seat and starts when the first
+closes; an oversized story is refused at dispatch with the fix; a story's
+tests are routed only to the outpost that allows tests; a small change
+merges through the short path; the three numbers are reported. Every
+setting is changed once through a stand-in assistant and the next decision
+follows it.
+
+## Not in this plan
+
+New seats or stores, and any behaviour written for our own machines.
