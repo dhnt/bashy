@@ -77,9 +77,17 @@ missing.
 
 The row runs with the existing suites on the gate host, in minutes, with
 no real account and no person. Every step is reported as passed or failed
-by name. The sprint is accepted when all eight pass; until then each
-failing step has a filed story. The existing rows for the creator and for
-Riverside Bikes stay green by name.
+by name, and each failing step has a filed story on the sprint that owns
+it. The existing rows for the creator and for Riverside Bikes stay green by
+name.
+
+**Closed 2026-12-16** by the owner's rule of that day: a sprint closes when
+its stories are done, and its acceptance is automated tests of its own
+stories. The row is delivered, so Sprint 889 is done. "All eight steps
+pass" was never something this sprint could meet by itself; it is reached
+when Sprints 887, 890 and 842 close their stories. The person's own check
+of the whole use case is a row in the standing UAT sprint (Sprint 901,
+`3e8dfd39bb36`).
 
 ## First result (2026-12-15)
 
