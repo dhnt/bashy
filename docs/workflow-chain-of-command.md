@@ -32,6 +32,24 @@ the page says so.
 | the outpost's service manager | the outpost | built (Sprint 912, after a regression) |
 | none of these | unattributed, refused with the fix | built |
 
+## Managing the team on an outpost: two sets of verbs
+
+Owner, 2026-12-16: an outpost's organization is managed with CRUD for
+agents and CRUD for chains. Both exist; nothing else is needed to build a
+team.
+
+| What | Verbs | Notes |
+|---|---|---|
+| Members: who is on the team, on which tool and model | `bashy agent add NAME --tool T --model M`, `agent set`, `agent edit`, `agent show`, `agent list`, `agent roster`, `agent retire`, `agent unretire`, `agent rm`, `agent clone`, `agent verify` | a member keeps its id through a rename, a retire and a change of model; several members may share a tool and model |
+| Chains: who reports to whom | `bashy team add ROLE --reports-to PARENT`, `team set`, `team assign ROLE --to MEMBER`, `team vacate`, `team rm`, `team show`, `team chain`, and whole chains with `team templates`, `team apply`, `team save` | every chain must reach the steward; depth at most six; a role has its own inbox |
+
+A member is put in a chain with `team assign`. The person and the steward
+may change anything; an agent only at or below a role it holds.
+
+Open on 2026-12-16: from a person's own session in a vendor tool the team
+verbs are refused since the identity change (story `f5a8581a72fe`), and
+the roster shows a member's record role, not the role it holds in a chain.
+
 ## How a piece of work flows
 
 | Step | Rule | Enforced by |
