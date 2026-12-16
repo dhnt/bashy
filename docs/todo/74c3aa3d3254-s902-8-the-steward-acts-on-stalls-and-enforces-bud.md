@@ -11,9 +11,6 @@ labels:
 reporter: owner
 created: 2026-12-15T19:37:26.344179Z
 assignee: claude-opus5.5
-sprint: 902
-sprint_id: 8586785d-6077-51a8-b301-870fa0ab49c9
-sprint_title: 'Work flows at the speed an outpost can verify: flow settings with shipped defaults'
 points: 5
 prepared_by: claude-fable5.2
 prepared: 2026-12-16T18:14:20.000701Z

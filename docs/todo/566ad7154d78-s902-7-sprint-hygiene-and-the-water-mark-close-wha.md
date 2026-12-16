@@ -9,9 +9,6 @@ labels:
     - flow
 reporter: claude-fable5.2
 created: 2026-12-16T17:08:39.833152Z
-sprint: 902
-sprint_id: 8586785d-6077-51a8-b301-870fa0ab49c9
-sprint_title: 'Work flows at the speed an outpost can verify: flow settings with shipped defaults'
 prepared_by: claude-fable5.2
 prepared: 2026-12-16T18:14:20.377357Z
 prepared_digest: sha256:bd21a2e435970f86d8c8343dfe35287217fedaadae0684e9010f86c3889c0a1e
