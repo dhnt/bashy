@@ -69,3 +69,16 @@ R. REVIEW on submit (step 3 above), measured: review starts within the set time 
 E. ENGAGE while work runs. A question or blocker from a worker or manager is answered within the set time (default 10 minutes) by the level it was sent to, with a decision, not an acknowledgement; the status shows the oldest unanswered question beside the oldest unreviewed submission; a level whose answers are late is itself a stall for the level above. Checking in means reading what the worker wrote and removing what blocks it.
 
 Added to the acceptance: an unprepared sprint is refused with the fix; a prepared one is dispatched with its briefs on the card; a stand-in worker's question is answered with a decision within the set time, and an unanswered one is reported as a stall.
+
+## Prepare means review, triage and prioritize first (owner, 2026-12-16)
+
+"This is why it is critical for any managing agents: review sprint stories, triage, prioritize first."
+
+The case behind it: the assistant filed a p0 feature and stated that pooled resources were missing; an inventory an hour later showed the capability was built and three small gaps remained. A manager that dispatches such a story has agents build what exists.
+
+So the PREPARE step, for every story before any dispatch, at every managing level (assistant, steward, manager):
+1. Review: read the story and what it rests on; take the inventory of what already exists for it (code, design records, finished sprints) and write it on the card. A story whose claim "this is missing" has no search behind it is sent back to its author, not dispatched.
+2. Triage: done already, duplicate of another story, superseded, or real. Close, merge or keep, with the reason.
+3. Prioritize: bugs and blockers, then the focus use case, then the rest; dependencies before dependants.
+4. Then cut to size and write the briefs.
+The driver records each of the four on the card and refuses a dispatch without them. The level above reads the record, and a managing agent's own stories get the same treatment as anyone's.
