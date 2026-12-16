@@ -9,9 +9,9 @@ labels:
     - chain-of-command
 reporter: claude-fable5.2
 created: 2026-12-16T04:13:34.889126Z
-sprint: 895
-sprint_id: 328bb79b-66e5-55e5-978a-a529fedbaa7e
-sprint_title: 'Every level watches the work it assigned: nudge, step in, reassign'
+sprint: 907
+sprint_id: 658474a9-8150-5d03-a7c6-50996a783251
+sprint_title: A manager accepts on a cross-vendor approval; recording never needs a hand-over; a hand-over does not retire the seat
 ---
 
 Owner direction 2026-12-16 ('assign agents to review, close the sprints; who should do the review and close, steward or delegates'). Decided by the assistant: delegates.
