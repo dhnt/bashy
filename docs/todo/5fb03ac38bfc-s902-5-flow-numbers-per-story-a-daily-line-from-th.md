@@ -4,7 +4,7 @@ kind: story
 title: S902.5 Flow numbers per story, a daily line from the steward, run time limits read from them
 seq: 4641
 status: todo
-priority: p1
+priority: p0
 labels:
     - flow
 reporter: claude-fable5.2
@@ -51,3 +51,24 @@ First reading (UTC, sprints of 2026-12-15 conducted directly, then 2026-12-15/16
 Known weaknesses of the hand version, to fix in the command: a worker building quietly for 40 minutes reads as idle (Sprint 885), so file changes and run-log activity must count as events; comments added to a card after it closed stretch its elapsed time (Sprint 889); "nobody holding" counts the normal hand-back for review.
 
 Acceptance addition: the command reproduces this table from a recorded board log fixture, and a quiet but working stand-in worker is not counted as idle.
+
+## Use and fix the tools that exist; no ad hoc scripts (owner, 2026-12-16)
+
+"When checking the real work of agents, there should be bashy tools for the support, using OTel and other data, instead of ad hoc scripts created by the agents on a whim."
+
+Inspected: the tools largely exist, and the assistant wrote two scripts that day without looking.
+
+| Need | Existing tool | What it gave on 2026-12-16 | Gap |
+|---|---|---|---|
+| is each agent producing | `bashy agent` (`--json`: last_progress, age, health, health_reason) | Sprint 905's worker "healthy, last progress 07:06" after an hour with nothing produced; Sprint 907's worker "last 06:57" though it submitted at 07:11; no rows for Sprints 899, 906, 903 | a lease checkpoint counts as progress; a submit, a commit and a changed file do not; some seats are missing |
+| what is the machine short of | `bashy resource pressure status|evaluate|alerts` | "warning: disk 86% used", advisory mode | it did not act or alert while the pool refused workers at 98%; the assistant cleaned by hand |
+| who is waiting for a lane | `bashy resource queue` | empty | managers held lanes by claim and by message, not through the queue |
+| where a run spent its time | `bashy otel why-slow`, `bashy otel cost` | 502 and no data | Sprint 906 |
+| a sprint's accounts and competing work | `bashy sprint monitor` | works | |
+| a worker's own output | `bashy weave log`, `bashy chat timeline` | works | |
+
+So this story adds no new command. It makes `bashy agent` answer the question: last_progress is the last OUTPUT (changed file, commit, submit, note, answer), with its kind shown; a heartbeat alone is "alive, not producing"; every leased seat and every session has a row; a `--why` detail lists the events; the totals give stories closed per hour, the oldest submitted story and the oldest unanswered question. The per-sprint table of the simple check becomes a view of the same data. Events come from the OTel stores once Sprint 906 records them, and from the board until then.
+
+Guidance to ship with it: to check agents' work, run `bashy agent`; to check the machine, `bashy resource pressure`; a script written for a question these should answer is a defect in the tool to file, and the second such script is the signal to fix the tool (three strikes).
+
+Acceptance addition: on a recorded fixture of that day, the tool reports Sprint 905's worker as not producing for an hour, Sprint 907's as submitted at 07:11, and lists all five leased seats.
