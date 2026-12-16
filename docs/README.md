@@ -1254,3 +1254,7 @@ The measuring yard and reference model for the steward and manager workflow: tim
 ## plan-team-roster-and-rooms.md
 
 Plan for Sprint 912 after the owner's room test of 2026-12-16: the inventory of what exists for names, roles, memory and rooms; a member as a named seat with a stable id; the roster; memory by id with a soft clear; the person as one participant; rooms that answer one or all at once. Five small stories.
+
+## plan-session-consolidation-2026-12-16.md
+
+Record of the consolidation of 2026-12-16: the four goals of the session, where each sprint from 882 to 913 went, the rule used (nothing in progress moved, nothing deleted), and the sprints of other managers that were left alone.

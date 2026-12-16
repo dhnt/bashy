@@ -9,9 +9,9 @@ labels:
     - gateway
 reporter: claude-fable5.2
 created: 2026-12-15T22:23:53.28583Z
-sprint: 898
-sprint_id: 252bba6b-f15e-5bf1-87b2-265f53eb69d7
-sprint_title: 'The assistant seat from a phone: steer stewards through the gateway'
+sprint: 910
+sprint_id: 614fac95-0ab6-56c3-8c5d-0053e8a6a61e
+sprint_title: 'One-tap approval for the person: on the machine now, from a phone next'
 ---
 
 See docs/plan-dogfood-release-assistant-from-phone.md, stage 2, story S7 and the gap it closes.

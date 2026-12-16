@@ -9,9 +9,6 @@ labels:
     - chain-of-command
 reporter: claude-fable5.2
 created: 2026-12-16T04:15:46.250025Z
-sprint: 902
-sprint_id: 8586785d-6077-51a8-b301-870fa0ab49c9
-sprint_title: 'Work flows at the speed an outpost can verify: flow settings with shipped defaults'
 ---
 
 Owner rule 2026-12-16 (shipped as guidance in bashy 01ed91b2: kb who-decides-what rule 1, skills sprint.md 'Closing a sprint'): a sprint closes when its stories are done; its acceptance is automated end-to-end tests of its own stories; a check that needs a person is a row in the one standing UAT sprint (Sprint 901 on the dev box); a whole-use-case test is an automated harness row whose failing steps are stories on the owning sprints. This replaces the first wording of this story (acceptance verdict apart from the count), which the owner corrected the same day.

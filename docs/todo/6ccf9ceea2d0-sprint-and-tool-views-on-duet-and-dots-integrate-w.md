@@ -9,9 +9,9 @@ labels:
     - ui
 reporter: claude-fable5.2
 created: 2026-12-16T09:10:38.798473Z
-sprint: 898
-sprint_id: 252bba6b-f15e-5bf1-87b2-265f53eb69d7
-sprint_title: 'The assistant seat from a phone: steer stewards through the gateway'
+sprint: 910
+sprint_id: 614fac95-0ab6-56c3-8c5d-0053e8a6a61e
+sprint_title: 'One-tap approval for the person: on the machine now, from a phone next'
 ---
 
 Owner, 2026-12-16: 'this sprint board is not working and will not work for users without a satellite. We should support a simple/embedded UI version for sprint (and all bashy tools/apps) with a link to the full version (which could require a satellite) or a message "install satellite / required" or similar standard error page.'

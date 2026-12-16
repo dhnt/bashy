@@ -10,9 +10,6 @@ labels:
     - onboarding
 reporter: claude-fable5.2
 created: 2026-12-15T21:59:20.414601Z
-sprint: 897
-sprint_id: 0c4fc4e3-402f-5783-a91f-26c3eb789de9
-sprint_title: Linux and Windows outposts serve sprint workers
 ---
 
 Owner request, 2026-12-15: 'we need to support remote signin for the tools and services, i.e. from the dev box for tools on a remote outpost' and 'this is general for headless outposts'.

@@ -9,9 +9,6 @@ labels:
     - remote-worker
 reporter: instance/c6b2ee65-a378-49d4-854d-49632571f887
 created: 2026-12-16T04:26:26.51689Z
-sprint: 897
-sprint_id: 0c4fc4e3-402f-5783-a91f-26c3eb789de9
-sprint_title: Linux and Windows outposts serve sprint workers
 parent: bf08dc838669
 depth: 2
 ---
