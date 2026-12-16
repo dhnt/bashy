@@ -1250,3 +1250,7 @@ Research dated 2026-12-16: what exists for running many coding agents and mergin
 ## reference-conducting-model-2026-12-15.md
 
 The measuring yard and reference model for the steward and manager workflow: timelines of five sprints that closed in 9 to 49 minutes, the targets per step, what was done in order, the parts of a brief shown on a real one, what was not done, and the three hourly numbers a steward is measured by.
+
+## plan-team-roster-and-rooms.md
+
+Plan for Sprint 912 after the owner's room test of 2026-12-16: the inventory of what exists for names, roles, memory and rooms; a member as a named seat with a stable id; the roster; memory by id with a soft clear; the person as one participant; rooms that answer one or all at once. Five small stories.
