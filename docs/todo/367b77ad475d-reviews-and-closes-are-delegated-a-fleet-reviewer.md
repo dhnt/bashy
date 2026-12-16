@@ -4,7 +4,7 @@ kind: story
 title: 'Reviews and closes are delegated: a fleet reviewer per submission, the manager accepts and closes, the steward watches'
 seq: 4622
 status: todo
-priority: p1
+priority: p0
 labels:
     - chain-of-command
 reporter: claude-fable5.2
@@ -29,3 +29,10 @@ Rule to ship in the steward skill and the kb page on who decides what, and to ma
 Also fix: when the handoff names a reviewer who then holds the lease, the refusal of their accept must name the working route (the error today says 'independent review required by X. Found actor X' and no fix).
 
 Acceptance: sandbox test: a submission is reviewed by a different vendor without a person or a named seat, accepted by the manager, and the sprint closes; an unreviewed submission is found as a stall within the set time.
+
+## Measured cost of the single named reviewer, 2026-12-16 (raised to p0)
+
+- Twelve stories on three sprints had an independent approval by another vendor and still could not be accepted: the accept guard (requireSprintReviewer) allows only the seat named on the card, and a handoff cannot replace it. They waited up to 30 minutes after approval for that one seat; the named seat then recorded eleven of them in three minutes without adding anything.
+- To let the named seat record, the manager must hand the sprint's lease over and take it back. On Sprint 899 that hand-over RETIRED the release manager's session in the middle of a release train; its hand-back failed ("retired recipients receive no new mail") and a new manager had to be briefed from the card.
+
+Fix, in this order: (1) accept is allowed for the sprint's manager when a review verdict by an agent of a different vendor from the author is recorded on the story; the card's reviewer field becomes a default, not a lock; (2) recording an acceptance never needs a lease hand-over; (3) a short hand-over for any reason does not retire the outgoing seat, or its hand-back restores it. Tests: a story with a cross-vendor approve is accepted by its manager with no named seat present; a hand-over and hand-back leaves the first manager's session alive.
