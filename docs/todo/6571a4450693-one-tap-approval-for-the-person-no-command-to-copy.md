@@ -38,3 +38,10 @@ So: the Needs-you entry is the place a person answers, on the machine and from a
 ## Security design
 
 Acceptance now includes every row of the validation table in `docs/design-remote-approval-security.md` (owner question, 2026-12-16), the hold on deploy-risk plans, the notice on every device, the per-risk machine-only setting, and a security review by a different vendor with the hub assumed hostile.
+
+## Owner decisions, 2026-12-16 (second round)
+
+- Default: remote approval on for every kind of request, no hold. The hold and machine-only are settings, off by default.
+- Always on, not settings: the device signature checked by the outpost, enrolment at the outpost, bashy's own summary, the notice on every device.
+- First use: one plain notice at first enrolment and first remote answer (what it is, what protects it, what it cannot protect against, how to turn it off and back on). Off is one step from anywhere; back on only at an outpost with the person present.
+- The outpost's check is specified step by step in `docs/design-remote-approval-security.md`, "How the outpost checks". The acceptance tests there are this story's acceptance.

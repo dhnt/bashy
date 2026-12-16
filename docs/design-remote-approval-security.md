@@ -32,7 +32,7 @@ and open the confirmation; it cannot produce the signature.
 | 1 | The assistant is talked into approving | text it reads (a sprint title, a request written by a worker, a web page) tells it to allow; or it simply misunderstands the person | the rule above: no gateway tool can allow a person-only request; the gateway table lists approve decisions as never; tested with an assistant that tries |
 | 2 | The requester misdescribes the plan | "deploy docs" in the title, something else in the command | the summary the person sees is produced by bashy from the plan itself (command, target, effect, risk), with the requester's words shown second and marked as theirs; the signature covers the plan's digest |
 | 3 | The hub forges, replays or alters an answer | a compromised hub sends "allowed" | the outpost verifies the device signature against a key it holds itself; the signed challenge is made by the outpost, single use, short lived, bound to the request id and plan digest |
-| 4 | The hub shows the person one plan and has them sign another | the confirmation page comes through the hub | the outpost accepts an answer only for a request that is pending on it, so a hub cannot invent one; it must be paired with an agent on the outpost that raised a harmful request. Against that pair: notice on every device of the person when something is allowed, a hold of a few minutes on deploy-risk plans in which the person can cancel, and a per-risk setting that keeps a kind machine-only |
+| 4 | The hub shows the person one plan and has them sign another | the confirmation page comes through the hub | the outpost accepts an answer only for a request that is pending on it, so a hub cannot invent one; it must be paired with a misleading request raised on the outpost. Against that pair: a notice on every device of the person whenever something is allowed, and two settings a cautious person can turn on (a hold on deploy-risk plans, machine-only per kind of risk) |
 | 5 | A key that is not the person's gets enrolled | the hub registers its own key | a device key is enrolled only from the outpost, with the person at it (a code shown on the machine, scanned by the phone); the public key lives on the outpost; the hub's word about keys is never used |
 | 6 | The vendor account is taken over | someone signs in as the person at the vendor | that gives the connector's rights (reading, and steering behind confirmation), never approval: the device key is not in the vendor account |
 | 7 | A lost or borrowed phone | someone else holds the device | the device checks the person each time; a key is revoked from any outpost and the revocation is honoured at once |
@@ -49,10 +49,83 @@ and open the confirmation; it cannot produce the signature.
 - A standing rule that allows deploy, spend above the limit, or access.
 - An approval that outlives its plan: a changed plan needs a new answer.
 
+## Decision on the default (owner, 2026-12-16)
+
+Weighed: an outpost that is taken over makes approvals irrelevant, so
+remote approval adds nothing there. A hub that is taken over gains no
+approval power as long as the outpost checks the device signature itself.
+What remains is the narrow pair in row 4. Against it stands the cost of not
+having remote approval: work stalls for hours waiting for the person.
+
+So: **remote approval is on by default for every kind of request, with no
+hold.** The device signature, enrolment at the outpost, bashy's own summary
+and the notice on every device are always on and are not settings.
+
 ## Settings (per person)
 
-Per kind of risk: answer from anywhere, or from the machine only. Shipped
-default: remote answers allowed, with the hold on deploy-risk plans.
+| Setting | Default | Change |
+|---|---|---|
+| Answer from a phone or a vendor assistant | on | off in one step, from anywhere |
+| Hold on deploy-risk plans (minutes to cancel) | off | on or off |
+| Machine-only, per kind of risk (deploy, spend, access) | off | on or off |
+
+Turning remote approval **off** is one step from anywhere: a tap on the
+Needs-you page, or one sentence to the assistant. Turning it **back on**
+is done at an outpost with the person present, the same way a device is
+enrolled. So a stolen session can only make things stricter.
+
+## First use (being responsible to the people who use it)
+
+The first time a person enrols a device, and again the first time they
+answer a request remotely, they see one short notice in plain words:
+
+- what this is: you can now allow deploys, spending and access from this
+  device;
+- what protects it: only this device, after it has checked you, can
+  answer; the hub and the assistant cannot;
+- what it cannot protect against: someone holding your unlocked device,
+  and a misleading request you allow without reading;
+- how to turn it off, in one step, and how to turn it back on at your
+  machine;
+- the two stricter settings and where they are.
+
+The notice is shown once per device and stays reachable from the
+Needs-you page and by asking the assistant. The same text ships in the kb.
+
+## How the outpost checks (the outpost guard)
+
+Enrolment, once per device, with the person at the outpost:
+
+1. The outpost shows a code on its own screen (terminal or tray). The
+   code carries a one-time secret that never passes through the hub.
+2. The person scans it with the phone. The phone creates a device key
+   (a passkey): the private half never leaves the phone's secure store.
+3. The phone sends the public half back through the hub, sealed with the
+   one-time secret. The outpost opens the seal, so it knows the key came
+   from the device that saw its screen, and stores the public key locally.
+
+Each request:
+
+1. An agent raises a person-only request. The outpost records it as
+   pending with the plan and the plan's digest.
+2. The outpost makes a challenge: the request id, the plan digest, a
+   random number and an expiry time, and sends it out with bashy's own
+   summary of the plan.
+3. The person opens it from Needs-you and confirms. The phone checks the
+   person (finger, face or code) and signs the challenge.
+4. The signed answer comes back through the hub. The outpost checks, all
+   on its own: the signature against the stored public key; that the
+   device says it checked the person; that the challenge is the one it
+   issued, unexpired and not used before; that the request is still
+   pending and its plan digest unchanged; that the key is not revoked and
+   belongs to the person the request is for.
+5. Only then is the request allowed, the signed answer kept in the
+   journal, and the notice sent to the person's devices. Any failed check
+   refuses, records why, and tells the person.
+
+The outpost never asks the hub who the person is or which keys are theirs.
+The code path that allows a person-only request has two entries only: this
+check, and the person at the machine. An agent session has neither.
 
 ## Validation
 
@@ -70,7 +143,10 @@ refused or pass as stated:
 | revoked key | refused |
 | second use of one signature | refused |
 | request addressed to another person | refused |
-| deploy-risk plan cancelled within the hold | does not run |
+| with the hold turned on, a deploy-risk plan cancelled within it | does not run |
+| remote approval turned off from a phone | the next remote answer is refused; turning it on from a phone is refused |
+| first enrolment and first remote answer | the notice is shown once, and is reachable afterwards |
+| a public key arriving without the outpost's one-time seal | not enrolled |
 | one honest confirmation, from the machine and from the phone | runs once |
 
 Before the feature is on by default: a security review by a reviewer from a
@@ -79,6 +155,7 @@ different vendor than the implementer, with the hub assumed hostile.
 ## Known limit
 
 A hostile hub and a hostile agent on the outpost, acting together, can put
-a misleading confirmation in front of the person. The hold, the notice on
-every device and the machine-only setting reduce that; they do not remove
-it. A person who wants none of it sets deploy to machine-only.
+a misleading confirmation in front of the person. The notice on every device
+tells the person afterwards; the hold and the machine-only setting, when
+turned on, reduce it further. None removes it. A person who wants none of
+it turns remote approval off, or sets deploy to machine-only.
