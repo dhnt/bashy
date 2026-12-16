@@ -13,8 +13,8 @@ sprint: 913
 sprint_id: 97f94cb6-ff56-5890-a973-839e819d2aa4
 sprint_title: The agent identity contract says who every caller is, with an assertion per case
 prepared_by: claude-fable5.2
-prepared: 2026-12-16T17:45:03.015089Z
-prepared_digest: sha256:80e2a8aba06505392657af7d06f3a5adeb551ba95b28ab0e08e155d153f1625b
+prepared: 2026-12-16T18:14:20.759206Z
+prepared_digest: sha256:880b9f066a1481e4541139f3330f07198653f70862759f8e0a39c443620e8cea
 ---
 
 Owner, 2026-12-16, formalizing what worked: 'human owner <- personal assistant (any vendor assistant, Duet, dots, Codex CLI, Claude Code, that is working with the user at any time on any device or surface) <- stewards (on each outpost) <- sprint managers <- work agents. There could be other chains that report to stewards too.' The owner confirmed the eight properties below.
@@ -49,3 +49,12 @@ DEFECT found while checking, to fix in this story or S913.1: from the owner's ow
 Also worth a shipped template each, since they are the chains every outpost has: delivery (manager and workers), standing duties, rooms (facilitator and members). Add them only as templates in the existing form.
 
 Also assert (owner, 2026-12-16, the general form): an outpost's organization is managed by two sets of verbs and no other: the agent verbs for members (tool and model) and the team verbs for chains (who reports to whom), joined by team assign. The roster shows for each member the role it holds in a chain.
+
+## FIRST ITERATION (MVP), owner 2026-12-16: this section overrides the scope above
+
+Write the contract and its judge for what must hold NOW; change code only for a failing assertion that is small:
+1. The chain: every role reaches the steward; steward, assistant and owner are fixed; one steward per outpost.
+2. The team verbs: add, set, assign, vacate, rm, show, chain, and one template applied and saved; the graft refusals (no parent, cycle, does not reach the steward, too deep) with their fixes.
+3. The seat: a person's session takes the assistant seat; the seat cannot give a person-only approval; no story's acceptance requires the seat.
+4. The stall and reap rows of story 74c3aa3d3254's first iteration.
+Deferred to a second iteration, listed in the contract as 'not yet asserted': the seat's mailbox and memory across sessions and vendors, reports delivered when no session was open, many channels at once, the stand-in with a time limit, chains of other owners, the three extra templates.

@@ -16,8 +16,8 @@ sprint_id: 8586785d-6077-51a8-b301-870fa0ab49c9
 sprint_title: 'Work flows at the speed an outpost can verify: flow settings with shipped defaults'
 points: 5
 prepared_by: claude-fable5.2
-prepared: 2026-12-16T18:06:08.99051Z
-prepared_digest: sha256:f35b21595cfdc5d478dc649d780f079e54dc7ede4e09181127929910e11676ea
+prepared: 2026-12-16T18:14:20.000701Z
+prepared_digest: sha256:32b4300f24b6b60efec31a00a17380b74e83edfee2a09f7f69a4f769c3ce9f42
 ---
 
 Owner, 2026-12-16: 'It should also be part of the steward's responsibility to watch for stalled worker agents and sprint managers. Notify the sprint manager of the agents and steer; if not responding in a set interval, the steward steps in, reaps the workers and reassigns to a new sprint manager after reviewing (triage, prioritize) the sprint, treating it like a new sprint. The time, token and dollar budget must be enforced for the story and checked periodically. A sprint manager or work agent must request a budget extension or will be terminated. This way progress is monitored and made, and stalled processes are cleaned up.' And: 'get it right so we could smoothen out the workflow.'
@@ -56,3 +56,14 @@ E. REPORT: the steward's hourly line gains stalls found, acted on, reaped, sprin
 LIMITS: reuse the manager's ladder, the stall resolver, the lease and claim records and the OTel stores; no new store. Everything is a setting with a shipped default. General for any outpost; nothing for our machines.
 
 ACCEPTANCE, sandbox with stand-in seats, no person: a stalled worker is reported to its manager and replaced; a manager that does not act is stepped over; a stalled manager is reaped with every worker's branch saved first, the sprint is re-prepared and a manager of another vendor takes it; a reap waits for a merge in flight; a story over budget with no request is terminated and requeued; a request is granted within the sprint budget and refused beyond the owner's limit; a slow approver costs one automatic extension, not a kill; a producing seat inside budget is untouched for the whole test; the report line shows each count.
+
+## FIRST ITERATION (MVP), owner 2026-12-16: this section overrides the scope above
+
+Build only, as one steward duty on its existing schedule:
+1. A stalled WORKER (no output for the stall time): the steward tells its sprint manager on the card and by message. If the manager has not acted within the interval, go to 3 for that sprint.
+2. A stalled MANAGER: one nudge.
+3. No response within the interval: REAP. Wait for a merge, push or gate run in flight; push each worker's branch or save its patch; stop the processes; release seats and claims; park the sprint in backlog with a card note of what was done, submitted and saved; tell the level above in one line.
+4. TIME budget only, using what exists: the sprint's box. A sprint past its box with no 'sprint extend' on record is treated as stalled (2 then 3). No new verb.
+5. The hourly line: stalls found, acted on, reaped.
+Deferred to a second iteration: the automatic review of the sprint as new and re-dispatch (after a reap the steward or the assistant re-prepares it by hand), budgets in tokens and money, budgets per story, the automatic extension, the stop rules.
+Tests: a stalled worker is reported; an unresponsive manager's sprint is reaped with branches saved and parked; a reap waits for a merge in flight; a sprint past its box with an extension on record is left alone; a producing seat is untouched.

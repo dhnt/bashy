@@ -13,8 +13,8 @@ sprint: 902
 sprint_id: 8586785d-6077-51a8-b301-870fa0ab49c9
 sprint_title: 'Work flows at the speed an outpost can verify: flow settings with shipped defaults'
 prepared_by: claude-fable5.2
-prepared: 2026-12-16T17:24:54.007975Z
-prepared_digest: sha256:68f6544082af944c8b5da1f746150c88447f4298219a43413d0dd2001b831db8
+prepared: 2026-12-16T18:14:19.620376Z
+prepared_digest: sha256:5c1336f3c7efa16967a2c4024e3b014aef399d9d2de75240375a0e585f28a3d1
 ---
 
 See docs/plan-flow-settings.md, story S5.
@@ -95,3 +95,11 @@ And repair: flow for one sprint returns its rows; cost returns token use.
 Accuracy is part of the story: each query is checked in a test against a recorded board (the same stories counted from the board files must give the same numbers), and a query whose source events are missing for part of the window says so with the covered span, never a silent zero. '0 matches' for a day with agent runs is a defect, not an answer.
 
 The steward's hourly line, the water mark duty (566ad7154d78) and the assistant read these queries; a script that recomputes them is the signal that a query is missing.
+
+## FIRST ITERATION (MVP), owner 2026-12-16: this section overrides the scope above
+
+Build only:
+1. 'bashy agent' last progress means OUTPUT (changed file, commit, submission, note, answer), with its kind; a heartbeat alone reads 'alive, not producing'; every leased seat has a row.
+2. ONE query, 'bashy otel query marks --window 1d|7d --json', returning: delivered (feature stories accepted and merged), opened, closed, open in sprints, open sprints, closed per day, and the oldest submitted story's age. Read from the board's events; where the OTel store lacks the events, read the board files and say so.
+3. One accuracy test: the query equals a count taken from a recorded board.
+Deferred to a second iteration, not to be built now: cost and tokens, the per-sprint flow table, per team and organization roll-up, derived run time limits.

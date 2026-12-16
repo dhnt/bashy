@@ -9,9 +9,6 @@ labels:
     - roster
 reporter: claude-fable5.2
 created: 2026-12-16T17:48:21.315704Z
-sprint: 913
-sprint_id: 97f94cb6-ff56-5890-a973-839e819d2aa4
-sprint_title: The agent identity contract says who every caller is, with an assertion per case
 prepared_by: claude-fable5.2
 prepared: 2026-12-16T17:50:28.877536Z
 prepared_digest: sha256:09195a6908cb709a9d30ee89ad1a094e4e0d3b64c66440d46e22bc7152b5c6e1

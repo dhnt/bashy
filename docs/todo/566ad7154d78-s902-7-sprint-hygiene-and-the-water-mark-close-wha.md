@@ -13,8 +13,8 @@ sprint: 902
 sprint_id: 8586785d-6077-51a8-b301-870fa0ab49c9
 sprint_title: 'Work flows at the speed an outpost can verify: flow settings with shipped defaults'
 prepared_by: claude-fable5.2
-prepared: 2026-12-16T17:50:08.313404Z
-prepared_digest: sha256:fe25b9da1649f87a156e4ce4287dbfc13c504d8f1f456408afe67dbd27a065f8
+prepared: 2026-12-16T18:14:20.377357Z
+prepared_digest: sha256:bd21a2e435970f86d8c8343dfe35287217fedaadae0684e9010f86c3889c0a1e
 ---
 
 Owner, 2026-12-16: 'there are a lot of sprints created since the start of this session, but none or a few closed. The steward or some agent should be responsible for closing sprints that are submitted or done. Clean up. Occasionally consolidate or supersede sprints to move forward.'
@@ -97,3 +97,13 @@ And the loop runs both ways. The backlog is a source of the feedback loop like a
 The marks therefore apply to work in sprints (in progress and ready), which is what capacity limits. The backlog has its own, looser, mark, so that it is weighed and pruned from time to time and does not only grow.
 
 Acceptance addition: an unsprinted story stays open in the backlog and is offered again at the low mark; a refill prepares stories before they enter a sprint; a closed story is not offered.
+
+## FIRST ITERATION (MVP), owner 2026-12-16: this section overrides the scope above
+
+Build only, as one steward duty:
+1. CLOSE: a sprint whose stories are all done and merged is ended, by its manager or, with no manager, by the steward with the reason.
+2. ONE mark and ONE trigger, read from 'bashy otel query marks': open stories in sprints above a setting (default 10 days of closed-per-day), or work opened with nothing delivered over the window.
+3. On either: the steward starts no new sprint (work in progress continues) and posts ONE item to the level above with the numbers and a proposed list: sprints to merge or park, stories to unsprint. It moves nothing by itself in this iteration.
+4. The hourly line: open sprints, closed today, ready to close, whether the mark or trigger is raised.
+Deferred to a second iteration: the automatic pass (unsprint, close, merge), the holding list for intake, the refill from the backlog at the low mark, separate marks for the ready queue and the backlog.
+Tests: a finished sprint is closed without a person; the mark raises the hold and the one item; delivery matching growth raises nothing.
