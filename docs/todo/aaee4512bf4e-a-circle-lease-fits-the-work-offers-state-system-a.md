@@ -1,7 +1,7 @@
 ---
 id: aaee4512bf4e
 kind: bug
-title: 'One supply for the circle: seats are placed by themselves on the outpost that has room and fits the work (system, size)'
+title: 'A circle lease fits the work: offers state system and size, the best fit is taken, a full local pool can try the circle'
 seq: 4570
 status: todo
 priority: p1
@@ -39,3 +39,15 @@ Acceptance: sandbox with two stand-in outposts of one owner and one of another o
 ## HOLD, 2026-12-16: do not build from the section above
 
 The owner corrected it the same hour: cross-vendor, cross-outpost and cross-owner work in a circle or group is NOT a new feature; it has been supported for some time. The section "Widened and raised to p0" was written without inspecting the code. An inventory of what exists is being taken now. This story is not to be dispatched until the inventory is recorded here and the story is rewritten as what remains: testing, configuration, or a specific gap with its evidence.
+
+## Rewritten from the inventory, 2026-12-16 (the HOLD is lifted for this section only)
+
+Inventory: docs/plan-remote-agent-worker.md, "The ideal this serves". Leasing a seat across outposts and owners of a circle is built (Sprint 872). This story is three small changes to that code, nothing new beside it:
+
+1. An offer also states the machine's system, architecture and free CPU, memory and disk (`yoke/pkg/agentpool/offer.go`); the requester can require a system and a minimum size (`sprint handoff --circle` gains the two options).
+2. The requester picks the best fit among qualifying members, not the first in file order (`yoke/pkg/weave/circle_client.go`): the same owner's outposts first, then by fit and headroom.
+3. When the local pool answers "no capacity" and a circle is configured for the sprint or the outpost (a setting, off by default), the dispatch tries the circle by itself and says where the seat landed (`agentpool/lease.go:148`, `weave_story.go:1545`). With no circle configured the refusal names how to set one.
+
+Not in this story: the hand setup of an owner's own outposts (08b6dee61ccc, ca1b694ea041), a summed view of the circle, pooling of subscription quota between members.
+
+Acceptance: sandbox with stand-in outposts: a request that requires a system lands only on a member that has it; of two qualifying members the better fit is taken; a full local pool with the setting on lands on the circle and reports where; with the setting off the existing refusal is unchanged.

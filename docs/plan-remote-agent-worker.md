@@ -16,32 +16,34 @@ all agents work together seamlessly as one big team on any company
 project, and maximize its resources: combined CPU, memory, disk, LLM
 tokens. So every startup would love to see and stay with dhnt/bashy."
 
-One team, three crossings, one pool:
+Inventory taken at the source on 2026-12-16 (yoke `a0bc7f20`, the design
+records and the open stories), after the owner's correction that this is
+not new:
 
-| Crossing | Meaning | State on 2026-12-16 |
+| Part | What exists | Where |
 |---|---|---|
-| vendors | agents of any vendor in any seat, reviewing each other | works on one outpost; rotation being measured (`reference-conducting-model-2026-12-15.md`) |
-| outposts | a sprint's seats land on whichever machine has room and fits the work | built for macOS serving one vendor (Sprint 872); Linux added; native Windows, other vendors on subscription sign-ins, and placement in progress (Sprint 897) |
-| owners | members of a circle lend seats to each other under their own approval and limits | built and sandbox-tested with two owners (Sprint 872); real use not yet |
-| pooled resources | CPU, memory, disk and model quota of every member machine counted as one supply | each outpost counts only its own; no spill-over |
+| Lend and lease a worker seat across outposts and owners of a circle | built: offers of spare seats to circle members, lease by band, encrypted link between paired outposts, membership and owner-card checks, a rule plus the owner's decision, a confined worker that pushes a review branch, signed records | `yoke/pkg/agentpool` (offer), `yoke/pkg/weave/circle_*.go`, `yoke/pkg/resources/circle_*.go`; `sprint handoff --circle`, `sprint pool-serve` |
+| Seats sized from a machine's free CPU, memory and disk | built, per outpost | `yoke/pkg/agentpool/pool.go`; `bashy fleet pool status` |
+| Serving from Linux and Windows, vendors other than Codex | written, on branches, not merged | Sprint 897 |
+| Sharing model capacity across machines | built: mesh, shard, pool, a gateway with fair shares per principal | `bashy sphere`, `bashy peer`, `yoke/pkg/llmgw` |
+| Metering | built: hourly totals per tool, an offer ledger | `yoke/pkg/usageledger`, `yoke/pkg/offer` |
+| Views | partial: seats by provider and band, the owner's paired hosts with system, a sprint's accounts | `bashy resources fleet`, `bashy host ls`, `bashy sprint monitor` |
+| Choosing agents | built on one host: scoring by band, quota and repository cap; ranking by capability | `yoke/pkg/dispatch`, `bashy capability best` |
 
-The proof case is our own day: on 2026-12-16 the dev box refused new
-workers for lack of memory and disk while another outpost of the same
-owner sat idle with a signed-in agent tool. In the ideal, the dispatch
-would have placed that worker there by itself.
+What the inventory did not find, each a specific gap:
 
-**Correction, same day.** The table above and the paragraph below were
-written without inspecting the code, and the owner corrected it: work
-across vendors, outposts and owners in a circle or group has been
-supported for some time. The "State" column is to be replaced by an
-inventory of what exists; nothing here is to be built until then.
+| # | Gap | Evidence |
+|---|---|---|
+| 1 | A full local pool stops with "no capacity"; the circle is used only when `--circle` is given | `agentpool/lease.go:148`, `weave_story.go:1545` |
+| 2 | An offer carries no system, size, CPU, memory or disk, so a lease cannot be matched to the work | `agentpool/offer.go`; story `aaee4512bf4e` |
+| 3 | The requester takes the first qualifying member in file order, not the best fit | `weave/circle_client.go` |
+| 4 | One owner's own outposts need hand-written circle entries, a key and dedicated credentials; two outposts on one profile are refused | todos `08b6dee61ccc`, `ca1b694ea041` |
+| 5 | No view sums seats, CPU, memory, disk and quota across a circle with each member's share | not found |
+| 6 | Subscription quota is not pooled between members; a lease spends only the serving owner's | `yoke/pkg/llmbudget/report.go:141` |
 
-What "seamless" was said to require beyond what is filed (unverified): when a machine has no room
-or does not fit the work, the dispatch places the seat on another machine
-of the circle that does, without the manager choosing or asking, inside
-each owner's approval rule and limits; and a manager sees one supply of
-seats and quota for the circle, with each member's share and use
-recorded. This is story `aaee4512bf4e`, widened and raised to p0.
+So the work is: merge what Sprint 897 wrote, test the built path on our
+own outposts (Sprint 896, S3), and close gaps 1 to 4, which are small
+changes to code that exists. Gaps 5 and 6 are filed and wait for a need.
 
 ## What exists
 
