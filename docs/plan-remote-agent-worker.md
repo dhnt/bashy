@@ -8,6 +8,35 @@ already built, and the owner said so. The assistant had not checked. This
 version tests what exists in the setup a startup would have, and files
 what the test finds.
 
+## The ideal this serves (owner, 2026-12-16)
+
+"The real power is to make the cross vendor, cross outposts, cross owners
+work in a dhnt/bashy circle or group, a startup or CS student setup, and
+all agents work together seamlessly as one big team on any company
+project, and maximize its resources: combined CPU, memory, disk, LLM
+tokens. So every startup would love to see and stay with dhnt/bashy."
+
+One team, three crossings, one pool:
+
+| Crossing | Meaning | State on 2026-12-16 |
+|---|---|---|
+| vendors | agents of any vendor in any seat, reviewing each other | works on one outpost; rotation being measured (`reference-conducting-model-2026-12-15.md`) |
+| outposts | a sprint's seats land on whichever machine has room and fits the work | built for macOS serving one vendor (Sprint 872); Linux added; native Windows, other vendors on subscription sign-ins, and placement in progress (Sprint 897) |
+| owners | members of a circle lend seats to each other under their own approval and limits | built and sandbox-tested with two owners (Sprint 872); real use not yet |
+| pooled resources | CPU, memory, disk and model quota of every member machine counted as one supply | each outpost counts only its own; no spill-over |
+
+The proof case is our own day: on 2026-12-16 the dev box refused new
+workers for lack of memory and disk while another outpost of the same
+owner sat idle with a signed-in agent tool. In the ideal, the dispatch
+would have placed that worker there by itself.
+
+What "seamless" requires beyond what is filed: when a machine has no room
+or does not fit the work, the dispatch places the seat on another machine
+of the circle that does, without the manager choosing or asking, inside
+each owner's approval rule and limits; and a manager sees one supply of
+seats and quota for the circle, with each member's share and use
+recorded. This is story `aaee4512bf4e`, widened and raised to p0.
+
 ## What exists
 
 Sprint 872 (done 2026-12-14), described in `design-fleet-dispatch.md`,
