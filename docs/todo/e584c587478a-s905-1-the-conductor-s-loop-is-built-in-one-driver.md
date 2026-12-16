@@ -53,3 +53,19 @@ Acceptance: sandbox with stand-in agents: a sprint of three small stories goes f
 ## Prior art (2026-12-16)
 
 Read docs/research-agent-workflow-prior-art-2026-12.md before building. Taken into this story: a limit on stories waiting for review that stops new dispatch until it drains; review findings go back to the session that wrote the code, resumed, before a different worker is tried; review latency reported as its own number. Read opentree (Go, MIT to verify) before writing the worktree and review-return code; record the licence check if any code is taken.
+
+## Three duties the loop must make the steward and manager do (owner diagnosis, 2026-12-16)
+
+"The steward is not preparing the sprints (read them, triage and prioritize, hand off with instructions), not reviewing promptly after stories are completed, and not actively engaged with the sprint managers and agents."
+
+Evidence from the day: handoff briefs were lists of prohibitions with the same boilerplate appended to each, not the decisions the work needed; sprints of 14 to 20 stories were dispatched uncut; seventeen submissions waited for review; the journal records observing and authorizing, rarely unblocking.
+
+So the driver has a step before and a duty during, and neither is optional:
+
+0. PREPARE, before any dispatch. Read the sprint and its stories; check what already exists; cut stories to size and order them by priority and dependency; write for each the brief: goal, acceptance, where to look, what not to touch, and the decision for each foreseeable outcome. The driver refuses to dispatch a sprint with no prepared brief, an oversized story, or acceptance that needs a person, and names the fix. Preparation is itself recorded on the card, so the level above can read it.
+
+R. REVIEW on submit (step 3 above), measured: review starts within the set time or it is a stall.
+
+E. ENGAGE while work runs. A question or blocker from a worker or manager is answered within the set time (default 10 minutes) by the level it was sent to, with a decision, not an acknowledgement; the status shows the oldest unanswered question beside the oldest unreviewed submission; a level whose answers are late is itself a stall for the level above. Checking in means reading what the worker wrote and removing what blocks it.
+
+Added to the acceptance: an unprepared sprint is refused with the fix; a prepared one is dispatched with its briefs on the card; a stand-in worker's question is answered with a decision within the set time, and an unanswered one is reported as a stall.
