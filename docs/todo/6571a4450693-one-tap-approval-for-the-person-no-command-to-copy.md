@@ -4,7 +4,7 @@ kind: story
 title: 'One-tap approval for the person: no command to copy or type'
 seq: 4605
 status: todo
-priority: p1
+priority: p0
 labels:
     - approval
 reporter: claude-fable5.2
@@ -27,3 +27,9 @@ In every route the request shows the exact plan and its digest, and the answer i
 Not weaker than today: an agent session still cannot answer a person-only request, even on instruction.
 
 Acceptance: sandbox test with a stand-in presence check and a stand-in device key: one confirmation settles a deploy-risk request from each route; a hub-forged allow, a replay and an allow for a changed plan are refused; the refusal of an agent's attempt names these routes. Then the owner settles one real request from the phone and one from the tray.
+
+## Owner confirmation, 2026-12-16
+
+"It is fine for me to get and approve such requests but I want a more human user friendly way, e.g. via the needs you/approval, which should be available from remote phone/vendor assistants too."
+
+So: the Needs-you entry is the place a person answers, on the machine and from a phone or a vendor assistant alike, deploy-risk requests included. Route 2 is confirmed, with the device-signed answer that the outpost verifies. This story is first in Sprint 898.
