@@ -13,8 +13,8 @@ sprint: 913
 sprint_id: 97f94cb6-ff56-5890-a973-839e819d2aa4
 sprint_title: The agent identity contract says who every caller is, with an assertion per case
 prepared_by: claude-fable5.2
-prepared: 2026-12-16T17:43:48.26102Z
-prepared_digest: sha256:eb235c2ebb92613b1c6d11f02b3a31714746a0332726029f1e90f9fe0f08515b
+prepared: 2026-12-16T17:45:03.015089Z
+prepared_digest: sha256:80e2a8aba06505392657af7d06f3a5adeb551ba95b28ab0e08e155d153f1625b
 ---
 
 Owner, 2026-12-16, formalizing what worked: 'human owner <- personal assistant (any vendor assistant, Duet, dots, Codex CLI, Claude Code, that is working with the user at any time on any device or surface) <- stewards (on each outpost) <- sprint managers <- work agents. There could be other chains that report to stewards too.' The owner confirmed the eight properties below.
@@ -47,3 +47,5 @@ So nothing new is built for this. The contract asserts it, one assertion per ver
 DEFECT found while checking, to fix in this story or S913.1: from the owner's own attended session in a vendor tool (which is the person under the identity rule), 'bashy team add rod-check --reports-to steward' is refused: 'team: authenticate "claude": authored communication: the launch belongs to a different speaker', and the fix it names, 'bashy agent whoami', answers 'running under tool "claude", which is not an agent identity'. The person cannot use the rod from their own session, and the named fix goes in a circle. Assertion to add: the person's session adds, changes and removes a role; the refusal of a caller that may not names a fix that works.
 
 Also worth a shipped template each, since they are the chains every outpost has: delivery (manager and workers), standing duties, rooms (facilitator and members). Add them only as templates in the existing form.
+
+Also assert (owner, 2026-12-16, the general form): an outpost's organization is managed by two sets of verbs and no other: the agent verbs for members (tool and model) and the team verbs for chains (who reports to whom), joined by team assign. The roster shows for each member the role it holds in a chain.

@@ -13,8 +13,8 @@ sprint: 902
 sprint_id: 8586785d-6077-51a8-b301-870fa0ab49c9
 sprint_title: 'Work flows at the speed an outpost can verify: flow settings with shipped defaults'
 prepared_by: claude-fable5.2
-prepared: 2026-12-16T17:22:22.682085Z
-prepared_digest: sha256:a39305c8ab6b0d5d1f715aa811350fce57ba8192e90fb2b94a8261fb89e2343d
+prepared: 2026-12-16T17:50:08.313404Z
+prepared_digest: sha256:fe25b9da1649f87a156e4ce4287dbfc13c504d8f1f456408afe67dbd27a065f8
 ---
 
 Owner, 2026-12-16: 'there are a lot of sprints created since the start of this session, but none or a few closed. The steward or some agent should be responsible for closing sprints that are submitted or done. Clean up. Occasionally consolidate or supersede sprints to move forward.'
@@ -83,3 +83,17 @@ On the trigger the steward stops starting new sprints (work in progress continue
 The case behind it: on 2026-12-15 and 16 on the dev box, sprints grew from 882 to 913 and open stories rose, while for a stretch of three hours no story was closed.
 
 Acceptance addition: sandbox with stand-in stories: a window with new stories and no merged feature raises the trigger below the high mark; new sprint starts are held; a window with matching delivery does not trigger; the report states the measured cause.
+
+## Out of a sprint is not out of the backlog (owner, 2026-12-16)
+
+"A todo could be removed from sprints but could still stay in the backlog if of value, and could be added back to new sprints when the water mark becomes low, in the feedback loop (the intake and source of the backlog)."
+
+So the pass has two different moves, and the marks count them apart:
+- **Unsprint**: take a story off its sprint and keep it in the backlog with no sprint. This is the normal move for something of value that is not for now. It is not a closure and needs no reason beyond 'water mark'.
+- **Close** (won't do, superseded, duplicate): only for what has become irrelevant or is covered elsewhere.
+
+And the loop runs both ways. The backlog is a source of the feedback loop like any other intake: when the open work in sprints falls to the low mark, the steward draws from the backlog, best first by the goals, prepares those stories and forms the next small sprints from them. At the high mark it unsprints; at the low mark it refills.
+
+The marks therefore apply to work in sprints (in progress and ready), which is what capacity limits. The backlog has its own, looser, mark, so that it is weighed and pruned from time to time and does not only grow.
+
+Acceptance addition: an unsprinted story stays open in the backlog and is offered again at the low mark; a refill prepares stories before they enter a sprint; a closed story is not offered.
