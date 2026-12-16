@@ -3,18 +3,23 @@ id: f5a8581a72fe
 kind: story
 title: 'S913.2 The chain of command as a shapeware contract: the assistant seat, one root per outpost, every chain ends at a steward'
 seq: 4691
-status: ready
+status: done
 priority: p0
 labels:
     - shapeware
 reporter: claude-fable5.2
 created: 2026-12-16T17:41:26.210146Z
+assignee: pool-l7ibuf4k4upz4ao6
 sprint: 913
 sprint_id: 97f94cb6-ff56-5890-a973-839e819d2aa4
 sprint_title: The agent identity contract says who every caller is, with an assertion per case
+closed: 2026-12-16T19:16:04.975525Z
+closed_by: pool-l7ibuf4k4upz4ao6
 prepared_by: claude-fable5.2
 prepared: 2026-12-16T18:14:20.759206Z
 prepared_digest: sha256:880b9f066a1481e4541139f3330f07198653f70862759f8e0a39c443620e8cea
+submitted_by: pool-l7ibuf4k4upz4ao6
+submitted: 2026-12-16T19:09:54.972103Z
 ---
 
 Owner, 2026-12-16, formalizing what worked: 'human owner <- personal assistant (any vendor assistant, Duet, dots, Codex CLI, Claude Code, that is working with the user at any time on any device or surface) <- stewards (on each outpost) <- sprint managers <- work agents. There could be other chains that report to stewards too.' The owner confirmed the eight properties below.
