@@ -1246,3 +1246,7 @@ Plan for Sprint 903 from the retro of 2026-12-16: four findings, each with what 
 ## research-agent-workflow-prior-art-2026-12.md
 
 Research dated 2026-12-16: what exists for running many coding agents and merging their work (gating merge queues such as Zuul, open-source worktree orchestrators, flow practice), what practice says about review as the bottleneck, the four ideas taken into Sprints 902, 903 and 905, security notes and sources. Licences marked to verify.
+
+## reference-conducting-model-2026-12-15.md
+
+The measuring yard and reference model for the steward and manager workflow: timelines of five sprints that closed in 9 to 49 minutes, the targets per step, what was done in order, the parts of a brief shown on a real one, what was not done, and the three hourly numbers a steward is measured by.
