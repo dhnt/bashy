@@ -64,9 +64,16 @@ memory, or its own, without the owner's go.
 **One member, many rooms.** Each room gets its own running session of the
 member; the name is the same in all.
 
-**The person is one participant.** Shown as the person's name with the
-channel: "Qiang (via Duet)". Session, pool and instance names never appear
-as names; they are in a details view.
+**The person is one participant, wherever they join from** (owner,
+2026-12-16). The page on the outpost, a terminal, Duet, dots, a phone or a
+browser: one person, one entry, shown by their name with the channel as a
+note: "Qiang (via Duet)". The person's name and nickname come from their
+profile and can be changed at any time from the command line and over MCP
+(`bashy profile set` exists for the card). The email is the account's
+identity and is not changed that way. Every other field of a person and of
+a member can be added, removed or updated by the same verbs; only the id
+(and for a person the email) is fixed. Session, pool and instance names
+never appear as names; they are in a details view.
 
 **Rooms that answer.**
 
