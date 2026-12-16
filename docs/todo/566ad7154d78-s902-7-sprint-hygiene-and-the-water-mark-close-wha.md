@@ -13,8 +13,8 @@ sprint: 902
 sprint_id: 8586785d-6077-51a8-b301-870fa0ab49c9
 sprint_title: 'Work flows at the speed an outpost can verify: flow settings with shipped defaults'
 prepared_by: claude-fable5.2
-prepared: 2026-12-16T17:18:26.674337Z
-prepared_digest: sha256:5bb6281fe1334ea626055d1c4a97393d667a16767bc9d3384c40db6771536900
+prepared: 2026-12-16T17:22:22.682085Z
+prepared_digest: sha256:a39305c8ab6b0d5d1f715aa811350fce57ba8192e90fb2b94a8261fb89e2343d
 ---
 
 Owner, 2026-12-16: 'there are a lot of sprints created since the start of this session, but none or a few closed. The steward or some agent should be responsible for closing sprints that are submitted or done. Clean up. Occasionally consolidate or supersede sprints to move forward.'
@@ -67,3 +67,19 @@ So in the pass and in every prioritization:
 - An ordinary bug is weighed with features against the goals. A key feature may rank above it.
 - Before a bug is worked, and at every pass, ask whether a planned or landed feature removes it. If a landed one does, close the bug as superseded and name the feature. If a planned one will, link the bug to that feature and do not fix it separately.
 - The intake rule above reads 'not a blocker', not 'not a bug'.
+
+## A second trigger: growth with nothing delivered (owner, 2026-12-16)
+
+"There is also another absolute mark: if no features are added but the number of stories and sprints is growing, something is off and a replan, triage and prioritization must be triggered."
+
+This one does not wait for the high mark. It compares two measured numbers over a window (a setting; default one day, and also checked over a week):
+- delivered: stories of kind feature or story accepted AND merged in the window;
+- growth: open stories and open sprints at the end of the window minus the start.
+
+Trigger when growth is positive and delivered is zero, or when growth outpaces delivered by a set ratio for two windows running. A count of closed bugs, test fixes, records or won't-do closures is not delivery for this purpose.
+
+On the trigger the steward stops starting new sprints (work in progress continues), runs the same re-evaluation pass as at the high mark, and reports upward what it found as the cause: most often work that is started and not finished, stories being split, plans written in place of delivery, or agents filing findings faster than they are triaged. The report names the cause from the numbers, not a guess.
+
+The case behind it: on 2026-12-15 and 16 on the dev box, sprints grew from 882 to 913 and open stories rose, while for a stretch of three hours no story was closed.
+
+Acceptance addition: sandbox with stand-in stories: a window with new stories and no merged feature raises the trigger below the high mark; new sprint starts are held; a window with matching delivery does not trigger; the report states the measured cause.
