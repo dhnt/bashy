@@ -104,3 +104,20 @@ Build only, as one steward duty:
 4. The hourly line: open sprints, closed today, ready to close, whether the mark or trigger is raised.
 Deferred to a second iteration: the automatic pass (unsprint, close, merge), the holding list for intake, the refill from the backlog at the low mark, separate marks for the ready queue and the backlog.
 Tests: a finished sprint is closed without a person; the mark raises the hold and the one item; delivery matching growth raises nothing.
+
+## Sprints and stories per sprint are derived from capacity too (owner, 2026-12-16)
+
+"In addition to the capacity water mark, the number of sprints and the number of stories per sprint should also be accounted for, computed based on the capacity."
+
+One measured figure drives all the limits, so they agree with each other. Inputs, all measured: places to verify (lanes), seats that can run at once, the typical time of a story, the sprint box.
+
+| Limit | Derived as | Typical result |
+|---|---|---|
+| sprints in progress | the smaller of lanes and seats divided by seats per sprint | a few |
+| stories per sprint | what one sprint's seats finish inside its box: seats for the sprint x box time / typical story time, capped so a manager can still review them | about five |
+| open sprints (in progress and ready) | about twice the sprints in progress | |
+| open stories in sprints | open sprints x stories per sprint; this is the capacity mark seen another way | about ten days of closed-per-day |
+
+Each is a setting whose default is computed, shown with the figures it was computed from ('bashy otel query marks'), and can be overridden per outpost, team or organization. A sprint above its story limit is cut at preparation; a new sprint above the sprint limit waits or replaces one.
+
+First iteration (Sprint 914, W3) uses the last row only. The other three rows are second iteration.
