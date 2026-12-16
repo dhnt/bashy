@@ -86,6 +86,33 @@ A brief of this shape is about 1,500 characters. Every sentence is either
 something to build, a place to look, a limit, or a decision. None is a
 general warning.
 
+## Review is short; tests carry the detail (owner, 2026-12-16)
+
+"Be conscious of the cost and tokens and do not overdo. Review should be
+quick and short, as tests are more effective than review. Review should
+only focus on overall correctness, design, specs and security."
+
+What prompted it: on 2026-12-16 one story went through three deep
+independent reviews of 85,000 to 150,000 tokens each, and three rounds.
+On the reference day a review took four to nine minutes.
+
+A review answers four questions and stops:
+
+1. **Spec:** does it do what the story asked, and nothing else?
+2. **Design:** is the approach sound and does it reuse what exists?
+3. **Security:** can it be abused, or does it weaken a guard?
+4. **Tests:** are there tests for the behaviour and the refusals, do they
+   assert the thing itself, and did they pass on the gate?
+
+Everything else is the tests' job. A doubt about a detail becomes a
+requested test, named in one line, not a paragraph of findings. Limits, as
+settings with these defaults: ten minutes; a token budget in proportion to
+the change; one round of changes. After that round: accept if the
+requested tests exist and pass, with anything left filed as a follow-up
+story, or hand the story to a different worker. A deeper security read is
+the exception, for changes to a guard, a credential path or an approval,
+and it is asked for once, not per round.
+
 ## What the conductor did not do
 
 - Did not start more than could be reviewed at once.
