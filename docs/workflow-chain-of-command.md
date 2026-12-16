@@ -56,13 +56,13 @@ the roster shows a member's record role, not the role it holds in a chain.
 |---|---|---|
 | 1 Prepare | read the story, check what exists inside bashy and outside, triage, prioritize (blockers first; bugs weighed with features), cut to about half an hour of agent work, write the brief with its decisions | the `ready` state and the gate at dispatch (built, Sprint 908); the tool doing the lookup itself is not built |
 | 2 Spec first | a change to a surface with a contract changes the contract and its assertions first | rule in the project instructions; a check at dispatch is not built |
-| 3 Dispatch | one worker for a small sprint; only when there is a place to verify; never unattended without approvals | unattended refusal built (Sprint 895); the limit by free lanes is not built (Sprint 902) |
-| 4 Watch | claim within five minutes or replace; whoever assigned it watches it: nudge, step in, reassign | the manager's ladder is built; real progress in `bashy agent` is not (Sprint 902) |
+| 3 Dispatch | one worker for a small sprint; only when there is a place to verify; never unattended without approvals | unattended refusal built (Sprint 895); the limit by free lanes is not built (Sprint 914) |
+| 4 Watch | claim within five minutes or replace; whoever assigned it watches it: nudge, step in, reassign | the manager's ladder is built; real progress in `bashy agent` is not (Sprint 914) |
 | 5 Verify | the story's own automated tests; the full gate once per sprint | by brief today; routing by what a machine may run is not built |
 | 6 Review | short: spec, design, security, tests present and passing; another vendor; about ten minutes; one round | reviewer of another vendor is enforced (Sprint 907); the time and round limits are not |
 | 7 Accept | by the sprint's manager on that review; the story shows `submitted` until then | built (Sprints 907, 908) |
 | 8 Merge | accepting is merging; unreviewed work never sits on a shared main line | not built (Sprint 903, in review); today the manager must push and pin after accepting |
-| 9 Close | a sprint closes when its stories are done; checks that need a person are rows in the one UAT sprint, after deploy | by rule; the steward's hygiene duty is not built (Sprint 902) |
+| 9 Close | a sprint closes when its stories are done; checks that need a person are rows in the one UAT sprint, after deploy | by rule; the steward's hygiene duty is not built (Sprint 914) |
 | 10 Fix forward | a defect is fixed on top; taken back only for harm that cannot be undone or a system its owner marked critical | by rule; the delivery policy record is not built |
 
 One driver runs steps 3 to 9 for a sprint (`bashy sprint drive`, Sprint
@@ -82,14 +82,14 @@ One driver runs steps 3 to 9 for a sprint (`bashy sprint drive`, Sprint
 
 | Rule | Enforced by |
 |---|---|
-| Open work stays under a water mark sized to measured capacity; at the mark, re-evaluate the goals, then merge, supersede and drop | not built (Sprint 902) |
-| Work growing with nothing delivered triggers the same re-evaluation | not built (Sprint 902) |
+| Open work stays under a water mark sized to measured capacity; at the mark, re-evaluate the goals, then merge, supersede and drop | not built (Sprint 914) |
+| Work growing with nothing delivered triggers the same re-evaluation | not built (Sprint 914) |
 | The numbers come from `bashy otel`, never from an agent's script | durations and holds built (Sprint 906); delivered, growth and capacity not built |
 | A fix to how we work lands in the product as a setting, gate or command | by rule |
 
 ## What is not yet enforced, in one list
 
-Sprint 902: lanes limit, real progress in `bashy agent`, hygiene duty,
+Sprint 914 (first iteration; it superseded 902): real progress in `bashy agent`, hygiene duty,
 water mark, the numbers. Sprint 903: accept is the merge. Sprint 905: the
 driver doing prepare and review as above. Sprint 913: the identity and
 chain contracts. Until each lands, that row is followed because agents
@@ -98,6 +98,8 @@ enough.
 
 ## Where the detail is
 
+`design-feedback-loop-graph.md` (the loop as a graph: the event that
+enters each state, its exits and the balance),
 `reference-conducting-model-2026-12-15.md` (the loop that worked, with a
 real brief), `plan-flow-settings.md`, `plan-team-roster-and-rooms.md`,
 `design-remote-approval-security.md`, `plan-session-consolidation-2026-12-16.md`,
