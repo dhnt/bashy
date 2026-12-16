@@ -13,8 +13,8 @@ sprint: 913
 sprint_id: 97f94cb6-ff56-5890-a973-839e819d2aa4
 sprint_title: The agent identity contract says who every caller is, with an assertion per case
 prepared_by: claude-fable5.2
-prepared: 2026-12-16T17:41:26.788236Z
-prepared_digest: sha256:8cebb6ee66da8b2b453a5b20977c80f3ba051e87bb3caab4890aa4cf1ad4188e
+prepared: 2026-12-16T17:43:48.26102Z
+prepared_digest: sha256:eb235c2ebb92613b1c6d11f02b3a31714746a0332726029f1e90f9fe0f08515b
 ---
 
 Owner, 2026-12-16, formalizing what worked: 'human owner <- personal assistant (any vendor assistant, Duet, dots, Codex CLI, Claude Code, that is working with the user at any time on any device or surface) <- stewards (on each outpost) <- sprint managers <- work agents. There could be other chains that report to stewards too.' The owner confirmed the eight properties below.
@@ -35,3 +35,15 @@ Also carried from the standing rules, each as an assertion: whoever assigns work
 Then make the code conform where an assertion fails (expected: the seat's mailbox and memory across sessions; reports delivered when no session was open) and file what is larger than this story. The shipped guidance (the who-decides-what page, the team and steward command pages) points to the contract.
 
 Acceptance: the surface's judge passes on the gate host; each property has an assertion with its exact command and expected output; the failures found on the way are named on the card.
+
+## The rod: chains are added with the team verbs (owner, 2026-12-16)
+
+"Rod, not fish: ensure bashy also has command CRUD for adding chains to report to the steward."
+
+Inspected: it has. 'bashy team add ROLE --reports-to PARENT --scope S --budget N', 'team set', 'team assign', 'team vacate', 'team rm' (children move up), 'team show', 'team chain', and templates: 'team templates' (shipped: release, webapp), 'team apply NAME --scope S', 'team save NAME --scope S'. Every write checks the graft rule: the parent exists, no cycle, the role reaches the steward, depth at most 6. A role is a board address with its own inbox that survives a handover. The person and the steward may add anywhere; an agent only at or below a role it holds.
+
+So nothing new is built for this. The contract asserts it, one assertion per verb: a chain added under the steward reaches it; one that would not reach the steward, a cycle and too deep a chain are refused with the fix; rm moves children up; a template applies and saves a whole chain; mail to a role reaches its holder across a handover.
+
+DEFECT found while checking, to fix in this story or S913.1: from the owner's own attended session in a vendor tool (which is the person under the identity rule), 'bashy team add rod-check --reports-to steward' is refused: 'team: authenticate "claude": authored communication: the launch belongs to a different speaker', and the fix it names, 'bashy agent whoami', answers 'running under tool "claude", which is not an agent identity'. The person cannot use the rod from their own session, and the named fix goes in a circle. Assertion to add: the person's session adds, changes and removes a role; the refusal of a caller that may not names a fix that works.
+
+Also worth a shipped template each, since they are the chains every outpost has: delivery (manager and workers), standing duties, rooms (facilitator and members). Add them only as templates in the existing form.
