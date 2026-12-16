@@ -3,18 +3,23 @@ id: ea4b5a1d910e
 kind: story
 title: 'S912.2 The roster verb and the display rule: nick first with role and vendor, the person with their channel, no session names'
 seq: 4680
-status: ready
+status: done
 priority: p1
 labels:
     - roster
 reporter: claude-fable5.2
 created: 2026-12-16T12:05:27.130846Z
+assignee: pool-qwjlzig5eybyso7t
 sprint: 912
 sprint_id: 5b9ca285-6e4d-540c-9700-93a816dc0f11
 sprint_title: A fixed roster of named team members, and rooms that answer
+closed: 2026-12-16T13:19:49.882524Z
+closed_by: pool-qwjlzig5eybyso7t
 prepared_by: claude-fable5.2
 prepared: 2026-12-16T12:29:32.500059Z
 prepared_digest: sha256:beb08db75445dcad89ea94eb810a6775a9a1be59bf9edb32e877d7d98e0b810b
+submitted_by: pool-qwjlzig5eybyso7t
+submitted: 2026-12-16T13:17:20.93935Z
 ---
 
 See docs/plan-team-roster-and-rooms.md, story S2, with its inventory and design.
