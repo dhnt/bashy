@@ -27,6 +27,18 @@ team or organization gets it and can steer it. Our own limits (no tests on
 the dev box, a metered link) are our values for those settings, never the
 product's behaviour.
 
+## Use case and scope
+
+The settings are general: any person, team or organization, any kind of
+work. The use case that orders the work and shapes the test scenario is
+the current focus, a CS student and a funded startup, with dhnt inc. as
+the real example: one or a few people, a handful of machines of mixed
+systems, one of them a laptop that must stay responsive, plan seats across
+several vendors, and no operations staff. The shipped defaults are chosen
+to be right for that size without anyone setting anything; a larger team
+changes the values. Nothing is named, coded or gated for students or
+startups.
+
 ## Settings
 
 Each follows the usual pattern: flag, environment variable, settings file,
@@ -62,7 +74,9 @@ Two things need no new setting:
 
 ## Acceptance
 
-Sandbox, stand-in agents and two stand-in outposts, no person: with one
+Sandbox, stand-in agents and two stand-in outposts laid out as a small
+startup has them (a laptop that allows no heavy tests, one build machine),
+no person: with one
 lane, a second sprint waits without a seat and starts when the first
 closes; an oversized story is refused at dispatch with the fix; a story's
 tests are routed only to the outpost that allows tests; a small change
