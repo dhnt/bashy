@@ -18,3 +18,5 @@ Seen 2026-12-16 with the owner at the room page served by 'bashy meet serve' on 
 3. A board room gives no way from the page to call on an agent, and nothing told the organizer that agents on a board speak only on their own turn; a posted API message without a name is refused ('--as NAME is required on a board') with no fix named.
 
 Acceptance: a test with a stand-in room: a participant message appears on the page; the person and a stand-in assistant appear in the list; the board refusal names the fix.
+
+4. Seen in facilitated room 69 the same day: a message from the person does not make the agents answer; a round has to be started, and the page has only a Send control, so a person at the page gets silence. Expected: a person's message to the room starts the agents' turn (or the page offers the control and says so). Facilitated rooms do show history correctly; item 1 is specific to board rooms.
