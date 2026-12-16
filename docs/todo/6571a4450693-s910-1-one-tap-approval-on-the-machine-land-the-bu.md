@@ -1,18 +1,23 @@
 ---
 id: 6571a4450693
 kind: story
-title: 'One-tap approval for the person: no command to copy or type'
+title: 'S910.1 One-tap approval on the machine: land the built branch, one confirmation, no terminal'
 seq: 4605
-status: assigned
+status: blocked
 priority: p0
 labels:
     - approval
 reporter: claude-fable5.2
 created: 2026-12-16T03:16:36.202341Z
 assignee: claude-opus5.5-s562
-sprint: 898
-sprint_id: 252bba6b-f15e-5bf1-87b2-265f53eb69d7
-sprint_title: 'The assistant seat from a phone: steer stewards through the gateway'
+sprint: 910
+sprint_id: 614fac95-0ab6-56c3-8c5d-0053e8a6a61e
+sprint_title: 'One-tap approval for the person: on the machine now, from a phone next'
+depends:
+    - 5866b8bac32f
+    - fb26e92d4ff3
+    - 0a89845a96c7
+    - b8e5ddbe8579
 ---
 
 Owner, 2026-12-16: 'are there better ways to get the approvals from the human owner than copying/running a terminal command?' It followed a deploy go that took two spoken yeses, one refused command and a second terminal (defect dc3991348bc0). Rule already standing: no agent hands a person a command to type.
