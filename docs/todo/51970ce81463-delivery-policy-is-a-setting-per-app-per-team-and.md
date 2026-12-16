@@ -32,3 +32,17 @@ Steerable: the person sets or changes it in plain words through their assistant 
 Read by: the release and deploy steps, sprint acceptance (where a check before deploy is required, the rows live in the UAT sprint and the deploy step waits for them; the ordinary sprints still close on their automated tests), the steward and managers, the heal loop. The guidance page then names the settings in place of fixed wording.
 
 Acceptance: sandbox test with a stand-in app: with no setting a deploy proceeds on automated tests and an agent fixes forward through a short outage; with the app marked critical the change is taken back first, then fixed; with a check before deploy required, the deploy waits until a stand-in person records it and proceeds after; a team setting applies to its apps and an app setting overrides it; the person changes a setting in words through a stand-in assistant and the next decision follows; the answer to 'what applies here' names the level it came from.
+
+## Blue/green for systems that cannot go down (owner, 2026-12-16)
+
+For an app marked critical, with no acceptable downtime, or with a person's check required before a live deploy, the recommended way to deploy is blue/green, and the policy record carries it as a fifth setting:
+
+| Setting | Shipped default | Other values |
+|---|---|---|
+| how a deploy goes live | in place | blue/green (recommended, and suggested by the agent, when critical is yes, acceptable downtime is none, or a check before deploy is required) |
+
+Blue/green here: the new version (green) is brought up beside the running one (blue) with the same data; the automated tests and any required person's check run against green; traffic is switched when they pass; blue is kept running for a set time so that switching back is one step with no downtime, then retired. This is how such a system keeps both rules: people check before the switch, and a bad change is left by switching back while the fix goes forward.
+
+An agent that sets or reads a policy with one of those three values and an in-place deploy says so and recommends blue/green; it does not refuse. Regular apps keep the simple in-place deploy and the fix-forward default.
+
+Added to the acceptance: a stand-in app with blue/green set deploys green beside blue, switches only after the checks pass, and switches back in one step; an agent recommends blue/green when a policy is critical with an in-place deploy.
