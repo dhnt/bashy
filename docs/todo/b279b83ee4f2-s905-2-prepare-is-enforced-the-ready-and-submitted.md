@@ -1,7 +1,7 @@
 ---
 id: b279b83ee4f2
 kind: story
-title: S905.2 The driver's prepare record and its engage and review-limit numbers
+title: 'S905.2 Prepare is enforced: the ready and submitted states, the gate at dispatch, engage and review-limit numbers'
 seq: 4655
 status: todo
 priority: p1
@@ -57,3 +57,19 @@ Design, just enough:
 Existing stories are not migrated in bulk: they stay todo and become ready as they are prepared; the backlog pass of auto evolve works through them. Adding a state touches every verb that switches on status, so this part is planned and reviewed as its own change inside this story, with the list of touched verbs written first.
 
 Acceptance addition: a prepared story shows `ready` with who and when; an edited ready story returns to todo; dispatch of a todo story is refused; counts appear on the board.
+
+## A second state: `submitted` (owner, 2026-12-16)
+
+"Add another state to distinguish done by agents and closed by the sprint manager: two stages, so sprint managers know the agents have completed the story and it is waiting for review and close." Agreed.
+
+Inspected: `sprint submit` exists and writes an event on the card; a weave run has a state "submitted" (`yoke/pkg/weave/weave_story_tick.go:493`); but the story in the store stays `doing` or `assigned` until it is accepted. On 2026-12-16 a story submitted an hour earlier still read `status: doing`, and seventeen such stories could only be found by reading event lines.
+
+Design, just enough, using the word the verb already uses:
+- `submitted`: set by `sprint submit` when the worker hands in its evidence; records who and when.
+- `sprint accept` moves it to `done`, recording who closed it; `sprint reject` moves it back to `doing` with the findings.
+- The board gets a column and a count for it, with the age of the oldest; that is the "oldest unreviewed submission" number read straight from state, and the limit on stories waiting for review counts this state.
+- `done` then always means accepted by the manager; "finished by the agent" is never shown as done.
+
+Full lifecycle after both changes: todo, ready, assigned or doing, submitted, done; with blocked, known and wontfix as today. Both states go in as one planned change, since they touch the same verbs.
+
+Acceptance addition: a submitted story shows `submitted` with who and when; accept makes it done, reject returns it to doing; the board counts submitted stories and shows the oldest one's age.
