@@ -9,9 +9,6 @@ labels:
     - shapeware
     - spec
 created: 2026-12-11T07:43:03.024507Z
-sprint: 828
-sprint_id: 3366e1e5-b8be-5994-b795-63e20d3879c4
-sprint_title: 'Shapeware: one shape state for people and agents (facet, surface, button)'
 ---
 
 Owner requirement, 2026-12-10: data and view are separate, or separable, so only data travels across vendors, team members and outposts, and each member shapes their own view. "data/view separation should be in the shapeware specs."

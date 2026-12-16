@@ -3,7 +3,7 @@ id: 09b01916ab52
 kind: bug
 title: 'S895.4: an unattended caller cannot create a seat that needs a person: the dispatch carries unattended approvals or is refused with the flag to add'
 seq: 4549
-status: assigned
+status: done
 priority: p0
 labels:
     - chain
@@ -15,6 +15,8 @@ sprint: 895
 sprint_id: 328bb79b-66e5-55e5-978a-a529fedbaa7e
 sprint_title: 'Every level watches the work it assigned: nudge, step in, reassign'
 points: 3
+closed: 2026-12-16T02:08:39.03716Z
+closed_by: claude-fable5.2
 ---
 
 Spec: docs/plan-accountability-chain.md (umbrella), story S4. Folds in todo 84a8683b gap 1.

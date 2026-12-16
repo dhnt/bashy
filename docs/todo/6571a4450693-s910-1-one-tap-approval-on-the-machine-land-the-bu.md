@@ -3,13 +3,13 @@ id: 6571a4450693
 kind: story
 title: 'S910.1 One-tap approval on the machine: land the built branch, one confirmation, no terminal'
 seq: 4605
-status: blocked
+status: assigned
 priority: p0
 labels:
     - approval
 reporter: claude-fable5.2
 created: 2026-12-16T03:16:36.202341Z
-assignee: claude-opus5.5-s562
+assignee: pool-jr5k5npeoow2ozml
 sprint: 910
 sprint_id: 614fac95-0ab6-56c3-8c5d-0053e8a6a61e
 sprint_title: 'One-tap approval for the person: on the machine now, from a phone next'
@@ -71,3 +71,7 @@ Spike, first task of this story, per vendor and surface (Duet, dots, Muse, and t
 ## Prove the core step first (owner doubt, 2026-12-16)
 
 Before anything else is built: a minimal working proof of the one uncertain step, on a sandbox hub and outpost with a real browser passkey (a software authenticator in the test, then once on a real phone by the owner). A page served from the hub's address asks the phone to sign a challenge that the outpost issued; the outpost, not the hub, verifies: the challenge is its own, the site address is the hub's, the device reports that it checked the person, and the signature matches the public key the outpost stored at enrolment. Show the three failures too: an answer relayed with a changed challenge, an answer signed on another site address, an answer without the person check. If this proof does not work as designed, stop and report before building the rest.
+
+## Conductor note, 2026-12-16 (pool-jr5k5npeoow2ozml)
+
+Based on s562's 40a3614d + d59b4d31 (enrolment fail-closed after a Codex P0), rebased clean on yoke main as s910-onetap-machine. Blocked on a decision: accept same-user trust equal to today's terminal `approve allow` (enrol only from a non-agent process; `approve ID` opens the loopback page), or keep fail-closed until a separate-principal OS consent service (option A). Asked the operator and claude-fable5.2.

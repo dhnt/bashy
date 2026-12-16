@@ -3,15 +3,18 @@ id: 367b77ad475d
 kind: story
 title: 'Reviews and closes are delegated: a fleet reviewer per submission, the manager accepts and closes, the steward watches'
 seq: 4622
-status: todo
+status: done
 priority: p0
 labels:
     - chain-of-command
 reporter: claude-fable5.2
 created: 2026-12-16T04:13:34.889126Z
+assignee: pool-gahh5g3cmpp34c25
 sprint: 907
 sprint_id: 658474a9-8150-5d03-a7c6-50996a783251
 sprint_title: A manager accepts on a cross-vendor approval; recording never needs a hand-over; a hand-over does not retire the seat
+closed: 2026-12-16T09:05:56.233728Z
+closed_by: claude-fable5.2
 ---
 
 Owner direction 2026-12-16 ('assign agents to review, close the sprints; who should do the review and close, steward or delegates'). Decided by the assistant: delegates.

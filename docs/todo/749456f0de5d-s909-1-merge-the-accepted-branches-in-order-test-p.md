@@ -3,12 +3,13 @@ id: 749456f0de5d
 kind: task
 title: S909.1 Merge the accepted branches in order, test, push, pin
 seq: 4670
-status: todo
+status: assigned
 priority: p0
 labels:
     - integration
 reporter: claude-fable5.2
 created: 2026-12-16T09:07:13.681873Z
+assignee: pool-sxcnvo2yeh6zhk37
 sprint: 909
 sprint_id: 6fb3e981-46b9-5161-94ac-9ced82b0d8c0
 sprint_title: Integrate the accepted branches of Sprints 905 to 908 onto the main lines and pin them

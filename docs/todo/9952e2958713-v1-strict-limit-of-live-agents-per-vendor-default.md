@@ -3,12 +3,13 @@ id: 9952e2958713
 kind: bug
 title: V1 Strict limit of live agents per vendor, default 3, on every launch path
 seq: 4707
-status: ready
+status: assigned
 priority: p0
 labels:
     - workflow
 reporter: claude-fable5.2
 created: 2026-12-16T21:08:15.316149Z
+assignee: pool-kjwdjins7gnxphqm
 sprint: 915
 sprint_id: 19f12ffa-3652-5859-8010-43ec603877b5
 sprint_title: A strict limit of live agents per vendor, across every way an agent is started
