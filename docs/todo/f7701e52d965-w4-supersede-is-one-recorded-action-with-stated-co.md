@@ -3,18 +3,21 @@ id: f7701e52d965
 kind: story
 title: W4 Supersede is one recorded action with stated conditions
 seq: 4699
-status: ready
+status: submitted
 priority: p0
 labels:
     - workflow
 reporter: claude-fable5.2
 created: 2026-12-16T18:20:48.768643Z
+assignee: pool-wgx757vwbszmsc3c
 sprint: 914
 sprint_id: 9e692da2-1859-563c-8b27-568d29dda926
 sprint_title: 'The workflow loop, first iteration: see real progress, act on stalls, close what is done'
 prepared_by: claude-fable5.2
 prepared: 2026-12-16T18:20:49.22271Z
 prepared_digest: sha256:4a21d88aa96310af0bf3b4b6f4a06e4b93280a192d535e660233a92e7e26f1e9
+submitted_by: pool-wgx757vwbszmsc3c
+submitted: 2026-12-16T21:09:48.334611Z
 ---
 
 Owner, 2026-12-16: 'since we have a superseded-by action, we must have the conditions when the state will be fired.' KISS.
