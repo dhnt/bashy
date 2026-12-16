@@ -3,12 +3,13 @@ id: 771404e3157b
 kind: bug
 title: A native Windows outpost serves a circle worker
 seq: 4595
-status: todo
+status: assigned
 priority: p0
 labels:
     - remote-worker
 reporter: claude-fable5.2
 created: 2026-12-16T02:12:06.416914Z
+assignee: claude-opus5.5
 sprint: 897
 sprint_id: 0c4fc4e3-402f-5783-a91f-26c3eb789de9
 sprint_title: Linux and Windows outposts serve sprint workers

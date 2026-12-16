@@ -3,12 +3,13 @@ id: bf08dc838669
 kind: bug
 title: Circle workers cannot serve from Linux or Windows outposts
 seq: 4566
-status: todo
+status: assigned
 priority: p1
 labels:
     - remote-worker
 reporter: instance/5804e751-b7b5-4b9a-8da8-ba15ace628e5
 created: 2026-12-15T20:33:34.525899Z
+assignee: pool-5fpm4wdenammxhgf
 sprint: 897
 sprint_id: 0c4fc4e3-402f-5783-a91f-26c3eb789de9
 sprint_title: Linux and Windows outposts serve sprint workers
