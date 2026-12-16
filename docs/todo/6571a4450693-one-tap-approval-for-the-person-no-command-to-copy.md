@@ -49,3 +49,16 @@ Acceptance now includes every row of the validation table in `docs/design-remote
 ## Lost or stolen phone
 
 In scope (design section of the same name): emergency off without the phone, key revocation from any outpost, a second-channel notice for every allowed request, the recommendation in the first-use notice, and the optional daily limit. The threat is reduced, not removed, and the first-use notice says so.
+
+## Integration with vendor assistants (owner question, 2026-12-16)
+
+The proof does not go through MCP and does not depend on any vendor's own re-verification. MCP carries the request and a link; the phone's browser and the outpost do the proof.
+
+1. The existing gateway tools list the pending request (bashy's own summary) and return a short-lived confirmation link. No new MCP tool that can allow.
+2. The person taps the link. It opens the Needs-you confirmation page in the phone's browser, outside the assistant's session.
+3. The page gets the outpost's challenge, the phone's passkey prompt checks the person and signs, the page sends the answer back, the outpost verifies.
+4. The assistant reads the result with the existing approve show.
+
+Where a vendor supports the MCP way of sending a person to a page outside the session (URL elicitation), use it; otherwise the link in the tool result. Never inside a view embedded in the assistant: an embedded frame usually cannot use passkeys and is under the vendor's control.
+
+Spike, first task of this story, per vendor and surface (Duet, dots, Muse, and the others in the connect recipes; phone and browser): does a link from a tool result open the system browser; do passkeys work in the vendor's in-app browser if it uses one; is URL elicitation supported. Record the answers in the connect recipes next to the existing push and ui fields. Known from the recipes today: none of the surfaces takes a push; the Muse hosted assistant has no connector by URL (preview only). Nothing is recorded about re-verification in any vendor's session, and the design must not need it.
