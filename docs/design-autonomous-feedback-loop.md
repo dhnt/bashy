@@ -125,3 +125,109 @@ L2 and L8, when there is evidence the decisions are good.
 - No change to who may approve money, credentials, deletion, access,
   deploys or security: those stay with people.
 - No sweep of existing errors or tools (mass-change rule).
+
+## Intake to backlog: the flow as reviewed (owner, 2026-12-16)
+
+This section covers one part of the loop: how an event becomes a todo in the
+backlog and what happens to it there. It stops where a todo is taken into a
+sprint and becomes a story (yoke `docs/sprint-lifecycle.md`, "Todo and story
+states").
+
+```text
+ SOURCES                              INTAKE            BACKLOG          TRIAGE
+
+ Things that break
+   runtime error             ─┐
+   unknown flag or command    │
+   gate or test turns red     │
+   worker or sprint stalls    │
+   known issue expires        │
+   resource held too long     │
+   stale pins, advisories     │
+                              │
+ Things people and agents say │
+   issue filed (bug/feature)  │      ┌──────────┐      ┌──────────┐     ┌─────────────────┐
+   live user feedback         ├────> │  INTAKE  │ ───> │   TODO   │ ──> │     TRIAGE      │
+   unanswered question        │      │  as is   │      │ in the   │     │  agents decide; │
+   story rejected in review   │      │ records  │      │ backlog  │     │    script or    │
+   request in chat or a room  │      │ what     │      └──────────┘     │    judgement    │
+   error that names no fix    │      │ arrives  │                       └────────┬────────┘
+                              │      └──────────┘                                │
+ Things the loops notice      │                                                  │
+   research finding           │                 ┌──────────┬──────────┬──────────┼──────────┬──────────┐
+   sprint retro lesson        │                 v          v          v          v          v          v
+   same step done 3 times     │               MERGE      SPLIT       FIX        PARK      KNOWN     REJECT
+   slower or costlier step    │             with another  into    ready for   wait for  workaround  won't fix,
+   self-test, conformance     │               todo       several   a sprint   another    + expiry   with reason
+   recurring todo comes due  ─┘                                       │       sighting
+                                                                      v
+                                                              (becomes a story)
+```
+
+### Intake
+
+Intake is a function with one command in front of it, `bashy feedback
+request`; it is not an agent and not a role. It records what arrives, with
+the kind the source gave. It is kept as it is.
+
+- Some filing is mechanical: a runtime error is filed by the code when the
+  error occurs. Some is by agents. The source's classification stands either
+  way.
+- What the code does today is unchanged and is bookkeeping, not a decision:
+  an item's id is a hash of the report's signature, so an exact repeat raises
+  the count on the same todo; a repeat on a todo closed as done reopens it
+  one priority higher; a parked todo comes back on its second sighting; a
+  won't-fix stays closed and the repeat is counted.
+- Callers today: `bashy feedback request` (by hand, by scripts and by `bashy
+  triage`), the client feedback outbox, runtime incidents from a shaped app
+  in the web console, and the watcher in yoke `pkg/watch`.
+- A new source calls the same command. Nothing writes a todo directly.
+
+### Triage
+
+Triage is a role. By default the owner's assistant holds it; the owner can
+link any registered agent into it (`bashy workflow link NAME triage AGENT`).
+Its seat in the chain of command is `admin:autofix`; what it cannot decide
+climbs to the steward, the assistant and the owner.
+
+Every decision after intake is triage's: whether two reports are the same
+problem, whether one todo holds several, the priority, and the outcome. The
+holder chooses the method, a script where a rule is enough and judgement
+where it is not.
+
+| Outcome | Meaning |
+|---|---|
+| merge | the report is the same problem as another todo |
+| split | one todo holds several problems |
+| fix | ready to be taken into a sprint |
+| park | wait for another sighting |
+| known | a workaround with an expiry |
+| reject | won't fix, with a reason (`bashy todo status ID wontfix --reason`) |
+
+Two commands serve the role today: `bashy triage` reads a GitHub issue
+queue, a room or an app's feedback, classifies and prioritises by fixed
+rules and files through intake; `bashy team-triage` acts on filed items for
+an app by the owner's rules (delegate, park or escalate).
+
+### "Have we seen this before?" is a tool, not a step
+
+Deciding whether a report was seen before is not drawn in the flow. It is a
+tool a triage agent may use: a simple match, a search over the todo store,
+or the local decision model planned in Sprint 760 (`bashy decide`), whose
+training labels already include a todo's final triage verdict. The tool
+reports candidates and never merges or closes. It is a backlog todo
+(`6e5faf48`), not built.
+
+### Rules across the flow
+
+- Research findings enter parked: nothing is built on one sighting.
+- An automatic source stops filing past a set depth, so work on one todo
+  cannot file new todos without end. Items already carry a parent and a
+  depth.
+
+### Not wired yet
+
+Of the sources on the left, runtime errors, filed issues, upgrades, unknown
+flags and client feedback reach intake today. The others are the list to
+wire, each as its own small story; red gates and stalled workers first,
+since those block work.
