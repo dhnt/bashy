@@ -35,6 +35,38 @@ small sprints handed to one worker each closed in minutes. Causes found:
 | A run with no time limit | a review ran two hours with an empty output |
 | Rule changes sent to running work | managers re-edited sprint cards twice in two hours |
 
+## Baseline: the running sprints are the test (owner, 2026-12-16)
+
+No separate trial is run. The sprints already open are the real test of
+the workflow, measured as they go, so no time, tokens or money are spent
+twice. Read from the board at 06:00 UTC on 2026-12-16:
+
+| Sprint | Run | Stories closed | Submitted | Accepted | Wait from submit to accept (minutes) |
+|---|---|---|---|---|---|
+| 882 | 12-15, one conductor | 2/2 | 2 | 2 | 9, 9 |
+| 883 | 12-15, one conductor | 1/1 | 1 | 1 | 4 |
+| 884 | 12-15, one conductor | 1/1 | 1 | 1 | 6 |
+| 885 | 12-15, one conductor | 1/1 | 1 | 1 | 6 |
+| 889 | 12-15, one conductor | 1/1 | 1 | 1 | 4 |
+| 886 | steward and managers | 5/12 | 5 | 5 | 1, 2, 20, 25, 29 |
+| 895 | steward and managers | 4/22 | 5 | 4 | 369, 376, 381, 384 |
+| 897 | steward and managers | 1/14 | 3 | 1 | 136; two still waiting |
+| 896 | steward and managers | 0/9 | 4 | 0 | four still waiting |
+| 898 | steward and managers | 0/20 | 8 | 0 | eight still waiting |
+| 890, 899, 903 | steward and managers | 0 | 1 each | 0 | one each still waiting |
+| 887 | steward and managers | 0/16 | 0 | 0 | nothing submitted in ten hours |
+
+What it says: the work was mostly being done. Seventeen stories were
+submitted and sat unaccepted, some in sprints that were then parked. The
+day that worked accepted every submission within ten minutes. The slowest
+step is the one after the worker finishes: review and accept. That is
+what the driver must do the moment a story is submitted, and it is the
+first number to watch. Sprint 887 is the other case: sixteen stories and
+no submission, the size problem.
+
+The same table is read again after the driver is in use; the comparison
+is the result.
+
 ## The rule for this plan (owner, 2026-12-16)
 
 What we do on our own outposts is dogfooding. A process fix that lives
