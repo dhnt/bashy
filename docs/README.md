@@ -1242,3 +1242,7 @@ Plan (2026-12-16) for Sprint 902. Evidence from a day when nine sprints were ope
 ## plan-retro-gems-2026-12-16.md
 
 Plan for Sprint 903 from the retro of 2026-12-16: four findings, each with what was seen, the change and its test. Accepting a story is the merge, so a rejection leaves nothing to undo; one verb answers whether bashy already does something; a status line names what it checked; the fix an error names is run by a test.
+
+## research-agent-workflow-prior-art-2026-12.md
+
+Research dated 2026-12-16: what exists for running many coding agents and merging their work (gating merge queues such as Zuul, open-source worktree orchestrators, flow practice), what practice says about review as the bottleneck, the four ideas taken into Sprints 902, 903 and 905, security notes and sources. Licences marked to verify.

@@ -96,10 +96,10 @@ and changeable in plain words through the assistant.
 
 | # | Setting | Shipped default | What it does |
 |---|---|---|---|
-| F1 | active sprints | as many as there are places to verify work (lanes) | the steward starts a sprint only when a lane is free; a waiting sprint holds no seat |
+| F1 | active sprints, and stories waiting for review | as many sprints as there are places to verify work (lanes); a small number waiting for review | the steward starts a sprint only when a lane is free; a waiting sprint holds no seat; when the number of submitted, unreviewed stories reaches the limit nothing new is dispatched until it drains |
 | F2 | sprint and story size | a story fits about 30 minutes of agent work; a sprint about five stories | checked at dispatch; a manager cannot add stories to a running sprint, extras go to backlog |
 | F3 | what a machine may run | everything | per outpost: heavy tests, builds, containers each allowed or not; work is routed only to machines that allow it. "No tests on the dev box" is this setting on one machine |
-| F4 | how much to verify when | per story: the tests of what it touched; per sprint: the full gate once at close | stories stop queueing for the full gate |
+| F4 | how much to verify when | per story: the tests of what it touched; per sprint: the full gate once at close, on the queued stories together as they will land | stories stop queueing for the full gate; a failing story is dropped and those behind it retested |
 | F5 | small work takes the short path | a change under a set size goes worker, one reviewer of another vendor, merge | no manager for work that needs none |
 | F6 | flow numbers | on | per story: wait for a lane, wait for review, dispatch to merged; the steward reports them daily and they set the time limit of each kind of run |
 
@@ -110,6 +110,8 @@ Two things need no new setting:
 - **Guidance changes apply to new work**: a change to the shipped rules
   takes effect at the next dispatch and at close; running sprints are not
   re-edited. This is one line in the steward's instructions.
+
+Prior art for these settings: `research-agent-workflow-prior-art-2026-12.md`.
 
 ## Stories
 

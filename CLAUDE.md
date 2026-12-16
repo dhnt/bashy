@@ -214,6 +214,25 @@ Owner rule (2026-12-03), for every repository mounted here:
 A delivery that breaks this is sent back at review. The rule is for new
 work; it does not authorize rewriting existing code (see mass changes below).
 
+## Prior art before a new feature
+
+Owner rule (2026-12-16): every new feature starts with a look at the state
+of the art, so we do not reinvent what exists, repeat a known security
+mistake, or miss an established practice. Before the story is dispatched,
+whoever plans it records on the story or its plan:
+
+- what already exists inside bashy for the need (search first);
+- what exists outside: proven solutions and open-source projects, with
+  their licences, and the standard or common practice;
+- the known security pitfalls of this kind of feature;
+- what is taken (an idea, or code with its licence checked at the source)
+  and what is deliberately not.
+
+Favor permissive open source. A licence or term that is unclear goes to
+the owner. A new-feature story with no such record is sent back at review.
+The look is sized to the feature: a few searches for a small one. It is
+for new features; a bug fix needs its root cause, not a survey.
+
 ## Source of truth for work
 
 **`bashy sprint` is the source of requests, plans and details for every
