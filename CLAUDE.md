@@ -233,6 +233,25 @@ the owner. A new-feature story with no such record is sent back at review.
 The look is sized to the feature: a few searches for a small one. It is
 for new features; a bug fix needs its root cause, not a survey.
 
+## Spec first on a shapeware surface
+
+Owner rule (2026-12-16), after an identity change broke the outpost's
+services with no assertion to stop it. dhnt bashy is shapeware: a surface
+that has a `CONTRACT.md` is defined by it. A story that changes the
+behaviour of such a surface:
+
+1. changes the contract first: the rule in plain words and one assertion
+   per case, the cases that must keep working included (who else calls
+   this surface: a person, a dispatched agent, the outpost's own services,
+   a script);
+2. then changes the code until the surface's judge passes
+   (`bashy dag -f shapeware/SURFACE/dag.md test`);
+3. submits the contract change, the code and the judge's result together.
+
+A change to a contracted surface with no contract change, or with its
+judge not run, is sent back at review. Where a behaviour has no surface
+yet and a defect shows it needed one, the fix adds the assertions.
+
 ## Source of truth for work
 
 **`bashy sprint` is the source of requests, plans and details for every
