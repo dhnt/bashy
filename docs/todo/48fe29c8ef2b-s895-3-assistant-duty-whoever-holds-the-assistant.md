@@ -10,9 +10,9 @@ labels:
     - supervise
 reporter: owner
 created: 2026-12-15T19:37:27.227524Z
-sprint: 895
-sprint_id: 328bb79b-66e5-55e5-978a-a529fedbaa7e
-sprint_title: 'Every level watches the work it assigned: nudge, step in, reassign'
+sprint: 902
+sprint_id: 8586785d-6077-51a8-b301-870fa0ab49c9
+sprint_title: 'Work flows at the speed an outpost can verify: flow settings with shipped defaults'
 ---
 
 Spec: docs/plan-accountability-chain.md, story S3. The assistant seat has no duty today. Runs for a stored assistant and for an interactive session that took the seat over (Sprints 882 and 884).

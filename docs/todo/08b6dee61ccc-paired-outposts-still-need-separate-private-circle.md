@@ -8,9 +8,9 @@ labels:
     - remote-worker
 reporter: instance/5804e751-b7b5-4b9a-8da8-ba15ace628e5
 created: 2026-12-15T20:33:38.547025Z
-sprint: 896
-sprint_id: ec9201fe-5c7f-5ee4-82e2-420943720d6e
-sprint_title: Test the cross-outpost worker in a startup setup
+sprint: 897
+sprint_id: 0c4fc4e3-402f-5783-a91f-26c3eb789de9
+sprint_title: Linux and Windows outposts serve sprint workers
 parent: 9e0ad5cda6b6
 depth: 1
 ---

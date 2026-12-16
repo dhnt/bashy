@@ -11,9 +11,9 @@ labels:
 reporter: owner
 created: 2026-12-15T19:37:26.344179Z
 assignee: claude-opus5.5
-sprint: 895
-sprint_id: 328bb79b-66e5-55e5-978a-a529fedbaa7e
-sprint_title: 'Every level watches the work it assigned: nudge, step in, reassign'
+sprint: 902
+sprint_id: 8586785d-6077-51a8-b301-870fa0ab49c9
+sprint_title: 'Work flows at the speed an outpost can verify: flow settings with shipped defaults'
 points: 5
 ---
 

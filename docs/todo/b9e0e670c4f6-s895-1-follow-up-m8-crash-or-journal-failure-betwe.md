@@ -6,9 +6,9 @@ seq: 4563
 status: todo
 priority: p1
 created: 2026-12-15T20:22:52.118021Z
-sprint: 895
-sprint_id: 328bb79b-66e5-55e5-978a-a529fedbaa7e
-sprint_title: 'Every level watches the work it assigned: nudge, step in, reassign'
+sprint: 902
+sprint_id: 8586785d-6077-51a8-b301-870fa0ab49c9
+sprint_title: 'Work flows at the speed an outpost can verify: flow settings with shipped defaults'
 ---
 
 Re-review of ee4d8395 (supervise_progress.go:369, :391): write the reassign intent to the journal before the lease and the outcome after, or replay a missing entry on the next tick from saved watch state.
