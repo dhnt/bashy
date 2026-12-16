@@ -39,3 +39,21 @@ Add to the orientation gate, checked at take, start, handoff and assign:
 Principle to add to the shipped rules once this lands: a rule that matters is a gate at the verb, with the fix in its refusal and a recorded override; guidance explains the gate and is never the only enforcement.
 
 Acceptance addition: a handoff of an unprepared story is refused by the gate with the command to prepare it; with the record it proceeds; an override is recorded and reported; the lookup result is attached without the agent asking.
+
+## A state for it: `ready` (owner question, 2026-12-16)
+
+"Should we enforce that sprint stories must be reviewed and updated, with a state (e.g. reviewed)?" Yes.
+
+Inspected: a story's states today are todo, assigned, doing, blocked, done, wontfix (`yoke/pkg/todo/todo.go`). Nothing distinguishes a story someone has read and prepared from one that was only filed. On 2026-12-16 the store held 729 stories in todo.
+
+Design, just enough:
+- One new state, `ready`, between todo and assigned. It means: reviewed against what exists, triaged, prioritized, sized and briefed, with the story text updated to say what remains. The word `reviewed` is avoided because review already means the check after a story is submitted.
+- Only the prepare step sets it, and it records who prepared, when, and a digest of the story text and the inventory result.
+- Dispatch (assign, handoff, a worker's claim) takes only `ready` stories; todo is refused with the command to prepare. This is the gate of the section above, expressed as a state the board can show and count.
+- It goes stale by itself: if the story text is edited afterwards, or it has waited longer than a set time (default 14 days), it returns to todo with the reason "needs another look".
+- Triage outcomes that are not `ready` use the states that exist: done, wontfix (with "duplicate of" or "superseded by"), blocked.
+- The board and the steward's report show the count of todo against ready, so an unprepared backlog is visible.
+
+Existing stories are not migrated in bulk: they stay todo and become ready as they are prepared; the backlog pass of auto evolve works through them. Adding a state touches every verb that switches on status, so this part is planned and reviewed as its own change inside this story, with the list of touched verbs written first.
+
+Acceptance addition: a prepared story shows `ready` with who and when; an edited ready story returns to todo; dispatch of a todo story is refused; counts appear on the board.
