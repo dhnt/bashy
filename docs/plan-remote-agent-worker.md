@@ -43,6 +43,20 @@ on the day this was written and is not meant to run builds or tests.
 Several owners (setup B) must work too; it is covered in the sandbox with
 stand-in owners first, since we have one owner today.
 
+## Requirements of a startup setup (owner, 2026-12-16)
+
+Two things a startup has as a matter of course, so the lease across
+outposts must work with them. Both were found missing and are p0 on
+Sprint 897:
+
+| Requirement | Why it is common | Story |
+|---|---|---|
+| A native Windows machine serves a worker | a team's machines are mixed; Windows work belongs on Windows | `771404e3157b` |
+| A worker runs on the serving machine's subscription sign-in, with no API key | a startup pays for seats in the vendors' plans; nobody provisions a metered key per machine | `41840344ad57` |
+
+They are requirements of the use case, general for any member or team,
+and they join the acceptance below.
+
 ## Known limits to confirm, from the existing design text
 
 These are read from the document, not yet observed:
@@ -79,7 +93,9 @@ designed before the test says what is missing.
 S1's step table and S2's findings are on the stories; every limit is
 either refuted or filed. S3: at least one real story of ours is worked on
 another outpost of the owner and merged, or the refusal that prevents it
-is filed with evidence and ranked.
+is filed with evidence and ranked. The two startup requirements above hold
+on the owner's own outposts: a native Windows outpost serves, and a leased
+worker runs on a subscription sign-in with no API key.
 
 ## Not in this plan
 
