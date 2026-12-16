@@ -3,7 +3,7 @@ id: 383af2c44881
 kind: story
 title: W3 Close what is done, and hold new starts when work outgrows delivery
 seq: 4696
-status: submitted
+status: done
 priority: p0
 labels:
     - workflow
@@ -13,6 +13,8 @@ assignee: pool-wgx757vwbszmsc3c
 sprint: 914
 sprint_id: 9e692da2-1859-563c-8b27-568d29dda926
 sprint_title: 'The workflow loop, first iteration: see real progress, act on stalls, close what is done'
+closed: 2026-12-16T19:25:32.157506Z
+closed_by: pool-wgx757vwbszmsc3c
 prepared_by: claude-fable5.2
 prepared: 2026-12-16T18:15:56.676285Z
 prepared_digest: sha256:39a62dfa20e5982772b6e5f08b5b76f3f620334e7737ea44250077d2eed0266b
