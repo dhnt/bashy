@@ -85,9 +85,8 @@ name.
 its stories are done, and its acceptance is automated tests of its own
 stories. The row is delivered, so Sprint 889 is done. "All eight steps
 pass" was never something this sprint could meet by itself; it is reached
-when Sprints 887, 890 and 842 close their stories. The person's own check
-of the whole use case is a row in the standing UAT sprint (Sprint 901,
-`3e8dfd39bb36`).
+when Sprints 887, 890 and 842 close their stories. No separate check by a person is kept for it: use comes after
+deploy, and what the person finds in use is redone by shaping.
 
 ## First result (2026-12-15)
 
