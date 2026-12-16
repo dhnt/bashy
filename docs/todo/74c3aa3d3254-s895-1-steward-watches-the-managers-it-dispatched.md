@@ -3,7 +3,7 @@ id: 74c3aa3d3254
 kind: feature
 title: 'S895.1: steward watches the managers it dispatched: progress record, five-minute check after dispatch, ladder of nudge, step in, reassign, each rung journaled'
 seq: 4546
-status: assigned
+status: wontfix
 priority: p0
 labels:
     - chain
@@ -11,10 +11,8 @@ labels:
 reporter: owner
 created: 2026-12-15T19:37:26.344179Z
 assignee: claude-opus5.5
-sprint: 902
-sprint_id: 8586785d-6077-51a8-b301-870fa0ab49c9
-sprint_title: 'Work flows at the speed an outpost can verify: flow settings with shipped defaults'
 points: 5
+closed: 2026-12-16T17:49:09.872156Z
 ---
 
 Spec: docs/plan-accountability-chain.md (umbrella), story S1. Folds in todo 84a8683b gap 2.
