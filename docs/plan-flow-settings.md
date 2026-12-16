@@ -2,6 +2,23 @@
 
 Owner direction, 2026-12-16. Sprint 902.
 
+## Standing (owner, 2026-12-16)
+
+The workflow a steward and its sprint managers run is the backbone of the
+chain of command in dhnt bashy. When a startup tries the system, whether
+work closes in minutes or sits for hours is what they will judge it by.
+So this workflow is honed continuously, and it comes first among product
+work, with bugs and blockers:
+
+- its reference is the day it worked (2026-12-15: small sprints, one
+  worker each, review on submit, merge at once), now being built in as one
+  driver (Sprint 905) inside the flow settings below (Sprint 902);
+- its measure is three numbers on every outpost: stories closed per hour,
+  the oldest unreviewed submission, and the time from dispatch to merged;
+- every day it runs on our own outposts, the slowest step of that day is
+  found from those numbers and fixed in the product, as a setting or in
+  the driver, never as a habit of ours.
+
 ## Why
 
 On 2026-12-16, with a steward, managers and a fleet of five vendors
