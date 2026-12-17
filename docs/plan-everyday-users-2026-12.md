@@ -516,3 +516,23 @@ Measure: who is still using bashy two weeks later.
    work. Until answered, the offer to students says so plainly.
 2. **Age.** Some first-year students are under 18. Entry and paid items are for
    adults; an age statement is required.
+
+## 11. Start small and fix along the way (owner decision, 2026-12-17)
+
+Both tracks start with a small group in a real setting. dhnt/bashy is used for
+the work itself, and what breaks is fixed as it is found.
+
+**Order.**
+
+1. **Before anyone is invited:** the Sprint 919 essentials (the Windows first
+   run A3, `--help` never executes A6, the contributor page A12), the checks in
+   B0, and the lawyer's answers that sections 7 to 10 wait on.
+2. **The pilot:** two or three paid items for contractors, and one group of ten
+   to twenty students at one campus or club.
+3. **During the pilot:** every problem a participant meets is reported through
+   bashy's own feedback route and triaged. What blocks a participant is fixed
+   at once, with its root cause recorded; the rest goes to the backlog.
+4. **After the pilot:** widen only when the measure holds: participants are
+   still using bashy two weeks after their item or workshop ends.
+
+Nothing in this section starts a sprint or invites anyone.

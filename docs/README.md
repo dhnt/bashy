@@ -1110,7 +1110,8 @@ unpaid contribution with no job promised, how both are run, and the plan for
 one circle per paid item under the A/O/C model, with each item offered for cash
 or for metered use of a dhnt-run service through a contributor circle; and a
 plan for a developer challenge, countries left open, with the points for a lawyer;
-and the two tracks, contractors and college students, with how to reach students.
+and the two tracks, contractors and college students, with how to reach students,
+starting with a small pilot and fixing what it shows.
 
 ## plan-faces-and-promotion-2026-12.md
 
