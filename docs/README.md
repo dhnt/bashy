@@ -1104,7 +1104,9 @@ still to be verified at the source, of 28 AI assistants and agent tools, 22
 instant messengers, 50 everyday services and 39 developer contracting sites, English and Chinese markets
 first; and the two sprints filed from it: Sprint 919 consolidates and verifies
 what ships, Sprint 920 expands. Records the owner's decision that messengers
-are outgoing only, with the comparison and the public incidents behind it.
+are outgoing only, with the comparison and the public incidents behind it,
+and the first-adopter plan: paid Sprint 920 work offered on contracting sites,
+unpaid contribution with no job promised, and how both are run.
 
 ## plan-faces-and-promotion-2026-12.md
 

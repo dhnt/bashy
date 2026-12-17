@@ -283,3 +283,49 @@ LinkedIn; the size and status of rows 13 to 32.
 Already decided: no package managers, signed installers, editor integrations,
 desktop or native mobile app, browsable app store, per-audience feature code,
 or any stable-release or POSIX claim before certification.
+
+## 6. Owner decisions and the first-adopter plan (2026-12-17)
+
+**Positioning.** dhnt.io/bashy connects contractors and developers with
+companies and startups first. It does not compete head-on with contracting
+sites: it complements them and integrates where their terms allow. bashy is the
+tool for all and the hub for all. Everyone on a piece of work uses dhnt/bashy
+for the work and the collaboration; dhnt/bashy is the platform.
+
+**First adopters.** Two routes:
+
+1. Pay for Sprint 920 work, offered on contracting sites for bids.
+2. Welcome developers who contribute without pay.
+
+**How it is run.**
+
+1. **The first hour works before it is paid for.** The Sprint 919 essentials
+   come first: the Windows first run (A3), `--help` never executes (A6), and a
+   short contributor page: how to claim a story, submit it and get paid. The
+   verification spike (B0) stays in-house, because it decides go or no-go.
+2. **Pay per accepted result; the test is the judge.** A fixed price per story,
+   paid when its unattended check passes and the change is merged, under a
+   total budget the owner sets. The work goes through bashy's own claim and
+   submit steps. That requirement filters low-effort submissions and is what
+   makes a contractor an adopter.
+3. **Pilot with two or three items** before the whole sprint, starting where
+   the contractor is also the user (B4 first). Venue is the owner's choice:
+   issue bounties on the open-source repository, a contracting site, or both.
+   Each site's rules on communication and payment outside the platform are
+   checked before a job is posted (B0).
+4. **Unpaid contribution is ordinary open-source contribution.** No job and no
+   later pay is promised. What is offered is what exists today: public credit,
+   a profile in the directory, and first call on paid items. The same task is
+   never paid for one person and unpaid for another: paid items are public, and
+   unpaid means working on an item that carries none. How a contributor grants
+   rights to their code is decided before the first outside change is merged;
+   that question goes to a lawyer.
+5. **Every job is also posted in dhnt's own directory**, with "apply through
+   bashy" as the route. That is the bridge from the outside sites.
+6. **Both sides of B4.** The owner is a client first (post a job, read bids,
+   pay), then developers take work. B4 covers both; no new stories.
+
+**Measure of success for Sprint 920:** contractors keep using bashy after the
+paid item ends. The count of stories done is not the measure.
+
+Budget and venue are the owner's decisions and are not set here.
