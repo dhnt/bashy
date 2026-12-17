@@ -3,7 +3,7 @@ id: 1d6fd72852a2
 kind: story
 title: R2 The embedded views of today, meet and sprint are shown and correct in Duet and dots
 seq: 4711
-status: todo
+status: ready
 priority: p0
 labels:
     - workflow
@@ -12,6 +12,9 @@ created: 2026-12-16T22:01:53.637398Z
 sprint: 916
 sprint_id: f63a4c6d-c37f-5c5b-b31d-9c4935488b3a
 sprint_title: 'Remote steering from Duet and dots: the same as the local command line, verified'
+prepared_by: claude-fable5.2
+prepared: 2026-12-17T16:50:38.772172Z
+prepared_digest: sha256:d901cf1db358d883fc7af833007f7ff34db540d0e6b83348b7549dfce0b5b529
 ---
 
 Owner, 2026-12-16: 'verifying today/meet/sprint embedded views'.

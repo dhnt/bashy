@@ -1288,3 +1288,7 @@ The feedback loop drawn as a state graph (2026-12-16): intake, triage, backlog, 
 ## sprint-918-master-execution-plan.md
 
 Execution plan of 2026-12-16 for Sprint 918, an entry for the DEV OpenClaw Challenge (entries close 2026-12-23). States the goal (a person asks Duet or Dots about their site and an OpenClaw steward inside an NVIDIA OpenShell sandbox does the work with bashy tools, under a policy generated from bashy effect tags), the non-goals, the prior-art record inside and outside bashy with the known security pitfalls, the five stories with what closes each, the automated acceptance on the Linux gate host, and the risks with their fallbacks. All code lives in `bashy/examples/on-call-elf/`.
+
+## sprint-916-remote-steering-record.md
+
+Record of 2026-12-17 for Sprint 916 (stories R1 and R2): what a person does in a local terminal as personal assistant, steward and sprint manager, tried row by row from dots in the owner's browser through the hosted MCP endpoint, with the answer as shown and the seconds it took. Dots in the browser: most rows work; starting a sprint is refused by the gateway cap, three calls are held for the owner's approval with an empty reply, and two hosts never answer. Duet was not driven (the connect catalog marks Claude guide-only) and waits for the owner's decision; phone rows wait for the owner's phone, with the prompt list. Also: the views of today, meet and sprint in dots (links, not embedded views), what is needed to ask the on-call elf from an assistant, and the six backlog stories filed.

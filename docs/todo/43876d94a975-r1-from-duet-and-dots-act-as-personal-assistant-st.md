@@ -3,15 +3,19 @@ id: 43876d94a975
 kind: story
 title: R1 From Duet and dots, act as personal assistant, steward and sprint manager, as in a local terminal
 seq: 4710
-status: todo
+status: assigned
 priority: p0
 labels:
     - workflow
 reporter: claude-fable5.2
 created: 2026-12-16T22:01:53.238957Z
+assignee: claude-fable5.2
 sprint: 916
 sprint_id: f63a4c6d-c37f-5c5b-b31d-9c4935488b3a
 sprint_title: 'Remote steering from Duet and dots: the same as the local command line, verified'
+prepared_by: claude-fable5.2
+prepared: 2026-12-17T16:50:44.585409Z
+prepared_digest: sha256:7ab618e7359ac1e69d10d45eac643326ceeec0415cc97781a02811dcccba57bc
 ---
 
 Owner, 2026-12-16: remote steering validation, 'same as local CLI features, e.g. act as sprint manager, steward, or personal assistant'.
