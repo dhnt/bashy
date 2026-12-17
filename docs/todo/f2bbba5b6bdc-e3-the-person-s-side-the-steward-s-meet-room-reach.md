@@ -1,0 +1,16 @@
+---
+id: f2bbba5b6bdc
+kind: feature
+title: 'E3 The person''s side: the steward''s meet room reached from Duet and Dots, and the approval shown to the person'
+seq: 4717
+status: todo
+priority: p1
+labels:
+    - examples
+created: 2026-12-17T00:04:41.216397Z
+sprint: 918
+sprint_id: 5e2e8d3f-0f7b-571d-8d8d-2797ad0400e5
+sprint_title: 'On-call elf: an OpenClaw steward in NVIDIA OpenShell, steered from Duet and Dots (examples/on-call-elf)'
+---
+
+Plan: docs/sprint-918-master-execution-plan.md. Depends on E2. Behaviour: bashy meet opens a room with the steward as participant; a person reaches it from Duet or Dots with the existing room and chat tools; a restart request reaches the person through the approval chain. No hosted-plane change. Verification: an automated run where a fake vendor-assistant client asks, gets the answer, sees the approval request, an agent in the chain answers it, and the retry succeeds, with no person and no real account. Fallback if a hosted gap blocks it: drive the room with bashy meet on the outpost and say so in the entry.

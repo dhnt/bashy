@@ -1266,3 +1266,7 @@ The one page that states the workflow: owner, assistant seat, steward per outpos
 ## design-feedback-loop-graph.md
 
 The feedback loop drawn as a state graph (2026-12-16): intake, triage, backlog, ready, in progress, submitted, merged, closed, in use, with stalled, parked, hold and supersede as the control states. Tables give the event that enters each state, who acts and what enforces it today, the exits, the balance of flows, and five gaps.
+
+## sprint-918-master-execution-plan.md
+
+Execution plan of 2026-12-16 for Sprint 918, an entry for the DEV OpenClaw Challenge (entries close 2026-12-23). States the goal (a person asks Duet or Dots about their site and an OpenClaw steward inside an NVIDIA OpenShell sandbox does the work with bashy tools, under a policy generated from bashy effect tags), the non-goals, the prior-art record inside and outside bashy with the known security pitfalls, the five stories with what closes each, the automated acceptance on the Linux gate host, and the risks with their fallbacks. All code lives in `bashy/examples/on-call-elf/`.
