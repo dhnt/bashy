@@ -1112,7 +1112,8 @@ or for metered use of a dhnt-run service through a contributor circle; and a
 plan for a developer challenge, countries left open, with the points for a lawyer;
 and the two tracks, contractors and college students, with how to reach students,
 starting with a small pilot and fixing what it shows. Payment: dhnt records a
-ledger and the app itself pays the person whose shaping was accepted.
+ledger; the app itself pays the person whose shaping was accepted and takes a
+customer's payment where it needs one.
 
 ## plan-faces-and-promotion-2026-12.md
 

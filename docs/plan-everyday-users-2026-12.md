@@ -539,18 +539,25 @@ the work itself, and what breaks is fixed as it is found.
 
 Nothing in this section starts a sprint or invites anyone.
 
-## 12. Payment: dhnt records, the app pays (owner decision, 2026-12-17)
+## 12. Payment: dhnt records, the app pays and is paid (owner decision, 2026-12-17)
 
-The direction of payment is the reverse of the usual one. A person is not
-charged to use an app; a person is paid for use that improves it, which is
-shaping it.
+In-app payment serves two purposes, and an app supports both:
+
+- **Payout to contributors:** a person is paid for use that improves the app,
+  which is shaping it.
+- **Payment from customers:** a customer or consumer pays where the app needs
+  it, such as an order in a shop. An app that needs no payment asks for none.
+
+Both go through the app owner's own payment provider.
 
 1. **dhnt records a ledger.** For each paid item: who did the work, for which
    app and story, what was agreed, when it was accepted and when it was paid.
-   The ledger is a record. dhnt holds no money and moves none.
-2. **The app pays.** Payout is part of the app itself: the app owner's own
-   payment provider pays the person whose shaping was accepted. In-app payout
-   is the preferred way.
+   The ledger is a record. dhnt holds no money and moves none, in either
+   direction; a customer's payment goes to the app owner's provider directly.
+2. **Payment is part of the app itself, in both directions.** The app owner's
+   own payment provider pays the person whose shaping was accepted and takes a
+   customer's payment where the app asks for one. In-app payment is the
+   preferred way for both.
 3. **Acceptance triggers it.** The existing rule decides when: the change is a
    verified candidate, the owner approves, and the payout is the owner's
    approved action that follows. Nothing is paid without that approval.
