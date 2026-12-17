@@ -1111,7 +1111,8 @@ one circle per paid item under the A/O/C model, with each item offered for cash
 or for metered use of a dhnt-run service through a contributor circle; and a
 plan for a developer challenge, countries left open, with the points for a lawyer;
 and the two tracks, contractors and college students, with how to reach students,
-starting with a small pilot and fixing what it shows.
+starting with a small pilot and fixing what it shows. Payment: dhnt records a
+ledger and the app itself pays the person whose shaping was accepted.
 
 ## plan-faces-and-promotion-2026-12.md
 

@@ -538,3 +538,32 @@ the work itself, and what breaks is fixed as it is found.
    still using bashy two weeks after their item or workshop ends.
 
 Nothing in this section starts a sprint or invites anyone.
+
+## 12. Payment: dhnt records, the app pays (owner decision, 2026-12-17)
+
+The direction of payment is the reverse of the usual one. A person is not
+charged to use an app; a person is paid for use that improves it, which is
+shaping it.
+
+1. **dhnt records a ledger.** For each paid item: who did the work, for which
+   app and story, what was agreed, when it was accepted and when it was paid.
+   The ledger is a record. dhnt holds no money and moves none.
+2. **The app pays.** Payout is part of the app itself: the app owner's own
+   payment provider pays the person whose shaping was accepted. In-app payout
+   is the preferred way.
+3. **Acceptance triggers it.** The existing rule decides when: the change is a
+   verified candidate, the owner approves, and the payout is the owner's
+   approved action that follows. Nothing is paid without that approval.
+4. **Service use is on the same ledger**, stated in use (section 8).
+5. **Where a venue requires payment through it**, as contracting sites do, the
+   item is paid there and the ledger records it. In-app payout is for items
+   offered on the dhnt directory, as repository bounties, and inside an app.
+
+This refines section 8, rule 3: dhnt keeps no money balance for anyone; it
+keeps the record. Earlier designs to reuse and not rebuild: the usage ledger
+behind `bashy offer ledger` and the signed receipts in
+`sprint-740-master-execution-plan.md`.
+
+**For the lawyer:** that recording without holding or moving money keeps dhnt
+outside the rules for money transmission, and what the app owner's payment
+provider requires of the person paid.
