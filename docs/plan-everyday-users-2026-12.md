@@ -58,6 +58,7 @@ features.
 | A11 | One scripted end-to-end run per verified assistant row | 4242d0e4fc7a |
 | A12 | Contributor page: how to claim a story, submit it and get paid | 3b6005e74673 |
 | A13 | Verify metered service use for a circle, and how a paid item is paid | f104743f6de1 |
+| A14 | Payment for the pilot: a range on the sprint, a weight per story, the ledger, a claim on approval | 03d5ebbe01cc |
 
 ## 4. Sprint 920: expand
 
@@ -498,7 +499,8 @@ the work itself, and what breaks is fixed as it is found.
 
 1. **Before anyone is invited:** the Sprint 919 essentials (the Windows first
    run A3, `--help` never executes A6, the contributor page A12, metered use
-   and payment verified A13) and the checks in B0.
+   and payment verified A13, payment for the pilot built A14) and the checks in
+   B0.
 2. **The pilot:** two or three paid items for contractors, and one group of ten
    to twenty students at one campus or club.
 3. **During the pilot:** every problem a participant meets is reported through
