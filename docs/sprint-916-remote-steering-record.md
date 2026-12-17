@@ -135,6 +135,25 @@ Duet in the browser: 0 tried of 21. Phone, both assistants: 0 tried of
   about 30 seconds including dots' own writing; the slowest rows were the
   ones waiting on a host (ST1) and the refused start (SM5).
 
+### Duet, typed by the owner (2026-12-17)
+
+The owner answered request `6c24a69d` with the first option (type them
+myself) and typed five of the prompts into Duet. Reported by the owner in the
+main session: "all five worked in duet, same as dots". The surface (browser
+or phone) and the times were not stated, and the answers were not copied
+here, so each row rests on the owner's report.
+
+| Prompt | Role | Duet (owner) | Note |
+|---|---|---|---|
+| List my hosts and say which are online | personal assistant | works | |
+| Show my today | personal assistant | works | |
+| Show my inbox: how many messages, and the newest | personal assistant | works | |
+| Show sprint 916 and its stories | sprint manager | works | |
+| Steward status on each of my hosts | steward | works, same as dots | In dots two of four hosts answered and two stayed queued; "same as dots" is taken to mean the same here, not confirmed per host |
+
+The other Duet rows, including the three view rows, a free-text question to a
+steward and every row that changes something, were not tried.
+
 ## R2: the views of today, meet and sprint
 
 | View | dots, browser | dots, desktop app | Time (s) | Evidence |
