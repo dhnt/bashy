@@ -430,8 +430,10 @@ developers on board. Nothing is opened or announced yet, and no story is filed.
 
 **Shape.**
 
-- **Who may enter:** residents of the United States only (owner decision, to
-  keep the legal surface small), adults.
+- **Who may enter:** adults; the countries are left open (owner decision,
+  2026-12-17). The aim is worldwide entry. Which countries are included is set
+  once the tax and prize questions below are answered, and it may be narrowed
+  wherever they would be a burden.
 - **To enter:** an email address, a GitHub account and a fork of the
   repository ready. The fork means every entrant has dhnt/bashy set up before
   they start.
@@ -452,14 +454,18 @@ not a prize competition.
 
 1. **Official rules:** sponsor, dates, how to enter, judging criteria, prizes
    and their value, who pays tax on a prize, disputes, "void where prohibited".
-2. **Prize law by state:** a skill contest is broadly allowed; whether any
-   state needs registration or excludes its residents.
+2. **Prize law by place:** a skill contest is broadly allowed; whether any
+   state or country needs registration or must be excluded, and the countries
+   under sanctions that are excluded in any case.
 3. **Tax:** a prize is income to the winner; reporting above the threshold and
-   the form collected from a winner. Service use counts at its value.
+   the form collected from a winner. Service use counts at its value. For a
+   winner outside the United States: the form to collect and whether tax must
+   be withheld. This answer decides which countries are included.
 4. **Rights to entries:** entrants keep ownership and submit under the
    repository's licence; merging an entry raises the same code-rights question
    as paid work (section 7).
 5. **Personal data:** the beta privacy notice (792149ec) covers what is
-   collected, kept to the minimum.
+   collected, kept to the minimum; what entrants in the European Union or
+   China add to that.
 6. **Not unpaid work:** judged on merit, real prizes, and entry is a condition
    for nothing else.
