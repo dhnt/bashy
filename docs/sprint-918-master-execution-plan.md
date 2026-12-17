@@ -74,9 +74,15 @@ OpenShell's automatic approval mode, the Kubernetes and micro-VM drivers.
 | E3 | The person's side: a meet room reached from Duet and Dots; the approval shown to the person | A fake vendor-assistant client completes ask, answer, approval and retry with no person present |
 | E4 | Shaping: "also watch SITE" changes the watch list, regenerates the policy and passes the checks | `bashy shape wish` on the example verifies and takes effect in a running sandbox |
 | E5 | The entry: README, demo recording, the DEV post draft with every template section | The owner has the draft and the recording to review |
+| E6 | One front door: a pinned starter `bashy/examples/dag/openshell/dag.md` builds OpenShell from source; the existing `dag/openclaw/dag.md` builds OpenClaw; `on-call-elf/dag.md` builds both, starts the runtime on `bashy oci` and brings the demo up and down | From a fresh `dhnt/bashy` clone on a clean account, the up target completes and the end-to-end check passes |
+| E7 | One prompt, any assistant: a Bash# skill-script that runs the demo, and one short prompt for a person's assistant | The unchanged prompt brings the elf up in codex, claude, agy, muse, opencode and openclaw, with a per-tool result |
 
-Order: E1, then E2. E3 and E4 follow E2 and are cut in that order if time
-runs out; each has a stated fallback (drive the room, or make the change,
+"bashy is all you need" holds for the entry: a person checks out
+`dhnt/bashy`, points their assistant at it, and the whole system comes up.
+No prebuilt third-party binary or image is on the path a judge follows.
+
+Order: E1, then E6 and E2 together, then E7. E3 and E4 follow E2 and are cut
+in that order if time runs out; each has a stated fallback (drive the room, or make the change,
 from the CLI, and say so in the post).
 
 ## Acceptance
