@@ -1,0 +1,21 @@
+---
+id: f104743f6de1
+kind: test
+title: A13 Verify metered service use for a circle, and how a paid item is paid
+seq: 4745
+status: todo
+priority: p1
+reporter: claude-fable5.2
+created: 2026-12-17T11:16:59.962426Z
+sprint: 919
+sprint_id: 158c92b9-fb5c-5895-850a-636abc441cd2
+sprint_title: 'Everyday users A: consolidate and verify what ships'
+---
+
+Owner, 2026-12-17: needed before the pilot (docs/plan-everyday-users-2026-12.md sections 8 and 11). Verify what ships; build nothing new here. A gap found is recorded with its root cause and filed as its own todo. This takes over check (3) of B0 (8c4837cbe812), added under plan section 8.
+
+Part 1, metered service use. What exists: 'bashy offer NAME --circle C --for DURATION' (a model, tool or agent offered as a metered typed tool call), 'bashy offer usage', 'bashy offer ledger'; record docs/sprint-739-report.md. Verify, unattended with fake accounts: (a) a model or GPU tool offered to a circle named contributor is callable by a member of that circle and by nobody else; (b) each call is measured on both sides and the two totals agree; (c) the member never receives a credential; (d) the offer ends at its lifetime; (e) a cap per member: a stated amount of use (GPU hours or tokens) after which calls are refused with an error that says why and what to do; (f) removing the member from the circle ends access at once. Expected gap: (e), a cap per member, may not exist; if so say what the smallest change is.
+
+Part 2, payment. dhnt keeps no money balance and stays out of payment; a paid item is paid through the venue it was posted on. Verify, with fakes and no real money: (a) for a contracting site, the client steps bashy supports through an official route (fund, release on acceptance), each a person-approved action; (b) for a repository bounty, the same on the bounty venue; (c) what the existing payment tools in bashy cover (the stripe tool; the payments work recorded in docs/plan-student-startup-integrations.md) and whether any of it is needed at all; (d) the record kept on the story when an item is paid: who, which venue, when, never an amount held by dhnt. A real payment is the owner's own approved action and is not part of this check.
+
+Outcome: one table per part, works / works with a named fallback / missing, in the plan doc; the pilot offer is worded only from what works.

@@ -21,3 +21,5 @@ Added 2026-12-17 (docs/plan-everyday-users-2026-12.md section 8, the offer: cash
 Added 2026-12-17 (plan section 9, a developer challenge; plan only): one more check. Compare two or three existing hackathon platforms for a first challenge (countries left open; the owner withdrew United States only the same day): what rules framework and entry handling each supplies, its fees and its terms for a sponsor. Outcome: one recommended, for the owner to decide.
 
 Added 2026-12-17 (plan section 10, students): one more check. The funded open-source programmes that pay students to work on accepted projects, in the English-speaking world and in China: their next deadlines, what a project must show to be accepted, and whether dhnt/bashy would qualify now.
+
+Note 2026-12-17: check (3) under plan section 8 (metered, capped use for a circle) moved to A13 (f104743f6de1) in Sprint 919.
