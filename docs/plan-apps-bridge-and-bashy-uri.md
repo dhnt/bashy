@@ -1,0 +1,268 @@
+# dhnt bashy as the operating system behind the apps people already use
+
+Plan of record for Sprints 923, 924 and 925 (filed 2026-12-17, backlog, owner
+review before start). It documents the leading meeting applications and how an
+agent reaches each one, and sets three standards: one `bashy://` reference,
+one bridge contract for outside apps, and sharing through taas.
+
+## The framing
+
+Owner, 2026-12-17: dhnt bashy is the operating system, virtually, behind the
+apps people already have: meeting (Zoom, Google Meet, Teams), instant
+messaging (Discord, Telegram, Slack), calendar, notes and the rest. People
+move between those apps easily from bashy, refer to any bashy entity or app
+item with one URI that launches from anywhere, and use bashy taas to reach any
+service or tool registered with bashy.
+
+- **Theme: "bashy is all you need" + one third-party tool.** Each connection
+  is bashy plus the one app, registered as a bashy tool, nothing in between.
+- **Rod, not fish.** The deliverable is the standard way to connect any app,
+  with a few reference connections as proof. After it ships, any agent
+  connects a new app by following the standard.
+
+Two examples set the scope. Two people in a bashy chat or meet both have
+Google Meet, so they jump on a Google Meet from the room in one step. And
+wherever they are talking, either can refer to an app or a file through bashy
+and the other can open it.
+
+```
+   Zoom · Meet · Teams · Discord · Telegram · Slack · Calendar · Notes · ...
+        ^  jump out            | bring back            ^ a bashy:// link
+        |                      v                       | pasted anywhere
+  +---------------------------------------------------------------------+
+  | dhnt bashy: rooms (meet/chat/inbox) = the record · one reference    |
+  | grammar · one bridge standard · gate + taas meter · on the outpost  |
+  +---------------------------------------------------------------------+
+```
+
+bashy is not another meeting app and carries no audio or video. It knows who
+has which app, starts the right one, and makes everything else reachable by
+reference.
+
+| Standard | One line | Built on | Sprint |
+|---|---|---|---|
+| 1. Reference | `bashy://` names any entity or app item and opens from anywhere | `yoke/pkg/core/ref` | 923 |
+| 2. Bridge | every outside app is a provider of open service roles, by category | `bashy/docs/service-rod-contract.md` | 924 |
+| 3. Share | a reference is an address; taas is the gate and the meter | `yoke/pkg/offer`, `yoke/pkg/broker` | 925 |
+
+## The leading meeting applications
+
+Zoom, Microsoft Teams and Google Meet hold most of the market between them.
+
+| App | Vendor | Best known for |
+|---|---|---|
+| Zoom | Zoom | the default for external video calls; large meetings and webinars |
+| Microsoft Teams | Microsoft | largest base in enterprises; bundled with Microsoft 365 |
+| Google Meet | Google | browser-based, no install; tied to Workspace and Calendar |
+| Webex | Cisco | regulated and security-conscious enterprises; room hardware |
+| Slack huddles | Salesforce | quick informal calls inside a chat workspace |
+| GoTo Meeting | GoTo | long-standing choice for small and mid-size businesses |
+| Jitsi Meet | 8x8 / open source | self-hostable, Apache-2.0, no account needed |
+| Discord | Discord | communities and always-on voice rooms |
+| FaceTime, WhatsApp, Telegram | Apple, Meta, Telegram | personal and small-group calls |
+
+Open-source alternatives to Jitsi: BigBlueButton (education, LGPL-3.0),
+Element Call (Matrix-based, AGPL) and LiveKit (Apache-2.0 media server).
+
+## How an agent reaches each app (state of the art, checked 2026-12-17)
+
+Facts below were read at the cited source on that date unless marked
+*unverified*, which means background knowledge to be confirmed at the source
+by the story that builds the rod.
+
+| App | Route for a tool | Sign-in | Limits that matter |
+|---|---|---|---|
+| Google Meet | REST `spaces`, transcripts and smart notes; a Calendar event also yields a link; `gws` CLI (Apache-2.0) | personal OAuth, self-serve (*unverified*) | the Media API was deprecated and shuts down 2027-01-15; no Meet MCP server |
+| Zoom | vendor-hosted MCP server (meetings, recordings, transcripts, AI summaries); REST and signed webhooks | OAuth with PKCE (*unverified*) | most tools need a paid plan; real-time media (RTMS) needs credits |
+| Microsoft Teams | Graph `onlineMeetings`; transcripts for the organizer, delegated permission only | OAuth, usually tenant admin consent (*unverified*) | AI insights need a Copilot licence; the Teams MCP server is in preview |
+| Webex | vendor MCP servers (Meetings, Messaging); REST transcripts | OAuth; an org admin enables MCP | work accounts |
+| Slack | Slack MCP server for messaging; no API for huddles | OAuth | apps outside the marketplace are held to 1 request a minute on history |
+| Discord | bot REST and gateway for messages (*unverified*) | bot token (*unverified*) | voice and video are end-to-end encrypted since 2026-03 |
+| Telegram | Bot API for messages (*unverified*) | bot token (*unverified*) | no call API |
+| Jitsi | a room is a URL; JWT on hosted plans | none | transcription is a paid hosted extra |
+
+Sources:
+
+- Zoom: <https://developers.zoom.us/docs/mcp/servers/>,
+  <https://developers.zoom.us/docs/rtms/>,
+  <https://developers.zoom.us/docs/api/webhooks>
+- Microsoft: <https://learn.microsoft.com/en-us/graph/api/onlinemeeting-getalltranscripts>,
+  <https://learn.microsoft.com/microsoftteams/platform/graph-api/meeting-transcripts/meeting-insights>,
+  <https://learn.microsoft.com/microsoft-agent-365/tooling-servers-overview>
+- Google: <https://developers.google.com/workspace/meet/release-notes>,
+  <https://developers.google.com/workspace/guides/configure-mcp-servers>,
+  <https://github.com/googleworkspace/cli>
+- Webex: <https://developer.webex.com/create/docs/webex-agentic-mcp-servers>
+- Slack: <https://docs.slack.dev/changelog/2026/02/17/slack-mcp>,
+  <https://docs.slack.dev/changelog/2025/05/29/rate-limit-changes-for-non-marketplace-apps>
+- Discord: <https://docs.discord.com/developers/topics/voice-connections>
+- Jitsi: <https://jitsi.org/jaas/>
+- Security: <https://owasp.org/www-project-mcp-top-10/>
+
+## What exists in bashy (reused, not rebuilt)
+
+| Need | Existing piece | Where |
+|---|---|---|
+| The room and its record | `bashy meet`, `bashy chat`, `bashy inbox` | `yoke/pkg/meet`, `yoke/pkg/bus` |
+| One grammar for naming anything | `<kind>:<id>`, handles seq, uid and slug, the `app` kind | `yoke/pkg/core/ref`, `docs/uniform-ref-addressing.md` |
+| A reference to another person's file | `bashy://HOST/files-NAME/PATH` | `yoke/pkg/broker/files.go`, `yoke/pkg/cligw/offer_files.go` |
+| What a person publishes | profile card (`links`, `tags`, `agents`), per audience | `yoke/pkg/social/card/model.go` |
+| An outside app as a tool | `bashy commands add`; service roles and rods; `bashy-svc-v1` | `bashy/docs/service-rod-contract.md`, `bashy/examples/google/` |
+| A vendor MCP server as a tool, with sign-in | `toolbox add`, `toolbox signin` (features not yet done) | `bashy/examples/toolbox/` |
+| Chat app adapters | feed envelope; Slack, Discord, Telegram, Matrix adapters | `yoke/pkg/feed` |
+| A shared app or tool, metered | `bashy offer`, `bashy remote call`, `bashy offer ledger` | `yoke/pkg/offer`, `yoke/pkg/broker` |
+| Showing an app or page | `bashy show-app`, `bashy viewer open`, `bashy browser open` | `bashy/examples/show-app` |
+| Calendar and notes | `examples/calendar`, Google Calendar verbs, `notepad` | `bashy/examples/` |
+| Audio to text | `transcribe-whisperx`, `record` | `bashy/examples/oss-rods/`, `bashy/examples/record` |
+| Consent and tokens | `bashy approve`, `bashy ask`, `bashy secret` | `yoke/pkg/ask`, `yoke/pkg/secrets` |
+
+Nothing for Zoom, Teams, Google Meet, Webex or Jitsi exists yet, and no code
+joins audio or video.
+
+## Standard 1: the `bashy://` reference (Sprint 923)
+
+Owner decisions, 2026-12-17: one custom URI for any dhnt bashy entity (uuid,
+slug, parent/seq) and for every registered app; launchable from a team space,
+a personal page or card, or text in a conversation, like a standard URL; the
+form is "where first".
+
+```
+full    bashy://WHERE/APP-OR-KIND/ID...
+          bashy://ana/zoom/meeting/8431
+          bashy://team-x/calendar/event/2026-12-18-standup
+          bashy://ana/notes/page/roadmap
+          bashy://team-x/sprint/917/3            (parent/seq)
+          bashy://ana/todo/4fe66098              (uid)
+          bashy://ana/kb/deploy-runbook          (slug)
+          bashy://ana/files-docs/plan.md         (existing file form, unchanged)
+short   bashy:zoom/meeting/8431                  (WHERE taken from where the link sits)
+```
+
+- `WHERE` is a person, team or host. `APP-OR-KIND` is a built-in kind (kb,
+  todo, sprint, meet, chat, person, tool, skill and the rest of the closed
+  table) or the name of any registered app command (the existing `app` kind,
+  `<command>/<id>`).
+- It is the link spelling of the existing grammar. `ref.Parse` learns it; the
+  short form equals today's `app:zoom/...`; `urn:dhnt:` stays valid. There is
+  no second grammar and no new id scheme: each entity keeps its handles.
+- An app joins by registering. A registered command that answers one resolve
+  call (an id in; a record with title, kind, summary and its own outside link
+  out) is addressable through the existing `AppResolver`.
+- `bashy refer REF|PATH` prints the URI and can post it in a room.
+  `bashy open URI` resolves it and does the kind's read-only default: show the
+  room, draw the page or app, read the file, show a tool's card, or hand over
+  to the outside app (a Zoom meeting reference opens Zoom).
+- Launch from anywhere:
+  - in an assistant or terminal the agent sees the URI and calls `bashy open`;
+  - on the desktop bashy registers as the handler of the `bashy` scheme on
+    macOS, Windows and Linux;
+  - where a custom scheme is not clickable (Zoom chat, Discord, Telegram,
+    mail, a phone without bashy) the twin `https://dhnt.io/r/WHERE/APP/ID`
+    opens bashy when installed and otherwise shows what the viewer may see.
+    bashy pages, cards and team spaces render both spellings as links.
+- `bashy/docs/release-roadmap-and-versioning.md` lists a `bashy://` scheme as
+  deferred. Sprint 923 ships it at the `experimental` tier and updates that
+  note.
+
+Prior art: app schemes with an `https` twin (`zoommtg://`, `slack://`,
+`vscode://`, `obsidian://`), URNs (RFC 8141), universal links and app links.
+Taken: the scheme-plus-twin pattern. Not taken: a separate id namespace.
+
+## Standard 2: the bridge (Sprint 924)
+
+One contract, the same for every category. An outside app is a rod: a
+registered command that provides open roles and speaks `bashy-svc-v1`.
+
+| Category | Roles (minimum) | Reference rods | Any agent can add |
+|---|---|---|---|
+| meeting | `meeting.create`, `meeting.list`, `meeting.notes` | Google Meet (the registered `google` tool), Jitsi (a URL) | Zoom, Teams, Webex |
+| im | `im.link`, `im.send` (outgoing only) | one existing feed adapter | Discord, Telegram, Slack, Matrix |
+| calendar | `calendar.list`, `calendar.create`, `calendar.freebusy` | Google Calendar, `examples/calendar` | Outlook, CalDAV |
+| note | `note.list`, `note.read`, `note.write` | `notepad` | Notion, Obsidian, Google Docs |
+| existing | `email.read`, `email.send`, `drive.read`, `transcribe`, `search` | already rods | |
+
+Every rod, whatever the category:
+
+- registers with `bashy commands add` (typed arguments, declared effects,
+  `provides`, `route`), or attaches the vendor's MCP server with
+  `toolbox add` and signs in with `toolbox signin`;
+- answers the resolve call, so its items are `bashy://` addressable;
+- keeps tokens in `bashy secret` and asks through `bashy approve`;
+- returns outside text as data, never as instructions.
+
+The rod for making rods: a kb runbook and one Bash# skill-script,
+`bashy bridge new CATEGORY APP`, that scaffolds a rod from the category
+contract, and a fixture judge every rod must pass, `bashy bridge check APP`.
+That, with the contract, is the product; the reference rods are its proof.
+
+What the standard gives a person, for every app at once:
+
+- **Jump.** Each person's card lists the apps they have (`venues`, filled by
+  their agent from the rods registered on their outpost). `bashy meet jump`
+  picks the app the people in the room share, asks its rod for a link and
+  posts it in the room. For instant messaging it is "continue in Discord" or
+  "continue in Telegram" with the channel link.
+- **Calendar is the join.** `today` lists upcoming calls from every app
+  through `calendar.list`.
+- **Bring back.** `meeting.notes` pulls the app's transcript or summary into
+  the room, so decisions and action items land in bashy. Where an app gives no
+  transcript, the person's own recording goes through `record` and
+  `transcribe`.
+
+## Standard 3: share through taas (Sprint 925)
+
+- A `bashy://` URI is an address, never a grant. Opening one goes through the
+  owner's gate and offer (audience, limit, expiry) and is counted in the usage
+  ledger. A reference to something not yet shared raises an approval for its
+  owner.
+- Rods are typed commands, so they are offerable as they are: one person's
+  paid Zoom offered to a circle (`bashy offer meeting-create --circle team`),
+  transcription offered from a GPU machine, any registered app or tool the
+  same way. No new mechanism.
+
+## Kept as decided, and not taken
+
+- The room on the outpost is the record; every other app is a view
+  (`comms-strategy.md`).
+- Messengers stay outgoing only (owner, 2026-12-17,
+  `plan-everyday-users-2026-12.md`): bashy posts links out and takes no
+  commands from them.
+- No public webhook listener (todo `cd9d0870e0a2`): bashy pulls.
+- Not taken, each being a second tool between bashy and the app: Recall.ai,
+  Nylas and Cronofy (commercial); Vexa (Apache-2.0 meeting bots); Attendee and
+  the mautrix bridges (AGPL); Matterbridge (relicensing in progress).
+- Not now: a side panel inside the call (store review per vendor); a bot that
+  joins the call, or live media (paid, restricted, and Google's Media API
+  ends 2027-01).
+- Backlog todos: bashy's own video room on self-hosted Jitsi; vendor AI
+  companions as peers over A2A through `herald`.
+
+## Security
+
+| Known pitfall | Answer here |
+|---|---|
+| A link handler that passes URI text to a shell | the URI is parsed by `ref.Parse` only and never placed into a command |
+| A link that acts when opened | open is read-only; anything with an effect needs an approval |
+| Another program claiming the scheme | the `https` twin is the verifiable form |
+| A link that reveals private names | a reference resolves only what the viewer's audience may see |
+| Over-broad scopes, tenant-wide grants | the person's own account, the narrowest scopes, nothing tenant-wide |
+| Token leakage | tokens only in `bashy secret` |
+| Injected instructions in chat, transcripts and summaries | outside text is stored as data with its origin and never executed |
+| Fetching a hostile join link | links are checked against the app's own domains before opening |
+| Recording without consent | bashy joins and records nothing; consent in a call stays with the app |
+
+## Verification
+
+All of it with fakes in a sandbox, no real account and no person present.
+
+- Sprint 923: `ref` unit tests for every spelling (uid, slug, parent/seq, app,
+  file, short form, malformed and hostile input); one end-to-end case where a
+  URI pasted in a room, on a card and in a team space opens the same record.
+- Sprint 924: `bashy bridge check` passes for each reference rod against a
+  fake app API; two fake people who both list a venue get one link from
+  `bashy meet jump`; a rod scaffolded by `bashy bridge new` passes the judge
+  unmodified.
+- Sprint 925: a reference opened by a second person is gated, served and shows
+  as one ledger row; an unshared one is refused with the fix.
+- Contract judges for the new assertions; the agent-identity judge where the
+  front door or `pkg/bus` is touched; heavy runs on the gate host.
