@@ -1106,7 +1106,8 @@ first; and the two sprints filed from it: Sprint 919 consolidates and verifies
 what ships, Sprint 920 expands. Records the owner's decision that messengers
 are outgoing only, with the comparison and the public incidents behind it,
 and the first-adopter plan: paid Sprint 920 work offered on contracting sites,
-unpaid contribution with no job promised, and how both are run.
+unpaid contribution with no job promised, how both are run, and the plan for
+one circle per paid item under the A/O/C model.
 
 ## plan-faces-and-promotion-2026-12.md
 

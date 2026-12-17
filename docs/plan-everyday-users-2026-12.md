@@ -330,3 +330,54 @@ for the work and the collaboration; dhnt/bashy is the platform.
 paid item ends. The count of stories done is not the measure.
 
 Budget and venue are the owner's decisions and are not set here.
+
+## 7. A circle for each paid item (plan only, 2026-12-17)
+
+Owner direction: dogfood the A/O/C model for paid work, one circle per paid
+item. This section is a plan. No circle has been created, for this session or
+for the sprint.
+
+**The personas, for a paid item.**
+
+| Persona | Who | What they can do |
+|---|---|---|
+| O, owner | The dhnt account owner | Hosts the work, owns the member list, sets the scope; the only approver |
+| C, contractor | The paid developer, with their own outpost | Shapes within the scope; the change becomes a verified candidate on the owner's line |
+| A, account member | A helper with no machine in the mesh, such as a reviewer | Wishes and comments only |
+
+The existing rule applies unchanged: a member's change is a candidate, the
+check verifies it, the owner approves, and only the owner's line ships.
+Requiring an outpost for C is also what makes a contractor an adopter.
+
+**The circle.**
+
+1. Named after the story, for example `work-516e7ebe`.
+2. When a bidder is chosen, the contractor is invited into that circle
+   (`bashy member invite EMAIL --circle work-516e7ebe`) and accepts.
+3. The circle is the access audience for that item's room and its shaped copy,
+   and nothing else. A contractor on one item sees nothing of another.
+4. On acceptance and payment the member is removed and the circle retired. The
+   member list history records who worked on what and when.
+
+Unpaid contributors get no circle; they use the public repository route on the
+contributor page (A12).
+
+**Code rights.** Accepting the invitation is the one recorded moment where the
+contractor agrees to the terms of that item: scope, price and the grant of
+rights to the code. The wording of the terms goes to a lawyer; the circle
+supplies the place and the record.
+
+**To settle before the first paid item.**
+
+1. **One circle per member per owner** (owner's view, 2026-12-04). A contractor
+   therefore holds one active paid item at a time; closing a circle frees them
+   for the next. Kept as the rule for the pilot.
+2. **Terms at acceptance.** `bashy member accept` records the acceptance and
+   carries no terms today. Either the invitation points at a terms page the
+   contractor's agent shows them, or acceptance gains a terms reference. B0
+   checks which; this is the one likely product gap.
+3. **Scope is per app, not per story.** For a story inside the repository, the
+   boundary a circle enforces is the shaped copy and the room. B0 checks whether
+   that is tight enough for a paid item.
+4. **The beta notice and terms come first** (792149ec, tracked by A1) before an
+   outside contractor is invited.
