@@ -1096,6 +1096,19 @@ Architecture proposal following the self-improvement survey. Intake becomes decl
 
 What dhnt/bashy can learn from the DGM and HGM repositories (both Apache-2.0). It reads their outer loops (archive with score-and-children parent choice, diagnose-then-self-modify, staged evaluation; clade metaproductivity via Thompson sampling, separate expand and measure decisions, a hard evaluation budget) and maps them to bashy's lineage refs, contain sandbox, agent-bench packs and real-outcome signals. It proposes adopting the algorithms in Go for the agent harness only (skill-scripts, briefs, rules), never the engine or the evaluator, with a sealed held-out gate and a five-step pilot.
 
+## plan-paid-work-workflow-e2e.md
+
+Sprint 926. Validates the whole paid-work workflow end to end before the first
+real paid item: the owner sets a budget range and story weights, forms the
+circle and team space, posts the job on a contracting site and in the dhnt
+directory, screens and awards a bidder, the contractor shapes the app, the
+owner approves and the contractor is paid through the venue where the contract
+was made (a Freelancer.com milestone, a PayPal payout from the owner's own
+account, or a recorded confirmation). Reuses the Riverside Bikes starter gate;
+the new parts are the budget ledger (A14), a Freelancer.com connector and a
+PayPal payout connector, composed by one runbook skill-script that every
+persona's agent calls. dhnt records and never holds money.
+
 ## plan-everyday-users-2026-12.md
 
 What would attract and benefit more everyday users. A survey of what ships and
