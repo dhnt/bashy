@@ -389,7 +389,7 @@ recorded moment the contractor joined that item.
 Owner decision, revised the same day. An earlier version offered service use
 as a second form of payment; that is withdrawn. Nothing here is created yet.
 
-**Paid items are paid in cash.** About $20 for a pilot item; a larger story is
+**Paid items are paid in cash.** About $50 for a pilot item (owner, 2026-12-17, raised from $20: a contracting site's minimum fees take a quarter of a $20 item); a larger story is
 priced by its size. The item is paid through the venue it was posted on, a
 contracting site or a bounty venue, which supplies the contract terms, the
 payment handling and the tax paperwork.
@@ -562,7 +562,7 @@ and being paid. dhnt only records.
 
 ## 13. No lawyer: keep it simple (owner decision, 2026-12-17)
 
-At about $20 an item, a lawyer costs more than the pilot. So nothing in this
+At about $50 an item, a lawyer costs more than the pilot. So nothing in this
 plan waits on a legal opinion. Where a step would need one, the step is
 dropped or replaced by a standard practice.
 
