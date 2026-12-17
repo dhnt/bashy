@@ -3,12 +3,13 @@ id: fa6291157c07
 kind: story
 title: E1 A steward per outpost that works with the person; full automation off by default
 seq: 4712
-status: todo
+status: assigned
 priority: p0
 labels:
     - workflow
 reporter: claude-fable5.2
 created: 2026-12-16T22:01:54.171592Z
+assignee: codex-gpt6.2-sol
 sprint: 917
 sprint_id: b994555f-6a8b-559d-8332-14e318452864
 sprint_title: 'Auto evolve, started with the person: a steward per outpost, intake that works, triage as a human session'
