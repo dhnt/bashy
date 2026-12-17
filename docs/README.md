@@ -1107,8 +1107,9 @@ English and Chinese markets first; and the two sprints filed from it: Sprint
 owner's decisions: messengers are outgoing only; first adopters come through
 paid Sprint 920 items and open-source contribution, on two tracks, contractors
 and college students, starting with a small pilot; one circle per paid item
-under the A/O/C model, with a published split rule when several candidates
-take one task (the test decides money, AI rating only advises); paid items in cash, and a free service allowance for
+under the A/O/C model; by default one story, one candidate, one fixed price,
+with a published split rule as the option when several candidates take one task
+(the test decides money, AI rating only advises); paid items in cash, and a free service allowance for
 contributors served from dhnt's own machines; a developer challenge; payment
 as a shapeware feature where dhnt records a ledger and the app pays and is
 paid; and that nothing waits on a legal opinion.

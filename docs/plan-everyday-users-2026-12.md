@@ -627,3 +627,31 @@ paid. The figures are the pilot's.
   and a bonus to the merged entry.
 - The challenge: the hosting platform's rules and published criteria, AI
   ranking as a first pass, the owner's decision as final.
+
+## 15. The default: one story, one candidate, one fixed price (owner, 2026-12-17)
+
+Plan only. The work is divided into stories, and a candidate takes one. This
+is the default; the shared task with a split (section 14) stays as an option
+for a task where several attempts are wanted.
+
+1. **A story has a fixed price**, stated on it before anyone claims it, for
+   example $10 for a small one. A larger story is priced by its size.
+2. **One candidate per story.** The candidate claims it (`bashy sprint claim`),
+   does the work in their fork, and submits it with the evidence of its
+   unattended check (`bashy sprint submit`).
+3. **Paid on acceptance:** the check passes and the owner merges the change.
+   No pass, no pay.
+4. **One story at a time** per candidate. Taking the next one is open as soon
+   as the first is accepted.
+5. **A claim expires.** A story claimed and left returns to the queue after a
+   stated time, so one person cannot hold work they are not doing.
+6. **A story is small on purpose:** one service, one fix or one page, with its
+   own check. That is what makes a low fixed price fair and the result easy
+   to judge.
+
+This is how the sprint's own stories already work, so paid outside work uses
+the same steps as everyone else's.
+
+**Open, not decided:** whether each small story still gets its own circle
+(section 7), or one work circle serves a batch of small stories, with the
+claim recording who works on what.
