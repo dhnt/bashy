@@ -2,7 +2,8 @@
 
 Owner request, 2026-12-17: survey the stack, say what would attract and benefit
 more everyday users, and file two sprints. Sprint 919 consolidates and verifies
-what ships. Sprint 920 expands: assistants, messengers and everyday services.
+what ships. Sprint 920 expands: assistants, messengers, everyday services and
+developer contracting sites.
 Sprint numbers are host-local; the cards carry the identity.
 
 This is the plan and the prior-art record for both sprints. Nothing here is
@@ -203,6 +204,79 @@ beyond read-only; password managers.
 
 Already planned, in this order, and only referenced here: store publication
 (Sprint 651), detect and recommend it (5314283410c4), then Sprints 828 and 829.
+
+### 4.5 Developer contracting sites (39 checked; 8 dropped)
+
+Added by the owner, 2026-12-17. The first three categories save a person time;
+this one helps a developer or a small shop earn. The person's agent finds
+matching work, drafts a proposal and tracks contracts and income. Nothing is
+submitted without the person's approval of that one item.
+
+Route: M = official MCP server; A = public API a person signs into; none = no
+route found (browser only). Type: market = open marketplace; vetted = screened
+network; bounty; board = job board; funding; training = AI-training work.
+
+| # | Site | Market | Type | Size figure found | Route |
+|---|---|---|---|---|---|
+| 1 | Upwork | EN | market | over $4B volume, 785k active clients (FY2025) | M for freelancers since Aug 2026: search, proposal drafts, contracts; also A |
+| 2 | Fiverr | EN | market | 3.1M active buyers (Q4 2025) | M, buyer side only; nothing for sellers |
+| 3 | Freelancer.com | EN | market | 87.5M registered (FY2025) | A: projects, bids, messages, milestones |
+| 4 | LinkedIn | EN | board | none | none; bans bots, has sued scrapers |
+| 5 | Toptal | EN | vetted | "30,000+", own figure | none |
+| 6 | Mercor | EN | training | 30k+ weekly contractors (Jul 2026) | none |
+| 7 | HackerOne | EN | bounty | $81M bounties paid (Oct 2025) | A, personal token: reports, programs, earnings |
+| 8 | Malt | EU | market | 1M freelancers (2026) | none |
+| 9 | Outlier | EN | training | none | none |
+| 10 | Turing | EN | training, vetted | none | none |
+| 11 | Andela | EN | vetted | none | none |
+| 12 | Braintrust | EN | vetted | none | none |
+| 13 | Contra | EN | market | none | none |
+| 14 | Arc.dev | EN | vetted | none | none |
+| 15 | Wellfound | EN | board | none | none |
+| 16 | Bugcrowd | EN | bounty | none | A ? |
+| 17 | Topcoder | EN | bounty | none | A ? |
+| 18 | Algora | EN | bounty | $135k paid (Feb 2024, stale) | A |
+| 19 | GitHub Sponsors | EN | funding | none | A |
+| 20 | Open Collective | EN | funding | none | A |
+| 21 | Lemon.io | EN | vetted | none | none |
+| 22 to 30 | PeoplePerHour, Guru, Codementor, Freelancermap, YunoJuno, Gun.io, Flexiple, X-Team, Crossover, micro1 | EN, EU | mixed | none | none found |
+| 31 | Polar.sh | EN | funding | none | A ? |
+| 32 | Replit Bounties | EN | bounty | none; status unclear | none |
+| 33 | ZBJ (猪八戒) | CN | market | 32.4M registered (2022 prospectus) | none for freelancers |
+| 34 | Epwk (一品威客) | CN | market | 27M registered, self-reported | none |
+| 35 | Proginn (程序员客栈) | CN | market, vetted | 1.3M developers, self-reported | none |
+| 36 | BOSS直聘 | CN | board | none | none; bans automated accounts at scale |
+| 37 | Yuanjisong (猿急送) | CN | market | self-reported, doubtful | none |
+| 38 | eleduck (电鸭) | CN | board, community | none | none |
+| 39 | Shixian (实现网) | CN | vetted | 30k consultants, self-reported | none |
+
+Dropped as closed, repurposed or unreachable on 2026-12-17: Bountysource,
+Gitcoin Bounties, IssueHunt (now security bounties only), Linktion (英选),
+OSChina crowdsourcing (开源众包), CODING Mart (码市), JFH (解放号), Gitee
+crowdsourcing.
+
+Story B4 (516e7ebe4737), in three tiers that follow the sites' terms:
+
+1. **Read**: search, alerts and tracking of contracts and income, through an
+   official MCP or API only. First: Upwork, Freelancer.com, HackerOne, Algora,
+   GitHub Sponsors, Open Collective.
+2. **Draft**: proposals and messages written locally for the person to read.
+   Upwork's terms allow AI help when it is disclosed.
+3. **Submit**: a proposal, bid, message, milestone or anything that spends
+   credits or money goes through an official write endpoint, one item at a
+   time, after the person approves that item. No batches, no unattended loops.
+
+Never a scraper or a driven browser on these sites: Upwork, Fiverr, LinkedIn
+and BOSS直聘 ban accounts for it. No Chinese site offers a person an API, so
+there is no agent route in that market yet; B0 looks again. Vetted networks and
+AI-training platforms do their own matching and offer no route, so a tool adds
+little there. Upwork and Fiverr run their own AI assistants; what bashy adds is
+one view across sites, in the person's own assistant.
+
+Unverified: every fee figure; the Upwork MCP's exact tools and how it confirms
+a submission (from a third-party summary); Freelancer.com's API scopes (from
+its marketing page); the terms of most sites beyond Upwork, Fiverr and
+LinkedIn; the size and status of rows 13 to 32.
 
 ## 5. Not proposed
 

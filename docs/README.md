@@ -1101,7 +1101,7 @@ What dhnt/bashy can learn from the DGM and HGM repositories (both Apache-2.0). I
 What would attract and benefit more everyday users. A survey of what ships and
 of the seven places a new person gets stuck; ranked lists, from web research
 still to be verified at the source, of 28 AI assistants and agent tools, 22
-instant messengers and 50 everyday services, English and Chinese markets
+instant messengers, 50 everyday services and 39 developer contracting sites, English and Chinese markets
 first; and the two sprints filed from it: Sprint 919 consolidates and verifies
 what ships, Sprint 920 expands. Records the owner's decision that messengers
 are outgoing only, with the comparison and the public incidents behind it.
