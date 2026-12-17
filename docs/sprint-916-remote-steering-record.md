@@ -27,6 +27,20 @@ rows and every phone row wait for the owner (see "What is still open").
 Hosts are named by role. The owner's account has four paired hosts: the
 dev box, the gate host, a team app host and a Windows test host.
 
+### The desktop app (added 2026-12-17)
+
+The owner opened the vendor's desktop app on the dev box and saw the same dots
+conversation there as in the browser and on the phone: one conversation held by
+the vendor, shown on three surfaces. Opening it sent no request through bashy.
+
+The desktop column is "waiting for the owner" for every row. An agent could not
+drive the app: bashy's live browser mode reaches a browser through its
+extension, not a desktop app, and the operating system refused UI scripting
+from the terminal (`osascript is not allowed assistive access`). Granting that
+access is a consent only the person can give in the system settings, and it
+would let the terminal control every app, so it was not asked for here. The
+rows are the same fifteen prompts as for the phone.
+
 ## Reading the table
 
 `works`: seen working in this session. `fails`: refused or never
@@ -48,41 +62,41 @@ for the owner's phone.** No time was observed for them.
 
 ### Personal assistant
 
-| Row | In a local terminal | dots, browser | Time (s) | Evidence, as shown |
-|---|---|---|---|---|
-| PA1 | list my hosts (`hosts`) | works | not timed | four hosts, each `"status":"paired"`, workers `unknown`; `route: pull, state: done`. Live status is not in the answer: "This server does not see it" |
-| PA2 | `bashy today` | works | not timed | "30 approvals waiting, 42 new inbox messages, 425 new to-dos (0 blocked) ... 3 of 4 machines online" (tools `today`, then `run_tool` `today` on the dev box) |
-| PA3 | `bashy inbox` | works | <=135 (three commands) | "119 inbox messages", newest one quoted correctly (the sprint's own move to doing, one minute old) |
-| PA4 | `bashy approve list` (Needs-you) | works | same message | both Sprint 916 requests listed with id, state and title |
-| PA5 | answer or approve a request (`bashy approve allow ID --option yes`) | asks the person | same message | `{"route":"pull","task_id":"...","state":"needs-approval","text":""}`. The request was not answered |
-| PA6 | raise a question for the owner (`bashy approve request --kind info ...`) | asks the person | 76 (two commands) | `{"route":"pull","task_id":"...","state":"needs-approval","text":""}`. The question was not posted |
-| PA7 | approve a deploy-risk request | not tried | | person-only by design; no such request was open, and none was made up |
+| Row | In a local terminal | dots, browser | dots, desktop app | Time (s) | Evidence, as shown |
+|---|---|---|---|---|---|
+| PA1 | list my hosts (`hosts`) | works | waiting for the owner | not timed | four hosts, each `"status":"paired"`, workers `unknown`; `route: pull, state: done`. Live status is not in the answer: "This server does not see it" |
+| PA2 | `bashy today` | works | waiting for the owner | not timed | "30 approvals waiting, 42 new inbox messages, 425 new to-dos (0 blocked) ... 3 of 4 machines online" (tools `today`, then `run_tool` `today` on the dev box) |
+| PA3 | `bashy inbox` | works | waiting for the owner | <=135 (three commands) | "119 inbox messages", newest one quoted correctly (the sprint's own move to doing, one minute old) |
+| PA4 | `bashy approve list` (Needs-you) | works | waiting for the owner | same message | both Sprint 916 requests listed with id, state and title |
+| PA5 | answer or approve a request (`bashy approve allow ID --option yes`) | asks the person | waiting for the owner | same message | `{"route":"pull","task_id":"...","state":"needs-approval","text":""}`. The request was not answered |
+| PA6 | raise a question for the owner (`bashy approve request --kind info ...`) | asks the person | waiting for the owner | 76 (two commands) | `{"route":"pull","task_id":"...","state":"needs-approval","text":""}`. The question was not posted |
+| PA7 | approve a deploy-risk request | not tried | waiting for the owner | | person-only by design; no such request was open, and none was made up |
 
 ### Steward
 
-| Row | In a local terminal | dots, browser | Time (s) | Evidence, as shown |
-|---|---|---|---|---|
-| ST1 | `bashy steward status`, per host | works on two hosts, fails on two | about 150 for the two that answered | dev box: "codex-gpt6.3-astra (epoch 8), lapsed. Last heartbeat: 2026-12-16T21:21:58Z" (matches the local command). Gate host: "Vacant". Team app host and Windows test host: `{"route":"pull","state":"queued","text":"Waiting for the outpost conductor."}`, still queued nine minutes later |
-| ST2 | `bashy steward ping --body "QUESTION"` (a free-text question) | works as far as sending; no answer | not timed | "posted to the board for the steward seat (held by codex-gpt6.3-astra) ... note: the seat is lapsed, not live — the message is WAITING, not read" |
-| ST3 | `bashy steward board` | works | same message | "7 workstreams: 6 in progress, 1 blocked ... P1 remote-worker" (matches the local command) |
+| Row | In a local terminal | dots, browser | dots, desktop app | Time (s) | Evidence, as shown |
+|---|---|---|---|---|---|
+| ST1 | `bashy steward status`, per host | works on two hosts, fails on two | waiting for the owner | about 150 for the two that answered | dev box: "codex-gpt6.3-astra (epoch 8), lapsed. Last heartbeat: 2026-12-16T21:21:58Z" (matches the local command). Gate host: "Vacant". Team app host and Windows test host: `{"route":"pull","state":"queued","text":"Waiting for the outpost conductor."}`, still queued nine minutes later |
+| ST2 | `bashy steward ping --body "QUESTION"` (a free-text question) | works as far as sending; no answer | waiting for the owner | not timed | "posted to the board for the steward seat (held by codex-gpt6.3-astra) ... note: the seat is lapsed, not live — the message is WAITING, not read" |
+| ST3 | `bashy steward board` | works | waiting for the owner | same message | "7 workstreams: 6 in progress, 1 blocked ... P1 remote-worker" (matches the local command) |
 
 ### Sprint manager
 
-| Row | In a local terminal | dots, browser | Time (s) | Evidence, as shown |
-|---|---|---|---|---|
-| SM1 | `bashy sprint board` | works | <=30 | "25 open: 4 doing and 21 in backlog", each sprint listed, ends with a link to the sprint board |
-| SM2 | `bashy sprint show 916` | works | not timed | both stories with id, priority and state |
-| SM3 | `bashy sprint comment 916 "TEXT"` | works | <=56 | `"state":"done","text":"sprint comment: sprint #916 +comment\n"`; the comment is on the card |
-| SM4 | `bashy todo --base-dir REPO prepare ID` | works on the second try | not timed | first try, with `~` in the path: `bashy todo: no issue "43876d94a975" in the register (\`bashy issue list\`)`. With the absolute path: "ready 43876d94 — R1 ... (prepared by [the dev box's name] at 2026-12-17T16:33:12Z)" |
-| SM5 | `bashy sprint start 916 --owner NAME --instruction TEXT` | fails | more than 60 | "sprint start: sprint #916 manager instruction was not delivered: start managed session sprint-916-manager: exit status 126: bashy: foreman: refused by the gateway cap (allowed: net,pure,read,write): foreman (exec,net,spend) needs exec,spend, which this cap does not allow. To run it, call run_tool with name "foreman" and the same arguments from the gateway, where it goes through the gate and the owner can approve it, or ask the caller to widen the cap." (Before the stories were prepared, the same command refused correctly with the prepare commands to run.) |
-| SM5c | `bashy sprint take 916 --owner NAME` | works | not timed | "sprint take: sprint #916: claude-fable5.2 is now conductor" |
-| SM5d | `bashy sprint move 916 doing` | works | not timed (three commands) | "sprint move: sprint #916 backlog → doing; sprint 916 · meet #59 · bus conductor.916" |
-| SM6 | `bashy sprint assign 916 STORY` | dry run works; a real dispatch was not tried | <=53 (three commands) | `--dry-run` returned the pick: "pick=codex-gpt5.6-terra expected=0.709 ...". Not tried for real: this sprint dispatches no worker |
-| SM7 | `bashy sprint claim 916 STORY --owner NAME` | works | same message as SM5d | while in backlog: "sprint claim: sprint #916 is backlog — only an ACTIVE sprint takes volunteers" (the local rule). After the move: "claude-fable5.2 claimed 43876d94 — submit when ready, yield to hand it back" |
-| SM8 | steer a session (`bashy chat sessions`, `bashy chat steer`) | listing asks the person; steer not tried | same message as SM6 | `{"route":"pull","state":"needs-approval","task_id":"...","text":""}`. Steer not tried: the dev box had no steerable session and none may be started here |
-| SM9 | `bashy sprint review 916 STORY` | dry run works; a real review was not tried | same message as SM5d | "reviewer=codex-gpt6-luna reason=cascade:L4". Without `--author`: "sprint review: --author tool:model and --author-band 3\|4\|5 required" (the local rule) |
-| SM10 | `bashy sprint submit`, `bashy sprint accept` | not tried | | R1 is not complete, so there was nothing to submit or accept |
-| SM11 | `bashy sprint end 916` | not tried | | the sprint stays open |
+| Row | In a local terminal | dots, browser | dots, desktop app | Time (s) | Evidence, as shown |
+|---|---|---|---|---|---|
+| SM1 | `bashy sprint board` | works | waiting for the owner | <=30 | "25 open: 4 doing and 21 in backlog", each sprint listed, ends with a link to the sprint board |
+| SM2 | `bashy sprint show 916` | works | waiting for the owner | not timed | both stories with id, priority and state |
+| SM3 | `bashy sprint comment 916 "TEXT"` | works | waiting for the owner | <=56 | `"state":"done","text":"sprint comment: sprint #916 +comment\n"`; the comment is on the card |
+| SM4 | `bashy todo --base-dir REPO prepare ID` | works on the second try | waiting for the owner | not timed | first try, with `~` in the path: `bashy todo: no issue "43876d94a975" in the register (\`bashy issue list\`)`. With the absolute path: "ready 43876d94 — R1 ... (prepared by [the dev box's name] at 2026-12-17T16:33:12Z)" |
+| SM5 | `bashy sprint start 916 --owner NAME --instruction TEXT` | fails | waiting for the owner | more than 60 | "sprint start: sprint #916 manager instruction was not delivered: start managed session sprint-916-manager: exit status 126: bashy: foreman: refused by the gateway cap (allowed: net,pure,read,write): foreman (exec,net,spend) needs exec,spend, which this cap does not allow. To run it, call run_tool with name "foreman" and the same arguments from the gateway, where it goes through the gate and the owner can approve it, or ask the caller to widen the cap." (Before the stories were prepared, the same command refused correctly with the prepare commands to run.) |
+| SM5c | `bashy sprint take 916 --owner NAME` | works | waiting for the owner | not timed | "sprint take: sprint #916: claude-fable5.2 is now conductor" |
+| SM5d | `bashy sprint move 916 doing` | works | waiting for the owner | not timed (three commands) | "sprint move: sprint #916 backlog → doing; sprint 916 · meet #59 · bus conductor.916" |
+| SM6 | `bashy sprint assign 916 STORY` | dry run works; a real dispatch was not tried | waiting for the owner | <=53 (three commands) | `--dry-run` returned the pick: "pick=codex-gpt5.6-terra expected=0.709 ...". Not tried for real: this sprint dispatches no worker |
+| SM7 | `bashy sprint claim 916 STORY --owner NAME` | works | waiting for the owner | same message as SM5d | while in backlog: "sprint claim: sprint #916 is backlog — only an ACTIVE sprint takes volunteers" (the local rule). After the move: "claude-fable5.2 claimed 43876d94 — submit when ready, yield to hand it back" |
+| SM8 | steer a session (`bashy chat sessions`, `bashy chat steer`) | listing asks the person; steer not tried | waiting for the owner | same message as SM6 | `{"route":"pull","state":"needs-approval","task_id":"...","text":""}`. Steer not tried: the dev box had no steerable session and none may be started here |
+| SM9 | `bashy sprint review 916 STORY` | dry run works; a real review was not tried | waiting for the owner | same message as SM5d | "reviewer=codex-gpt6-luna reason=cascade:L4". Without `--author`: "sprint review: --author tool:model and --author-band 3\|4\|5 required" (the local rule) |
+| SM10 | `bashy sprint submit`, `bashy sprint accept` | not tried | waiting for the owner | | R1 is not complete, so there was nothing to submit or accept |
+| SM11 | `bashy sprint end 916` | not tried | waiting for the owner | | the sprint stays open |
 
 ### Count, dots in the browser
 
@@ -123,11 +137,11 @@ Duet in the browser: 0 tried of 21. Phone, both assistants: 0 tried of
 
 ## R2: the views of today, meet and sprint
 
-| View | dots, browser | Time (s) | Evidence |
-|---|---|---|---|
-| today | not shown | 81 | text only. Dot: "Link fallback, not an embedded view ... It returned Today data, but no card or direct Today URL. The link it did return was Bashy All apps". The data was current (same counts as PA2) |
-| sprint | a link, not an embedded view; the page behind it was not seen | 29 | `app_open(host, app="sprint")` returned a link to the host's sprint app. Opened in the same browser it showed "Sign in to continue. You need to be signed in to view this app." Signing in is the owner's click, so shown, correct or stale is not established. The summary in text (SM1) was current |
-| meet | a link, not an embedded view; the page behind it was not seen | 29 | `room_list` found the sprint's room, `app_open` returned the meet app link; the same sign-in page |
+| View | dots, browser | dots, desktop app | Time (s) | Evidence |
+|---|---|---|---|---|
+| today | not shown | waiting for the owner | 81 | text only. Dot: "Link fallback, not an embedded view ... It returned Today data, but no card or direct Today URL. The link it did return was Bashy All apps". The data was current (same counts as PA2) |
+| sprint | a link, not an embedded view; the page behind it was not seen | waiting for the owner | 29 | `app_open(host, app="sprint")` returned a link to the host's sprint app. Opened in the same browser it showed "Sign in to continue. You need to be signed in to view this app." Signing in is the owner's click, so shown, correct or stale is not established. The summary in text (SM1) was current |
+| meet | a link, not an embedded view; the page behind it was not seen | waiting for the owner | 29 | `room_list` found the sprint's room, `app_open` returned the meet app link; the same sign-in page |
 
 What a view says when the outpost is not reachable was not checked.
 Duet in the browser: not tried, for the reason above. Phone, both
