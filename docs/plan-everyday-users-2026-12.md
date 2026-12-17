@@ -381,3 +381,44 @@ supplies the place and the record.
    that is tight enough for a paid item.
 4. **The beta notice and terms come first** (792149ec, tracked by A1) before an
    outside contractor is invited.
+
+## 8. The offer: cash or service use (plan only, 2026-12-17)
+
+Owner decision. Every paid item is offered with two options, both of them
+payment for accepted work. Nothing here is created yet.
+
+| Where posted | Option | What the contributor gets |
+|---|---|---|
+| A contracting site | Cash | $20 through the site |
+| The dhnt directory, a bounty on the repository | Cash | $20 through the bounty venue |
+| The dhnt directory, a bounty on the repository | Service | A stated amount of GPU or model use, worth about $30, through the `contributor` circle |
+
+The figures are the pilot's; a larger story is priced by its size.
+
+**Rules.**
+
+1. **On a contracting site the offer is cash only.** Those sites require
+   payment to go through them. The service option is offered where no such
+   rule binds.
+2. **The service is one dhnt runs, not a vendor's credits handed on.** The
+   contributor uses a GPU or model service through bashy: metered, capped per
+   member, expiring, with an automatic stop. No credential and no console
+   access is ever given.
+3. **Stated in use, not in money.** A number of GPU hours or model tokens with
+   an expiry date. The offer may describe it as worth about $30. dhnt keeps no
+   money balance for anyone.
+4. **The `contributor` circle** is a standing circle. Taking the service option
+   puts a person in it, and it is what grants the metered access. A person who
+   takes cash on a contracting site gets the work circle for that item only
+   (section 7). With one circle per member, a contributor who takes a cash item
+   moves to its work circle and back when it closes.
+5. **Section 6 stands.** Unpaid contribution remains ordinary open-source
+   contribution with nothing promised, and the same item is never paid for one
+   person and unpaid for another.
+
+**To check before the first offer (B0), and for the lawyer.**
+
+- Each contracting site's rules on payment and on arrangements outside the site.
+- Whether the programmes behind the capacity allow serving other people from it.
+- Service use given for work is payment in kind: what that means for tax and
+  for contractor status.
