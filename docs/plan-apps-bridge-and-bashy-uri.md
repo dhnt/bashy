@@ -195,6 +195,17 @@ The rod for making rods: a kb runbook and one Bash# skill-script,
 contract, and a fixture judge every rod must pass, `bashy bridge check APP`.
 That, with the contract, is the product; the reference rods are its proof.
 
+The users of the bashy CLI and MCP are the agents in the vendor assistants;
+the person only speaks. So each thing a person would ask for is **one Bash#
+skill-script**: found from the plain words, run in one call, data out, and an
+error that names the fix. The acceptance case (owner, 2026-12-17): two people
+work on a project, one in dots and the other in Duet. One says "let's hop on a
+Google Meet", the other says "sure". One tells their assistant "open my Google
+Meet and invite the other". That agent runs one skill-script, which creates
+the meeting, opens it on its person's outpost and sends the link to the other
+person through bashy chat; the other assistant shows it and opens it on
+request. Neither person types a command or copies a link.
+
 What the standard gives a person, for every app at once:
 
 - **Jump.** Each person's card lists the apps they have (`venues`). Nobody
