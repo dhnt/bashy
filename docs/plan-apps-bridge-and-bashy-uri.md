@@ -197,11 +197,23 @@ That, with the contract, is the product; the reference rods are its proof.
 
 What the standard gives a person, for every app at once:
 
-- **Jump.** Each person's card lists the apps they have (`venues`, filled by
-  their agent from the rods registered on their outpost). `bashy meet jump`
-  picks the app the people in the room share, asks its rod for a link and
-  posts it in the room. For instant messaging it is "continue in Discord" or
-  "continue in Telegram" with the channel link.
+- **Jump.** Each person's card lists the apps they have (`venues`). Nobody
+  types the list: each outpost works it out from what it is (its operating
+  system) and what it is signed in to (the rods granted on it). `bashy meet
+  jump` picks the app the people in the room share, asks its rod to start the
+  call, posts the reference in the room, and each person's own outpost opens
+  it there. Two cases set the rule:
+  - *Same account family, any machine.* Both have a Google account: the
+    starter's rod creates a Google Meet and each outpost opens the link in its
+    browser, whatever the operating system; a phone gets the same link.
+  - *Same platform.* Both outposts are on macOS: the venue is FaceTime, started
+    through the system's own `facetime:` link to the other person's handle
+    from their card (*unverified*: the system asks the caller to confirm
+    before it dials, which keeps consent with the person).
+  A platform venue is offered only when every person's outpost reports it; an
+  account venue works across platforms, so it wins when both exist unless the
+  person's order of preference says otherwise. For instant messaging the jump
+  is "continue in Discord" or "continue in Telegram" with the channel link.
 - **Calendar is the join.** `today` lists upcoming calls from every app
   through `calendar.list`.
 - **Bring back.** `meeting.notes` pulls the app's transcript or summary into
