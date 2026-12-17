@@ -1296,3 +1296,13 @@ Record of 2026-12-17 for Sprint 916 (stories R1 and R2): what a person does in a
 ## plan-apps-bridge-and-bashy-uri.md
 
 Plan approved by the owner on 2026-12-17 for Sprint 923 (backlog, owner review before start), planned and designed as one coherent solution. Frames dhnt bashy as the operating system behind the apps people already have, on the theme "bashy is all you need" plus one third-party tool, delivered as a standard any agent follows instead of hand-built integrations. Lists the leading meeting applications and, checked at the source that day, the route a tool has into each (API, vendor MCP server or CLI, sign-in, limits). Sets three standards on existing parts: a `bashy://WHERE/APP-OR-KIND/ID` reference that is the link spelling of the one reference grammar, names any entity or registered app item and opens from a room, a card, a team space or plain text, with an `https` twin; a bridge contract in which every outside app is a rod providing service roles by category (meeting, im, calendar, note), with a scaffold and a judge for new rods, a jump from a room into the app its people share, upcoming calls in today and meeting notes brought back as data; and sharing through taas, where a reference is an address and the owner's gate and offer decide and meter each open. Records the earlier decisions it keeps, the outside layers not taken, the known security pitfalls with the answer to each, and the checks that close the sprint.
+
+## sprint-921-execution-plan.md
+
+Execution plan for Sprint 921, the follow-up to the on-call elf sprint
+(918), written at triage on 2026-12-17. It gives the rules for the sprint
+(a person in the session, automation off, containers only on the gate
+host), the six stories in order with their dependencies and shared hosts,
+the four decisions that belong to the owner, and the dates up to the
+contest deadline of 2026-12-23. The sprint doubles as the real test of
+remote steering (Sprint 916) and of planning with a person (Sprint 917).

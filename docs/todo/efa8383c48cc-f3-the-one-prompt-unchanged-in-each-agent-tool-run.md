@@ -11,6 +11,8 @@ created: 2026-12-17T16:28:03.943807Z
 sprint: 921
 sprint_id: c8fd26b5-f343-5ad2-87cc-34947dd75219
 sprint_title: 'On-call elf follow-up: track the DEV submission and fix the known issues left by Sprint 918'
+resources:
+    - gate-host
 ---
 
 Sprint 918 E7 closed on the script; no tool passed the prompt. Rows on the gate host: codex not signed in; claude, agy and opencode refused by bashy's unattended-launch guard (needs a contained run or BASHY_ALLOW_UNSAFE_AGENT_LAUNCH=1, which the owner declined on the shared host during the cert run); OpenClaw has no host install. Options for the owner: run after the cert run with the risk accepted for one lane, or on a throwaway Linux host. One tool at a time; record pass or the exact failing step per tool. Related idea, not started: a generic agent runtime option (host, oci, openshell).

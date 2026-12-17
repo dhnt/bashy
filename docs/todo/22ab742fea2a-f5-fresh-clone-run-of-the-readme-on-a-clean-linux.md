@@ -11,6 +11,10 @@ created: 2026-12-17T16:28:04.789704Z
 sprint: 921
 sprint_id: c8fd26b5-f343-5ad2-87cc-34947dd75219
 sprint_title: 'On-call elf follow-up: track the DEV submission and fix the known issues left by Sprint 918'
+depends:
+    - f4a116f9f8e1
+resources:
+    - gate-host
 ---
 
 Sprint 918 E5 did not repeat it; it rests on E6's fresh-clone build and the 9 of 9 demo run from the lane's clone. Run once on the gate host when it is quiet: fresh clone, default state directory, the README's one prompt command (demo.bsh). Builds OpenShell and OpenClaw from source, so it is long; run it once, after F2.

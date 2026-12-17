@@ -11,6 +11,8 @@ created: 2026-12-17T16:28:03.502146Z
 sprint: 921
 sprint_id: c8fd26b5-f343-5ad2-87cc-34947dd75219
 sprint_title: 'On-call elf follow-up: track the DEV submission and fix the known issues left by Sprint 918'
+resources:
+    - gate-host
 ---
 
 Sprint 918's acceptance named two pieces of evidence that were not run as their own step: the steward checks verify the audit chain inside the sandbox, and denials are asserted from the sandbox's responses and the site log. Add an evidence target to examples/on-call-elf/dag.md (and a step in demo.bsh) that runs bashy inspect audit verify on the host-visible audit record and reads the OpenShell log for the policy_denied entries of the run, with one PASS or FAIL line each. Check on the gate host.
