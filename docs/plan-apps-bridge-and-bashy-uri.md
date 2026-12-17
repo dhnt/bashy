@@ -206,6 +206,14 @@ the meeting, opens it on its person's outpost and sends the link to the other
 person through bashy chat; the other assistant shows it and opens it on
 request. Neither person types a command or copies a link.
 
+This is one scenario of the general way to integrate dhnt bashy tightly with
+a third-party app or service; every category follows it. The dhnt.io hub can
+always be used as the intermediary that connects the people and their agents
+(owner, 2026-12-17): the invitation or reference reaches the other person
+through the hub over the public wire protocol, whichever assistant, machine
+or network they are on. The hub carries the message between them; the app's
+own content and anything that runs stay with the app and the outposts.
+
 What the standard gives a person, for every app at once:
 
 - **Jump.** Each person's card lists the apps they have (`venues`). Nobody
