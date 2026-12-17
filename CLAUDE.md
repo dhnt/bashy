@@ -315,6 +315,8 @@ discussion or audit finding alone does not authorize a migration or mass change.
 
 **Least cost that proves it** (owner rule, 2026-12-16). KISS and MVP apply to every workflow, not only to code: planning, dispatch, review, verification, release and the loops that improve bashy itself. For each step weigh what it costs (tokens, time, money, a person's attention) against what it proves, and take the cheapest step that proves the thing. Prefer an automated end-to-end test to a review: a test proves behaviour every time it runs, a review is one reader's opinion once. So a review is short (does it meet the story, is the design sound, is security kept, do the tests exist and pass) and a doubt becomes a test. This is the shipped default for every dhnt bashy tool and workflow; the owner of an app, team or organization may ask for more (a deeper review, a person's check before deploy) through the delivery policy, and then that is done.
 
+**Never overkill** (owner rule, 2026-12-17). Always KISS and MVP. When a more productive way exists, take it. A gate that asks for more than the item needs (a fleet review of a story a passing end-to-end check already proves, a probe, a retry of the same step) is a signal to stop and find the short way, such as the owner's waiver (`bashy sprint directive add N "REASON" --by operator --preapprove no-review:STORY`), and never a reason to spend more time and tokens on it.
+
 Keep the active sprint focused on its MVP. Put unrelated broader work in a
 separate planned sprint, preserving existing work without activating it.
 Do not silently expand scope or weaken verification to finish sooner.
