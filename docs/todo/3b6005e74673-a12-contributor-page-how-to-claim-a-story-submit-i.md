@@ -21,3 +21,5 @@ Revised 2026-12-17 (plan sections 8 and 13): the two-option offer is withdrawn. 
 Added 2026-12-17 (plan section 14): the page also states the path through the circles (candidate, work-STORY, contributor) and the split rule for a task given to several candidates: no pass no pay, a base for every passing entry, the remainder to the merged entry, the rule published with the task; AI rating ranks passing entries and decides no payment.
 
 Added 2026-12-17 (plan section 15): the default is one story, one candidate, one fixed price stated on the story (for example $10 for a small one), claimed and submitted with the sprint verbs and paid on acceptance; one story at a time; a claim that is left expires. The page leads with this; the shared task with a split is the option.
+
+Added 2026-12-17 (plan section 15): three work circles, one per category: work-assistants, work-im, work-apps (contracting sites sit in work-apps). The page names them in the path candidate, work circle, contributor.

@@ -668,6 +668,18 @@ card counts tool calls, not money). Until one exists, the budget is written in
 the card's acceptance text and each price in the story's note. A13 checks the
 smallest change that would make them fields the ledger can read.
 
-**Open, not decided:** whether each small story still gets its own circle
-(section 7), or one work circle serves a batch of small stories, with the
-claim recording who works on what.
+**Three work circles, one per category** (owner, 2026-12-17). This settles the
+question of a circle per small story, and refines sections 7 and 14: a work
+circle serves a category of stories, and the claim records who works on which
+story.
+
+| Circle | Stories |
+|---|---|
+| `work-assistants` | AI assistants and agent tools (B1a, B1b, B1c) |
+| `work-im` | Instant messengers, outgoing only (B2a) |
+| `work-apps` | Everyday services (B3a to B3d) and contracting sites (B4) |
+
+The path is `candidate`, then one of the three work circles, then
+`contributor`. With one circle per member, a candidate works in one category at
+a time. A circle comes into being when its first member is placed in it; none
+has a member yet, so none exists.
