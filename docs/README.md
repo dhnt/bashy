@@ -1096,6 +1096,16 @@ Architecture proposal following the self-improvement survey. Intake becomes decl
 
 What dhnt/bashy can learn from the DGM and HGM repositories (both Apache-2.0). It reads their outer loops (archive with score-and-children parent choice, diagnose-then-self-modify, staged evaluation; clade metaproductivity via Thompson sampling, separate expand and measure decisions, a hard evaluation budget) and maps them to bashy's lineage refs, contain sandbox, agent-bench packs and real-outcome signals. It proposes adopting the algorithms in Go for the agent harness only (skill-scripts, briefs, rules), never the engine or the evaluator, with a sealed held-out gate and a five-step pilot.
 
+## plan-everyday-users-2026-12.md
+
+What would attract and benefit more everyday users. A survey of what ships and
+of the seven places a new person gets stuck; ranked lists, from web research
+still to be verified at the source, of 28 AI assistants and agent tools, 22
+instant messengers and 50 everyday services, English and Chinese markets
+first; and the two sprints filed from it: Sprint 919 consolidates and verifies
+what ships, Sprint 920 expands. Records the owner's decision that messengers
+are outgoing only, with the comparison and the public incidents behind it.
+
 ## plan-faces-and-promotion-2026-12.md
 
 Plan approved by the owner on 2026-12-13 after a study of a fast-growing open-source agent IDE. Lists the feature gaps in both directions and which two are worth closing (a way to see the fleet, more verified assistants); records that package managers and other pre-AI install surfaces are not a gap because the vendor assistant is the front end. Explains why dhnt/bashy has few stars. Sprint 857: one star target, one pitch for everyone with a prong for regular users and a prong for software engineers, the first screen of both READMEs, three recorded demos, community basics, and a launch to people on the owner's go. Sprint 856: a view document generated from any tool's JSON result, `bashy ui TOOL --surface=terminal|web|mobile|desktop`, one generic MCP Apps view, and a shaped override per tool; with the state of the art checked on 2026-12-13 and the existing pieces it reuses.

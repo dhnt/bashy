@@ -22,3 +22,5 @@ Outside: OpenClaw's own channel adapters (MIT). Known pitfalls to cover: sender 
 Open choices for whoever plans it: whether OpenClaw's gateway (which holds the bot tokens) runs inside the OpenShell sandbox or on the host with only the steward turn sandboxed. Opt-in: a user turns each channel on; nothing is imposed.
 
 Check: an unattended test with a fake channel sender (no real account) that asks, gets the answer, is refused a restart, and after an approval given by the test gets it; a stranger's message is ignored. Size: one small sprint; plan it when Sprint 918 closes.
+
+Owner decision, 2026-12-17: messengers are outgoing only (Sprint 920, story B2a). Steering from a messenger was weighed and dropped as too risky for the reach it gives; this item stays in the backlog, unscheduled, until the owner reopens it. Record: docs/plan-everyday-users-2026-12.md.

@@ -8,4 +8,7 @@ priority: p1
 labels:
     - vendors
 created: 2026-12-01T19:00:24.868247Z
+sprint: 920
+sprint_id: 0ccd9ad1-8e0a-5a8a-b4b6-193ba39baf02
+sprint_title: 'Everyday users B: expand assistants, messengers (outgoing only) and apps'
 ---

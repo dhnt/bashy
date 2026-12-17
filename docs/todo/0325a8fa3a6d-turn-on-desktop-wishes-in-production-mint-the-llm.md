@@ -8,6 +8,9 @@ priority: p1
 labels:
     - vendor-gateway
 created: 2026-11-16T04:31:50.409835Z
+sprint: 919
+sprint_id: 158c92b9-fb5c-5895-850a-636abc441cd2
+sprint_title: 'Everyday users A: consolidate and verify what ships'
 ---
 
 The operator approved this on 2026-11-15, relayed by Sprint 641 and confirmed in Sprint 646.
