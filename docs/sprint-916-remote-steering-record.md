@@ -189,7 +189,13 @@ one, and nothing on the elf's own host. The follow-up is story
 
 ## What is still open
 
-- Every Duet row, R1 and R2: the owner's decision `6c24a69d`.
+- Every Duet row, R1 and R2: the owner's decision `6c24a69d`. At about
+  09:20 PST another session relayed the owner's words "also try same for
+  duet just to be sure". The request itself was still open in the
+  approval chain, and it goes to the person because it carries a vendor's
+  terms (the catalog's guide-only note). An agent's relay is not the
+  person's answer, so Duet was still not driven; the run starts when the
+  request shows the owner's own answer.
 - Every phone row, both assistants.
 - A steward answering a free-text question: needs a live seat on a
   paired host, which is the owner's to start.
