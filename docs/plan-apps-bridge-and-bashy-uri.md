@@ -211,8 +211,10 @@ a third-party app or service; every category follows it. The dhnt.io hub can
 always be used as the intermediary that connects the people and their agents
 (owner, 2026-12-17): the invitation or reference reaches the other person
 through the hub over the public wire protocol, whichever assistant, machine
-or network they are on. The hub carries the message between them; the app's
-own content and anything that runs stay with the app and the outposts.
+or network they are on. The hub is coordination only, as it already is for
+chat, meet and today, and it is what gives cross-owner, cross-outpost and
+cross-vendor support; the app's own content and anything that runs stay with
+the app and the outposts.
 
 What the standard gives a person, for every app at once:
 
