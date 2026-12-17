@@ -17,6 +17,8 @@ sprint_title: 'Auto evolve, started with the person: a steward per outpost, inta
 
 Owner, 2026-12-17, in session. First: 'there should be needs you item (summarized) and a button to discuss with human users on the sprint board.' Then, asked what was meant: auto evolve is not ready for full autonomy after the early experiment, so a person in the loop is required to stop agents creating sprints without limit; and there should be 'a UI for planning with the developer ... to notify and have a session like the one we are having now to plan the sprints (hitl) instead of a long list of all the items on the sprint board (or the sprint embedded app for duet/dots etc)', shown 'as single box with number of needs, a brief short message and the severity, e.g. runtime error with red bell', with the list 'shown during the planning session with all other backlog items', 'either a chat box on the sprint page (desktop/browser), [or] for duet/dots inline discussion'. Detailed design left to the agent; what follows is that design, to be confirmed by the owner before build.
 
+Owner's summary of the design, same session: 'that is. a) a way to just notify the owner/user b) a way to discuss/plan'. So the whole story is two things: (a) notify = the one box (design 1); (b) discuss and plan = the session it opens (design 2 to 4). Points 5 and 6 are the limits on both. Anything that serves neither is out.
+
 This story is the view for E3 (e5553dd3, triage is a session with the person). E3 is the session; this is how the person is told and how they enter it.
 
 ## What exists (inspect before building)
