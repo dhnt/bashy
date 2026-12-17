@@ -3,7 +3,7 @@ id: fa6291157c07
 kind: story
 title: E1 A steward per outpost that works with the person; full automation off by default
 seq: 4712
-status: assigned
+status: submitted
 priority: p0
 labels:
     - workflow
@@ -13,6 +13,8 @@ assignee: codex-gpt6.2-sol
 sprint: 917
 sprint_id: b994555f-6a8b-559d-8332-14e318452864
 sprint_title: 'Auto evolve, started with the person: a steward per outpost, intake that works, triage as a human session'
+submitted_by: codex-gpt6.2-sol
+submitted: 2026-12-17T20:21:13.81624Z
 ---
 
 Owner, 2026-12-16: 'auto evolve: steward per outpost. Full auto disabled by default (not working as shown in this session); we start with HITL, i.e. work with the human first as before.'

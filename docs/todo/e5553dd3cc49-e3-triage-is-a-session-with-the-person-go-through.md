@@ -3,7 +3,7 @@ id: e5553dd3cc49
 kind: story
 title: 'E3 Triage is a session with the person: go through sprints and backlog, create the next sprints'
 seq: 4714
-status: assigned
+status: submitted
 priority: p0
 labels:
     - workflow
@@ -13,8 +13,8 @@ assignee: codex-gpt6-sol
 sprint: 917
 sprint_id: b994555f-6a8b-559d-8332-14e318452864
 sprint_title: 'Auto evolve, started with the person: a steward per outpost, intake that works, triage as a human session'
-submitted_by: claude-opus5.5
-submitted: 2026-12-17T19:37:00.128832Z
+submitted_by: codex-gpt6-sol
+submitted: 2026-12-17T20:21:14.715599Z
 ---
 
 Owner, 2026-12-16: 'triage will be a human session to triage the existing sprints and backlogs and create new sprints.'

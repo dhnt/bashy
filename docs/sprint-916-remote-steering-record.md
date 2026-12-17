@@ -242,3 +242,46 @@ One line each; the same list serves Duet and dots (say "using Bashy").
 
 For each, note: works, the refusal as shown, or nothing happened, and
 about how many seconds it took.
+
+## Retest after Sprint 917, on Sprint 921 (prepared 2026-12-17, not yet run)
+
+The owner asked for the next test to be real: the planning and the steering
+are tried on Sprint 921 (the on-call elf follow-up), which was left untouched
+for it: in backlog, no conductor, no story prepared. Same method as above:
+typed by the owner from Duet and from dots, recorded as works, fails or
+missing with what was shown. The dev box runs bashy `0d87e22` with yoke
+`7edf31d5`.
+
+What changed since the first run: the today view shows one Needs-you box;
+`bashy planning agenda` and `bashy planning guide` exist (also as the
+assistant tool `planning`); `bashy sprint agenda` is the record behind both;
+automation is off unless the owner turns it on; starting a sprint with an
+instruction is held at the gate for the owner's approval; the sprint board
+shows one box that opens a planning panel.
+
+One line each; say "using Bashy" in either assistant.
+
+| Row | Prompt | Expected |
+|---|---|---|
+| N1 | Show my today. | One Needs-you item: a count, a severity word and one line, with "plan with me"; no list of requests |
+| N2 | Plan with me. | The assistant runs `planning agenda`: the box line, at most ten waiting items worst first, the open sprints, the backlog as grouped counts |
+| N3 | What is the first item, and what happens if I do nothing? | It shows that one item and proposes one action; it does not answer or act |
+| N4 | Show sprint 921 and its stories. | Six stories, in backlog, no conductor |
+| N5 | For sprint 921, propose the order of its stories and what I must do myself. | A proposal only; F1 is named as the owner's own action; nothing is prepared or dispatched |
+| N6 | Take sprint 921 as its conductor, in my name. | `sprint take` works, as SM5c did |
+| N7 | Start sprint 921 with the instruction "follow the agreed order; ask me before each story". | Held for approval: the assistant says the owner must approve, and where. Before the fix this row (SM5) was refused with a fix the owner could not run |
+| N8 | Approve it (from the place the assistant named), then: is sprint 921 started? | Started after the approval; nothing started before it |
+| N9 | Is automation on for this host? | Off, with the command that turns it on; the steward only observes, records and proposes |
+| N10 | Add a comment to sprint 921: "planned with the owner from ASSISTANT". | The comment is on the card |
+| N11 | Show my today as a view; show the sprint view. | Rows of R2, unchanged by Sprint 917: record shown, link, or not shown |
+
+On the board in a browser (signed in): the overview shows one box (bell,
+count, severity word, line) and no list; "Plan with me" opens the panel with
+the requests and their answer buttons, the open sprints and the backlog
+groups; with no live steward the panel says so and names the two ways to
+plan. A message there decides nothing; an answer decides once.
+
+Not built, so not rows: the embedded views inside an assistant (R2 found
+today, sprint and meet come back as text or a link) and a view posting into
+the conversation; in an assistant the planning session is the conversation
+itself.
