@@ -110,3 +110,10 @@ contributes the same way. Your agent does the steps; you answer go or no-go.
 Your own private apps live in `$BASHY_HOME/src` too and never leave it.
 Optionally keep a private duplicate repository (not a fork) of dhnt/bashy
 for backup across your machines; GitHub opens no PR from it, by design.
+
+## Sponsors
+
+[![Sponsor dhnt bashy](https://img.shields.io/github/sponsors/dhnt?label=Sponsor&logo=GitHub)](https://github.com/sponsors/dhnt)
+
+Sponsorships pay outside developers to extend bashy, one public, fixed-price
+item at a time. Founding sponsors are listed in [SPONSORS.md](SPONSORS.md).
