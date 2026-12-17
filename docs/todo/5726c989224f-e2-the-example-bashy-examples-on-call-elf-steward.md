@@ -3,7 +3,7 @@ id: 5726c989224f
 kind: feature
 title: 'E2 The example bashy/examples/on-call-elf: steward definition, OpenClaw skill, policy generator from effect tags, runtime recipes, mock site, catalog row'
 seq: 4716
-status: submitted
+status: done
 priority: p0
 labels:
     - examples
@@ -12,6 +12,8 @@ assignee: codex-gpt6.2-sol
 sprint: 918
 sprint_id: 5e2e8d3f-0f7b-571d-8d8d-2797ad0400e5
 sprint_title: 'On-call elf: an OpenClaw steward in NVIDIA OpenShell, steered from Duet and Dots (examples/on-call-elf)'
+closed: 2026-12-17T09:14:04.481521Z
+closed_by: claude-fable5.2
 prepared_by: qiangli
 prepared: 2026-12-17T00:05:41.630016Z
 prepared_digest: sha256:b3372f83a2999e2fa80cfaf4663a6df6dc083f602c4cd73af0f8a7cb6e1dfff7
