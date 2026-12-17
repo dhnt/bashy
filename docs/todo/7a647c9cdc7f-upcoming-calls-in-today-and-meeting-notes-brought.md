@@ -6,9 +6,9 @@ seq: 4774
 status: todo
 priority: p2
 created: 2026-12-17T20:58:27.584708Z
-sprint: 924
-sprint_id: ac8305e6-1859-5543-bec7-4901fc765f9d
-sprint_title: 'One bridge standard for outside apps: meeting, im, calendar and note as service roles'
+sprint: 923
+sprint_id: e2f2ad04-bae1-5ced-8c96-b64ca26df368
+sprint_title: One bashy:// reference for any entity or registered app, opened from anywhere
 ---
 
 today lists upcoming calls from every app through calendar.list (counts and links). meeting.notes pulls the app's transcript or summary into the meet room as events with their origin, never executed; where the app gives none, the person's own recording goes through record and transcribe. Verify: sandbox end-to-end with a fake calendar and a fake transcript. Plan and prior-art record: docs/plan-apps-bridge-and-bashy-uri.md.

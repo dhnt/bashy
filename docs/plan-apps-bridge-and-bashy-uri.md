@@ -1,9 +1,11 @@
 # dhnt bashy as the operating system behind the apps people already use
 
-Plan of record for Sprints 923, 924 and 925 (filed 2026-12-17, backlog, owner
-review before start). It documents the leading meeting applications and how an
-agent reaches each one, and sets three standards: one `bashy://` reference,
-one bridge contract for outside apps, and sharing through taas.
+Plan of record for Sprint 923 (filed 2026-12-17, backlog, owner review before
+start). It documents the leading meeting applications and how an agent reaches
+each one, and designs one coherent solution in three parts: one `bashy://`
+reference, one bridge contract for outside apps, and sharing through taas.
+The parts are planned, designed and delivered together in the one sprint
+(owner, 2026-12-17).
 
 ## The framing
 
@@ -39,11 +41,11 @@ bashy is not another meeting app and carries no audio or video. It knows who
 has which app, starts the right one, and makes everything else reachable by
 reference.
 
-| Standard | One line | Built on | Sprint |
-|---|---|---|---|
-| 1. Reference | `bashy://` names any entity or app item and opens from anywhere | `yoke/pkg/core/ref` | 923 |
-| 2. Bridge | every outside app is a provider of open service roles, by category | `bashy/docs/service-rod-contract.md` | 924 |
-| 3. Share | a reference is an address; taas is the gate and the meter | `yoke/pkg/offer`, `yoke/pkg/broker` | 925 |
+| Part | One line | Built on |
+|---|---|---|
+| 1. Reference | `bashy://` names any entity or app item and opens from anywhere | `yoke/pkg/core/ref` |
+| 2. Bridge | every outside app is a provider of open service roles, by category | `bashy/docs/service-rod-contract.md` |
+| 3. Share | a reference is an address; taas is the gate and the meter | `yoke/pkg/offer`, `yoke/pkg/broker` |
 
 ## The leading meeting applications
 
@@ -119,7 +121,7 @@ Sources:
 Nothing for Zoom, Teams, Google Meet, Webex or Jitsi exists yet, and no code
 joins audio or video.
 
-## Standard 1: the `bashy://` reference (Sprint 923)
+## Part 1: the `bashy://` reference
 
 Owner decisions, 2026-12-17: one custom URI for any dhnt bashy entity (uuid,
 slug, parent/seq) and for every registered app; launchable from a team space,
@@ -168,7 +170,7 @@ Prior art: app schemes with an `https` twin (`zoommtg://`, `slack://`,
 `vscode://`, `obsidian://`), URNs (RFC 8141), universal links and app links.
 Taken: the scheme-plus-twin pattern. Not taken: a separate id namespace.
 
-## Standard 2: the bridge (Sprint 924)
+## Part 2: the bridge
 
 One contract, the same for every category. An outside app is a rod: a
 registered command that provides open roles and speaks `bashy-svc-v1`.
@@ -242,7 +244,7 @@ What the standard gives a person, for every app at once:
   transcript, the person's own recording goes through `record` and
   `transcribe`.
 
-## Standard 3: share through taas (Sprint 925)
+## Part 3: share through taas
 
 - A `bashy://` URI is an address, never a grant. Opening one goes through the
   owner's gate and offer (audience, limit, expiry) and is counted in the usage
@@ -288,14 +290,14 @@ What the standard gives a person, for every app at once:
 
 All of it with fakes in a sandbox, no real account and no person present.
 
-- Sprint 923: `ref` unit tests for every spelling (uid, slug, parent/seq, app,
+- Reference: `ref` unit tests for every spelling (uid, slug, parent/seq, app,
   file, short form, malformed and hostile input); one end-to-end case where a
   URI pasted in a room, on a card and in a team space opens the same record.
-- Sprint 924: `bashy bridge check` passes for each reference rod against a
+- Bridge: the two-assistant case above, end to end; `bashy bridge check` passes for each reference rod against a
   fake app API; two fake people who both list a venue get one link from
   `bashy meet jump`; a rod scaffolded by `bashy bridge new` passes the judge
   unmodified.
-- Sprint 925: a reference opened by a second person is gated, served and shows
+- Share: a reference opened by a second person is gated, served and shows
   as one ledger row; an unshared one is refused with the fix.
 - Contract judges for the new assertions; the agent-identity judge where the
   front door or `pkg/bus` is touched; heavy runs on the gate host.
