@@ -652,6 +652,22 @@ for a task where several attempts are wanted.
 This is how the sprint's own stories already work, so paid outside work uses
 the same steps as everyone else's.
 
+**Every sprint has a budget in dollars** (owner, 2026-12-17). The owner sets
+one total for the sprint, and it is divided among the sprint's stories as their
+fixed prices.
+
+- The prices of a sprint's stories never add up to more than its budget.
+- A story with no price is not paid work.
+- The sprint card shows the budget, what is committed to claimed stories, what
+  has been paid on accepted ones, and what remains.
+- The budget is a resource-budget decision, which is the owner's. An agent may
+  propose the division among stories; the owner approves it.
+
+Neither the sprint card nor a story has a field for a dollar amount today (the
+card counts tool calls, not money). Until one exists, the budget is written in
+the card's acceptance text and each price in the story's note. A13 checks the
+smallest change that would make them fields the ledger can read.
+
 **Open, not decided:** whether each small story still gets its own circle
 (section 7), or one work circle serves a batch of small stories, with the
 claim recording who works on what.
