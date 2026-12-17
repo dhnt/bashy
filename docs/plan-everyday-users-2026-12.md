@@ -319,9 +319,9 @@ for the work and the collaboration; dhnt/bashy is the platform.
    later pay is promised. What is offered is what exists today: public credit,
    a profile in the directory, and first call on paid items. The same task is
    never paid for one person and unpaid for another: paid items are public, and
-   unpaid means working on an item that carries none. How a contributor grants
-   rights to their code is decided before the first outside change is merged;
-   that question goes to a lawyer.
+   unpaid means working on an item that carries none. A contributor grants
+   rights to their code by a sign-off line on each commit, the standard
+   open-source practice, under the repository's licence.
 5. **Every job is also posted in dhnt's own directory**, with "apply through
    bashy" as the route. That is the bridge from the outside sites.
 6. **Both sides of B4.** The owner is a client first (post a job, read bids,
@@ -363,10 +363,10 @@ Requiring an outpost for C is also what makes a contractor an adopter.
 Unpaid contributors get no circle; they use the public repository route on the
 contributor page (A12).
 
-**Code rights.** Accepting the invitation is the one recorded moment where the
-contractor agrees to the terms of that item: scope, price and the grant of
-rights to the code. The wording of the terms goes to a lawyer; the circle
-supplies the place and the record.
+**Code rights.** No custom terms are written. The contract for a paid item is
+the standard one of the venue it was posted on, and every commit carries a
+sign-off line under the repository's licence. Accepting the invitation is the
+recorded moment the contractor joined that item.
 
 **To settle before the first paid item.**
 
@@ -383,46 +383,36 @@ supplies the place and the record.
 4. **The beta notice and terms come first** (792149ec, tracked by A1) before an
    outside contractor is invited.
 
-## 8. The offer: cash or service use (plan only, 2026-12-17)
+## 8. The offer: cash for accepted work; a free allowance for contributors (plan only, 2026-12-17)
 
-Owner decision. Every paid item is offered with two options, both of them
-payment for accepted work. Nothing here is created yet.
+Owner decision, revised the same day. An earlier version offered service use
+as a second form of payment; that is withdrawn. Nothing here is created yet.
 
-| Where posted | Option | What the contributor gets |
-|---|---|---|
-| A contracting site | Cash | $20 through the site |
-| The dhnt directory, a bounty on the repository | Cash | $20 through the bounty venue |
-| The dhnt directory, a bounty on the repository | Service | A stated amount of GPU or model use, worth about $30, through the `contributor` circle |
+**Paid items are paid in cash.** About $20 for a pilot item; a larger story is
+priced by its size. The item is paid through the venue it was posted on, a
+contracting site or a bounty venue, which supplies the contract terms, the
+payment handling and the tax paperwork.
 
-The figures are the pilot's; a larger story is priced by its size.
+**The allowance is not payment.** Members of the standing `contributor` circle
+get a free allowance of a GPU or model service through bashy. It is a benefit
+of taking part, given for no particular piece of work.
 
-**Rules.**
-
-1. **On a contracting site the offer is cash only.** Those sites require
-   payment to go through them. The service option is offered where no such
-   rule binds.
-2. **The service is one dhnt runs, not a vendor's credits handed on.** The
-   contributor uses a GPU or model service through bashy: metered, capped per
-   member, expiring, with an automatic stop. No credential and no console
-   access is ever given.
-3. **Stated in use, not in money.** A number of GPU hours or model tokens with
-   an expiry date. The offer may describe it as worth about $30. dhnt keeps no
+1. **Served from machines dhnt owns**, through the peer pool. That is also the
+   better demonstration of the product.
+2. **Never from a vendor's promotional credits.** Such credits are for the
+   holder's own use and are not passed on, as payment or as an allowance.
+3. **Through the product only:** metered, capped per member, with an automatic
+   stop. No credential, console or machine access is ever given.
+4. **Stated in use**, a number of GPU hours or model tokens. dhnt keeps no
    money balance for anyone.
-4. **The `contributor` circle** is a standing circle. Taking the service option
-   puts a person in it, and it is what grants the metered access. A person who
-   takes cash on a contracting site gets the work circle for that item only
-   (section 7). With one circle per member, a contributor who takes a cash item
-   moves to its work circle and back when it closes.
-5. **Section 6 stands.** Unpaid contribution remains ordinary open-source
+5. **The circles.** With one circle per member, a contributor who takes a paid
+   item moves to its work circle (section 7) and back when it closes.
+6. **Section 6 stands.** Unpaid contribution remains ordinary open-source
    contribution with nothing promised, and the same item is never paid for one
    person and unpaid for another.
 
-**To check before the first offer (B0), and for the lawyer.**
-
-- Each contracting site's rules on payment and on arrangements outside the site.
-- Whether the programmes behind the capacity allow serving other people from it.
-- Service use given for work is payment in kind: what that means for tax and
-  for contractor status.
+**To check before the first offer (B0):** each contracting site's rules on
+payment and on arrangements outside the site.
 
 ## 9. A developer challenge (plan only, 2026-12-17)
 
@@ -432,9 +422,8 @@ developers on board. Nothing is opened or announced yet, and no story is filed.
 **Shape.**
 
 - **Who may enter:** adults; the countries are left open (owner decision,
-  2026-12-17). The aim is worldwide entry. Which countries are included is set
-  once the tax and prize questions below are answered, and it may be narrowed
-  wherever they would be a burden.
+  2026-12-17). The aim is worldwide entry. The hosting platform's standard
+  rules decide who is eligible.
 - **To enter:** an email address, a GitHub account and a fork of the
   repository ready. The fork means every entrant has dhnt/bashy set up before
   they start.
@@ -442,7 +431,8 @@ developers on board. Nothing is opened or announced yet, and no story is filed.
 - **Judging** is by published criteria only, never by chance: the entry's
   unattended check and its contract pass, then the stated merit criteria. That
   keeps it a contest of skill and dogfoods the stack.
-- **Prizes** are small, partly in service use as in section 8.
+- **Prizes:** recognition only for the first one, or small prizes under the
+  hosting platform's standard rules. Service use is not a prize.
 - **When:** after the Sprint 919 essentials, so an entrant's first hour works.
 - **Where:** on an existing hackathon platform for the first one, for its rules
   framework and entry handling. Which platform is not chosen.
@@ -451,25 +441,10 @@ A challenge adds attention. It is not a way to get product work done: the paid
 items in sections 6 to 8 are that, and they are contracts for accepted work,
 not a prize competition.
 
-**For the lawyer, before anything opens.**
-
-1. **Official rules:** sponsor, dates, how to enter, judging criteria, prizes
-   and their value, who pays tax on a prize, disputes, "void where prohibited".
-2. **Prize law by place:** a skill contest is broadly allowed; whether any
-   state or country needs registration or must be excluded, and the countries
-   under sanctions that are excluded in any case.
-3. **Tax:** a prize is income to the winner; reporting above the threshold and
-   the form collected from a winner. Service use counts at its value. For a
-   winner outside the United States: the form to collect and whether tax must
-   be withheld. This answer decides which countries are included.
-4. **Rights to entries:** entrants keep ownership and submit under the
-   repository's licence; merging an entry raises the same code-rights question
-   as paid work (section 7).
-5. **Personal data:** the beta privacy notice (792149ec) covers what is
-   collected, kept to the minimum; what entrants in the European Union or
-   China add to that.
-6. **Not unpaid work:** judged on merit, real prizes, and entry is a condition
-   for nothing else.
+**Kept simple.** The first challenge runs on a hosting platform under its
+standard rules, which cover entry, eligibility and prizes. Entrants keep
+ownership and submit under the repository's licence. Only an email address and
+a GitHub name are collected. Entry is a condition for nothing else.
 
 ## 10. Two tracks, and how to reach students (plan only, 2026-12-17)
 
@@ -479,24 +454,23 @@ people on board with dhnt/bashy as possible.
 | Track | Who | Where | What leads |
 |---|---|---|---|
 | Contractors | Working developers | Contracting sites, the dhnt directory, repository bounties | Paid items (sections 6 to 8) |
-| Students | College students, the owner's preferred first audience | The challenge, campus clubs, courses, repository bounties | Service use and public credit, cash as the alternative |
+| Students | College students, the owner's preferred first audience | The challenge, campus clubs, courses, repository bounties | The free allowance and public credit; paid items as for anyone |
 
 Features stay general (owner, 2026-12-15): nothing is built for students only.
 The stories, the circles and the offer are the same for both tracks.
 
 **What leads for students.**
 
-1. Service use: GPU and model time through the `contributor` circle. Most
-   students have no paid assistant plan, so the free agent route in the kb
-   matters as well.
+1. The free allowance: GPU and model time through the `contributor` circle,
+   a benefit of joining and not wages. Most students have no paid assistant
+   plan, so the free agent route in the kb matters as well.
 2. Public credit: a merged change under their name and a profile in the
    directory.
-3. Cash, as the alternative.
+3. Paid items, open to them as to anyone.
 
 **Where.**
 
-- The challenge (section 9), and student hackathons that accept a sponsor
-  prize in compute.
+- The challenge (section 9), and student hackathons.
 - Campus clubs that run workshop evenings and look for projects.
 - A course whose teacher adopts a set of stories as class projects.
 - Repository bounties labelled as good first issues.
@@ -509,14 +483,11 @@ evening, with a handful of small stories ready to claim. This reuses the
 classroom live test (1e9f0aa88a16) and the student apps story (309f2f7a).
 Measure: who is still using bashy two weeks later.
 
-**For the lawyer, in addition to sections 7 to 9.**
+**Two plain statements on anything offered to students.**
 
-1. **International students.** A student on a student visa in the United
-   States generally may not do paid work off campus without authorisation.
-   Whether a paid item, service use given for work, or a contest prize is such
-   work. Until answered, the offer to students says so plainly.
-2. **Age.** Some first-year students are under 18. Entry and paid items are for
-   adults; an age statement is required.
+1. "Check that you are allowed to take paid work." A student on a student visa
+   may not be. The unpaid open-source route and the allowance are open to all.
+2. Paid items and challenge entry are for adults; an age statement is asked.
 
 ## 11. Start small and fix along the way (owner decision, 2026-12-17)
 
@@ -527,8 +498,7 @@ the work itself, and what breaks is fixed as it is found.
 
 1. **Before anyone is invited:** the Sprint 919 essentials (the Windows first
    run A3, `--help` never executes A6, the contributor page A12, metered use
-   and payment verified A13), the checks in B0, and the lawyer's answers that
-   sections 7 to 10 wait on.
+   and payment verified A13) and the checks in B0.
 2. **The pilot:** two or three paid items for contractors, and one group of ten
    to twenty students at one campus or club.
 3. **During the pilot:** every problem a participant meets is reported through
@@ -561,13 +531,13 @@ Both go through the app owner's own payment provider.
 3. **Acceptance triggers it.** The existing rule decides when: the change is a
    verified candidate, the owner approves, and the payout is the owner's
    approved action that follows. Nothing is paid without that approval.
-4. **Service use is on the same ledger**, stated in use (section 8).
+4. **The contributor allowance is metered on the usage ledger**, stated in use
+   (section 8). It is not payment.
 5. **Where a venue requires payment through it**, as contracting sites do, the
    item is paid there and the ledger records it. In-app payout is for items
    offered on the dhnt directory, as repository bounties, and inside an app.
 
-This refines section 8, rule 3: dhnt keeps no money balance for anyone; it
-keeps the record. Earlier designs to reuse and not rebuild: the usage ledger
+dhnt keeps no money balance for anyone; it keeps the record. Earlier designs to reuse and not rebuild: the usage ledger
 behind `bashy offer ledger` and the signed receipts in
 `sprint-740-master-execution-plan.md`.
 
@@ -585,6 +555,25 @@ each app builds. The existing rules for a shapeware surface apply:
 - **Consent stays with the person.** Every payment and payout is shown to and
   confirmed by a person through the approval chain.
 
-**For the lawyer:** that recording without holding or moving money keeps dhnt
-outside the rules for money transmission, and what the app owner's payment
-provider requires of the person paid.
+**Kept simple.** The app owner's payment provider carries the rules for paying
+and being paid. dhnt only records.
+
+## 13. No lawyer: keep it simple (owner decision, 2026-12-17)
+
+At about $20 an item, a lawyer costs more than the pilot. So nothing in this
+plan waits on a legal opinion. Where a step would need one, the step is
+dropped or replaced by a standard practice.
+
+| Question | Simple way |
+|---|---|
+| Rights to contributed code | A sign-off line on each commit, under the repository's licence |
+| Contract, payment, tax paperwork | Cash through the venue, under the venue's standard terms |
+| Service use as payment | Not offered; the allowance is a free benefit, not pay |
+| Capacity for the allowance | Machines dhnt owns; never a vendor's promotional credits |
+| Challenge rules and prizes | A hosting platform's standard rules; recognition only is enough |
+| Students on a visa | One plain sentence; the unpaid route is always open |
+| Ledger and in-app payment | The app owner's payment provider carries the rules; dhnt records |
+| Privacy notice and terms | Standard templates (792149ec) |
+| Naming a vendor as sponsor | Not done; no vendor is named as sponsoring or funding the project |
+
+This lowers the risk to the size of the amounts; it does not make it zero.

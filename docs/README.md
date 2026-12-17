@@ -1101,19 +1101,16 @@ What dhnt/bashy can learn from the DGM and HGM repositories (both Apache-2.0). I
 What would attract and benefit more everyday users. A survey of what ships and
 of the seven places a new person gets stuck; ranked lists, from web research
 still to be verified at the source, of 28 AI assistants and agent tools, 22
-instant messengers, 50 everyday services and 39 developer contracting sites, English and Chinese markets
-first; and the two sprints filed from it: Sprint 919 consolidates and verifies
-what ships, Sprint 920 expands. Records the owner's decision that messengers
-are outgoing only, with the comparison and the public incidents behind it,
-and the first-adopter plan: paid Sprint 920 work offered on contracting sites,
-unpaid contribution with no job promised, how both are run, and the plan for
-one circle per paid item under the A/O/C model, with each item offered for cash
-or for metered use of a dhnt-run service through a contributor circle; and a
-plan for a developer challenge, countries left open, with the points for a lawyer;
-and the two tracks, contractors and college students, with how to reach students,
-starting with a small pilot and fixing what it shows. Payment: dhnt records a
-ledger; the app itself pays the person whose shaping was accepted and takes a
-customer's payment where it needs one.
+instant messengers, 50 everyday services and 39 developer contracting sites,
+English and Chinese markets first; and the two sprints filed from it: Sprint
+919 consolidates and verifies what ships, Sprint 920 expands. Records the
+owner's decisions: messengers are outgoing only; first adopters come through
+paid Sprint 920 items and open-source contribution, on two tracks, contractors
+and college students, starting with a small pilot; one circle per paid item
+under the A/O/C model; paid items in cash, and a free service allowance for
+contributors served from dhnt's own machines; a developer challenge; payment
+as a shapeware feature where dhnt records a ledger and the app pays and is
+paid; and that nothing waits on a legal opinion.
 
 ## plan-faces-and-promotion-2026-12.md
 
