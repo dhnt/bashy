@@ -23,3 +23,5 @@ Added 2026-12-17 (plan section 14): the page also states the path through the ci
 Added 2026-12-17 (plan section 15): the default is one story, one candidate, one fixed price stated on the story (for example $10 for a small one), claimed and submitted with the sprint verbs and paid on acceptance; one story at a time; a claim that is left expires. The page leads with this; the shared task with a split is the option.
 
 Added 2026-12-17 (plan section 15): three work circles, one per category: work-assistants, work-im, work-apps (contracting sites sit in work-apps). The page names them in the path candidate, work circle, contributor.
+
+Added 2026-12-17 (plan section 15, amounts: a range, decided later): no figure is fixed. The page describes the model: the owner sets a range, bidders bid inside it, the accepted bid is divided among stories in proportion to their size, the bidder joins the work circle and starts, and claims the story amount when the owner approves the change. Figures on the page are examples only.

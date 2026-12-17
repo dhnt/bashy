@@ -634,8 +634,9 @@ Plan only. The work is divided into stories, and a candidate takes one. This
 is the default; the shared task with a split (section 14) stays as an option
 for a task where several attempts are wanted.
 
-1. **A story has a fixed price**, stated on it before anyone claims it, for
-   example $10 for a small one. A larger story is priced by its size.
+1. **A story has a price fixed before work starts.** It comes from a bid
+   inside the range the owner sets (see "Amounts" below), in proportion to the
+   story's size.
 2. **One candidate per story.** The candidate claims it (`bashy sprint claim`),
    does the work in their fork, and submits it with the evidence of its
    unattended check (`bashy sprint submit`).
@@ -667,6 +668,22 @@ Neither the sprint card nor a story has a field for a dollar amount today (the
 card counts tool calls, not money). Until one exists, the budget is written in
 the card's acceptance text and each price in the story's note. A13 checks the
 smallest change that would make them fields the ledger can read.
+
+**Amounts: a range, decided later** (owner, 2026-12-17). No dollar amount is
+set in this plan; every figure in sections 6 to 15 is an example. This is meant
+as the model for paid work from now on:
+
+1. **The owner sets a range** for a sprint or a category of its stories, the
+   way a project is posted with a budget range on a contracting site.
+2. **Bidders bid inside the range.**
+3. **The accepted bid is divided among the stories in proportion** to each
+   story's size, which gives every story its price before work starts.
+4. **The bidder joins the work circle and starts.**
+5. **Paid on approval.** When the owner approves the shaped change, the
+   contributor claims the story's amount and is paid.
+
+Each story's share of the whole is a weight on the story; the weights are set
+with the stories, and the money follows from the accepted bid.
 
 **Three work circles, one per category** (owner, 2026-12-17). This settles the
 question of a circle per small story, and refines sections 7 and 14: a work

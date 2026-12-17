@@ -29,3 +29,5 @@ Owner, 2026-12-17 (plan section 12): payment is a shapeware feature, one part in
 Revised 2026-12-17 (plan sections 8 and 13): the allowance in Part 1 is a free benefit of the contributor circle, not payment, and is served from machines dhnt owns through the peer pool, never from a vendor promotional credits. Verify Part 1 on that route: a model or GPU tool on an owned machine offered to the circle. Service use is no longer a form of payment, so Part 2 covers cash only.
 
 Added 2026-12-17 (plan section 15, every sprint has a budget in dollars): Part 2 also checks (i) that neither the sprint card nor a story carries a dollar amount today, and the smallest change that would let a sprint hold a budget and a story a fixed price, with the card showing budget, committed, paid and remaining, and the ledger reading them; story prices never exceed the sprint budget; a story with no price is not paid work.
+
+Added 2026-12-17 (plan section 15, amounts: a range, decided later): the field check in Part 2 (i) covers a range on the sprint or category, a weight per story, and the price that follows from an accepted bid, not only a single budget and fixed prices.
