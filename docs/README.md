@@ -1108,7 +1108,8 @@ are outgoing only, with the comparison and the public incidents behind it,
 and the first-adopter plan: paid Sprint 920 work offered on contracting sites,
 unpaid contribution with no job promised, how both are run, and the plan for
 one circle per paid item under the A/O/C model, with each item offered for cash
-or for metered use of a dhnt-run service through a contributor circle.
+or for metered use of a dhnt-run service through a contributor circle; and a
+plan for a developer challenge, United States only, with the points for a lawyer.
 
 ## plan-faces-and-promotion-2026-12.md
 

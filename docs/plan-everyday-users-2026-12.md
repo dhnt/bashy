@@ -422,3 +422,44 @@ The figures are the pilot's; a larger story is priced by its size.
 - Whether the programmes behind the capacity allow serving other people from it.
 - Service use given for work is payment in kind: what that means for tax and
   for contractor status.
+
+## 9. A developer challenge (plan only, 2026-12-17)
+
+Owner idea, after the Sprint 918 entry: dhnt runs its own challenge to bring
+developers on board. Nothing is opened or announced yet, and no story is filed.
+
+**Shape.**
+
+- **Who may enter:** residents of the United States only (owner decision, to
+  keep the legal surface small), adults.
+- **To enter:** an email address, a GitHub account and a fork of the
+  repository ready. The fork means every entrant has dhnt/bashy set up before
+  they start.
+- **An entry** is an example app built with bashy and submitted through bashy.
+- **Judging** is by published criteria only, never by chance: the entry's
+  unattended check and its contract pass, then the stated merit criteria. That
+  keeps it a contest of skill and dogfoods the stack.
+- **Prizes** are small, partly in service use as in section 8.
+- **When:** after the Sprint 919 essentials, so an entrant's first hour works.
+- **Where:** on an existing hackathon platform for the first one, for its rules
+  framework and entry handling. Which platform is not chosen.
+
+A challenge adds attention. It is not a way to get product work done: the paid
+items in sections 6 to 8 are that, and they are contracts for accepted work,
+not a prize competition.
+
+**For the lawyer, before anything opens.**
+
+1. **Official rules:** sponsor, dates, how to enter, judging criteria, prizes
+   and their value, who pays tax on a prize, disputes, "void where prohibited".
+2. **Prize law by state:** a skill contest is broadly allowed; whether any
+   state needs registration or excludes its residents.
+3. **Tax:** a prize is income to the winner; reporting above the threshold and
+   the form collected from a winner. Service use counts at its value.
+4. **Rights to entries:** entrants keep ownership and submit under the
+   repository's licence; merging an entry raises the same code-rights question
+   as paid work (section 7).
+5. **Personal data:** the beta privacy notice (792149ec) covers what is
+   collected, kept to the minimum.
+6. **Not unpaid work:** judged on merit, real prizes, and entry is a condition
+   for nothing else.
