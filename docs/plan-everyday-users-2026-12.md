@@ -469,3 +469,50 @@ not a prize competition.
    China add to that.
 6. **Not unpaid work:** judged on merit, real prizes, and entry is a condition
    for nothing else.
+
+## 10. Two tracks, and how to reach students (plan only, 2026-12-17)
+
+Owner decision: run both tracks. The purpose of both is to bring as many
+people on board with dhnt/bashy as possible.
+
+| Track | Who | Where | What leads |
+|---|---|---|---|
+| Contractors | Working developers | Contracting sites, the dhnt directory, repository bounties | Paid items (sections 6 to 8) |
+| Students | College students, the owner's preferred first audience | The challenge, campus clubs, courses, repository bounties | Service use and public credit, cash as the alternative |
+
+Features stay general (owner, 2026-12-15): nothing is built for students only.
+The stories, the circles and the offer are the same for both tracks.
+
+**What leads for students.**
+
+1. Service use: GPU and model time through the `contributor` circle. Most
+   students have no paid assistant plan, so the free agent route in the kb
+   matters as well.
+2. Public credit: a merged change under their name and a profile in the
+   directory.
+3. Cash, as the alternative.
+
+**Where.**
+
+- The challenge (section 9), and student hackathons that accept a sponsor
+  prize in compute.
+- Campus clubs that run workshop evenings and look for projects.
+- A course whose teacher adopts a set of stories as class projects.
+- Repository bounties labelled as good first issues.
+- Funded open-source programmes that pay students to work on accepted
+  projects, in the English-speaking world and in China. Deadlines and whether
+  a young project is accepted are not checked (B0).
+
+**How to start.** One campus or one club, ten to twenty students, one workshop
+evening, with a handful of small stories ready to claim. This reuses the
+classroom live test (1e9f0aa88a16) and the student apps story (309f2f7a).
+Measure: who is still using bashy two weeks later.
+
+**For the lawyer, in addition to sections 7 to 9.**
+
+1. **International students.** A student on a student visa in the United
+   States generally may not do paid work off campus without authorisation.
+   Whether a paid item, service use given for work, or a contest prize is such
+   work. Until answered, the offer to students says so plainly.
+2. **Age.** Some first-year students are under 18. Entry and paid items are for
+   adults; an age statement is required.
