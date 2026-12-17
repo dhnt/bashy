@@ -3,7 +3,7 @@ id: 0617d3fa2d2e
 kind: story
 title: 'E2 Intake works: runtime errors, grooming and every other source land in the backlog'
 seq: 4713
-status: submitted
+status: done
 priority: p0
 labels:
     - workflow
@@ -13,6 +13,8 @@ assignee: muse-wonder
 sprint: 917
 sprint_id: b994555f-6a8b-559d-8332-14e318452864
 sprint_title: 'Auto evolve, started with the person: a steward per outpost, intake that works, triage as a human session'
+closed: 2026-12-17T21:45:14.626261Z
+closed_by: claude-fable5.2-s917
 submitted_by: muse-wonder
 submitted: 2026-12-17T20:21:14.273577Z
 ---

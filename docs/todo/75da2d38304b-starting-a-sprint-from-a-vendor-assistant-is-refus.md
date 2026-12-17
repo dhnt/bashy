@@ -3,7 +3,7 @@ id: 75da2d38304b
 kind: bug
 title: Starting a sprint from a vendor assistant is refused by the gateway cap (foreman needs exec, spend)
 seq: 4754
-status: submitted
+status: done
 priority: p1
 labels:
     - workflow
@@ -11,6 +11,8 @@ reporter: claude-fable5.2
 created: 2026-12-17T16:48:58.161194Z
 assignee: codex-gpt6-sol
 sprint: 916
+closed: 2026-12-17T21:45:31.162133Z
+closed_by: claude-fable5.2-s917
 submitted_by: codex-gpt6-sol
 submitted: 2026-12-17T20:21:15.198073Z
 ---
