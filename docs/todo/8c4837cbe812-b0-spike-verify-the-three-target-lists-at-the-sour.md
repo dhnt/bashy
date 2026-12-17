@@ -25,3 +25,5 @@ Added 2026-12-17 (plan section 10, students): one more check. The funded open-so
 Note 2026-12-17: check (3) under plan section 8 (metered, capped use for a circle) moved to A13 (f104743f6de1) in Sprint 919.
 
 Revised 2026-12-17 (plan section 13, no lawyer: keep it simple): the check on the credit programmes is closed. Outcome: the allowance is served from machines dhnt owns, vendor promotional credits are kept for dhnt own use, and no vendor is named publicly as sponsoring or funding the project. The checks on terms at invitation acceptance stay, reduced to: the venue standard contract plus a sign-off line per commit; confirm only that an invitation can point at the contributor page. The hackathon platform comparison and the contracting-site payment rules stay as written.
+
+Added 2026-12-17 (plan section 14): two more checks per contracting site to be used as a client. (1) Whether it has a contest feature, or allows one fixed-price contract per candidate plus a bonus, so the published split rule can be paid there. (2) Its rule on contact outside the site before a contract starts, which decides when a circle invitation may be sent.

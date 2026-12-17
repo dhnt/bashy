@@ -577,3 +577,53 @@ dropped or replaced by a standard practice.
 | Naming a vendor as sponsor | Not done; no vendor is named as sponsoring or funding the project |
 
 This lowers the risk to the size of the amounts; it does not make it zero.
+
+## 14. Candidates, and how a task's money is split (owner decision, 2026-12-17)
+
+Plan only; nothing is created. This refines sections 7 and 8.
+
+**To take part**, in paid work or in the challenge: an email address, a GitHub
+account, a fork of the repository, and joining a circle. Joining needs bashy
+set up and a dhnt account, which is what makes a person an adopter.
+
+**The path through the circles** (one circle per member at a time):
+
+1. `candidate`: applied, not yet selected.
+2. `work-STORY`: selected for a task. All candidates selected for that task
+   share this circle; their forks are public in any case.
+3. `contributor`: after the task closes. This circle carries the free
+   allowance (section 8).
+
+Where a venue wants contact kept on its site until a contract starts, the
+invitation to a circle is sent after selection.
+
+**Several candidates, one task.** A task may be given to up to three selected
+candidates. That brings more people on board for the same money, and one entry
+is merged. The split is a fixed rule, published with the task before anyone
+starts. For a task with $100 and up to three candidates:
+
+| Result | Pay |
+|---|---|
+| The entry does not pass its unattended check | $0 |
+| The entry passes | $20 base |
+| The entry the owner chooses to merge | the remainder, so $60 when all three pass |
+
+The cost of a task is capped at its stated amount. Every passing candidate is
+paid. The figures are the pilot's.
+
+**The test decides money; a model only advises.**
+
+- An entry qualifies by passing its unattended check, which gives the same
+  answer on every run.
+- AI rating ranks the passing entries against a rubric published with the
+  task, to help choose which to merge. It decides no payment. A model's rating
+  can differ between runs, and an entry can contain text written to sway it.
+- The owner makes the final choice of which entry is merged.
+
+**By venue.**
+
+- A site with its own contest feature: the task is run as a contest there.
+- A site with fixed-price contracts: one contract per candidate for the base,
+  and a bonus to the merged entry.
+- The challenge: the hosting platform's rules and published criteria, AI
+  ranking as a first pass, the owner's decision as final.
