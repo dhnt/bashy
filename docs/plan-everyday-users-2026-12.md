@@ -56,6 +56,7 @@ features.
 | A9 | No-outpost parity | 3501f5140a30 |
 | A10 | A person's wish through the assistant | 0325a8fa3a6d |
 | A11 | One scripted end-to-end run per verified assistant row | 4242d0e4fc7a |
+| A12 | Contributor page: how to claim a story, submit it and get paid | 3b6005e74673 |
 
 ## 4. Sprint 920: expand
 
