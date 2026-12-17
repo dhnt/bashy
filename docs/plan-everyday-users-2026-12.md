@@ -571,6 +571,20 @@ keeps the record. Earlier designs to reuse and not rebuild: the usage ledger
 behind `bashy offer ledger` and the signed receipts in
 `sprint-740-master-execution-plan.md`.
 
+**Payment is a shapeware feature** (owner, 2026-12-17). It is not something
+each app builds. The existing rules for a shapeware surface apply:
+
+- **One part, every app.** A payment part is built once in the shared kit and
+  drawn through `bashy ui`. An app gets it with no view code of its own.
+- **Data first.** Each operation (ask for a payment, pay out, read the ledger)
+  is a command with `--json` output; the part draws that record.
+- **One part, three facets.** The owner sees payouts and receipts, a
+  contributor sees what was accepted and paid, a customer sees what to pay.
+- **Spec first.** The surface has a contract with one assertion per case
+  before any code, and its judge passes.
+- **Consent stays with the person.** Every payment and payout is shown to and
+  confirmed by a person through the approval chain.
+
 **For the lawyer:** that recording without holding or moving money keeps dhnt
 outside the rules for money transmission, and what the app owner's payment
 provider requires of the person paid.
