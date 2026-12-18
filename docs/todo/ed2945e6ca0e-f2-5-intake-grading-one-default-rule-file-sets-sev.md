@@ -10,7 +10,7 @@ labels:
 created: 2026-12-18T20:12:06.173288Z
 sprint: 929
 sprint_id: 9f650b23-0b76-5c6c-b1fb-e0d87df5cbd1
-sprint_title: 'Intake rod: one list of sources, any kind, one identity (MVP)'
+sprint_title: 'Bounded auto evolve: the intake rod, graded intake and bounded sprints (MVP)'
 ---
 
 Problem: issue.File turns every runtime report into a p0 bug (yoke/pkg/issue/intake.go, case "runtime"); there is no severity field and no written meaning for p0-p3; 67 open p0 items on 2026-12-18. The router (routeSourceTodo, yoke/pkg/shape/triage.go) decides from the host autonomy level alone and never reads the grade: on an auto host a cosmetic report and a data-loss panic both queue a fix agent.

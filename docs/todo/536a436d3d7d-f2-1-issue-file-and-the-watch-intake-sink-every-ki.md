@@ -10,7 +10,7 @@ labels:
 created: 2026-12-13T08:28:34.060578Z
 sprint: 929
 sprint_id: 9f650b23-0b76-5c6c-b1fb-e0d87df5cbd1
-sprint_title: 'Intake rod: one list of sources, any kind, one identity (MVP)'
+sprint_title: 'Bounded auto evolve: the intake rod, graded intake and bounded sprints (MVP)'
 ---
 
 Problem: issue.File accepts only runtime/bug/feature, and the watch intake sink has its own check for the same three (yoke/pkg/watch/intake.go); three dedupe formulas (intake fb-, shape-feed, meet adopt).

@@ -10,7 +10,7 @@ labels:
 created: 2026-12-18T20:48:57.441057Z
 sprint: 929
 sprint_id: 9f650b23-0b76-5c6c-b1fb-e0d87df5cbd1
-sprint_title: 'Intake rod: one list of sources, any kind, one identity (MVP)'
+sprint_title: 'Bounded auto evolve: the intake rod, graded intake and bounded sprints (MVP)'
 ---
 
 Owner rule (2026-12-18): the auto evolve workflow always runs a bounded sprint. Last week sprints and stories grew with nothing closed (todo store, 12-11 to 12-17: 756 opened, 325 closed), and the effort was stopped. A sprint is bounded when it has its own done-check (a strict spec written before handoff by someone other than the doer) and a fixed budget.
