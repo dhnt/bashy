@@ -55,13 +55,13 @@ Status key: **exists** = reuse it; **gap** = build or fix it.
 
 | # | Step | Command (reuse unless marked gap) |
 |---|---|---|
-| 1 | Owner sets a budget range on the sprint and a weight per story (default equal shares; a percentage override per story) | **gap (A14)**: `sprint budget N --min --max [--private]` and `todo edit ID --weight PCT`. The values are stored in the card JSON and in a story frontmatter key (`issue.Extra` already round-trips unknown keys, `yoke/pkg/issue/issue.go:379`). The card shows range, accepted bid, committed, paid and remaining. |
+| 1 | Owner sets a budget range on the sprint and a weight per story (default equal shares; a percentage override per story) | **gap (A14)**: `sprint budget set N --min --max` and `sprint budget weight N STORY PERCENT`. The values are stored in the card JSON and in a story frontmatter key (`issue.Extra` already round-trips unknown keys, `yoke/pkg/issue/issue.go:379`). The card shows range, accepted bid, committed, paid and remaining. |
 | 2 | Owner creates the circle and team space with a summary | **exists**: `team-space.bsh setup` (`bashy/examples/team-space/`), `profile card set --group TEAM bio=…`. The team link `niwota.info/teamspace/<id>/<group>` is the job's reference. |
 | 3 | Owner posts the job on Freelancer.com with the team link and the budget range | **gap**: new `bashy/examples/freelancer/freelancer.bsh` with verbs `post`, `bids`, `award`, `milestone create/release`, `status`. Each write is one `approve request --risk money`, keyed on the sha256 of the payload. The same job is also listed in the dhnt directory (`directory publish`; a `kind: job` listing is the one small gap there, if a card offer cannot carry it). |
-| 4 | Owner reads bids, screens candidates in a room, awards one, invites the winner | **exists**: `meet open --circle candidate`, `meet invite`, `meet ask`, `member invite EMAIL --circle work-apps`, `member accept`. **gap (A14)**: `sprint bid accept N --amount` (refused outside the range) computes each story's price as accepted bid × weight. The award goes through the Freelancer connector. |
+| 4 | Owner reads bids, screens candidates in a room, awards one, invites the winner | **exists**: `meet open --circle candidate`, `meet invite`, `meet ask`, `member invite EMAIL --circle work-apps`, `member accept`. **gap (A14)**: `sprint budget bid N --by NAME --amount --venue V` (refused outside the range) computes each story's price as accepted bid × weight. The award goes through the Freelancer connector. |
 | 5 | Contractor picks a story and shapes the app | **exists**: `shape scope set shape --app riverside --circle work-apps`, `meet shape claim`, `shape wish/verify`, `shape submit APP REV --story ID`. **small gap**: `shape submit --story` sets the story's assignee and claims it, so the card shows the story as committed. |
 | 6 | Owner approves the new version | **exists**: `shape approve` (owner-only, after verify), then `sprint accept`. |
-| 7 | Contractor is paid, per venue | **gap (A14)**: `sprint payout claim N STORY` is refused before approval. The owner then pays through the venue: `freelancer milestone release` or the PayPal `payouts send`, both approval-gated, each with an idempotency key; elsewhere `sprint payout confirm --venue other`. Each payment writes one ledger record: who, app, story, price, accepted_at, paid_at, venue, venue_ref. No amount goes into committed files when the sprint is private. |
+| 7 | Contractor is paid, per venue | **gap (A14)**: `sprint budget claim N STORY --as NAME` is refused before acceptance. The owner then pays through the venue: `freelancer milestone release` or the PayPal `payouts send`, both approval-gated, each with an idempotency key; elsewhere the owner records it; `sprint budget paid N STORY --venue V --ref R` records each payment once. Each payment writes one ledger record: who, app, story, price, accepted_at, paid_at, venue, venue_ref. No amount goes into committed files when the sprint is private. |
 
 ## Stories, in order (new sprint card; KISS)
 
@@ -109,3 +109,12 @@ Out of scope: Upwork/Fiverr, the split/contest option (§14), Stripe, the Sprint
 - Acceptance: the seated container run of `recipe-paid-work` on the gate host, with every named step PASS, every negative failing as intended, and the existing riverside rows still green by name.
 - Agent-identity judge, if `pkg/principal` or the front door is touched.
 - Smoke through the installed `bashy` after the pin bump.
+
+## As built (2026-12-17)
+
+- A14: yoke `pkg/weave/sprint_budget.go`, `bashy sprint budget show|set|weight|bid|claim|paid|ledger` (yoke e56bee25). Amounts are kept only in the host-local card and `payments/SPRINT.jsonl` beside the board, so privacy needs no switch.
+- Contract: `bashy/shapeware/paid-work` (A-01 to A-10).
+- Connectors: `bashy/examples/freelancer`, `bashy/examples/paypal`. Both use the `apps order` approval pattern: one money-risk needs request per exact item, plus a sent receipt. PayPal also uses the digest as `sender_batch_id`.
+- Runbook: `bashy/examples/paid-work/paid-work.bsh`, with kb page `run-paid-work`.
+- S4: yoke 75bc9128. `shape submit --story` claims the story.
+- S5: the e2e recipe, open at the time of writing.
