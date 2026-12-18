@@ -67,3 +67,4 @@
 {"op":"add","slug":"sprint-wrap-up-cleanup-leave-a-clean-state-for-the-next-sprint-m","id":"01a260cb-4e17-797d-8427-4c6ffe346fc2","tool":"claude-opus5.5-s813","at":"2026-12-10T16:31:06.264995Z"}
 {"op":"add","slug":"plan-work-review-model","id":"01a275c2-6675-76f9-b92b-5b008a8cf958","tool":"claude-opus5.5","at":"2026-12-14T18:13:24.215392Z"}
 {"op":"add","slug":"conduct-a-sprint-so-it-closes-in-minutes-the-reference-loop-and","id":"01a27d84-be92-7b2f-94fd-ba6b4730afdd","tool":"claude-fable5.2","at":"2026-12-16T06:23:01.268572Z"}
+{"op":"add","slug":"reviewing-a-sprint-handed-to-a-pool-manager-what-the-reviewer-do","id":"01a28b7d-d7d4-7923-9a2e-cd59c0f67f0e","tool":"claude","at":"2026-12-18T23:30:10.010049Z"}
