@@ -8,6 +8,9 @@ priority: p1
 labels:
     - fabric
 created: 2026-12-13T08:49:06.4376Z
+sprint: 929
+sprint_id: 9f650b23-0b76-5c6c-b1fb-e0d87df5cbd1
+sprint_title: 'Bounded auto evolve: the intake rod, graded intake and bounded sprints (MVP)'
 ---
 
 Owner, 2026-12-13: the KISS/MVP rule for the auto loops (D14) needs a deterministic, computed check against slop, over-engineering and overkill, not only instructions.
