@@ -377,23 +377,44 @@ All of it with fakes in a sandbox, no real account and no person present.
 - Contract judges for the new assertions; heavy runs on the gate host.
 - The agent-identity judge for every story that touches the front door or
   `pkg/bus`: `bc41aabac29a` (refer and open), `e0a54167c65d` (gated open),
-  `1c0bf9e17a49` (links), `4cb29b349729` (venues and jump) and `7a647c9cdc7f`
-  (notes into the room).
+  `1c0bf9e17a49` (links), `4cb29b349729` (the one-request case),
+  `5aeab993021f` (venues and jump) and `7a647c9cdc7f` (notes into the room).
 - `e0a54167c65d` also runs the outpost `member-access` judge. The note rod
   changes `bashy/examples/desk/notepad`, which has a `CONTRACT.md`: that
   contract changes first.
 
 ## Order of work
 
-Recorded on the card as priorities and dependencies (2026-12-18).
+Recorded on the card as priorities, sizes and dependencies (triage,
+2026-12-18). p1 is the path to the acceptance case; p2 is the rest of the
+acceptance and the proof that the standard is general; p3 is outside the
+acceptance sentence.
 
-| Wave | Stories | Closes when |
+| Wave | Stories (priority, points) | Closes when |
 |---|---|---|
-| 1 | `b45997110dda` URI contract, `6e91c72e355d` bridge contract | the contracts and judges exist and fail for the missing behaviour |
-| 2 | `bc41aabac29a` refer and open, `867eff48e8ca` bridge new and check, `03a8fbac8032` launch role | their judges pass; yoke is pushed before the bashy pin |
-| 3 | `0a43a3c5ff82` reference rods, `e0a54167c65d` gated open, `f98e8319ae02` offered rod, `1c0bf9e17a49` links | each story's own check passes |
-| 4 | `4cb29b349729` venues and jump, `7a647c9cdc7f` today and notes (p3, first to leave if the budget is short) | the two-assistant case passes |
-| 5 | one integrated run on the gate host | every judge passes on the candidate pins; one evidence record |
+| 1 | `b45997110dda` URI contract (p1, 3) · `6e91c72e355d` bridge contract (p1, 3) | the contracts and judges exist and fail for the missing behaviour |
+| 2 | `bc41aabac29a` refer and open (p1, 5) · `867eff48e8ca` bridge new and check (p1, 5) · `03a8fbac8032` launch role (p1, 3) | their own judges pass; yoke is pushed before the bashy pin |
+| 3 | `0a43a3c5ff82` meeting rods (p1, 5) · `e0a54167c65d` gated open (p2, 5; most risk, so it starts here) · `1c0bf9e17a49` links (p2, 3) | each story's own check passes |
+| 4 | `4cb29b349729` the one-request Google Meet case (p1, 5) · `e843e40e3681` im, calendar and note rods (p2, 5) · `f98e8319ae02` offered rod (p2, 2) | the two-assistant case passes |
+| 5 | `5aeab993021f` venues and jump (p2, 5) · `7a647c9cdc7f` today and notes (p3, 5) | each story's own check passes |
+| 6 | one test pass on the gate host | every judge passes on the candidate pins; one evidence record |
+
+Two stories were split at triage, with no new scope. The meeting rods are
+apart from the other three categories because the acceptance case waits only
+for Google Meet. The one-request case is apart from venues and jump because
+the request names the app, so it needs no venue list, and the venue work
+carries the open questions (the card field, the platform venue).
+
+If the budget is short, stories leave in this order: `7a647c9cdc7f`,
+`5aeab993021f`, `f98e8319ae02`. The acceptance sentence still holds without
+them.
+
+Testing follows the owner's rule of 2026-12-18: build every story first, then
+test once. A story closes on its own unit tests and its own contract judge.
+The agent-identity and member-access judges run once for each wave that
+touches the front door, on that wave's pins, and the result is recorded for
+every story in the wave. Nothing runs the full regression for one story;
+wave 6 is the one pass, and only the rows that reach changed code run again.
 
 Sprint 919 story A8 (`6c5ddbb761b0`) also registers `calendar`. Whichever of
 the two lands first registers it and the other reuses it. Sprint 920 stories

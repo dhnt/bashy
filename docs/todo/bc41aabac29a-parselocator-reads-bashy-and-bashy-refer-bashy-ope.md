@@ -11,6 +11,7 @@ sprint_id: e2f2ad04-bae1-5ced-8c96-b64ca26df368
 sprint_title: 'Apps bridge: one bashy:// reference, one bridge standard for outside apps, shared through taas'
 depends:
     - b45997110dda
+points: 5
 ---
 
 ref.Parse accepts both spellings and round-trips them; bashy refer REF|PATH prints the URI and can post it in a room; bashy open URI resolves through the ref registry and does the kind's read-only default (show a room, draw a page or app, read a file, show a tool card, hand over to the outside app). The URI is never placed into a shell command; open has no side effect; errors name the fix. Verify: ref unit tests for every spelling and the contract judge. Plan and prior-art record: docs/plan-apps-bridge-and-bashy-uri.md.
