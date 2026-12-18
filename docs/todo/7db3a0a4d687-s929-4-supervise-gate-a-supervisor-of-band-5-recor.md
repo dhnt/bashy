@@ -3,14 +3,17 @@ id: 7db3a0a4d687
 kind: feature
 title: 'S929.4 supervise gate: a supervisor of band 5 records judge, test level and hard stop before handoff'
 seq: 4811
-status: todo
+status: submitted
 priority: p1
 labels:
     - workflow
 created: 2026-12-18T20:48:57.441057Z
+assignee: pool-26yp43evdscq2jul
 sprint: 929
 sprint_id: 9f650b23-0b76-5c6c-b1fb-e0d87df5cbd1
 sprint_title: 'Bounded auto evolve: bounded kinds, a size check and bounded sprints (MVP)'
+submitted_by: pool-26yp43evdscq2jul
+submitted: 2026-12-18T21:46:51.125579Z
 ---
 
 Owner rule (2026-12-18): the auto evolve workflow always runs a bounded sprint, reviewed before handoff by a supervisor of a high band. Reviewed 2026-12-18 (Sprint 929 supervisor review); rewritten as what remains, and split: the hard stop is S929.5.
