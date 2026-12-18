@@ -3,14 +3,17 @@ id: ed2945e6ca0e
 kind: feature
 title: 'F2.5 bounded kinds: only kinds on the list (default bug) start a fix unattended'
 seq: 4810
-status: todo
+status: submitted
 priority: p1
 labels:
     - fabric
 created: 2026-12-18T20:12:06.173288Z
+assignee: pool-26yp43evdscq2jul
 sprint: 929
 sprint_id: 9f650b23-0b76-5c6c-b1fb-e0d87df5cbd1
 sprint_title: 'Bounded auto evolve: bounded kinds, a size check and bounded sprints (MVP)'
+submitted_by: pool-26yp43evdscq2jul
+submitted: 2026-12-18T22:02:04.576892Z
 ---
 
 Reviewed 2026-12-18 (Sprint 929 supervisor review). The story as first written repeated what Sprints 879 and 880 built; it is rewritten as what remains.
