@@ -3,12 +3,13 @@ id: "508604466870"
 kind: bug
 title: 'Spree check: a dependency named in untrusted item text must not count as requested'
 seq: 4822
-status: todo
+status: done
 priority: p2
 labels:
     - fabric
 reporter: qiangli
 created: 2026-12-18T22:05:37.428699Z
+closed: 2026-12-18T23:27:52.001329Z
 parent: 413d3d0bcab0
 ---
 
