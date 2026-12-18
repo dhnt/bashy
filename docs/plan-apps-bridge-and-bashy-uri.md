@@ -137,31 +137,38 @@ full    bashy://WHERE/APP-OR-KIND/ID...
           bashy://ana/todo/4fe66098              (uid)
           bashy://ana/kb/deploy-runbook          (slug)
           bashy://ana/files-docs/plan.md         (existing file form, unchanged)
-short   bashy:zoom/meeting/8431                  (WHERE taken from where the link sits)
+short   bashy:zoom/meeting/8431                  (the surface that shows it supplies WHERE)
+explicit bashy://ana/app/zoom/meeting/8431       (always valid; same item as the first line)
 ```
 
-- `WHERE` is a person, team or host. `APP-OR-KIND` is a built-in kind (kb,
+- `WHERE` is a person or a team. `APP-OR-KIND` is a built-in kind (kb,
   todo, sprint, meet, chat, person, tool, skill and the rest of the closed
   table) or the name of any registered app command (the existing `app` kind,
   `<command>/<id>`).
-- It is the link spelling of the existing grammar. `ref.Parse` learns it; the
-  short form equals today's `app:zoom/...`; `urn:dhnt:` stays valid. There is
-  no second grammar and no new id scheme: each entity keeps its handles.
-- An app joins by registering. A registered command that answers one resolve
-  call (an id in; a record with title, kind, summary and its own outside link
-  out) is addressable through the existing `AppResolver`.
-- `bashy refer REF|PATH` prints the URI and can post it in a room.
-  `bashy open URI` resolves it and does the kind's read-only default: show the
-  room, draw the page or app, read the file, show a tool's card, or hand over
-  to the outside app (a Zoom meeting reference opens Zoom).
+- It is the link spelling of the existing grammar, the locator in
+  `yoke/pkg/core/ref`: `bashy://WHERE/KIND/ID` is `KIND:ID@WHERE` and
+  `bashy:KIND/ID` is `KIND:ID`; `urn:dhnt:` stays valid. There is no second
+  grammar and no new id scheme: each entity keeps its handles.
+- An app joins by registering. A registered command that provides a bridge
+  role and answers the resolve call, `COMMAND show ID --json` (an id in; a
+  record with title, kind, summary and its own outside link out), is
+  addressable through the existing `AppResolver`.
+- `bashy refer REF|PATH` prints the full URI and can post it in a room.
+  `bashy open URI` resolves it and returns the record: show the room, draw the
+  page or app, read the file, show a tool's card. It launches nothing.
+  `bashy open --launch URI` hands the record's outside link to the app (a
+  Zoom meeting reference opens Zoom).
+- The rules that settle the grammar are in "Design rules settled 2026-12-18"
+  below.
 - Launch from anywhere:
   - in an assistant or terminal the agent sees the URI and calls `bashy open`;
-  - on the desktop bashy registers as the handler of the `bashy` scheme on
-    macOS, Windows and Linux;
-  - where a custom scheme is not clickable (Zoom chat, Discord, Telegram,
-    mail, a phone without bashy) the twin `https://dhnt.io/r/WHERE/APP/ID`
-    opens bashy when installed and otherwise shows what the viewer may see.
-    bashy pages, cards and team spaces render both spellings as links.
+  - bashy pages, cards and team spaces render both spellings as links;
+  - after Sprint 923 (owner, 2026-12-18; neither can be proven in a sandbox):
+    on the desktop the tray helper receives a clicked `bashy` link on macOS,
+    Windows and Linux (todo `dd5b67c110b7`), and where a custom scheme is not
+    clickable (Zoom chat, Discord, Telegram, mail, a phone without bashy) the
+    twin `https://dhnt.io/r/WHERE/APP/ID` opens bashy when installed and
+    otherwise shows what the viewer may see (todo `7a2b3a1fec5c`).
 - `bashy/docs/release-roadmap-and-versioning.md` lists a `bashy://` scheme as
   deferred. Sprint 923 ships it at the `experimental` tier and updates that
   note.
@@ -181,7 +188,18 @@ registered command that provides open roles and speaks `bashy-svc-v1`.
 | im | `im.link`, `im.send` (outgoing only) | one existing feed adapter | Discord, Telegram, Slack, Matrix |
 | calendar | `calendar.list`, `calendar.create`, `calendar.freebusy` | Google Calendar, `examples/calendar` | Outlook, CalDAV |
 | note | `note.list`, `note.read`, `note.write` | `notepad` | Notion, Obsidian, Google Docs |
+| launch | `launch` (start a host app or the browser) | the system opener on macOS, Windows and Linux; a fake for tests | a named browser or app |
 | existing | `email.read`, `email.send`, `drive.read`, `transcribe`, `search` | already rods | |
+
+The `launch` role (owner, 2026-12-18) is the one standard way bashy starts a
+program on the person's desktop, the browser included. The request names a
+target (an `http` or `https` address, a file, or an app link such as
+`facetime:`) and what opens it. The target is passed as an argument, never
+through a shell; only `http`, `https` and the schemes that registered rods
+declare are accepted; a host with no desktop answers `unavailable` with the
+fix and returns the link as data. `bashy open --launch` and `bashy meet jump`
+are its first callers. The places that call the system opener by hand today
+are not changed in this sprint.
 
 Every rod, whatever the category:
 
@@ -255,6 +273,59 @@ What the standard gives a person, for every app at once:
   transcription offered from a GPU machine, any registered app or tool the
   same way. No new mechanism.
 
+## Design rules settled 2026-12-18
+
+Owner agreed, 2026-12-18, after a review of the plan against the code. The
+contract stories assert each rule.
+
+1. **App ids may have several segments.** `SplitAppID` accepts
+   `zoom/meeting/8431`; the whole id goes to the app as one argument
+   (`bashy zoom show meeting/8431 --json`) and the app owns its meaning. Every
+   segment is checked as one segment is today (not empty, `.` or `..`, no
+   backslash, control character or encoded slash), with a cap on depth and
+   length. A `/` in an app id is refused today, so this is a recorded change
+   of behaviour; single-segment ids keep working.
+2. **The URI is a spelling of `ref.Locator`.** `ParseLocator` reads it;
+   `ref.Parse` and `Ref` are unchanged, because a `Ref` has no place for
+   `WHERE` and its callers must not gain a remote dimension unasked. `ref.Is`
+   and the scanners that find references in text see a URI as one token. The
+   surface that renders a short form (room, card, team space) expands it with
+   its own owner; `bashy refer` always prints the full form; a bare short form
+   in a terminal means the caller's own.
+3. **`WHERE` is a person or a team, never a host.** A host name is private to
+   its owner, so it cannot travel in a link; which outpost serves the item is
+   the owner's gate's routing. The existing files form keeps its `HOST`. A
+   name that is both a person and a team is refused, and the error names both
+   (to check in the contract story: whether the hub already keeps the two
+   unique against each other). The path is always `KIND/ID`: a first segment
+   outside the closed kind table is an app command, `app/COMMAND/ID` is always
+   valid and is what `bashy refer` prints when a command name equals a kind,
+   and the prefix `files-` is reserved.
+4. **The existing files-URI parsers stay.** `broker/files.go`,
+   `sharedfiles/member.go` and `cligw/offer_files.go` are not migrated here.
+   `bashy open` on a files URI delegates to `sharedfiles.ParseTarget`. One
+   shared table of cases holds what all of them must agree on, and its rules
+   for hostile input (no user part, no query, no fragment, no encoded slash)
+   hold for every `bashy://` URI at this tier. Folding the three into one is
+   a follow-up todo.
+5. **A rod may return records.** The rod result and the door envelope gain an
+   optional `records` array beside the file `outputs`. One record shape
+   serves a role's result, the resolve call and the part that draws it: `ref`,
+   `kind`, `title`, `summary`, `link` (the app's own address), `origin`, and
+   `start` and `end` for calendar. The judge is the existing
+   `examples/service-door` test for the door and `bashy bridge check` for
+   each rod. The only new shapeware surface is the one for `bashy://`.
+6. **Open returns data; launch is a separate step.** `bashy open` never
+   starts a program. `bashy open --launch` declares `exec` and `net` and
+   follows the approval policy; a person's own request to their assistant is
+   the consent. An open that arrives from a click in another program shows
+   the record and the person confirms before anything starts. Each rod
+   declares its link domains when it registers, and a link outside them is
+   refused with the fix.
+7. **Registering makes a rod addressable.** App references resolve today only
+   for the commands in the `refs.app_commands` list. A registered command
+   that provides a bridge role is allowed in addition to that list.
+
 ## Kept as decided, and not taken
 
 - The room on the outpost is the record; every other app is a view
@@ -277,7 +348,7 @@ What the standard gives a person, for every app at once:
 | Known pitfall | Answer here |
 |---|---|
 | A link handler that passes URI text to a shell | the URI is parsed by `ref.Parse` only and never placed into a command |
-| A link that acts when opened | open is read-only; anything with an effect needs an approval |
+| A link that acts when opened | open returns data and starts nothing; launch is a separate step with declared effects, confirmed by the person when the click came from another program |
 | Another program claiming the scheme | the `https` twin is the verifiable form |
 | A link that reveals private names | a reference resolves only what the viewer's audience may see |
 | Over-broad scopes, tenant-wide grants | the person's own account, the narrowest scopes, nothing tenant-wide |
@@ -296,7 +367,8 @@ All of it with fakes in a sandbox, no real account and no person present.
 - Bridge: the two-assistant case above, end to end; `bashy bridge check` passes for each reference rod against a
   fake app API; two fake people who both list a venue get one link from
   `bashy meet jump`; a rod scaffolded by `bashy bridge new` passes the judge
-  unmodified.
+  unmodified; the `launch` role passes with its fake provider, and each
+  refusal case.
 - Share: a reference opened by a second person is gated, served and shows
   as one ledger row; an unshared one is refused with the fix.
 - Contract judges for the new assertions; the agent-identity judge where the
