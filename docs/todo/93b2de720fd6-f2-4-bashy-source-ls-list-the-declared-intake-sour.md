@@ -3,7 +3,7 @@ id: 93b2de720fd6
 kind: task
 title: 'F2.4 ''bashy source ls'': list the declared intake sources'
 seq: 4228
-status: submitted
+status: done
 priority: p2
 labels:
     - fabric
@@ -12,6 +12,8 @@ assignee: pool-26yp43evdscq2jul
 sprint: 929
 sprint_id: 9f650b23-0b76-5c6c-b1fb-e0d87df5cbd1
 sprint_title: 'Bounded auto evolve: bounded kinds, a size check and bounded sprints (MVP)'
+closed: 2026-12-18T22:10:04.067558Z
+closed_by: pool-26yp43evdscq2jul
 submitted_by: pool-26yp43evdscq2jul
 submitted: 2026-12-18T22:08:29.92417Z
 ---
