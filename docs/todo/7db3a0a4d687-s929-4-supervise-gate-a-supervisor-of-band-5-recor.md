@@ -3,7 +3,7 @@ id: 7db3a0a4d687
 kind: feature
 title: 'S929.4 supervise gate: a supervisor of band 5 records judge, test level and hard stop before handoff'
 seq: 4811
-status: submitted
+status: done
 priority: p1
 labels:
     - workflow
@@ -12,6 +12,8 @@ assignee: pool-26yp43evdscq2jul
 sprint: 929
 sprint_id: 9f650b23-0b76-5c6c-b1fb-e0d87df5cbd1
 sprint_title: 'Bounded auto evolve: bounded kinds, a size check and bounded sprints (MVP)'
+closed: 2026-12-18T21:59:43.721417Z
+closed_by: pool-26yp43evdscq2jul
 submitted_by: pool-26yp43evdscq2jul
 submitted: 2026-12-18T21:46:51.125579Z
 ---

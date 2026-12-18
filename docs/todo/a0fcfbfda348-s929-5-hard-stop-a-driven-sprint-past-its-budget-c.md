@@ -3,7 +3,7 @@ id: a0fcfbfda348
 kind: feature
 title: 'S929.5 hard stop: a driven sprint past its budget closes in a good state and wakes the supervisor'
 seq: 4813
-status: submitted
+status: done
 priority: p1
 labels:
     - workflow
@@ -12,6 +12,8 @@ assignee: pool-26yp43evdscq2jul
 sprint: 929
 sprint_id: 9f650b23-0b76-5c6c-b1fb-e0d87df5cbd1
 sprint_title: 'Bounded auto evolve: bounded kinds, a size check and bounded sprints (MVP)'
+closed: 2026-12-18T21:59:54.108606Z
+closed_by: pool-26yp43evdscq2jul
 submitted_by: pool-26yp43evdscq2jul
 submitted: 2026-12-18T21:56:48.740392Z
 ---
