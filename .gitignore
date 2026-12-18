@@ -30,3 +30,6 @@ go.work.sum
 
 # bashy kb workflow lock (runtime, never committed)
 docs/kb/.workflow.lock
+
+# local opencode permission file written by bashy install-agent; never committed
+/opencode.json
