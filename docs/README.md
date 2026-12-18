@@ -1096,6 +1096,14 @@ Architecture proposal following the self-improvement survey. Intake becomes decl
 
 What dhnt/bashy can learn from the DGM and HGM repositories (both Apache-2.0). It reads their outer loops (archive with score-and-children parent choice, diagnose-then-self-modify, staged evaluation; clade metaproductivity via Thompson sampling, separate expand and measure decisions, a hard evaluation budget) and maps them to bashy's lineage refs, contain sandbox, agent-bench packs and real-outcome signals. It proposes adopting the algorithms in Go for the agent harness only (skill-scripts, briefs, rules), never the engine or the evaluator, with a sealed held-out gate and a five-step pilot.
 
+## teamspace-candidates-wire-contract.md
+
+The public wire contract for teamspace candidates (Sprint 926 S7): after a job
+is posted the owner's team page takes applications and meeting requests from
+any signed-in account, and only the owner lists the candidates, each linked to
+their own page, to pick whom to follow up. Endpoints, rules and the contract
+assertion; the hub implements it (S8), the yoke fake implements it for tests.
+
 ## plan-paid-work-workflow-e2e.md
 
 Sprint 926. Validates the whole paid-work workflow end to end before the first
