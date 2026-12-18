@@ -3,15 +3,18 @@ id: 4a9a84defd87
 kind: bug
 title: S4 Glue fixes found by the paid-work e2e (shape submit --story claims the story; job listing; invitation link)
 seq: 4783
-status: assigned
+status: done
 priority: p2
 reporter: claude-opus5.5
 created: 2026-12-17T23:34:49.822445Z
-weave: 25
-assignee: codex-gpt6-astra
+assignee: claude-opus5.5
 sprint: 926
 sprint_id: 885b5917-3f30-58ed-a3c6-a0e3036c054d
 sprint_title: 'Paid work: validate the contracting workflow end to end (A/O/C on Riverside Bikes)'
+closed: 2026-12-18T00:39:06.866135Z
+closed_by: claude-opus5.5
+submitted_by: claude-opus5.5
+submitted: 2026-12-18T00:38:39.890735Z
 ---
 
 Plan docs/plan-paid-work-workflow-e2e.md, story S4. Small glue fixes the paid-work workflow needs; root cause first for each, recorded in the commit message, one test per fix. Scope is (a) only, plus (b) and (c) if they are one-line pointers; nothing else.

@@ -3,13 +3,16 @@ id: 03d5ebbe01cc
 kind: feature
 title: 'A14 Payment for the pilot: a range on the sprint, a weight per story, the ledger, and a claim on approval'
 seq: 4746
-status: todo
+status: done
 priority: p1
 reporter: claude-fable5.2
 created: 2026-12-17T12:02:28.865928Z
+assignee: claude-opus5.5
 sprint: 926
 sprint_id: 885b5917-3f30-58ed-a3c6-a0e3036c054d
 sprint_title: 'Paid work: validate the contracting workflow end to end (A/O/C on Riverside Bikes)'
+closed: 2026-12-18T00:08:05.767976Z
+closed_by: claude-opus5.5
 ---
 
 Owner, 2026-12-17: the payment features must be ready so dhnt/bashy can be tested with real work. Plan: docs/plan-everyday-users-2026-12.md sections 12 and 15. Depends on A13 (f104743f6de1), which verifies what exists and names the gaps; build only what A13 shows missing, and reuse the usage ledger behind 'bashy offer ledger' and the signed receipts design in docs/sprint-740-master-execution-plan.md. Smallest set that lets one real paid story run end to end:
