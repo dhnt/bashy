@@ -16,10 +16,7 @@ source:
 created: "2026-12-18T23:30:10Z"
 ---
 
-Before handoff:
-- Inspect the code behind every story before you judge it. In Sprint 929 five stories were written from discussion; inspection showed most of each already built, and they were rewritten as what remains (docs/sprint-929-master-execution-plan.md).
-- Cut each story to the minimum working feature and file every advanced part as a todo with no sprint.
-- Write the plan with the order, and per story the size, the test level and the judge.
+The review rule itself is in the shipped supervisor skill: read it with `bashy supervisor`. This page keeps only the traps met when the manager is leased from the pool.
 
 Handoff:
 - bashy sprint handoff N --to band:L4 --vendor TOOL --reviewer YOURSEAT -m BRIEF leases a manager from the pool. From an unattended session it is refused without --yolo; that flag starts the tool with its approvals and its sandbox both off, so ask the person first and say both.
