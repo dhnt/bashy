@@ -8,14 +8,9 @@ priority: p0
 labels:
     - examples
 created: 2026-12-17T16:28:03.049072Z
-sprint: 921
-sprint_id: c8fd26b5-f343-5ad2-87cc-34947dd75219
-sprint_title: 'On-call elf follow-up: track the DEV submission and fix the known issues left by Sprint 918'
-depends:
-    - f4a116f9f8e1
-    - efa8383c48cc
-    - 26c7b332d6a3
-    - 22ab742fea2a
+due: 2026-12-23T00:00:00Z
 ---
 
 Owner actions, tracked here: review the post draft and the terminal recording (owner's local non-public folder .agents/s918/); convert or upload the cast as the demo video; add the tag openclawchallenge; publish from the owner's DEV account (one entry per person); submit the OpenShell feedback survey (required for the North Pole Security award); confirm residency eligibility and the patent-attorney check of the contest licence wording. An agent keeps the draft current with F2 to F5 and reminds the owner on 12-20 and 12-22. Done when the owner has published and submitted, or decided not to.
+
+Moved off Sprint 921 on 12-18 when the sprint ended (owner: "close this sprint as appropriate and move on"); only the owner's steps remain. Ready in the owner's private folder: the post draft (Santa Mode framed as one scenario any small business could run; disclosures cover the open models used for the video) and the video, draft D. Owner steps: upload the video, publish the post with #openclawchallenge, submit the OpenShell survey, by 2026-12-23 11:59 PM PST (request 66260f81). Demo evidence: the 12-17 fresh-clone run, 10 of 10 on the gate host; nothing under examples/on-call-elf has changed since. A re-run on 12-18 could not start: the gate host's Linux VM was not answering and the other host was unreachable. Remind the owner on 12-20 and 12-22.
