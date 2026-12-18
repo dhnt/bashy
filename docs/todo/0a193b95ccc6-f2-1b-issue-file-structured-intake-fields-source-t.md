@@ -15,3 +15,4 @@ Problem: tier/ref/count live as body text (issue_intake.go feedbackMetadata pars
 Change: fields in frontmatter; body text still read for old items.
 Acceptance: unit tests for each field and a legacy item.
 Design: docs/design-bashy-fabric.md
+Added at the Sprint 929 supervisor review, 2026-12-18: one identity helper for the older routes (meet adopt in yoke/pkg/meet/adopt.go, shape-feed), so they compute item identity as the declared route already does (source NUL native id through feedbackID); existing IDs keep resolving. The declared route needs nothing.

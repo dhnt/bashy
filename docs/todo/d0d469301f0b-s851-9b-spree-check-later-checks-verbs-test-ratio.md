@@ -20,3 +20,4 @@ Split from S851.9 (413d3d0b) when Sprint 929 was cut to MVP, 2026-12-18. Taken u
 - A kb page for all users in the shipped defaults, 'spree and just enough', one example each.
 - Deferred further: the hunk-necessity oracle (revert each hunk and rerun tests, arXiv 2611.34875); only if the size gate proves too coarse.
 Design: docs/design-bashy-fabric.md D14.
+Added at the Sprint 929 supervisor review, 2026-12-18: the shaped-app repairGate path; totals per item across several runs, so splitting a change does not evade the budget; a budget table by kind for items that carry no points.
