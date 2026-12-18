@@ -3,14 +3,17 @@ id: a0fcfbfda348
 kind: feature
 title: 'S929.5 hard stop: a driven sprint past its budget closes in a good state and wakes the supervisor'
 seq: 4813
-status: todo
+status: submitted
 priority: p1
 labels:
     - workflow
 created: 2026-12-18T21:05:18.889099Z
+assignee: pool-26yp43evdscq2jul
 sprint: 929
 sprint_id: 9f650b23-0b76-5c6c-b1fb-e0d87df5cbd1
 sprint_title: 'Bounded auto evolve: bounded kinds, a size check and bounded sprints (MVP)'
+submitted_by: pool-26yp43evdscq2jul
+submitted: 2026-12-18T21:56:48.740392Z
 ---
 
 Owner rule (2026-12-18): a sprint over budget is closed, in a good state, and the supervisor plans a new sprint with new stories from the current goal. Split from S929.4 at the Sprint 929 supervisor review: it is a different part of the code (the drive loop and the close) and each half is about half an hour of agent work; no new scope.
