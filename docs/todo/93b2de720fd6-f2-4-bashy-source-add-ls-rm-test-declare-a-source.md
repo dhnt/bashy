@@ -8,6 +8,9 @@ priority: p2
 labels:
     - fabric
 created: 2026-12-13T08:28:36.097937Z
+sprint: 929
+sprint_id: 9f650b23-0b76-5c6c-b1fb-e0d87df5cbd1
+sprint_title: 'Intake rod: one list of sources, any kind, one identity (MVP)'
 ---
 
 Change: Bash# skill-script or thin verb that writes only ~/.bashy/watch/presets/<name>.json and a schedule.json entry; test runs it once in preview.
