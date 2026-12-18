@@ -53,8 +53,10 @@ What is not built, and is this sprint:
 
 ## Stories, in order
 
-One worker takes the stories in this order. Sizes are points as the
-triage duty uses them; one point is about half an hour of agent work.
+One worker takes the stories in this order. Sizes are points on the
+ladder's scale (1, 2, 3, 5, 8; estimated at 5, 8, 12, 20 and 30 minutes of
+agent work). Corrected 2026-12-18: this line first said one point was
+about half an hour, which the code contradicts.
 
 | # | Story | Size | Repos | Tests | Judge |
 |---|---|---|---|---|---|
