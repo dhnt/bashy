@@ -4,7 +4,7 @@ kind: feature
 title: 'S851.9b spree check, later checks: verbs, test ratio, cost stop during a run, smell checks, calibration'
 seq: 4812
 status: todo
-priority: p2
+priority: p3
 labels:
     - fabric
 created: 2026-12-18T20:53:43.255918Z
@@ -21,3 +21,4 @@ Split from S851.9 (413d3d0b) when Sprint 929 was cut to MVP, 2026-12-18. Taken u
 - Deferred further: the hunk-necessity oracle (revert each hunk and rerun tests, arXiv 2611.34875); only if the size gate proves too coarse.
 Design: docs/design-bashy-fabric.md D14.
 Added at the Sprint 929 supervisor review, 2026-12-18: the shaped-app repairGate path; totals per item across several runs, so splitting a change does not evade the budget; a budget table by kind for items that carry no points.
+Reviewed 2026-12-18 (Sprint 930 supervisor review): held, not built. The first cut (S851.9, yoke 68307d89 and 75954d05) has run on no real change yet, and this todo's own rule is to wait for that. Take up with the first verdicts from real reviews.

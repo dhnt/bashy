@@ -1331,3 +1331,7 @@ remote steering (Sprint 916) and of planning with a person (Sprint 917).
 ## sprint-929-master-execution-plan.md
 
 Plan for Sprint 929, written at the supervisor review of 2026-12-18. Auto evolve was stopped after a week in which far more items were opened than closed; the owner then ruled that only inherently bounded work is fixed with no person in the loop and that every sprint is bounded and reviewed before handoff. The review inspected the code behind each story and found most of it built (the triage duty, the stop rules, the supervise verb, the clean close). The plan lists what remains as six small stories in order, each with its size, test level and judge, the cost with a hard stop, the handoff notes for the sprint manager, and the five advanced parts filed as backlog todos for a later review.
+
+## sprint-930-master-execution-plan.md
+
+Plan for Sprint 930, written at the supervisor review of 2026-12-18. The owner asked for a sprint from the five todos Sprint 929 left for later. Inspection at source kept two parts: the triage brief asks a seat for a priority and points and defines neither, though two gates read them; and nothing stops a todo joining a supervised sprint that is already running. The other three todos are held, each with what was found and when to take it up. The plan gives the two stories in order, the cost with its measured basis and hard stop, the test level and judge, and the handoff notes, including that this is the first sprint dispatched through the gate Sprint 929 built.
