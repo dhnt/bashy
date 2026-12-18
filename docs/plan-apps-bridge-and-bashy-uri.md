@@ -106,20 +106,22 @@ Sources:
 | Need | Existing piece | Where |
 |---|---|---|
 | The room and its record | `bashy meet`, `bashy chat`, `bashy inbox` | `yoke/pkg/meet`, `yoke/pkg/bus` |
-| One grammar for naming anything | `<kind>:<id>`, handles seq, uid and slug, the `app` kind | `yoke/pkg/core/ref`, `docs/uniform-ref-addressing.md` |
+| One grammar for naming anything | `<kind>:<id>`, handles seq, uid and slug, the `app` kind | `yoke/pkg/core/ref` (the package comments are the record) |
 | A reference to another person's file | `bashy://HOST/files-NAME/PATH` | `yoke/pkg/broker/files.go`, `yoke/pkg/cligw/offer_files.go` |
 | What a person publishes | profile card (`links`, `tags`, `agents`), per audience | `yoke/pkg/social/card/model.go` |
 | An outside app as a tool | `bashy commands add`; service roles and rods; `bashy-svc-v1` | `bashy/docs/service-rod-contract.md`, `bashy/examples/google/` |
-| A vendor MCP server as a tool, with sign-in | `toolbox add`, `toolbox signin` (features not yet done) | `bashy/examples/toolbox/` |
+| A vendor MCP server as a tool, with sign-in | `toolbox add`, `toolbox signin` (every feature still `tbd`; the reference rods do not depend on it) | `bashy/examples/toolbox/` |
 | Chat app adapters | feed envelope; Slack, Discord, Telegram, Matrix adapters | `yoke/pkg/feed` |
 | A shared app or tool, metered | `bashy offer`, `bashy remote call`, `bashy offer ledger` | `yoke/pkg/offer`, `yoke/pkg/broker` |
 | Showing an app or page | `bashy show-app`, `bashy viewer open`, `bashy browser open` | `bashy/examples/show-app` |
-| Calendar and notes | `examples/calendar`, Google Calendar verbs, `notepad` | `bashy/examples/` |
+| Calendar and notes | `examples/calendar`, Google Calendar verbs in the `google` tool, `notepad` | `bashy/examples/calendar`, `bashy/examples/google`, `bashy/examples/desk/notepad` |
 | Audio to text | `transcribe-whisperx`, `record` | `bashy/examples/oss-rods/`, `bashy/examples/record` |
 | Consent and tokens | `bashy approve`, `bashy ask`, `bashy secret` | `yoke/pkg/ask`, `yoke/pkg/secrets` |
 
 Nothing for Zoom, Teams, Google Meet, Webex or Jitsi exists yet, and no code
-joins audio or video.
+joins audio or video. The `google` tool has Calendar verbs and no Meet verb:
+the Google Meet rod adds one (a Meet space, or a Calendar event that carries
+a Meet link; the route and its scope are verified at the source by the story).
 
 ## Part 1: the `bashy://` reference
 
@@ -163,7 +165,8 @@ explicit bashy://ana/app/zoom/meeting/8431       (always valid; same item as the
 - Launch from anywhere:
   - in an assistant or terminal the agent sees the URI and calls `bashy open`;
   - bashy pages, cards and team spaces render both spellings as links;
-  - after Sprint 923 (owner, 2026-12-18; neither can be proven in a sandbox):
+  - in Sprint 927, after this one (owner, 2026-12-18; neither can be proven
+    in a sandbox):
     on the desktop the tray helper receives a clicked `bashy` link on macOS,
     Windows and Linux (todo `dd5b67c110b7`), and where a custom scheme is not
     clickable (Zoom chat, Discord, Telegram, mail, a phone without bashy) the
@@ -184,7 +187,7 @@ registered command that provides open roles and speaks `bashy-svc-v1`.
 
 | Category | Roles (minimum) | Reference rods | Any agent can add |
 |---|---|---|---|
-| meeting | `meeting.create`, `meeting.list`, `meeting.notes` | Google Meet (the registered `google` tool), Jitsi (a URL) | Zoom, Teams, Webex |
+| meeting | `meeting.create`, `meeting.list`, `meeting.notes` | Google Meet (a new verb in the registered `google` tool), Jitsi (a URL) | Zoom, Teams, Webex |
 | im | `im.link`, `im.send` (outgoing only) | one existing feed adapter | Discord, Telegram, Slack, Matrix |
 | calendar | `calendar.list`, `calendar.create`, `calendar.freebusy` | Google Calendar, `examples/calendar` | Outlook, CalDAV |
 | note | `note.list`, `note.read`, `note.write` | `notepad` | Notion, Obsidian, Google Docs |
@@ -307,7 +310,7 @@ contract stories assert each rule.
    shared table of cases holds what all of them must agree on, and its rules
    for hostile input (no user part, no query, no fragment, no encoded slash)
    hold for every `bashy://` URI at this tier. Folding the three into one is
-   a follow-up todo.
+   Sprint 927 (todo `ce2267b8ed08`).
 5. **A rod may return records.** The rod result and the door envelope gain an
    optional `records` array beside the file `outputs`. One record shape
    serves a role's result, the resolve call and the part that draws it: `ref`,
@@ -371,5 +374,27 @@ All of it with fakes in a sandbox, no real account and no person present.
   refusal case.
 - Share: a reference opened by a second person is gated, served and shows
   as one ledger row; an unshared one is refused with the fix.
-- Contract judges for the new assertions; the agent-identity judge where the
-  front door or `pkg/bus` is touched; heavy runs on the gate host.
+- Contract judges for the new assertions; heavy runs on the gate host.
+- The agent-identity judge for every story that touches the front door or
+  `pkg/bus`: `bc41aabac29a` (refer and open), `e0a54167c65d` (gated open),
+  `1c0bf9e17a49` (links), `4cb29b349729` (venues and jump) and `7a647c9cdc7f`
+  (notes into the room).
+- `e0a54167c65d` also runs the outpost `member-access` judge. The note rod
+  changes `bashy/examples/desk/notepad`, which has a `CONTRACT.md`: that
+  contract changes first.
+
+## Order of work
+
+Recorded on the card as priorities and dependencies (2026-12-18).
+
+| Wave | Stories | Closes when |
+|---|---|---|
+| 1 | `b45997110dda` URI contract, `6e91c72e355d` bridge contract | the contracts and judges exist and fail for the missing behaviour |
+| 2 | `bc41aabac29a` refer and open, `867eff48e8ca` bridge new and check, `03a8fbac8032` launch role | their judges pass; yoke is pushed before the bashy pin |
+| 3 | `0a43a3c5ff82` reference rods, `e0a54167c65d` gated open, `f98e8319ae02` offered rod, `1c0bf9e17a49` links | each story's own check passes |
+| 4 | `4cb29b349729` venues and jump, `7a647c9cdc7f` today and notes (p3, first to leave if the budget is short) | the two-assistant case passes |
+| 5 | one integrated run on the gate host | every judge passes on the candidate pins; one evidence record |
+
+Sprint 919 story A8 (`6c5ddbb761b0`) also registers `calendar`. Whichever of
+the two lands first registers it and the other reuses it. Sprint 920 stories
+B2a and B3b follow this sprint's im and note contracts.
