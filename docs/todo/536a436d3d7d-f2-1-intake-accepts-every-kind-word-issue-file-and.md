@@ -3,14 +3,17 @@ id: 536a436d3d7d
 kind: task
 title: 'F2.1 intake accepts every kind word: issue.File and the watch intake sink'
 seq: 4225
-status: todo
+status: submitted
 priority: p2
 labels:
     - fabric
 created: 2026-12-13T08:28:34.060578Z
+assignee: pool-26yp43evdscq2jul
 sprint: 929
 sprint_id: 9f650b23-0b76-5c6c-b1fb-e0d87df5cbd1
 sprint_title: 'Bounded auto evolve: bounded kinds, a size check and bounded sprints (MVP)'
+submitted_by: pool-26yp43evdscq2jul
+submitted: 2026-12-18T22:06:01.469249Z
 ---
 
 Reviewed 2026-12-18 (Sprint 929 supervisor review); cut to what remains.
