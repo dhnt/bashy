@@ -3,15 +3,14 @@ id: c9383707b94c
 kind: test
 title: 'S5 E2E recipe-paid-work on Riverside Bikes: budget to payout, agents only, fakes only'
 seq: 4784
-status: assigned
+status: todo
 priority: p1
 reporter: claude-opus5.5
 created: 2026-12-17T23:34:50.277494Z
-weave: 28
 assignee: codex-e7fdbc75
-sprint: 926
-sprint_id: 885b5917-3f30-58ed-a3c6-a0e3036c054d
-sprint_title: 'Paid work: validate the contracting workflow end to end (A/O/C on Riverside Bikes)'
+sprint: 928
+sprint_id: 279516ac-e3cc-5548-8464-ee2905caa7f5
+sprint_title: 'Paid work: close-out of Sprint 926 (remaining defects, real-API check, batched e2e)'
 ---
 
 Plan docs/plan-paid-work-workflow-e2e.md, story S5 (read sections "Assumption", "One runbook", "The workflow" first). Add the recipe-paid-work row to bashy/tests/starter-gate-e2e (README.md explains the harness; members_test.go is the closest journey: card, directory publish/search, sign-up, chat, meet shape claim, team setup, shape wish/verify/approve; recipe-aoc is the A/O/C row on Riverside Bikes). Reuse that harness; add no new transport, runner or sandbox.
