@@ -1,8 +1,8 @@
 # Research: complement the social networks, and one source with many submissions
 
-Research and plan, 2026-12-11. Spec for the backlog sprint "Social creators:
-bridge to the agentic home". Planning only. Nothing here starts work before
-the owner reviews the sprint. Builds on `research-creator-production-hub.md`
+Sprint 841, owner review 2026-12-18. Five stories share one solo-owner workflow.
+Directory implementation belongs to #886, vendor-specific shaping to #846.
+Builds on `research-creator-production-hub.md`
 (platform API limits, the production record, boundaries) and does not restate
 it.
 
@@ -52,72 +52,56 @@ not recorded here.
 - a verb that posts to TikTok, Instagram, Facebook or LinkedIn;
 - metrics pulls;
 - payment;
-- a directory search over cards;
+- the full cross-network index described below (see the partial client in `yoke/pkg/social/directory.go`);
 - any metadata about a person's apps on their card. Card lookup today is by
   id or email only (`/api/v1/profiles/{id}`, `?email=`).
 
-## Access policy: official API first, then the browser add-on
+## Submission policy and network matrix
 
-Owner, 2026-12-11. Few sites offer or maintain an official API, so dhnt and
-bashy reach social network data, and any other site's data, by two routes
-in this order:
+Selection is per operation. An app discovery route in
+`bashy/examples/apps/starters.yaml` describes an interface. Only an enabled
+write adapter with the owner's access can deliver through it. An API for
+reading profiles does not grant posting rights. Recheck permissions when
+a destination or its terms change. No credential goes in a pack.
 
-1. **The official API**, where one exists and the person can get access,
-   with the person's own credentials (as `google youtube-upload` does).
-2. **Otherwise, the bashy browser add-on** in the person's own logged-in
-   browser (`bashy browser --mode live`, the live hub and extension in
-   `yoke/pkg/browser/live`). This is the route `founder-bootcamp` already
-   uses for funding, patent and company sites. The person logs in, and the
-   agent navigates, reads and fills. The person handles CAPTCHAs and
-   uploads, and clicks the final submit or post. The working lessons are
-   in the kb page `social-follow-sessions-agent-prepares-the-page-human-clicks`.
-
-What the add-on route covers:
-- reading the person's own posts, their own metrics and the comments on
-  their own posts;
-- filling a post or a form from an approved draft;
-- copying the resulting post URL back into the submission record.
-
-It acts only as that person, in their own session, and only with their go.
-It never does bulk collection of other people's data, and never engagement
-automation (see Boundaries).
-
-**Sites whose terms forbid automation (owner, 2026-12-11).** Some networks'
-terms forbid automated access, including Meta, LinkedIn and TikTok, and
-breaking those terms can cost the creator their account. For such a site,
-the add-on does not fill or read the page. Instead, the network record
-documents the restriction, citing its terms, and the route is the
-side-by-side data sheet:
-- the original site opens next to a prepared sheet
-  (`bashy browser copysheet`, which ships today), with one Copy button per
-  field;
-- the person copies each value as is, pastes it and submits;
-- the agent records the post URL that the person gives back.
-
-The person does all the typing and submitting, which keeps within the
-site's policy.
-
-Each target record names its route: `api`, `browser`, `sheet` or `email`,
-and states its basis in the site's terms. A record whose official route
-needs app review uses `browser` until that access is granted, or `sheet`
-if the terms forbid automation.
-
-## Network integration matrix
-
-The routes come from `apps/starters.yaml` (verified 2026-12-03, due for
-recheck by 2027-01-02).
-
-| Network | Where the home link goes | Official route (record) | Until then: browser add-on, or the sheet where terms forbid automation (story 1 verifies each) |
+| Destination | Home link | Route | Basis for this release |
 |---|---|---|---|
-| YouTube | channel links, description | `api`, access `account`: Data API with the creator's own project (`youtube-upload` ships) | n/a |
-| Instagram | bio link | `api`, access `account`: Instagram API with Instagram Login, professional accounts | add-on fills the post, the person posts |
-| Facebook | Page about, post | `api`, access `review`: Graph API after app review | add-on |
-| LinkedIn | profile featured, post | `api`, access `review`: permissions vary by product | add-on |
-| TikTok | bio link | `api`, access `review`: Display API; posting needs an audit (unconfirmed) | add-on |
-| Community blog portal | post footer, profile | none known | add-on fills the post, the person posts |
+| YouTube | Description | `api` | [Developer policies](https://developers.google.com/youtube/terms/developer-policies) and [video insert](https://developers.google.com/youtube/v3/docs/videos/insert). Only the owner's authorized channel through `bashy google youtube-upload`. No upload without a separate go. |
+| Facebook | Page or post | `sheet` | [Terms](https://www.facebook.com/terms.php) and [Meta guidance](https://about.fb.com/news/2021/04/how-we-combat-scraping/) require permission for automated collection. The terms page redirected to login. No browser automation authorized. |
+| Instagram | Bio | `sheet` | [Terms](https://help.instagram.com/581066165581870). Direct review unavailable. No automated page access or posting permission established. |
+| LinkedIn | Featured or post | `sheet` | [Agreement §8](https://www.linkedin.com/legal/user-agreement) restricts unauthorized automated access. No posting grant assumed. |
+| TikTok | Bio | `sheet` | [US terms](https://www.tiktok.com/legal/page/us/terms-of-service/en) inaccessible here. [Direct Post](https://developers.tiktok.com/doc/content-posting-api-get-started/) limits unaudited clients to private visibility. No Direct Post integration here. |
+| WordPress.com community blog | Footer | `sheet` | [Terms](https://wordpress.com/tos/). No site-specific write authorization established. Manual handoff even if an API exists. |
 
-Records still to add: community blog portals (generic), Threads, Bluesky,
-Substack. Each new network is one record. No network ever needs a new verb.
+A sheet opens the original site beside `bashy browser copysheet`. No agent
+reads, fills or submits the page. The owner pastes and submits, then returns
+the post URL. Browser filling and email require separately enabled routes.
+Unknown routes fail closed.
+
+## Owner review and reuse decision
+
+The owner approved extending the existing default workflow on 2026-12-18.
+Use the same steps for a work, a pitch or a proposal. Only inputs and
+destination records change. The hub supplies identity and discovery through
+public interfaces. Private source, drafts and receipts stay with the owner.
+
+- `bashy/examples/workflow/workflow.bsh` already handles role assignment,
+  budgets and resumption. Shape the owner's copy around preparation,
+  review and follow-up. Approval of a recipe never approves delivery.
+- `bashy/examples/trove/trove.bsh` resolves owner files. Pin the material used
+  for each draft. Changing inputs requires another review.
+- `bashy/examples/apps/apps.bsh` reads shared `dhnt.order/v1` receipts.
+  Reuse this store and the Today composer in
+  `bashy/examples/today/runner/engine.bsh`. Keep draft content private.
+- Reuse the approval pattern in `bashy/examples/showcase/showcase.bsh`
+  and manual handoff in `bashy/examples/founder-bootcamp/bootcamp.bsh`.
+  Bind each go to one target and revision. Stop uncertain retries until
+  the outcome has been reconciled. Treat pack values as data only.
+- External comparison: [Huginn](https://github.com/huginn/huginn) (MIT)
+  connects agents through events. Reuse the separation of steps and
+  destinations as an idea only. No imported code, scraper or second runner.
+  Keep the existing signed feed and local filter instead of adding a hub
+  feed algorithm. Never expose private requests in public works.
 
 ## General pattern for any network
 
@@ -199,9 +183,7 @@ the person decides at each go:
    third-party service they own such as Google Drive, mounted by `trove`
    (`dir:`, `dir:PATH@host`, `drive:`).
 2. **Targets as data.** One record per destination holds its requirements
-   (fields, word limits, attachments), the deadline, the route (`api`,
-   `email`, or `browser`, where the add-on fills the portal in the person's
-   own browser and the person submits) and the terms.
+   (fields, word limits, attachments), the deadline, the route (`api` or `sheet` for this release) and the terms.
    A network record is one target kind. Adding a destination means adding a
    record.
 3. **Fan out.** One draft per target, made from a pinned source revision.
@@ -280,7 +262,7 @@ sprint.
   holds directory and relationship data only.
 - Never tell followers to leave a network. The home adds to it.
 
-## Backlog sprint: stories
+## Sprint 841 acceptance
 
 1. **This document** (spec). Acceptance: the scrub gate passes, and every
    "ships" claim names a command or file.
@@ -297,14 +279,8 @@ sprint.
      to a Today row.
    - Acceptance: one follower-shaping fixture, a topic filter, which leaves
      the creator's data and other followers' views unchanged.
-4. **One source, many submissions, built generically.** First check what
-   `workflow`, `trove` and the `apps orders` receipts already cover, and
-   extend those. A new shapeable app covers only what is missing. Working
-   name: "submissions"; agents settle the verb names. It has no per-domain
-   code: target kinds are data packs, and every step is a CLI verb with
-   `--json`.
-   - Checkpoint: the reuse check comes back as a short written finding
-     for the owner to review before any new app is built.
+4. **One source, many submissions, built generically.** Extend the existing
+   workflow with data packs and JSON verbs. Owner reviewed reuse above.
    - Acceptance: a conform contract and a cli_test through all five steps
      with a fake target.
    - Acceptance: no network calls in the tests, and every submission waits
@@ -315,15 +291,18 @@ sprint.
      the generic fan-out over it. It writes per-network drafts, each with a
      link back to the home. Each draft is delivered by the record's route.
      Where a network has a usable official API, that route is used (today
-     only YouTube's). Everywhere else the browser add-on fills the post in
-     the creator's own browser and the creator clicks post. The resulting
-     post URL is recorded.
+     only YouTube's). Other records use the manual sheet
+     route. Verify each sheet's fields and absence of page automation.
+     Record the returned URL.
    - The funding pack, a dogfood for the owner's applications. The public
      repo holds no private funder data.
    - Acceptance: `--json` output, a test per network record, and no network
      calls in the tests.
    - College and job packs are follow-up stories.
-6. **The cross-network directory: wire contract, client and verbs.** A
+
+### Transferred to Sprint 886
+
+**The cross-network directory: wire contract, client and verbs.** A
    `docs/` wire contract for the card index and the search query, the client
    in yoke `pkg/social`, bashy publish and search verbs, and artisan and
    submissions republishing on change, with the signature check on read.
@@ -344,5 +323,5 @@ sprint.
 
 **Recorded gap, no build planned:** the home is unreachable while the
 creator's laptop sleeps. The existing remedy is a satellite or a shaping
-host. Story 6 softens the gap for discovery, because the index stays
+host. Sprint 886 softens the gap for discovery, because the index stays
 readable on the hub.
