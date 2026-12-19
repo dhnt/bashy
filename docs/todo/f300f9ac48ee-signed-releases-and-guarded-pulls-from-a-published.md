@@ -3,13 +3,17 @@ id: f300f9ac48ee
 kind: task
 title: Signed releases and guarded pulls from a published upstream
 seq: 4110
-status: assigned
+status: done
 priority: p0
 created: 2026-12-11T19:15:42.680596Z
 assignee: codex-shape
 sprint: 842
 sprint_id: 748b4fe4-c444-5f07-9950-06571759f838
 sprint_title: 'Published apps: a developer''s app is the upstream for many owners'
+closed: 2026-12-19T15:52:35.30931Z
+closed_by: codex-shape
+submitted_by: codex-shape
+submitted: 2026-12-19T15:42:31.495871Z
 ---
 
 R10 item 4. Depends on Sprint 840 G4 (pull from upstream). Publisher signs releases with the card key; a copy refuses a release whose signature fails; a pull that widens declared effects waits for the user's go; option to run an unknown publisher's app in the existing sandbox. Acceptance: tests for bad signature refused, effect-widening pull held, same-effect pull applied behind the scenes. Spec: docs/plan-shapeware-facets-surfaces-runtime.md R10.
