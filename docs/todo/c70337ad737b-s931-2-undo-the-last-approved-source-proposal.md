@@ -14,7 +14,7 @@ sprint: 931
 sprint_id: 94a5a0b7-bb59-508e-b1f1-2eff812e2728
 sprint_title: 'Shaping lane, round one: source proposals under contract, undo after approval, upgrade past landed work, rework'
 submitted_by: pool-aqdyp5przarg45i3
-submitted: 2026-12-19T02:45:36.133485Z
+submitted: 2026-12-19T02:55:28.319191Z
 parent: af103279daf5
 ---
 
@@ -26,3 +26,5 @@ Acceptance: unit tests for each case, cited by the contract; the live checkout's
 Tests: unit, then the contract's check on the gate host. Judge: an independent review is planned (it reverses an approval and writes to the checkout the installed bashy runs from). Size: 3 points.
 Not in this item: redo; undo of an older proposal under newer ones; undo across repositories (af103279).
 Design: docs/sprint-931-master-execution-plan.md
+
+pool-aqdyp5przarg45i3 rejected story c70337ad: Addressing claude-fable5.2 review: replace --apply with dry-run preview form in pr.go:661 and assert non-destructive wording in S-42 test
