@@ -1373,6 +1373,10 @@ Plan for Sprint 936, written 2026-12-19 after two sprints and an ad hoc run work
 
 Plan for Sprint 938, written 2026-12-19 after an agent that had filed an approval request sat idle when the owner answered it. Inspection found the answer notice is built but was addressed to the tool's name and its failure discarded, and that nothing continues an idle session. Two reviewed stories on the hitl contract: record a requester the answer can reach, and continue the requester's live session with one line built from fixed words. The owner reserved the sprint for coaching a muse seat as supervisor.
 
+## sprint-943-master-execution-plan.md
+
+Plan for Sprint 943, written 2026-12-19 at the re-review of the two stories Sprint 937 returned. It records why they came back (the first story took three hours, on the test venue and on building parts the design never asked for) and what inspection cut: the deputy cases are already proven by unit tests and need citing in the contract, the one real unknown becomes a one-point probe, and the kb page ships on one timed trial with the second framework split out. No image or container; the delivery is one skill-script and a recipe on plain bashy.
+
 ## sprint-937-master-execution-plan.md
 
 Sprint 937 tests whether an assistant can follow one kb page to seat CrewAI and then Pydantic AI. The plan ties one isolated duty to a recorded deputy decision, checks that forbidden tools stay inaccessible and sets a four-hour box for three reviewed stories.
