@@ -7,6 +7,9 @@ status: todo
 priority: p2
 reporter: qiangli
 created: 2026-12-19T08:14:19.786083Z
+sprint: 935
+sprint_id: 4d259b38-a49d-5c55-aaad-518cd9b56eda
+sprint_title: Supervision credit and chain, and GLM-5.4 for zcode
 points: 2
 parent: 98feb7a7a2bb
 ---

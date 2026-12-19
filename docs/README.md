@@ -1347,3 +1347,7 @@ Plan for Sprint 932, written at the supervisor review of 2026-12-19. Sprint 931'
 ## sprint-933-master-execution-plan.md
 
 Plan for Sprint 933, written at the supervisor review of 2026-12-19, after a retro of three sprints supervised from an interactive session with managers of three vendors. The retro's table compares story work, close time and what review added; five rules from it went into the shipped supervisor skill. Inspection of the six filed findings found two with one cause, one already built and unreleased, and two that were the supervisor's own omissions. Three stories remain, all on the chain-of-command contract and all reviewed: a thread entry is authored by its caller, the scorecard credits the manager that delivered, and the supervisor stands directly above the manager for the length of the sprint.
+## sprint-935-master-execution-plan.md
+
+Plan for Sprint 935, written 2026-12-19. It carries the two stories Sprint 933 returned to backlog when its manager stalled (the scorecard credits the manager that delivered; the supervisor stands directly above the manager) and one new story that adds GLM-5.4 for zcode. The model story first confirms at the vendor's endpoint that the seat is served the model, because only secondary sources were found. Cost is five points with a three-hour hard stop; no manager is named.
+
