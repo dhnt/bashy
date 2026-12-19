@@ -3,6 +3,26 @@
 Owner request and decisions 2026-12-17. Card: sprint 926.
 
 
+## Sprint 934 · Developer contracting
+
+Use the existing `niwota.info/page` personal page for the developer’s public
+profile, skills and selected work. Use the existing circle and team space
+for restricted material. Resolve links through the product. Keep the
+developer’s GitHub identity separate from permission to access a repository.
+
+Direct requests and Freelancer.com bids have different entry points. Both
+use the same dhnt.io workflow for the work itself. Discovery and a draft can
+precede sign-up. Before committing, check that the venue permits the required
+workflow. Keep Freelancer communication and payment on Freelancer. This
+supersedes the earlier instruction to put a team link in the job posting.
+
+Before work starts, verify that the customer and selected contractor each
+have a dhnt.io account and belong to the work circle. Bind the engagement to one paid sprint.
+Agree on the shapeware specification, stories, deadline and owner-run checks.
+Resume onboarding against the same award if an account is missing. The
+contractor submits the revision through the sprint. The owner verifies it
+against the agreed checks and records acceptance before payment.
+
 ## Context
 The owner wants to offer dhnt/bashy feature work (Sprint 920 stories) to paid outside contractors. That means validating the whole A/O/C workflow end to end before the first real job:
 - the owner sets a budget;
