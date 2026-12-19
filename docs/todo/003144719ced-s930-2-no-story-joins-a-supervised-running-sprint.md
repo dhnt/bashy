@@ -3,14 +3,19 @@ id: 003144719ced
 kind: feature
 title: S930.2 no story joins a supervised running sprint
 seq: 4855
-status: todo
+status: done
 priority: p1
 labels:
     - workflow
 created: 2026-12-18T23:34:18.160577Z
+assignee: claude-fable5.2
 sprint: 930
 sprint_id: a3fea4da-8376-5795-bb23-4c3ebf3fe4fd
 sprint_title: 'Bounded auto evolve, second cut: defined triage levels, no story joins a supervised running sprint'
+closed: 2026-12-19T01:44:10.28609Z
+closed_by: claude-fable5.2
+submitted_by: claude-fable5.2
+submitted: 2026-12-19T01:28:52.689199Z
 ---
 
 Split from S929.4b (e23468d4) at the Sprint 930 supervisor review, 2026-12-18: the one part with a measured need. The auto evolve effort was stopped because sprints grew while nothing closed (todo store, 2026-12-11 to 12-17: 756 opened, 325 closed). Re-inspected the same day at yoke 75954d05 and bashy 699f7a9a; the place for the change is corrected here.

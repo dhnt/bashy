@@ -3,14 +3,19 @@ id: a16f1ee759ad
 kind: feature
 title: 'S930.1 triage levels defined: the meaning of p0-p3 in the brief and help, and triage uses the existing point scale'
 seq: 4854
-status: todo
+status: done
 priority: p1
 labels:
     - fabric
 created: 2026-12-18T23:34:17.751133Z
+assignee: claude-fable5.2
 sprint: 930
 sprint_id: a3fea4da-8376-5795-bb23-4c3ebf3fe4fd
 sprint_title: 'Bounded auto evolve, second cut: defined triage levels, no story joins a supervised running sprint'
+closed: 2026-12-19T01:44:20.301063Z
+closed_by: claude-fable5.2
+submitted_by: claude-fable5.2
+submitted: 2026-12-19T01:28:52.165131Z
 ---
 
 Split from F2.5b (0c01d32b) at the Sprint 930 supervisor review, 2026-12-18: the one part with a measured need. Re-inspected the same day at yoke 75954d05 and bashy 699f7a9a; the first draft of this story was wrong about points and is corrected here.
