@@ -11,9 +11,6 @@ labels:
     - cloud
     - yoke
 created: 2026-12-10T17:48:54.150465Z
-sprint: 830
-sprint_id: c49628ac-e12a-5be4-8f0f-4153bb79def4
-sprint_title: 'Shapeware: the personal layer (preferences, visit memory, form values)'
 ---
 
 Problem: B7 (Sprint 829) and C6 share between people who each run an outpost. A circle member who has only a dhnt account and a vendor assistant gets nothing, so the circle differentiator stops at people who installed bashy.

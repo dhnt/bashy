@@ -11,9 +11,6 @@ labels:
     - e2e
     - yoke
 created: 2026-12-10T17:51:24.483814Z
-sprint: 831
-sprint_id: a8460ab9-1c73-5161-9b22-e4d5bf7cf4c7
-sprint_title: 'Shapeware: a catalog of example shapes for well-known sites'
 ---
 
 Owner request 2026-12-10: the catalog serves as examples and as the e2e tests.

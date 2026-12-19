@@ -10,9 +10,6 @@ labels:
     - catalog
     - bashy
 created: 2026-12-10T17:50:56.210721Z
-sprint: 831
-sprint_id: a8460ab9-1c73-5161-9b22-e4d5bf7cf4c7
-sprint_title: 'Shapeware: a catalog of example shapes for well-known sites'
 ---
 
 Problem: sites change, and a stale selector makes an example do nothing or hide the wrong thing. Behaviour: a Bash# skill-script visits each entry's sample page, checks that the shape's selectors still match and the page still renders, respects the site's rate limits and robots rules, and files a todo per stale entry; a stale entry is marked and no longer offered by the button until fixed. Runs on the gate host. Verification: a fixture entry with a broken selector is reported, marked stale and not offered. Depends on D1, D3.
