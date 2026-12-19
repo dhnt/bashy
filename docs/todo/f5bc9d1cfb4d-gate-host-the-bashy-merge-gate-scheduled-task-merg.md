@@ -3,9 +3,10 @@ id: f5bc9d1cfb4d
 kind: task
 title: 'Gate host: the Bashy-Merge-Gate scheduled task (mergegate poll every five minutes) was installed by hand on 12-14; put its setup in a dag.md target so the host can be rebuilt'
 seq: 4442
-status: todo
+status: assigned
 priority: p2
 created: 2026-12-14T21:36:30.122243Z
+assignee: codex-96cdc2ef
 sprint: 850
 sprint_id: b3097b4a-b0a6-59e5-ba79-c963a92a0639
 sprint_title: 'The Independence Day: dhnt/bashy as a closed system that builds itself and creates and shapes apps with no external tool, package, module or source'
