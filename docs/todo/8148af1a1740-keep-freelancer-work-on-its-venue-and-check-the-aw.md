@@ -1,0 +1,16 @@
+---
+id: 8148af1a1740
+kind: feature
+title: Keep Freelancer work on its venue and check the award before sending it
+seq: 4884
+status: todo
+priority: p0
+labels:
+    - paid-work
+created: 2026-12-19T14:37:16.858643Z
+sprint: 934
+sprint_id: f13f6f8c-0404-5f83-9204-3d6adc7cc410
+sprint_title: Developer as contractor — Freelancer.com bids and direct requests through delivery
+---
+
+Contract first. In examples/paid-work job post and job award, the Freelancer path currently advertises a team link, opens a group, requires email and sends a remote award before the local budget check. Separate this from direct applications. Keep Freelancer communication and milestones on that venue. Verify project, bidder, bid, fixed price, currency and budget eligibility before the write using existing connector reads and sprint budget validation. Never assume a GitHub login or email proves a venue identity. After an uncertain response reconcile the remote result before retry. An award does not itself grant repository access. Preserve the existing directory path. Tests must prove no offsite solicitation or invitation, no remote write on mismatch or out-of-range award, and no duplicate award on recovery. Reuse 928 story 5752b4ae7cf2 for endpoint verification. Document supported access under https://www.freelancer.com/about/terms before enabling live automation.

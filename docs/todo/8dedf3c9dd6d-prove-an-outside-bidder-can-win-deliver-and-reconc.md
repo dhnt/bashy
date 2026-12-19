@@ -1,0 +1,21 @@
+---
+id: 8dedf3c9dd6d
+kind: test
+title: Prove an outside bidder can win, deliver and reconcile a milestone
+seq: 4887
+status: todo
+priority: p1
+labels:
+    - paid-work
+created: 2026-12-19T14:37:18.095152Z
+sprint: 934
+sprint_id: f13f6f8c-0404-5f83-9204-3d6adc7cc410
+sprint_title: Developer as contractor — Freelancer.com bids and direct requests through delivery
+depends:
+    - 0565dd83e434
+    - 8148af1a1740
+    - 35873b5b9949
+    - f8d3e6e959e2
+---
+
+Extend the existing recipe-paid-work and its loopback venue from 928 c9383707b94c. Replace hard-coded incoming bids in the Freelancer leg with approved submissions from two isolated contractor homes. The winning ID must match the delivery and the single venue milestone receipt. Preserve direct work and self-work fixtures. Test denied and stale approvals, no offsite pitch, losing bidder, duplicate or uncertain response, early claim, self-acceptance and private amounts in git. Include an outside client with no Bashy account: the contractor can track outcome without pretending to have client acceptance authority. Keep contractor checks optional, owner reruns decisive checks. Reuse the same evidence for 920 B4 and 928 where candidate and assertions match. No real accounts, bids or payments.
