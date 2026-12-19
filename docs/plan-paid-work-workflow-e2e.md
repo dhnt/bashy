@@ -1,7 +1,4 @@
-# Plan: paid work — the contracting workflow end to end (Sprint 926)
-
-Owner request and decisions 2026-12-17. Card: sprint 926.
-
+# Paid work from discovery through acceptance
 
 ## Sprint 934 · Developer contracting
 
@@ -36,10 +33,31 @@ without exposing its candidate list or granting work access.
 | 5 · Detached agent identity | Meet handoff, lease expiry and exclusive sprint claims have tests. The failed run stopped at inbox listing. | Use a registered agent to claim that request. Separately enforce the winning bidder on the paid sprint. |
 | 6 · Missing team setup command | Team-space handles membership and scopes. Shape promotes through a configured fork. | Verify consent, repository access, collaborator, branch and one pull request for the exact revision. |
 
-Run #4866 and #4884 first for owner authority and venue checks. Then
-connect approved bids (#4885) and onboarding (#4886). Extend the existing
-paid-work gate in #4887. Keep the legacy results separate. Steps 1–3 and
-7–8 passed in the recorded run. Component tests cannot close steps 4–6.
+### Operating the existing workflow
+
+1. The customer sets the sprint spec and stories, then runs `paid-work job create`.
+   Use a dedicated work circle for the selected contractor. Self-work is
+   limited to the owner's own directory job.
+2. For direct work, screen the team applications. For Freelancer, use
+   `work apply --venue freelancer` to prepare a local proposal and the
+   existing workflow preview and approval commands. Use manual handoff
+   for a real bid. Automated provider calls are limited to loopback tests.
+3. Record one award after checking its budget and venue terms. For a
+   permitted engagement, verify the account mapping and mutual circle
+   membership. Run `job onboard` with the profile ID, deadline and checks.
+   If access is missing, complete onboarding and retry that same award.
+4. For GitHub work, consent to an existing repository and named collaborator
+   at onboarding. The contractor configures the matching upstream. The
+   submission flow checks the account and proposal revision and reconciles
+   a pull request on retry. No GitHub login grants work by itself.
+5. The selected member claims and submits through the sprint. A delivery
+   receipt belongs in the story's shape metadata. Editing the agreed
+   description invalidates the contract. The owner verifies, accepts and
+   releases payment through the original venue.
+
+The paid-work recipe and the GitHub command test cover different boundaries.
+Keep native-members steps 4–6 on their original regression record.
+Steps 1–3 and 7–8 passed in the recorded run.
 
 ## Context (Sprint 926, historical)
 The owner wants to offer dhnt/bashy feature work (Sprint 920 stories) to paid outside contractors. That means validating the whole A/O/C workflow end to end before the first real job:
