@@ -6,7 +6,4 @@ seq: 4099
 status: todo
 priority: p3
 created: 2026-12-11T17:24:02.31028Z
-sprint: 839
-sprint_id: 9d741984-c54d-57c4-a4ba-d666dd7e18e6
-sprint_title: 'Agent store distribution across all vendors: Anthropic, OpenAI, Google, Meta, OpenCode, ZCode and the MCP Registry (public beta tracking)'
 ---

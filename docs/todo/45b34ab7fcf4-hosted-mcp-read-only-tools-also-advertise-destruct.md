@@ -6,9 +6,9 @@ seq: 4098
 status: todo
 priority: p1
 created: 2026-12-11T17:15:15.394867Z
-sprint: 839
-sprint_id: 9d741984-c54d-57c4-a4ba-d666dd7e18e6
-sprint_title: 'Agent store distribution across all vendors: Anthropic, OpenAI, Google, Meta, OpenCode, ZCode and the MCP Registry (public beta tracking)'
+sprint: 941
+sprint_id: c81a26b2-3432-5ec6-90af-f67d6ed20c5f
+sprint_title: 'Store first call: clean sign-in, correct tool labels, OpenAI directory'
 ---
 
 Found 2026-12-11 in Gemini Developer Mode (Tool schemas tab, 57/57 tools synced): tools whose descriptions say Read-only carry both labels. MCP's destructiveHint defaults to true when omitted, so read-only tools must send destructiveHint=false. Needed before the Google Connected Apps review.
