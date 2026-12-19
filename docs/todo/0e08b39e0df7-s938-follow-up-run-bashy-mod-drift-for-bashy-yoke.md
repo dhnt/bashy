@@ -5,4 +5,5 @@ title: 'S938 follow-up: run bashy mod drift for bashy->yoke in a checkout at hea
 seq: 4920
 status: todo
 created: 2026-12-19T23:10:32.697735Z
+assignee: steward
 ---

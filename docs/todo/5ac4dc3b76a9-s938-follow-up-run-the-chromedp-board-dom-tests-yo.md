@@ -5,4 +5,5 @@ title: 'S938 follow-up: run the chromedp board DOM tests (yoke pkg/webconsole bo
 seq: 4919
 status: todo
 created: 2026-12-19T23:10:32.373276Z
+assignee: steward
 ---
