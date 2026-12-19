@@ -1353,5 +1353,8 @@ Plan for Sprint 935, written 2026-12-19. It carries the two stories Sprint 933 r
 ## sprint-936-master-execution-plan.md
 
 Plan for Sprint 936, written 2026-12-19 after two sprints and an ad hoc run worked in the same repository on one day. Inspection found that dispatched workers already get isolated clones and that claims already exist, so the sprint is four small stories: a manager that does story work gets a workspace, the supervisor gets one report of who else is working where, a pin bump takes a claim, and one kb page states the rules. Git worktrees are left out for the reason already recorded in the code; work across hosts is a later round.
+## sprint-937-master-execution-plan.md
+
+Sprint 937 tests whether an assistant can follow one kb page to seat CrewAI and then Pydantic AI. The plan ties one isolated duty to a recorded deputy decision, checks that forbidden tools stay inaccessible and sets a four-hour box for three reviewed stories.
 
 
