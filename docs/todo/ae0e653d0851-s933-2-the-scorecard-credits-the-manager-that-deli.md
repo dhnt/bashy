@@ -3,14 +3,19 @@ id: ae0e653d0851
 kind: bug
 title: S933.2 the scorecard credits the manager that delivered when the reviewer takes the sprint back to end it
 seq: 4879
-status: todo
+status: done
 priority: p2
 reporter: qiangli
 created: 2026-12-19T08:14:18.780354Z
+assignee: muse-spark1.3
 sprint: 935
 sprint_id: 4d259b38-a49d-5c55-aaad-518cd9b56eda
 sprint_title: Supervision credit and chain, and GLM-5.4 for zcode
 points: 1
+closed: 2026-12-19T16:30:41.238145Z
+closed_by: muse-spark1.3
+submitted_by: muse-spark1.3
+submitted: 2026-12-19T16:04:46.503641Z
 parent: 98feb7a7a2bb
 ---
 
