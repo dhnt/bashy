@@ -7,9 +7,6 @@ status: todo
 priority: p2
 reporter: qiangli
 created: 2026-12-19T08:14:18.780354Z
-sprint: 933
-sprint_id: bd0c2ec8-d93c-525f-b17a-e38709c424ad
-sprint_title: 'Supervision from an interactive session: identity, lease, credit and the supervisor''s place in the chain'
 points: 1
 parent: 98feb7a7a2bb
 ---

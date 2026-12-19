@@ -3,7 +3,7 @@ id: 21ed96c02bc3
 kind: bug
 title: S933.1 a sprint thread entry is authored by its caller, and a lease bypass notice names the fix
 seq: 4878
-status: assigned
+status: done
 priority: p1
 reporter: qiangli
 created: 2026-12-19T08:14:17.727608Z
@@ -12,6 +12,10 @@ sprint: 933
 sprint_id: bd0c2ec8-d93c-525f-b17a-e38709c424ad
 sprint_title: 'Supervision from an interactive session: identity, lease, credit and the supervisor''s place in the chain'
 points: 2
+closed: 2026-12-19T11:41:24.829011Z
+closed_by: pool-pxozozfbbr6xghlc
+submitted_by: pool-pxozozfbbr6xghlc
+submitted: 2026-12-19T11:17:35.444357Z
 parent: 98feb7a7a2bb
 ---
 
