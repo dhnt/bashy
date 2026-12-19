@@ -99,9 +99,36 @@ wrong at least once on Sprints 929 to 937:
   only the manager's own tests;
 - asking for evidence on the card before an acceptance stands.
 
-## Not checked
+## Supervisor re-review (muse-690af3f9, 2026-12-19)
 
-- Whether the hitl contract already states how an answer returns.
-- Where the notice for `a19935e8` went.
-- How a session's own name is resolved for an unstamped interactive
-  caller in other verbs; story 1 reads it first.
+Inspected at umbrella `0adc42f0`, bashy `450f511e`, yoke `92169e05`
+(each at its origin head after fetch). The sprint card's acceptance
+was stale (two stories, 4 points, hard stop 3h) and is corrected to
+this plan's terms; the four stories are linked as goals `s938-1..4`.
+
+- The hitl contract states only that the requester "is notified"
+  (A-35). It has no assertion for a reachable requester name, a
+  recorded undeliverable notice, steering the session, or the
+  no-free-text rule: stories 1 and 2 add those assertions first.
+- Request `a19935e8` on its record: requester `codex`, answered allow
+  by the person, no delivery field. `wakeRequester` discards the
+  notify error (`pkg/ask/need.go`), so where the notice went cannot
+  be traced after the fact; that silence is root-cause part two.
+- An unstamped interactive caller resolves through
+  `principal.ResolveCallerWith` to the detected harness's tool name
+  when no agent name or instance is stamped. Live `bashy chat
+  sessions` shows one process under two rows: `instance/<uuid>`
+  (log-only) and its registered session name (steerable). Reachable
+  means the registered name; story 1 reads how that name is resolved
+  for the calling session first.
+- Story 3's board half is merged (yoke `884c5359`): the page renders
+  the open-approval count and newest title itself, while the agenda
+  record still has only the mixed summary. The story stands as the
+  one-record fix; page and record can disagree until it lands.
+- `bashy mod drift`: bashy's yoke pin is in sync at `92169e05`; the
+  yoke sub-pins are stale. The manager bumps to heads in its own
+  clones before story work.
+
+No scope cut: under inspect-first and KISS/MVP each story is already
+the smallest form, and nothing it asks for is built except the
+page-side half of story 3, which the story accounts for.
