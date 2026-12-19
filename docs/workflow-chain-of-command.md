@@ -78,6 +78,18 @@ One driver runs steps 3 to 9 for a sprint (`bashy sprint drive`, Sprint
 | assistant | technical questions from stewards; direction | budget, security, a reserved go, asked alone as one yes or no |
 | owner | goals, budget, policy, security, reserved gos | |
 
+### When the steward is unavailable
+
+Escalate to the personal assistant, the agent working directly with the
+human owner. If that agent is also managing the sprint, it can resolve
+the escalation in its personal assistant role. Record the steward's
+availability and the decision on the sprint card.
+
+For a gate slot, check capacity and existing claims, authorize an available
+lane, then claim it before running work and release it afterward. This
+decision leaves the steward seat unchanged. Budget, security and decisions
+reserved for the owner still go to the owner.
+
 ## Keeping it in balance
 
 | Rule | Enforced by |
