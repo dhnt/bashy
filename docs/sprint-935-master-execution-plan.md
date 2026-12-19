@@ -1,6 +1,6 @@
 # Sprint 935 master execution plan: supervision credit and chain, GLM-5.4 for zcode
 
-Date: 2026-12-19. Status: in backlog, not started, no manager named.
+Date: 2026-12-19. Status: reviewed, handed to a muse manager.
 
 The owner asked for a sprint from what Sprint 933 left, and for a story
 that updates the zcode models for GLM-5.4.
@@ -67,10 +67,6 @@ finding recorded, if the endpoint does not serve `glm-5.4` to this seat.
 
 ## Handoff notes
 
-- **Manager.** Not chosen. A zcode manager stops after each turn (todo
-  `2b8bc960`); with one, the supervisor sends a message after every
-  accepted story. agy and muse ran Sprints 931 and 932 to the end
-  unprompted.
 - The supervisor sets its agent name in the environment before `take` and
   `end`; with that, Sprint 933 logged no bypass.
 - Contract first on the chain-of-command surface, then failing tests, then
@@ -79,6 +75,23 @@ finding recorded, if the endpoint does not serve `glm-5.4` to this seat.
   in `internal/agentos/src_mount.go`.
 - A failure the sprint did not cause is filed with no sprint and does not
   stop the end. No containers or heavy suites on the dev box. No deploy.
+
+## Triage at dispatch
+
+Checked again before handoff, 2026-12-19. Heads have not moved (yoke
+`7902704d`), and nothing new touched the scorecard or the chain.
+
+- **Another sprint is working in the same package.** Sprint 934 is live
+  and has uncommitted changes in yoke `pkg/weave` and bashy `examples` in
+  the shared checkout, and holds gate lane 2. So the manager works in its
+  own fresh clones of yoke and bashy, never in the shared checkout, rebases
+  onto origin before each push, and claims a lane other than 2.
+- **Order kept.** S933.2 first (smallest, same file family as Sprint
+  933's story), the model story second, S933.3 last.
+- **Manager.** muse, by the owner. On Sprint 932 it was the fastest and
+  was loose on terms, so the brief gives the box, the hard stop, the end
+  gate and the waiver as values.
+- **Waiver recorded** for the model story before handoff.
 
 ## Not checked
 
