@@ -1339,3 +1339,7 @@ Plan for Sprint 930, written at the supervisor review of 2026-12-18. The owner a
 ## sprint-931-master-execution-plan.md
 
 Plan for Sprint 931, written at the supervisor review of 2026-12-18. Running both stories of Sprint 930 through the shaping lane showed where the lane stops when the change is to bashy itself. The review inspected the code behind six todos, found one already half built, and kept four as small stories: the shape contract learns to cite Go tests and asserts source proposals; the last approved proposal can be undone; an upgrade moves past a local commit that upstream carries and then changed; a proposal can be sent back for rework. Two get an independent review because they touch approval and shared state; two are accepted on tests and assertions. The plan gives the order, the cost with its basis, the handoff notes learned that day, and the two larger pieces left for later rounds.
+
+## sprint-932-master-execution-plan.md
+
+Plan for Sprint 932, written at the supervisor review of 2026-12-19. Sprint 931's close gate found two `agentos` tests failing that passed before it started. Inspection and a run of each test alone showed neither is a product defect: Sprint 850 changed the release stages and the build image's Go toolchain on purpose and did not update two older tests of the same behaviour. The plan records the root cause, keeps each fix to one test file, lets the tests decide with no planned review, says why the full suite is not rerun, and lists what the round tests about the sprint workflow itself.
