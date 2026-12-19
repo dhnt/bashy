@@ -10,9 +10,6 @@ labels:
     - bashy
     - yoke
 created: 2026-12-10T17:41:28.688944Z
-sprint: 940
-sprint_id: 01acdde2-7654-5573-8842-40fbf90c232a
-sprint_title: 'Shapeware A/O/C: shape state for owner, member and visitor (CLI + button)'
 depends:
     - 06f1d5d12738
 ---

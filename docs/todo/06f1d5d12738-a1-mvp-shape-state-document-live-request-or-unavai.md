@@ -9,9 +9,6 @@ labels:
     - shapeware
     - yoke
 created: 2026-12-10T17:41:28.066457Z
-sprint: 940
-sprint_id: 01acdde2-7654-5573-8842-40fbf90c232a
-sprint_title: 'Shapeware A/O/C: shape state for owner, member and visitor (CLI + button)'
 ---
 
 Problem: a member (A) or visitor learns what their wish does only at submit; agents have no answer to 'can this caller shape this app, and how' (plan R2).
