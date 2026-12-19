@@ -3,14 +3,19 @@ id: 34f85694f251
 kind: enhancement
 title: S931.1 the shape contract asserts source proposals, citing Go tests
 seq: 4863
-status: todo
+status: done
 priority: p1
 labels:
     - shaping
 created: 2026-12-19T00:26:16.092062Z
+assignee: pool-aqdyp5przarg45i3
 sprint: 931
 sprint_id: 94a5a0b7-bb59-508e-b1f1-2eff812e2728
 sprint_title: 'Shaping lane, round one: source proposals under contract, undo after approval, upgrade past landed work, rework'
+closed: 2026-12-19T02:16:54.191024Z
+closed_by: pool-aqdyp5przarg45i3
+submitted_by: pool-aqdyp5przarg45i3
+submitted: 2026-12-19T02:16:52.274527Z
 ---
 
 Reviewed 2026-12-18 (Sprint 931 supervisor review); inspected at yoke a51845c6 and bashy 6599f085; rewritten as what remains.
