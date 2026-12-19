@@ -3,7 +3,7 @@ id: 2c0a94bd2d12
 kind: feature
 title: S889.1 step 8 — install and run the signed approved app from the listing
 seq: 4512
-status: assigned
+status: done
 priority: p0
 reporter: instance/5102688b-d03c-44f0-bf69-e3b19e9c07ec
 created: 2026-12-15T18:41:45.517758Z
@@ -11,6 +11,10 @@ assignee: codex-shape
 sprint: 842
 sprint_id: 748b4fe4-c444-5f07-9950-06571759f838
 sprint_title: 'Published apps: a developer''s app is the upstream for many owners (developer assumed at CS student level)'
+closed: 2026-12-19T09:12:55.32326Z
+closed_by: codex-shape
+submitted_by: codex-shape
+submitted: 2026-12-19T09:09:38.446355Z
 parent: d3f75e1d2e72
 depth: 1
 ---
