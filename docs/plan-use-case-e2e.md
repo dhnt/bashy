@@ -2,7 +2,25 @@
 
 Owner request, 2026-12-15. Sprint 889.
 
-## What exists
+## Current coverage (2026-12-19)
+
+The member journey checks anonymous discovery and contact refusal, sign-up
+and confirmation of the publisher, owner approval, and installation of
+the signed revision. These checks remain in both the native and container
+runs. The earlier eight-step design below records the original proposal.
+
+The contracting workflow now starts from a Niwota application or a
+confirmed award. Both parties use dhnt.io accounts, a Shapeware spec and a
+sprint. The published and paid-work journeys cover those paths. The
+selected contractor claims a story, and consented onboarding uses an
+existing GitHub repository. See #4112, #4866, #4886 and #4887.
+
+The owner retired the provisional checks in #4509, #4510 and #4511.
+Generic member-agent chat delivery, a lease on that chat receipt and
+automatic repository creation are outside this workflow. Those capabilities
+were never proven by the replacement tests.
+
+## Original proposal
 
 Two of the three use cases already have sandbox end-to-end coverage, on
 the gate host, with stand-in accounts and no person present:
