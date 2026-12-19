@@ -56,6 +56,23 @@ state, live seats and host sockets outside. Block telemetry and unneeded
 egress. Use synthetic data and a fake model endpoint for turns. Never let
 a framework decide its own escalation. No deployment, release or paid upgrade.
 
+## Venue ruling, 2026-12-19
+
+Build and test on a claimed gate lane using the official
+`bashy-base:ubuntu24.04` through `bashy oci`. The supervisor approved
+direct Podman on that lane for the unstamped launcher failure only.
+Use a non-root workload, dropped capabilities, no new privileges,
+disposable lane data, no host namespaces or sockets, network only
+for setup and offline proof. Record the image digest and cleanup.
+
+The supervisor withdrew the Debian ruling. Existing Debian results
+are findings only. First test system or bashy-provisioned Python
+reporting glibc on the official base. Record wheel compatibility
+and install results against [39989a303898](todo/39989a303898-build-image-opt-python-reports-no-libc-and-pip-ski.md).
+If that fails, hold affected proof until the owner decides any stock
+image exception. A substitute image cannot establish clean setup
+on the official base.
+
 ## Order, evidence and judge
 
 All stories are P2 and serial. Write assertions first. The story cards give
