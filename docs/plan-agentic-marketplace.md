@@ -11,6 +11,11 @@ Owner decisions, 2026-12-19:
 - dhnt/bashy is the coordination hub; rod, not fish.
 - Moderation is report-and-delist, not screening.
 - Sellers carry a star rating from buyers, to gauge buyer satisfaction.
+- The rating is a feedback question from dhnt.io to the buyer after a deal,
+  and its result is listed alongside the seller's listings.
+- dhnt.io keeps one data entry per seller to manage the seller's items.
+- Buyer and seller relate like subscriber and influencer: a follow-style
+  relation, not circle membership.
 
 ## The shape
 
@@ -43,24 +48,64 @@ The hub holds a **signed pointer index**, never the market:
 5. **No payment, escrow or buyer protection by dhnt.** The deal and payment
    are between the two parties (the shop's checkout link, or as they agree).
 
-## Star rating
+## The seller entry
 
-- **Only a real buyer rates.** A rating is allowed once per completed order:
-  the buyer's agent presents the seller's `dhnt.order/v1` receipt and its
-  closing outcome. No receipt, no rating.
-- **1 to 5 stars and an optional short comment**, signed by the buyer's
-  key, made by the person (the agent drafts, the person confirms, the same
-  way as any other go).
-- **The seller replies, never deletes.** A rating is delisted only through
-  report-and-delist (abuse, personal data), like a listing.
-- **What the hub shows:** average stars, the count of ratings, the count of
-  distinct buyers, and the most recent comments, on the seller's card and in
-  search results. The hub stores the signed rating records as relationship
-  data about a completed deal; it holds no order contents and no contact.
-- **Self-dealing:** a rating from the seller's own account, or from the same
-  circle as the seller, is not counted; the distinct-buyer count makes
-  inflation visible. Deeper sybil resistance is backlog, filed when abuse
-  is seen.
+dhnt.io keeps one entry per seller, managed by the hub, published like a
+creator's home (Sprint 841):
+
+- the seller's signed card and identity reference;
+- the seller's listings (item pointers) with their status: active,
+  withdrawn, expired or delisted;
+- reports received and delist history;
+- the rating summary and the feedback answers.
+
+The seller reads their whole entry; anyone sees the summary next to each
+listing. All of it is relationship and coordination data: no catalog body,
+order contents or contact.
+
+## Buyer and seller: a follow-style relation, not a circle
+
+Sprint 813 decided that subscribers follow a public profile and signed feed,
+and that circle membership stays for a small inner circle. Membership is
+built for small groups (an unpaged member list capped at 1 MiB, about a
+hundred seats per room, an invitation per member), and a circle shares one
+store that every member can read. A seller's buyers must not read each
+other. So a deal uses the subscriber pattern:
+
+| Creator pattern (exists) | Marketplace use |
+|---|---|
+| Creator's home, card and signed feed | The seller entry |
+| Follower edge, no invitation | A buyer-seller edge, recorded when a deal closes, carrying the receipt id and an expiry |
+| Requests reach the creator's Today | Questions to the seller reach the seller's Today |
+| New works reach the follower's day through their agent | The pending feedback question reaches the buyer's Needs you through their agent |
+
+## Star rating by a feedback question
+
+- **A closed deal opens one question.** When an order made from a listing
+  closes, the closing side (buyer's agent or seller's) reports "deal closed:
+  listing, receipt id, seller signature" to the hub. The hub records the
+  buyer-seller edge and one pending question for that receipt: "How was
+  your purchase from SELLER? 1 to 5 stars, optional comment." It keeps the
+  receipt id and seller signature, never the order contents.
+- **Pull, not push.** The buyer's agent picks the pending question up on the
+  edge the way a follower's agent picks up a feed, and puts it in Needs you.
+  The hub never pushes into a member's list. A phone-only buyer with a
+  vendor assistant gets it the same way.
+- **The person answers.** The agent may draft; the buyer confirms. The
+  answer is signed by the buyer and stored in the seller entry. One question
+  per receipt; a second answer is refused. A buyer may turn feedback
+  questions off.
+- **The seller replies, never deletes.** An answer is removed only through
+  report-and-delist (abuse, personal data).
+- **What is shown:** average stars, the count of ratings, the count of
+  distinct buyers, and recent comments, next to the seller's listings and
+  in search results.
+- **Self-dealing:** an answer from the seller's own account or the seller's
+  circle is not counted; the distinct-buyer count makes inflation visible.
+  Deeper sybil resistance is backlog.
+- **Stated plainly:** the hub learns that a deal happened (which listing,
+  when, between whom). That is relationship data, allowed under the thin
+  hub rule; it never learns what was in the order.
 
 ## Inventory at source (what already exists)
 
@@ -74,7 +119,9 @@ The hub holds a **signed pointer index**, never the market:
 | Person's go on spending | yes | budget decision in Needs you on today |
 | Relay room for a person with no shop | yes | meet/chat rooms on the hub's delivery buffer |
 | Item record type in the directory | no (searched: record types above) | story 1 |
+| Seller entry managed by the hub | no | story 1 |
 | Star rating of a seller | no (`bashy capability record` rates agent tool:model, not a seller) | story 2 |
+| Follow edge and signed feed picked up by an agent | yes | Sprint 841 follower rungs, `bashy feed follow/fetch` |
 
 Not yet inspected, answered by story 3: whether `bashy apps compare` reads
 directory search results directly, or needs a shop URL per offer.
@@ -119,25 +166,29 @@ records the result on the story.
 
 ## Stories
 
-### 1. P0: Item records in the directory
+### 1. P0: Item records and the seller entry
 
 `bashy directory publish --item` (from a file or flags), `search` with
 price, area and condition filters, `withdraw`, expiry, and `report` leading
-to delist. Signed by the seller, account required, size-capped. The
-storefront gains one verb that publishes its in-stock catalog as item
-records and withdraws sold-out ones. CLI first, typed MCP from the same
-command. Tests per verb, including refusal of an unsigned, expired or
+to the existing delist path. Signed by the seller, account required,
+size-capped. The hub keeps one seller entry (card, listings with status,
+reports and delists, rating summary) and publishes it like a creator's home.
+The storefront gains one verb that publishes its in-stock catalog as item
+records and withdraws sold-out ones. Directory and storefront contracts
+first. Tests per verb, including refusal of an unsigned, expired or
 oversized record.
 
-### 2. P0: Star rating of sellers
+### 2. P0: Feedback question after a deal, rating on the seller entry
 
-`bashy directory rate SELLER --order RECEIPT --stars N [--comment TEXT]`,
-allowed once per closed order and only by its buyer; seller `reply`;
-`report` on a rating. The hub keeps the signed records and serves the
-summary (average, count, distinct buyers, recent comments) on the seller's
-card and in search results. `bashy apps order close` offers the rating as
-its next step. Tests: no receipt refused, second rating on one order
-refused, self-dealing not counted, reply cannot remove a rating.
+Closing an order from a listing (`bashy apps order close`, `bashy storefront
+close`) reports the deal to the hub with the receipt id and seller
+signature. The hub records a buyer-seller edge and one pending feedback
+question. The buyer's agent picks it up through the follow route into Needs
+you; the buyer confirms 1 to 5 stars and an optional comment; the signed
+answer lands in the seller entry and its summary. Seller `reply`, `report`
+on an answer, buyer opt-out. No circle membership. Tests: no receipt, no
+question; one answer per receipt; self-dealing not counted; reply cannot
+remove an answer; one buyer cannot read another buyer's question or edge.
 
 ### 3. P0: An automated market end to end
 
@@ -145,11 +196,13 @@ In a sandbox with fake people and stand-in accounts, in minutes: one shop
 (storefront copy) and one person with a single used item publish; a buyer's
 agent starting from a bare dhnt.io link searches by need, re-checks at both
 sellers, compares, raises one budget decision (answered on the person's
-behalf by the test), orders, pickup closes it, the buyer rates the seller,
-and the rating shows in the next search. A report delists a listing. The
-test asserts the hub holds only item pointers, ratings and coordination
-records: no catalog body, order contents or contact. One agent-facing kb
-page, "sell and buy with your agent", teaches the verbs the test runs.
+behalf by the test), orders, and pickup closes it. The feedback question
+appears in the buyer's Today, the buyer answers, and the rating shows in the
+next search. A report delists a listing. The test asserts the hub holds
+only the seller entry, item pointers, edges and answers: no catalog body,
+order contents or contact, and that a second buyer sees neither the first
+buyer's edge nor question. One agent-facing kb page, "sell and buy with
+your agent", teaches the verbs the test runs.
 
 ## Non-goals
 

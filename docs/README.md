@@ -1208,11 +1208,13 @@ seller's agent publishes items and a buyer's agent finds items and prices.
 Comparing, negotiating and asking the person to approve stay with the
 buyer's agent. The hub holds signed pointers with an expiry, never the
 catalog, the order or payment; the seller re-confirms price and stock before
-any approval. Moderation is report-and-delist. Sellers get 1-to-5 star
-ratings, one per completed order and only from its buyer, with self-dealing
-excluded. It extends the members' directory (Sprint 886) and reuses the
-storefront and buyer recipe. Three stories: item records, ratings, and an
-automated market end to end.
+any approval. Moderation is report-and-delist. dhnt.io keeps one entry
+per seller (listings, status, reports, rating summary). After a deal the hub
+posts one feedback question that the buyer's agent picks up the way a
+follower's agent picks up a feed; buyer and seller relate like subscriber
+and creator, never as circle members. It extends the members' directory (Sprint 886) and reuses the
+storefront and buyer recipe. Three stories: item records and the seller entry,
+the feedback question, and an automated market end to end.
 
 ## plan-members-directory-2026-12.md
 
