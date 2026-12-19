@@ -18,7 +18,7 @@ origin by one commit. Recheck pins in isolated clones at dispatch.
    [CLI support](agentic-cli-support.md) and [Sprint 918](sprint-918-master-execution-plan.md).
    Reuse the example conventions of site-check and on-call-elf. Leave out
    gateways, persistent services, a new fleet driver and default installation.
-   Tool verification is structural. A real delegated exchange proves launch.
+   Tool verification is structural. A real registered chat turn proves launch.
 2. **Tool exposure needs a negative test.** At bashy head and on the installed
    command, `bashy mcp tools --tools server_info` also lists shell_open,
    shell_exec and shell_close. In `internal/agentos/mcp.go` the tool listing
@@ -50,15 +50,29 @@ for the isolated model door. [Pydantic AI](https://github.com/pydantic/pydantic-
 is MIT and gives a contrasting typed agent for the transfer trial.
 Take the interfaces only. Copy no upstream code. Confirm exact pins at install.
 
-Treat packages and tool output as untrusted. Install optional dependencies
-only inside the gate sandbox through Bash# fences. Keep credentials, personal
+## User path clarified by the owner
+
+One data-only recipe launches one Bash# skill-script containing the fenced
+crew. On a plain install, use bashy uv to provision compatible Python and
+a private virtual environment under the bashy home. The example, recipe
+and kb page must work without mentioning or requiring a container or image.
+Leave out a separate installer, remover and launcher. Record the direct
+failure and request review before adding any exception.
+
+Measure the page-only trial from task to judge pass, including Python
+and dependency setup. Exclude gate infrastructure setup. The registered
+turn uses `bashy chat --agent crew --instruction`. In 14 attempts
+`delegate` refused the missing subscription check. Keep that check intact
+and record the refusal separately from successful turns.
+
+Treat packages and tool output as untrusted. Keep credentials, personal
 state, live seats and host sockets outside. Block telemetry and unneeded
 egress. Use synthetic data and a fake model endpoint for turns. Never let
 a framework decide its own escalation. No deployment, release or paid upgrade.
 
 ## Venue ruling, 2026-12-19
 
-Build and test on a claimed gate lane using the official
+For proof only, build and test on a claimed gate lane using the official
 `bashy-base:ubuntu24.04` through `bashy oci`. The supervisor approved
 direct Podman on that lane for the unstamped launcher failure only.
 Use a non-root workload, dropped capabilities, no new privileges,
@@ -71,7 +85,9 @@ reporting glibc on the official base. Record wheel compatibility
 and install results against [39989a303898](todo/39989a303898-build-image-opt-python-reports-no-libc-and-pip-ski.md).
 If that fails, hold affected proof until the owner decides any stock
 image exception. A substitute image cannot establish clean setup
-on the official base.
+on the official base. The gate lane supplied official bashy-base release
+v1.0.0-rc.40 (Ubuntu 24.04.4, glibc 2.39). Bashy-provisioned Python
+3.13.16 installed CrewAI from wheels there. No exception was needed.
 
 ## Order, evidence and judge
 
@@ -82,7 +98,7 @@ that grant authority all need independent review. No waivers.
 
 | Story | Points | Required result on the claimed gate lane |
 | --- | ---: | --- |
-| 89f810e91ee8 · g1 | 3 | Discoverable example and tool recipe. Verify registration and catalog, two pongs and two real read-only MCP calls through delegate, denied calls and isolated state. |
+| 89f810e91ee8 · g1 | 3 | Discoverable example and tool recipe. Verify registration and catalog, two pongs and two real read-only MCP calls through the registered chat agent, denied calls and isolated state. |
 | a048c5675a52 · g2 | 5 | Contract first. Run the chain DAG for a supported CLI and CrewAI. Show grant, live duty, attributed decision, refusal across scope and lifetime boundaries, escalation and independent resolution. Preserve existing caller cases. |
 | c80b25f40948 · g3 | 3 | One shipped page. Two clean unattended page-only runs through the same judge. Target ten minutes for CrewAI including setup. Report times, failed commands, guesses and product diff. Keep the second example temporary. |
 
