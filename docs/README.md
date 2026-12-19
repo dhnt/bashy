@@ -1350,4 +1350,8 @@ Plan for Sprint 933, written at the supervisor review of 2026-12-19, after a ret
 ## sprint-935-master-execution-plan.md
 
 Plan for Sprint 935, written 2026-12-19. It carries the two stories Sprint 933 returned to backlog when its manager stalled (the scorecard credits the manager that delivered; the supervisor stands directly above the manager) and one new story that adds GLM-5.4 for zcode. The model story first confirms at the vendor's endpoint that the seat is served the model, because only secondary sources were found. Cost is five points with a three-hour hard stop; no manager is named.
+## sprint-936-master-execution-plan.md
+
+Plan for Sprint 936, written 2026-12-19 after two sprints and an ad hoc run worked in the same repository on one day. Inspection found that dispatched workers already get isolated clones and that claims already exist, so the sprint is four small stories: a manager that does story work gets a workspace, the supervisor gets one report of who else is working where, a pin bump takes a claim, and one kb page states the rules. Git worktrees are left out for the reason already recorded in the code; work across hosts is a later round.
+
 
