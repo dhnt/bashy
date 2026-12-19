@@ -1200,6 +1200,20 @@ talking to. The previous holder is saved and gets the seat back when the
 session releases it, ends or lapses. Taking the seat grants no new
 authority: requests only the person may allow still reach the person.
 
+## plan-agentic-marketplace.md
+
+Plan from the owner's decisions of 2026-12-19. A marketplace app is outdated
+in the agentic era: what remains is one entry point on the hub where a
+seller's agent publishes items and a buyer's agent finds items and prices.
+Comparing, negotiating and asking the person to approve stay with the
+buyer's agent. The hub holds signed pointers with an expiry, never the
+catalog, the order or payment; the seller re-confirms price and stock before
+any approval. Moderation is report-and-delist. Sellers get 1-to-5 star
+ratings, one per completed order and only from its buyer, with self-dealing
+excluded. It extends the members' directory (Sprint 886) and reuses the
+storefront and buyer recipe. Three stories: item records, ratings, and an
+automated market end to end.
+
 ## plan-members-directory-2026-12.md
 
 Plan decided by the owner on 2026-12-15. bashy runs without an account, so
