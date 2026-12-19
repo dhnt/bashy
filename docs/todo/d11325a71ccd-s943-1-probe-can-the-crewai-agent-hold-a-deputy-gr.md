@@ -3,14 +3,19 @@ id: d11325a71ccd
 kind: story
 title: 'S943.1 probe: can the CrewAI agent hold a deputy grant and make one attributed, scoped act'
 seq: 4913
-status: todo
+status: done
 priority: p2
 reporter: qiangli
 created: 2026-12-19T20:57:26.543311Z
+assignee: pool-wziypnaurcychajg
 sprint: 943
 sprint_id: 5c2258e9-e0cf-5a91-be26-2fd81cffc1f5
 sprint_title: 'A framework agent holds a deputy seat, and one kb page gets any framework in: the two stories Sprint 937 returned, re-reviewed'
 points: 1
+closed: 2026-12-19T21:18:05.82801Z
+closed_by: pool-wziypnaurcychajg
+submitted_by: pool-wziypnaurcychajg
+submitted: 2026-12-19T21:17:55.084558Z
 parent: 852d9374d065
 ---
 

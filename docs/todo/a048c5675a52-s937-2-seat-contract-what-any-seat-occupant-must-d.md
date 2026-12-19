@@ -3,18 +3,23 @@ id: a048c5675a52
 kind: story
 title: 'S937.2 Seat contract: what any seat occupant must do, with a judge that a supported CLI agent and the CrewAI agent both pass'
 seq: 4899
-status: todo
+status: done
 priority: p2
 labels:
     - steward
 reporter: operator
 created: 2026-12-19T16:24:40.024605Z
+assignee: pool-wziypnaurcychajg
 sprint: 943
 sprint_id: 5c2258e9-e0cf-5a91-be26-2fd81cffc1f5
 sprint_title: 'A framework agent holds a deputy seat, and one kb page gets any framework in: the two stories Sprint 937 returned, re-reviewed'
 depends:
     - 89f810e91ee8
 points: 2
+closed: 2026-12-19T21:53:35.996684Z
+closed_by: pool-wziypnaurcychajg
+submitted_by: pool-wziypnaurcychajg
+submitted: 2026-12-19T21:30:04.05316Z
 parent: 852d9374d065
 ---
 

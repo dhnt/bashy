@@ -3,18 +3,23 @@ id: c80b25f40948
 kind: story
 title: 'S937.3 kb page ''Use an agent framework from bashy'', measured: seated in minutes from the page alone, then a second framework with no bashy change'
 seq: 4900
-status: todo
+status: done
 priority: p2
 labels:
     - kb
 reporter: operator
 created: 2026-12-19T16:24:41.056477Z
+assignee: pool-wziypnaurcychajg
 sprint: 943
 sprint_id: 5c2258e9-e0cf-5a91-be26-2fd81cffc1f5
 sprint_title: 'A framework agent holds a deputy seat, and one kb page gets any framework in: the two stories Sprint 937 returned, re-reviewed'
 depends:
     - a048c5675a52
 points: 2
+closed: 2026-12-19T21:52:34.205203Z
+closed_by: pool-wziypnaurcychajg
+submitted_by: pool-wziypnaurcychajg
+submitted: 2026-12-19T21:43:38.610188Z
 parent: 852d9374d065
 ---
 

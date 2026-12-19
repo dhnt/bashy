@@ -3,14 +3,19 @@ id: 120ed5333143
 kind: story
 title: S943.4 a second framework by the kb page alone (Pydantic AI), no bashy change
 seq: 4914
-status: todo
+status: done
 priority: p3
 reporter: qiangli
 created: 2026-12-19T20:57:27.37356Z
+assignee: pool-wziypnaurcychajg
 sprint: 943
 sprint_id: 5c2258e9-e0cf-5a91-be26-2fd81cffc1f5
 sprint_title: 'A framework agent holds a deputy seat, and one kb page gets any framework in: the two stories Sprint 937 returned, re-reviewed'
 points: 2
+closed: 2026-12-19T21:52:45.59794Z
+closed_by: pool-wziypnaurcychajg
+submitted_by: pool-wziypnaurcychajg
+submitted: 2026-12-19T21:49:41.221825Z
 parent: 852d9374d065
 ---
 
