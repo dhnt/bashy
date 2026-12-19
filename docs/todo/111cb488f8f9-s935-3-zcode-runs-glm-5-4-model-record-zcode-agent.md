@@ -3,13 +3,16 @@ id: 111cb488f8f9
 kind: task
 title: 'S935.3 zcode runs GLM-5.4: model record, zcode agent, live launch'
 seq: 4888
-status: todo
+status: done
 priority: p2
 created: 2026-12-19T15:03:44.068629Z
+assignee: muse-spark1.3
 sprint: 935
 sprint_id: 4d259b38-a49d-5c55-aaad-518cd9b56eda
 sprint_title: Supervision credit and chain, and GLM-5.4 for zcode
 points: 2
+closed: 2026-12-19T16:39:07.99047Z
+closed_by: muse-spark1.3
 ---
 
 Owner, 2026-12-19: update the zcode models for GLM-5.4, released 2026-11-23.
