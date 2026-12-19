@@ -3,14 +3,19 @@ id: 5df97b4b882e
 kind: bug
 title: S932.2 agentos offline build test does not pre-seed the Go source archive a sealed build now needs
 seq: 4876
-status: todo
+status: done
 priority: p1
 reporter: instance/eb66c4b2-e917-4023-8594-2347b3d4f7ee
 created: 2026-12-19T04:00:12.165088Z
+assignee: pool-t5f3owntjxx3ilra
 sprint: 932
 sprint_id: 1cc692bf-d4bc-564a-abf2-4248ba39d7f5
 sprint_title: 'Close-gate regressions from Sprint 850: two stale agentos tests'
 points: 1
+closed: 2026-12-19T06:04:24.281826Z
+closed_by: pool-t5f3owntjxx3ilra
+submitted_by: pool-t5f3owntjxx3ilra
+submitted: 2026-12-19T05:51:07.999826Z
 parent: df7535441d87
 depth: 1
 ---

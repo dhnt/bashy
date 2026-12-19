@@ -3,14 +3,19 @@ id: e3b81cc08aeb
 kind: bug
 title: S932.1 agentos TestDagMdReleaseTargets expects the release-dist stages from before Sprint 850
 seq: 4875
-status: todo
+status: done
 priority: p1
 reporter: instance/eb66c4b2-e917-4023-8594-2347b3d4f7ee
 created: 2026-12-19T04:00:11.752158Z
+assignee: pool-t5f3owntjxx3ilra
 sprint: 932
 sprint_id: 1cc692bf-d4bc-564a-abf2-4248ba39d7f5
 sprint_title: 'Close-gate regressions from Sprint 850: two stale agentos tests'
 points: 1
+closed: 2026-12-19T06:04:12.899552Z
+closed_by: pool-t5f3owntjxx3ilra
+submitted_by: pool-t5f3owntjxx3ilra
+submitted: 2026-12-19T05:51:07.183345Z
 parent: de1ecf7df60b
 depth: 1
 ---
