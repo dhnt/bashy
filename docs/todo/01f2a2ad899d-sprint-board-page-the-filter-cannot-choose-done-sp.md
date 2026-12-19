@@ -3,9 +3,10 @@ id: 01f2a2ad899d
 kind: bug
 title: 'Sprint board page: the filter cannot choose done sprints'
 seq: 4890
-status: todo
+status: done
 priority: p2
 created: 2026-12-19T15:09:07.136405Z
+closed: 2026-12-19T16:51:30.491528Z
 ---
 
 Owner, 2026-12-19: Sprint 933 had ended and could not be found on the sprint board page; the filter has no way to choose "done".
