@@ -3,11 +3,12 @@ id: cb9d1b875169
 kind: feature
 title: S931.4 send a source proposal back for rework
 seq: 4861
-status: todo
+status: assigned
 priority: p2
 labels:
     - shaping
 created: 2026-12-19T00:26:15.472221Z
+assignee: pool-aqdyp5przarg45i3
 sprint: 931
 sprint_id: 94a5a0b7-bb59-508e-b1f1-2eff812e2728
 sprint_title: 'Shaping lane, round one: source proposals under contract, undo after approval, upgrade past landed work, rework'

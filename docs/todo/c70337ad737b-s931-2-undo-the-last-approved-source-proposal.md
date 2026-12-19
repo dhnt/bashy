@@ -3,7 +3,7 @@ id: c70337ad737b
 kind: bug
 title: S931.2 undo the last approved source proposal
 seq: 4865
-status: submitted
+status: done
 priority: p1
 labels:
     - shaping
@@ -13,6 +13,8 @@ assignee: pool-aqdyp5przarg45i3
 sprint: 931
 sprint_id: 94a5a0b7-bb59-508e-b1f1-2eff812e2728
 sprint_title: 'Shaping lane, round one: source proposals under contract, undo after approval, upgrade past landed work, rework'
+closed: 2026-12-19T02:59:18.226147Z
+closed_by: pool-aqdyp5przarg45i3
 submitted_by: pool-aqdyp5przarg45i3
 submitted: 2026-12-19T02:55:28.319191Z
 parent: af103279daf5

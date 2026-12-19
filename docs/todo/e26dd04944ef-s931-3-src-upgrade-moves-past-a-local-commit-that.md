@@ -3,14 +3,17 @@ id: e26dd04944ef
 kind: bug
 title: S931.3 src upgrade moves past a local commit that upstream carries and then changed
 seq: 4868
-status: todo
+status: submitted
 priority: p2
 labels:
     - shaping
 created: 2026-12-19T01:19:43.160095Z
+assignee: pool-aqdyp5przarg45i3
 sprint: 931
 sprint_id: 94a5a0b7-bb59-508e-b1f1-2eff812e2728
 sprint_title: 'Shaping lane, round one: source proposals under contract, undo after approval, upgrade past landed work, rework'
+submitted_by: pool-aqdyp5przarg45i3
+submitted: 2026-12-19T03:02:49.90678Z
 ---
 
 Reviewed 2026-12-18 (Sprint 931 supervisor review); inspected at yoke a51845c6 and bashy 6599f085; rewritten as what remains. The todo as first filed overstated the gap; corrected here.
