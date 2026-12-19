@@ -70,24 +70,19 @@ state, live seats and host sockets outside. Block telemetry and unneeded
 egress. Use synthetic data and a fake model endpoint for turns. Never let
 a framework decide its own escalation. No deployment, release or paid upgrade.
 
-## Venue ruling, 2026-12-19
+## Final proof venue and management rules, 2026-12-19
 
-For proof only, build and test on a claimed gate lane using the official
-`bashy-base:ubuntu24.04` through `bashy oci`. The supervisor approved
-direct Podman on that lane for the unstamped launcher failure only.
-Use a non-root workload, dropped capabilities, no new privileges,
-disposable lane data, no host namespaces or sockets, network only
-for setup and offline proof. Record the image digest and cleanup.
+Inspect bashy first and reuse its commands, examples and knowledge.
+Prefer the dhnt/bashy stack and enrich it where support is missing.
+Keep the implementation and proof as small as the goal allows.
 
-The supervisor withdrew the Debian ruling. Existing Debian results
-are findings only. First test system or bashy-provisioned Python
-reporting glibc on the official base. Record wheel compatibility
-and install results against [39989a303898](todo/39989a303898-build-image-opt-python-reports-no-libc-and-pip-ski.md).
-If that fails, hold affected proof until the owner decides any stock
-image exception. A substitute image cannot establish clean setup
-on the official base. The gate lane supplied official bashy-base release
-v1.0.0-rc.40 (Ubuntu 24.04.4, glibc 2.39). Bashy-provisioned Python
-3.13.16 installed CrewAI from wheels there. No exception was needed.
+On a claimed gate lane, use a plain bashy install with a clean, disposable
+home and no ambient keys. Prove the registered turn, read-only MCP result
+and refusals with the local fake endpoint. Use the same plain path for the
+timed page trial. No image is needed. If a case genuinely requires
+a container, record why first and use only bashy's own offline image.
+Image support remains separate backlog work. Earlier image experiments
+are diagnostic only. See [39989a303898](todo/39989a303898-build-image-opt-python-reports-no-libc-and-pip-ski.md).
 
 ## Order, evidence and judge
 
