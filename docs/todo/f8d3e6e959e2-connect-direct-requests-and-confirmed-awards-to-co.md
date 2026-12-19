@@ -3,14 +3,19 @@ id: f8d3e6e959e2
 kind: feature
 title: Connect direct requests and confirmed awards to consented GitHub delivery
 seq: 4886
-status: todo
+status: done
 priority: p1
 labels:
     - paid-work
 created: 2026-12-19T14:37:17.68187Z
+assignee: codex-shape
 sprint: 934
 sprint_id: f13f6f8c-0404-5f83-9204-3d6adc7cc410
 sprint_title: Developer as contractor — Freelancer.com bids and direct requests through delivery
+closed: 2026-12-19T15:17:37.493894Z
+closed_by: codex-shape
+submitted_by: codex-shape
+submitted: 2026-12-19T15:17:36.161875Z
 ---
 
 Integrate existing paths. For a direct application use the Niwota personal card, open team page, work apply, job screen and the selected member invitation. Resolve links through the existing profile helpers. For a customer contacting a developer use the existing verified contact and meet handoff. Check the addressed request ID reaches a registered agent with an exclusive lease. Keep this separate from the paid story claim. Do not require contact by chat for team applications or Freelancer awards.
