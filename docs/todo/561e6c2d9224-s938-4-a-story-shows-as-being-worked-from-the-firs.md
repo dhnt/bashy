@@ -3,13 +3,18 @@ id: 561e6c2d9224
 kind: feature
 title: S938.4 a story shows as being worked from the first act that names it (a resource claim with --story), with no extra command
 seq: 4911
-status: todo
+status: done
 priority: p2
 created: 2026-12-19T18:41:43.921959Z
+assignee: pool-3ca2utjm2x5uijg4
 sprint: 938
 sprint_id: 6c6beb5f-f5c3-5736-b5d4-9f1fa8af5222
 sprint_title: 'Owner answers reach the agent that asked: the request names its session, and the answer continues it'
 points: 2
+closed: 2026-12-19T22:53:37.693104Z
+closed_by: pool-3ca2utjm2x5uijg4
+submitted_by: pool-3ca2utjm2x5uijg4
+submitted: 2026-12-19T22:29:12.584677Z
 ---
 
 Owner, 2026-12-19, looking at Sprint 937 on the board: "I do not see agents updating the story status." All three stories showed as todo while the manager had held a gate lane for the first one for fifteen minutes.

@@ -3,14 +3,19 @@ id: 3d2d5050ff70
 kind: bug
 title: S938.3 today and the sprint board both state how many approvals wait on the owner and the newest one, from one record
 seq: 4906
-status: todo
+status: done
 priority: p1
 reporter: qiangli
 created: 2026-12-19T17:20:05.159091Z
+assignee: pool-3ca2utjm2x5uijg4
 sprint: 938
 sprint_id: 6c6beb5f-f5c3-5736-b5d4-9f1fa8af5222
 sprint_title: 'Owner answers reach the agent that asked: the request names its session, and the answer continues it'
 points: 2
+closed: 2026-12-19T23:06:40.187844Z
+closed_by: pool-3ca2utjm2x5uijg4
+submitted_by: pool-3ca2utjm2x5uijg4
+submitted: 2026-12-19T22:29:09.323739Z
 parent: a75ac15eba74
 ---
 
