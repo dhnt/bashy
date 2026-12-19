@@ -1343,3 +1343,7 @@ Plan for Sprint 931, written at the supervisor review of 2026-12-18. Running bot
 ## sprint-932-master-execution-plan.md
 
 Plan for Sprint 932, written at the supervisor review of 2026-12-19. Sprint 931's close gate found two `agentos` tests failing that passed before it started. Inspection and a run of each test alone showed neither is a product defect: Sprint 850 changed the release stages and the build image's Go toolchain on purpose and did not update two older tests of the same behaviour. The plan records the root cause, keeps each fix to one test file, lets the tests decide with no planned review, says why the full suite is not rerun, and lists what the round tests about the sprint workflow itself.
+
+## sprint-933-master-execution-plan.md
+
+Plan for Sprint 933, written at the supervisor review of 2026-12-19, after a retro of three sprints supervised from an interactive session with managers of three vendors. The retro's table compares story work, close time and what review added; five rules from it went into the shipped supervisor skill. Inspection of the six filed findings found two with one cause, one already built and unreleased, and two that were the supervisor's own omissions. Three stories remain, all on the chain-of-command contract and all reviewed: a thread entry is authored by its caller, the scorecard credits the manager that delivered, and the supervisor stands directly above the manager for the length of the sprint.
