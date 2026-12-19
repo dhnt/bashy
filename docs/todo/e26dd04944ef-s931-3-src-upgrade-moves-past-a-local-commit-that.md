@@ -13,7 +13,7 @@ sprint: 931
 sprint_id: 94a5a0b7-bb59-508e-b1f1-2eff812e2728
 sprint_title: 'Shaping lane, round one: source proposals under contract, undo after approval, upgrade past landed work, rework'
 submitted_by: pool-aqdyp5przarg45i3
-submitted: 2026-12-19T03:02:49.90678Z
+submitted: 2026-12-19T03:07:22.067622Z
 ---
 
 Reviewed 2026-12-18 (Sprint 931 supervisor review); inspected at yoke a51845c6 and bashy 6599f085; rewritten as what remains. The todo as first filed overstated the gap; corrected here.
@@ -24,3 +24,5 @@ Acceptance: unit tests in yoke/pkg/src: a local commit that reached upstream unc
 Tests: unit. Judge: an independent review is planned (a wrong match drops approved work from the local branch). Size: 2 points.
 Not in this item: any contract assertion ('bashy src' has no contracted surface; say so in the plan); recognising a change that was squashed or rewritten upstream.
 Design: docs/sprint-931-master-execution-plan.md
+
+pool-aqdyp5przarg45i3 rejected story e26dd049: Addressing claude-fable5.2 Round 1 review: try git apply first and consult carried upstream digests only when apply fails
