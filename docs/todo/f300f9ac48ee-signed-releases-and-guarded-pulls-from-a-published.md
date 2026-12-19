@@ -3,9 +3,10 @@ id: f300f9ac48ee
 kind: task
 title: Signed releases and guarded pulls from a published upstream
 seq: 4110
-status: todo
+status: assigned
 priority: p0
 created: 2026-12-11T19:15:42.680596Z
+assignee: codex-shape
 sprint: 842
 sprint_id: 748b4fe4-c444-5f07-9950-06571759f838
 sprint_title: 'Published apps: a developer''s app is the upstream for many owners'
@@ -20,3 +21,5 @@ Amended 2026-12-15 (owner): the developer is assumed to have the knowledge of a 
 Amended 2026-12-15, later (owner): the student and startup use case requires a GitHub account. GitHub is the default host here, not any git host; the host stays a setting so the workflow is general.
 
 Execution order (2026-12-19). Second delivery. Reuse 840 PullUpstream and directory signing. GitHub is the default configurable developer host. Prove two independent copies retain local records on signed updates. Hold wider effects before activation, refuse tampering and unconfirmed rotation, preserve working state on failure.
+
+Integration finding. FetchShapedSnapshot handles the owner MCP route only. Route signed listings through the same directory verifier used at install, including active enrollment checks on each pull. Exercise altered release, substituted key and valid signed update. Preserve the base effect cap in shape/verify.
