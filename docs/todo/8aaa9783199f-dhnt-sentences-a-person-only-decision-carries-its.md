@@ -24,3 +24,7 @@ Candidates, to be decided by the list's own rule (additive only, every sentence 
 - Not proposed: sentences only a supervisor says (review verdict, directive, band handoff). They belong in the supervisor skill until more than one role needs them.
 
 Work: the list in the dhnt language repository; the pinned copy and `cmd/bashy/dhnt_sentences_test.go` in bashy; one cross-vendor written test of the new sentences. It changes a public list other agents learn from, so it needs the owner's go before the first edit.
+
+Added 2026-12-19, owner: the two sentences a person says to seat an agent, now in bashy's sprint and supervisor skills (bashy 4631aaa1): "Take sprint N." (you are its manager) and "Supervise sprint N." (you are its supervisor: review, hand off, watch, judge, report), with the optional words "with a VENDOR manager", "in DURATION" and "unattended". Candidates for the part of the list that says what a person needs to say.
+
+Decision (the owner left it to the supervisor): its own small sprint, after Sprint 938 closes, because 938 changes how an answer reaches the agent and the new sentences should be written against what it delivers.
