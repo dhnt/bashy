@@ -3,10 +3,11 @@ id: 2c0a94bd2d12
 kind: feature
 title: S889.1 step 8 — install and run the signed approved app from the listing
 seq: 4512
-status: todo
-priority: p1
+status: assigned
+priority: p0
 reporter: instance/5102688b-d03c-44f0-bf69-e3b19e9c07ec
 created: 2026-12-15T18:41:45.517758Z
+assignee: codex-shape
 sprint: 842
 sprint_id: 748b4fe4-c444-5f07-9950-06571759f838
 sprint_title: 'Published apps: a developer''s app is the upstream for many owners (developer assumed at CS student level)'
@@ -30,3 +31,5 @@ Source inspection at bashy 251ddf19 and yoke a0bc7f20. Publication now supplies 
 An independent issuer trusted by the buyer must verify the publisher account's authority for the exact directory and profile, plus possession of the directory key. With publisher consent the agent publishes a signed, expiring binding. Before first contact or direct install, the buyer agent retrieves and verifies it using an independently established issuer key and checks scope, expiry and revocation. Bind buyer consent to the verified identity, origin, profile and key fingerprint, then persist the exact approved tuple privately. Refuse absent, stale, substituted or changed bindings pending fresh verification and consent. Consent cannot authenticate a key by itself.
 
 The issuer, authority mapping and product enrollment path are missing. Potential integration points are bashy internal/agentos/directory.go, yoke pkg/social for independent proof retrieval and pkg/fleet/directory_release.go for validated local storage. Keep fleet.VerifyDirectoryContact(base, person, listing) for 887 and SaveApp for install. A future gate must exercise product enrollment before step 4 with an independent stand-in issuer and preserve the receipt, revision, signature and served-content assertions in members_test.go:137–160,224–246. No copying keys between homes, first-seen trust or manual setup. No implementation or gate changes made.
+
+Execution order (2026-12-19). First delivery. Reconcile the accepted 886 enrollment commits (bashy e0cca12b, yoke 15864fe3) with current heads. Reuse confirmMemberPublisher and native-members. Prove fresh buyer digest consent, signature, exact approved revision and served output. Reject missing or substituted trust. No seeded keys.

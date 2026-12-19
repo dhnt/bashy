@@ -4,7 +4,7 @@ kind: task
 title: Signed releases and guarded pulls from a published upstream
 seq: 4110
 status: todo
-priority: p1
+priority: p0
 created: 2026-12-11T19:15:42.680596Z
 sprint: 842
 sprint_id: 748b4fe4-c444-5f07-9950-06571759f838
@@ -18,3 +18,5 @@ Amended 2026-12-11 (owner review): the shared data pack is signed and hosted on 
 Amended 2026-12-15 (owner): the developer is assumed to have the knowledge of a computer science student: a terminal, git and a git host account, one programming language, an assistant they already use. No release engineering, key management, hosting or packaging experience is assumed. The workflow stays general for anyone who wants to be a developer; this sets the knowledge level only, and nothing is coded for students. For this story: bashy creates and keeps the signing key from the card key and signs on publish, with no key handling by the developer; the default host for the signed data pack is the git host the developer already has, with cloud storage and a CDN as options; every refusal names the next command.
 
 Amended 2026-12-15, later (owner): the student and startup use case requires a GitHub account. GitHub is the default host here, not any git host; the host stays a setting so the workflow is general.
+
+Execution order (2026-12-19). Second delivery. Reuse 840 PullUpstream and directory signing. GitHub is the default configurable developer host. Prove two independent copies retain local records on signed updates. Hold wider effects before activation, refuse tampering and unconfirmed rotation, preserve working state on failure.
