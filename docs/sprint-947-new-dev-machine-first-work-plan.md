@@ -42,3 +42,13 @@ hard stop, and records the waivers.
   kb, `docs/kb/`.
 - No key is searched for. A missing key is the owner's question.
 - No containers or heavy suites on the dev box. No deploy.
+
+## Release state at handoff (2026-12-20)
+
+`v1.0.0-rc.58-dev` is published as a pre-release at bashy `f8dd6180`: 34
+assets, local security receipt PASS, the publish workflow green. Both
+platforms are unsigned, as on rc.57. It is not promoted; rc.57 stays
+Latest. What is left for the new machine, on the owner's go: native QA on
+Linux, macOS and Windows (`bashy dag release-qa`), then promotion
+(`bashy dag release-promote`). Findings from this build: todos `8a634b38`
+(build budget), `cd854f04` (outpost ssh) and `e72d53de` (gate host).

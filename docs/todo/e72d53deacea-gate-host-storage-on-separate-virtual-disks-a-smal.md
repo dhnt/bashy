@@ -22,3 +22,9 @@ To decide in planning (prior art first): which stores move to their own virtual 
 Capacity (owner, 2026-12-20): the gate host has 128 GB of memory, so four instances of 32 GB each fit, and each is still larger than the first dev box.
 
 Check in planning: today the Linux side is one VM limited to about 31 GB; all distributions under it share that one VM, kernel and memory limit. Four instances with 32 GB each therefore need either four separate VMs or a raised limit with per-instance limits inside one VM. Confirm against the installed version's documentation before choosing.
+
+Requirement (owner, 2026-12-20): the gate is rebuilt from a provisioning script, with no hand-built state, so deleting and rebuilding an instance is routine. Anything that must be kept permanently does not live on the VM: it is pushed to git or saved to the owner's drive.
+
+Cleanup done 2026-12-20 on the owner's go: the Linux disk went from 951 GB used (4.8 GB free) to 664 GB used (292 GB free). Removed: 335 old image tags, eight test accounts (one of 108 GB), /srv entries untouched for more than 7 days, 19 closed-sprint work folders, five closed-sprint lane cache volumes and 25 unnamed volumes; on the Windows side two stopped container VM disks (95 GB) and eight closed-sprint folders (67 GB). The Linux virtual disk file is still 1,001 GB on Windows until it is compacted with the VM shut down.
+
+Network, measured the same day: the gate host is on Wi-Fi at a 144 Mbit/s link rate and delivers about 7 MB/s both to the internet and to the dev box. A wired gigabit port would be about 15 times faster. Physical fix; check it once from the new machine.
