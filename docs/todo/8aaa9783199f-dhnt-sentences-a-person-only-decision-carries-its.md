@@ -32,3 +32,15 @@ Work: the list in the dhnt language repository; the pinned copy and `cmd/bashy/d
 Added 2026-12-19, owner: the two sentences a person says to seat an agent, now in bashy's sprint and supervisor skills (bashy 4631aaa1): "Take sprint N." (you are its manager) and "Supervise sprint N." (you are its supervisor: review, hand off, watch, judge, report), with the optional words "with a VENDOR manager", "in DURATION" and "unattended". Candidates for the part of the list that says what a person needs to say.
 
 Decision (the owner left it to the supervisor): its own small sprint, after Sprint 938 closes, because 938 changes how an answer reaches the agent and the new sentences should be written against what it delivers.
+
+## Supervisor review
+
+Draft only additive commands that pass the approval checks.
+
+1. Compare with version 0.11. Keep every existing sentence byte-identical.
+2. Run P7 with a stand-in person. Check that the risk tag routes it to the owner.
+3. Verify an assistant cannot allow that request even on instruction.
+4. For S4 use a separate eligible request. Require one decision with the exact words, subject to human override.
+5. Require refusal outside the chain with no decision. The baseline failed this check. Omit S4 under 84c9cc33. Do not alter approval policy here.
+6. Explain when to use W3, the two seat phrases and the six terms manager, supervisor, waiver, unattended, box and hard stop. Leave P5 alone.
+7. Run each retained new command in the sentence test. Review the draft, matching pin and test before any shared push. Keep the public list local through the exam.

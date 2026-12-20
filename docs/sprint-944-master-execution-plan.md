@@ -3,6 +3,19 @@
 Date: 2026-12-19. Status: reviewed, in backlog, not started. The owner
 gave the go to edit the public sentence list on 2026-12-19.
 
+## Supervisor review before handoff
+
+Rechecked dhnt `bd1d8a6`, bashy `58fbe973` and yoke `f3dd8c45`.
+The public list and pinned version 0.11 match byte for byte. The owner
+approved edits. Launch still requires a separate owner decision.
+
+Apply the omission rule to S4. Its required caller refusal failed in
+an isolated baseline test. Keep the case and track the decision under
+`84c9cc33`. Do not publish or teach S4, change approval behavior or
+claim that S4 passed. Keep P7 independent. An assistant cannot allow
+an owner-only request on instruction. Use the numbered story cases
+below the original requests as the execution checklist.
+
 ## Goal
 
 An agent of any vendor, given only the sentence list, files a decision
@@ -34,10 +47,8 @@ Read at the dhnt language repository's `sentences.md` (branch master,
 | Role words | sprint, story, approval, handoff and chain of command are defined; manager, supervisor, waiver, unattended, box and hard stop are used by every brief and are not | defined |
 | Sentences only a supervisor says | in the supervisor skill | not proposed until a second role needs them |
 
-Not checked: whether Sprint 938's change (an answered request continues
-the requester's session) alters what P5 should promise. The manager reads
-P5 against yoke `798268aa` first; if it does, that is a finding for the
-owner, because an existing sentence is never changed here.
+P5 already describes the exit status of waiting. Sprint 938 added a
+session notification without changing that promise. Keep P5 unchanged.
 
 ## The rule and the cases
 
@@ -53,7 +64,7 @@ Cases:
   the person can still override it.
 - S4 is refused when the caller is not in the request's chain.
 - No sentence already on the list changes by one character.
-- Given only the page, an agent of each of two vendors writes P7 and S4
+- Given only the page, an agent of each of two vendors writes the retained additions
   right on the first try, and answers correctly what "Supervise sprint 7"
   asks of it.
 
@@ -73,10 +84,11 @@ test only, and the public list is not pushed.
   of close; hard stop 2 hours 30 minutes. Basis: the ladder gives 8
   minutes a story; measured story work on Sprints 931 to 943 ran three to
   fifteen times the ladder; there is no contract check on the gate host.
-- **Venue.** The dev box: one Go test and two short written exams. No
-  container, no browser.
+- **Venue.** Use a claimed gate lane in a plain shell for the Go test.
+  Two identity fixtures fail under the development agent process.
+  Run the page-only written exams in fresh sessions. No container or browser.
 - **End gate.** `GOWORK=off go test ./cmd/bashy -run DhntSentences` in
-  bashy, to be run once at the starting revision before handoff.
+  bashy. Passed in 77.879 seconds at the starting revision on the gate lane.
 - **Judge.** Story 1 teaches every agent how an approval is asked and
   answered on a person's behalf, so the supervisor reviews it. Story 2 is
   accepted on its recorded answers, with the waiver recorded before
