@@ -14,7 +14,7 @@ open on 2026-12-20 is closed.
 
 | # | Story | Size | Repos | Proof | Judge |
 |---|---|---|---|---|---|
-| 1 | `200fcfa2` move the secrets: vault entries, SSH keys, vendor sign-ins | 2 | none | a gate-host route and one vendor sign-in work from the new machine | the owner, who is present for it |
+| 1 | `200fcfa2` give the new machine the system access it needs (cloud providers, GitHub, the fleet), moving or recreating each credential, whichever fits; the rest of the old vault stays behind | 2 | none | a gate-host route, a GitHub push and one cloud provider call work from the new machine | the owner, who is present for it |
 | 2 | `06f6232f` `bashy tar -T FILE` | 1 | coreutils or yoke, bashy | a test against the real tar | none planned |
 | 3 | `9864d15b` `bashy git status` with a path | 2 | yoke, bashy | tests against real git | none planned |
 | 4 | `24380a8d` a verdict recorded before submission | 2 | bashy | unit test; the supervisor skill agrees with the code | review by the supervisor (it changes how an acceptance is judged) |
