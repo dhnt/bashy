@@ -7,6 +7,9 @@ status: todo
 priority: p1
 reporter: instance/09cfd9a8-0d94-46d5-bdb7-e44d7dea23e0
 created: 2026-12-20T04:40:02.112926Z
+sprint: 947
+sprint_id: e6a39621-5526-532e-9003-7bb2092f9921
+sprint_title: 'First work on the new dev machine: secrets, four open defects and decisions, and the saved kb'
 parent: 8aaa9783199f
 depth: 1
 ---

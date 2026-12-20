@@ -1,0 +1,44 @@
+# Sprint 947 plan: first work on the new dev machine
+
+Date: 2026-12-20. Status: in backlog, not reviewed, not started. Sprint uuid
+`e6a39621-5526-532e-9003-7bb2092f9921` (the number is local to the machine
+that filed it). Filed by the owner's instruction when development moved to a
+new machine; to be taken up there.
+
+## Goal
+
+The new dev machine can do every job the first one did, and the work left
+open on 2026-12-20 is closed.
+
+## Stories, in order
+
+| # | Story | Size | Repos | Proof | Judge |
+|---|---|---|---|---|---|
+| 1 | `200fcfa2` move the secrets: vault entries, SSH keys, vendor sign-ins | 2 | none | a gate-host route and one vendor sign-in work from the new machine | the owner, who is present for it |
+| 2 | `06f6232f` `bashy tar -T FILE` | 1 | coreutils or yoke, bashy | a test against the real tar | none planned |
+| 3 | `9864d15b` `bashy git status` with a path | 2 | yoke, bashy | tests against real git | none planned |
+| 4 | `24380a8d` a verdict recorded before submission | 2 | bashy | unit test; the supervisor skill agrees with the code | review by the supervisor (it changes how an acceptance is judged) |
+| 5 | `84c9cc33` who may say the "answer for your person" sentence (S4) | 2 | yoke, bashy, the sentence list | the refusal case that failed on Sprint 944 | review by the supervisor (governance) |
+| 6 | `c1ec622e` go over the 169 saved kb pages and distil them | 3 | private docs, umbrella | each page kept, moved or dropped, on a list | short review |
+
+Story 1 comes first: nothing on the gate host can be reached without it.
+Stories 2 and 3 are applets refusing a legitimate flag and are fixed at once.
+Story 6 is the first to return to backlog. Sprint 946 (rewrite, compact and
+verify the 19 product kb pages) follows this sprint and shares story 6's
+method.
+
+## Before start
+
+This plan is not sized against measured data and has no cost, venue or end
+gate yet. The review before start, on the new machine, does that: it
+inspects each story at the source at that day's heads, sets the box and the
+hard stop, and records the waivers.
+
+## Handoff notes
+
+- Private operating notes (the fleet by role, access, vault key names): the
+  hosted plane repository, `docs/dev-handoff-20261220/`.
+- Contributor knowledge and the owner's standing rules: this repository's
+  kb, `docs/kb/`.
+- No key is searched for. A missing key is the owner's question.
+- No containers or heavy suites on the dev box. No deploy.
