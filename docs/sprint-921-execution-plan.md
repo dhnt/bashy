@@ -77,7 +77,7 @@ read the record of this run only, and must fail when the log is missing.
 | D1 | F3: how is the one prompt run in each agent tool? | (a) on the gate host after the certification run, with the risk accepted for one lane; (b) on a throwaway Linux host; (c) not run: close with the reason and the draft makes no such claim | 12-19 |
 | D2 | F4: record the Duet and Dots segment? | (a) yes: the owner starts the elf's steward seat attended and gives the go for the recording; (b) no: the video shows the command line only | at the start |
 | D3 | Residency eligibility and the patent-attorney check of the contest licence wording | the owner's own checks; confirmed or not | 12-22 |
-| D4 | Publish the post and submit the OpenShell survey | publish, or decide not to | 12-23 11:59 PM PST |
+| D4 | Publish the post and submit the OpenShell survey | publish, or decide not to | 12-23 11:59 PM PST. **Done 2026-12-18**: the owner published the post and the video and completed the survey (story `5a1a9288dfc2`) |
 
 Raise each as a request (`bashy approve request --kind decision`) so it
 shows in the one Needs-you box; do not ask by a message alone.
@@ -90,7 +90,7 @@ shows in the one Needs-you box; do not ask by a message alone.
 | 12-18 to 12-19 | F5 once, after F2; F3 if D1 allows |
 | 12-20 | first reminder to the owner; the draft is current with what passed |
 | 12-22 | second reminder; D3 answered; nothing new starts after this |
-| 12-23 | the owner publishes and submits the survey |
+| 12-23 | the owner publishes and submits the survey (done early, on 12-18) |
 
 The measured history gives about 1 hour 40 minutes of agent work at the
 median and about 17 hours at the 90th percentile (`bashy sprint plan 921
