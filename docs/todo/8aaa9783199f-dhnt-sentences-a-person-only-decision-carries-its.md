@@ -3,13 +3,18 @@ id: 8aaa9783199f
 kind: feature
 title: 'dhnt sentences: a person-only decision carries its risk tag, the assistant answers on the person''s words, and five role words are defined'
 seq: 4917
-status: todo
+status: done
 priority: p2
 created: 2026-12-19T21:19:12.899392Z
+assignee: pool-ojahgz4sxiikbpxn
 sprint: 944
 sprint_id: ca54212c-c30f-516a-9883-5a91df329cd1
 sprint_title: 'dhnt sentences: a person-only decision, answering on the person''s words, the two seat sentences and five role words'
 points: 2
+closed: 2026-12-20T10:10:43.451453Z
+closed_by: pool-ojahgz4sxiikbpxn
+submitted_by: pool-ojahgz4sxiikbpxn
+submitted: 2026-12-20T10:09:37.457363Z
 ---
 
 Owner, 2026-12-19, after a day of supervised sprints: should the dhnt language list be updated with the new vocabulary and sentences?
