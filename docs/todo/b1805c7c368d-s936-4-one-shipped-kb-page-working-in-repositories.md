@@ -3,13 +3,18 @@ id: b1805c7c368d
 kind: feature
 title: 'S936.4 one shipped kb page: working in repositories other agents are using'
 seq: 4894
-status: todo
+status: done
 priority: p2
 created: 2026-12-19T15:24:31.303383Z
+assignee: pool-cpyrvqfmzydyuqnu
 sprint: 936
 sprint_id: 767f98b7-666e-59a1-823a-761a9e7208e0
 sprint_title: 'Concurrent work in the same repositories: a workspace for the manager, an overlap report, claimed pin bumps, one kb page'
 points: 1
+closed: 2026-12-20T04:32:08.958927Z
+closed_by: pool-cpyrvqfmzydyuqnu
+submitted_by: pool-cpyrvqfmzydyuqnu
+submitted: 2026-12-20T04:32:07.121912Z
 ---
 
 The rules for several agents or sprints working in the same repositories are spread over the project instructions and individual agents' notes. No kb page states them; a search of the shipped kb for workspace, isolation and concurrent work found none.

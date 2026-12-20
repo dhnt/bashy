@@ -3,13 +3,18 @@ id: 26bd6744aca6
 kind: feature
 title: S936.3 a pin bump through mod sync takes a claim and a second bumper is told who holds it
 seq: 4893
-status: todo
+status: done
 priority: p2
 created: 2026-12-19T15:24:30.69982Z
+assignee: pool-cpyrvqfmzydyuqnu
 sprint: 936
 sprint_id: 767f98b7-666e-59a1-823a-761a9e7208e0
 sprint_title: 'Concurrent work in the same repositories: a workspace for the manager, an overlap report, claimed pin bumps, one kb page'
 points: 2
+closed: 2026-12-20T04:21:50.986722Z
+closed_by: pool-cpyrvqfmzydyuqnu
+submitted_by: pool-cpyrvqfmzydyuqnu
+submitted: 2026-12-20T04:21:49.552749Z
 ---
 
 Seen 2026-12-19: Sprints 934 and 935 both bump the bashy and umbrella pins on the same day; the only ordering was a note written by hand. The claim tool was built for this (its help describes one session sweeping another's staged submodule pins into its commit), and the project rule says to take a claim on a pin bump, but nothing asks for one.

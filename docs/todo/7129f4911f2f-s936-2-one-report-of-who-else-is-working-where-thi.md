@@ -3,13 +3,18 @@ id: 7129f4911f2f
 kind: feature
 title: S936.2 one report of who else is working where this sprint will work, shown at handoff
 seq: 4892
-status: todo
+status: done
 priority: p2
 created: 2026-12-19T15:24:30.052723Z
+assignee: pool-cpyrvqfmzydyuqnu
 sprint: 936
 sprint_id: 767f98b7-666e-59a1-823a-761a9e7208e0
 sprint_title: 'Concurrent work in the same repositories: a workspace for the manager, an overlap report, claimed pin bumps, one kb page'
 points: 2
+closed: 2026-12-20T04:10:53.535417Z
+closed_by: pool-cpyrvqfmzydyuqnu
+submitted_by: pool-cpyrvqfmzydyuqnu
+submitted: 2026-12-20T04:10:46.77098Z
 ---
 
 Seen 2026-12-19: before handing off Sprint 935 the supervisor found the overlap with live Sprint 934 by reading `git status`, the claim list and the board by hand.

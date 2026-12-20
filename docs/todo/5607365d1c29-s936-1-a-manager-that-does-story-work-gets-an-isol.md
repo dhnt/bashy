@@ -3,13 +3,18 @@ id: 5607365d1c29
 kind: feature
 title: S936.1 a manager that does story work gets an isolated workspace for the sprint
 seq: 4891
-status: todo
+status: done
 priority: p2
 created: 2026-12-19T15:24:29.384465Z
+assignee: pool-cpyrvqfmzydyuqnu
 sprint: 936
 sprint_id: 767f98b7-666e-59a1-823a-761a9e7208e0
 sprint_title: 'Concurrent work in the same repositories: a workspace for the manager, an overlap report, claimed pin bumps, one kb page'
 points: 3
+closed: 2026-12-20T04:29:59.812085Z
+closed_by: pool-cpyrvqfmzydyuqnu
+submitted_by: pool-cpyrvqfmzydyuqnu
+submitted: 2026-12-20T04:28:26.551201Z
 ---
 
 Seen 2026-12-19: Sprint 934's manager edited yoke `pkg/weave` in the shared checkout for a while with nothing committed, so any other agent running tests there tested half-done work. Sprint 935's manager works in its own clones only because the supervisor wrote that into the handoff brief after noticing 934's files by hand.
