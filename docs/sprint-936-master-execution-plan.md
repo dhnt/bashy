@@ -28,14 +28,14 @@ Sprints 934 and 935 and one ad hoc run worked in yoke at the same time.
 
 ## The review, step one: what inspection found
 
-Inspected at yoke `7902704d`.
+Rechecked at yoke `798268aa` and bashy `c651c4f6`.
 
 | Need | Found at source | Result |
 |---|---|---|
 | An isolated place to work | a dispatched worker gets a full local clone (`pkg/weave/weave_impl.go`); `sprint end` reclaims what the sprint owns. A manager handed a sprint gets none | S936.1, for the manager only |
 | Git worktrees | considered and decided against in the code: a worktree shares objects and refs with the checkout | not built; the reason goes in the kb page |
 | Seeing who else is there | `sprint prune` prints a SHARED line per repo; on Sprint 935 it listed sixteen sprints, fifteen with no live manager, and no file or run | S936.2, narrowed to what is live |
-| Ordering pin bumps | `bashy claim` holds a path set and was built after one session swept another's staged pins; `mod sync` was not seen to use it | S936.3 |
+| Ordering pin bumps | `bashy claim` holds a path set and was built after one session swept another's staged pins; `mod sync` plans edits and writes the consumer without a hold | S936.3 |
 | Detecting a run that wrote outside its workspace | a coarse detector by design (`weave_isolation.go`): any change in the live checkout counts | held, todo `d5ad96de`: one sighting |
 | Guidance | no shipped kb page on working beside other agents; the rules are in the project instructions and in agents' own notes | S936.4 |
 | Work across hosts (loom, outpost) | every collision seen was on one host | held for a later round |
@@ -80,7 +80,7 @@ others deliver. Story 3 is the first to return to backlog.
   host. Known failures on the dev box that are not a target:
   `TestSprintBandHandoffPTY` (todo `96d8f010`) and six `TestSprintDrive*`
   (todo `e1707bb9`).
-- **Judge.** Tests decide. Story 2 changes where a manager works, so it
+- **Judge.** Tests decide. S936.1 changes where a manager works, so it
   gets one short review by another vendor. The other three are waived
   before handoff.
 - **Contract.** If a surface with a `CONTRACT.md` states where a manager
@@ -102,10 +102,24 @@ others deliver. Story 3 is the first to return to backlog.
 - Workspaces and claims across hosts through loom and the outpost.
 - A fence, not only a detector, around a run's workspace.
 
-## Not checked
+## Preflight and limits
 
-- How a pool seat's start folder is chosen at handoff; story 2 reads it
-  first and may change shape on what it finds.
-- Whether `mod sync` or a commit hook already takes or checks a claim;
-  story 3 reads it first.
-- Disk used by a clone of each repository per sprint on the dev box.
+The pool passes the caller’s directory to its manager. Keep that launch
+path. Give the manager an on-demand clone command and name it at handoff.
+Use the existing workspace machinery. End must preserve uncertain work.
+The numbered cases on the four stories are the acceptance checklist.
+
+Sprint 938 (`d7d5d296`) already connects a resource claim with
+`--story` to the eligible assignee or manager in a running sprint.
+Keep that hook and the existing explicit claim path. A resource hold
+does not confer authority to take another agent’s story. The overlap
+report reads state without claiming anything. Manual pin checks are
+tracked separately in `029ff213`.
+
+The estimate includes serialized integration and independent review
+of S936.1 before push. Recent comparable sprints took 45 minutes (943)
+and 118 minutes (938). Use separate clones, claim before integration,
+rebase before each push and submit one story at a time. Test the full
+weave package with `GOWORK=off GOMAXPROCS=6 go test -count=1 -timeout=20m ./pkg/weave`
+on a claimed gate lane. Compare failures by name with the starting
+revision on the same lane. See the sprint thread for the baseline.

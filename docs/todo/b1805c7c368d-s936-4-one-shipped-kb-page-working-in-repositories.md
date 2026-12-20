@@ -19,3 +19,12 @@ Wanted: one page in the kb that ships with bashy, written for an agent of any ve
 Written last, so it names the verbs the other stories of this sprint deliver. No new rule is invented in the page: each is already an owner rule or a recorded lesson.
 
 Acceptance: `bashy kb search "work in a repo other agents are using"` returns the page first; the page follows the kb guidelines and names no host, login or path.
+
+## Ship one searchable page on concurrent work.
+
+1. The exact acceptance query ranks it first.
+2. Show the overlap, claim, run and inbox checks.
+3. Explain clones in two sentences and show pathspec commits. Forbid shared stashes and staging everything.
+4. Rebase and retest before push. Stop on a shared conflict.
+5. Cover producer order, pin and lane claims, intent and merge notices.
+6. Use only shipped verbs and omit private details.
