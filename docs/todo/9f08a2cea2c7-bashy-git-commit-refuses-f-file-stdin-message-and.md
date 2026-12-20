@@ -11,4 +11,4 @@ created: 2026-12-13T03:23:50.419217Z
 closed: 2026-12-14T04:49:13.466338Z
 ---
 
-Agent wrote: git commit -q -F - -- <10 paths> and git commit -q -m MSG -- <10 paths>. Expected per git-commit(1): -F <file> reads the message from a file or stdin (-), and <pathspec>... commits only those paths. Got: 'unknown shorthand flag: F' and 'accepts at most 1 arg(s), received 10'. Task: pathspec commit in the shared umbrella checkout (CLAUDE.md requires pathspec commits). Also refused: git show --stat --format= HEAD. Related: 8b8219259947 (-m join), 9864d15b (status pathspec), story 850/2c557003917d.
+2026-12-20: closed on 12-14 with only the -F half fixed (ea43f980). The multi-path half was refiled as 76e40db3 and fixed in yoke 59d61144 + bashy 031bc598.
