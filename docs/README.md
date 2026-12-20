@@ -1008,6 +1008,10 @@ Audit of artisan, professional, storefront, household, club and today against th
 
 Evaluation (Sprint 824 S10, 2026-12-10) of the dhnt/bashy positioning against the 2026 state of the art: the vendor assistant as the UI, bashy as the one tool and gateway to third parties, dhnt-lang sentences and Bash# as the shared language, shapeware as the shared method. The direction matches where the field converged (MCP Apps and A2UI views, CLI first with lazy MCP). What sets it apart is the shared vocabulary across vendors, shaping with independent contracts and undo, and owner decisions through a chain of command. The largest exposure is the "lethal trifecta" in one gateway process. Each remedy was checked against delivered work (MCP Apps card framework, CIMD and the shapeware Agent Skill already exist), and five open follow-ups were filed as todos.
 
+## eval-dhnt-lang-agent-communication-2026-12.md
+
+Survey (2026-12-20) of how dhnt/bashy supports dhnt-lang and of the 2026 state of the art in agent communication. In this repository dhnt-lang means three things: the numbered sentence list (gate `dhnt_sentences_test.go`, exam `examples/sentence-exam`), Bash#'s canonical vocabulary, and ycode's internal identifier layer. No document reconciles them. There is no parser of its own: every sentence is an ordinary command. Protocols (A2A 1.0, MCP 2026-07-28 elicitation, AP2) cover transport and a person's input, but not a shared verb set or a chain of command. Language studies favour examples over grammar and code as the action, with plain language for the unforeseen, and argue against constructed words and latent messages. Code plus prose in one Bash# skill-script is the proposed message form. The three-channel study across bands is filed as Sprint 945.
+
 ## ref-a2ui-adaptive-cards-2026-12.md
 
 Reference record of a discussion on 2026-12-10: whether bashy shapeware should adopt Google A2UI 1.0 or Microsoft Adaptive Cards as a view format. Describes both formats (messages, catalogs, hosts, state), gives the reasons neither is adopted (no new formats, no page script, static HTML checked by conform, the existing card, form and viewer data), and lists what could be taken later: an optional A2UI output for Gemini surfaces, the basic catalog component names, two card payload details. Not a plan; no todo was filed.
@@ -1381,6 +1385,10 @@ Plan for Sprint 943, written 2026-12-19 at the re-review of the two stories Spri
 
 Plan for Sprint 944, written 2026-12-19 after the owner gave the go to edit the public dhnt sentence list. Two supervisors of different vendors had each filed a person-only decision with a sentence that carries no risk tag, so the request stopped short of the person. The plan adds two sentences, the two short sentences a person says to seat a manager or a supervisor, and six role words, all additive, each run by bashy's sentence test and kept only when agents of two vendors write it right from the page alone.
 
+
+## sprint-945-master-execution-plan.md
+
+Plan (2026-12-20, backlog, not reviewed for launch). It measures Bash# communication band by band in three channels. A, person to agent: which model best turns a person's words into the right sentence and asks instead of guessing. B, agents of the same band across vendors. C, a premier model delegating to L3, L2 and L1 workers. It builds on `examples/sentence-exam` with fake-agent tests, mechanical scoring and no model judge. The criteria are fixed before any run, and each run needs the owner's go. The output is routing guidance for the collaboration framework; no product change is made in this sprint.
 ## sprint-937-master-execution-plan.md
 
 Sprint 937 tests whether an assistant can follow one kb page to seat CrewAI and then Pydantic AI. The plan ties one isolated duty to a recorded deputy decision, checks that forbidden tools stay inaccessible and sets a four-hour box for three reviewed stories.
