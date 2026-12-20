@@ -6,6 +6,10 @@ seq: 4917
 status: todo
 priority: p2
 created: 2026-12-19T21:19:12.899392Z
+sprint: 944
+sprint_id: ca54212c-c30f-516a-9883-5a91df329cd1
+sprint_title: 'dhnt sentences: a person-only decision, answering on the person''s words, the two seat sentences and five role words'
+points: 2
 ---
 
 Owner, 2026-12-19, after a day of supervised sprints: should the dhnt language list be updated with the new vocabulary and sentences?

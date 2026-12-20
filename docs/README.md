@@ -1377,6 +1377,10 @@ Plan for Sprint 938, written 2026-12-19 after an agent that had filed an approva
 
 Plan for Sprint 943, written 2026-12-19 at the re-review of the two stories Sprint 937 returned. It records why they came back (the first story took three hours, on the test venue and on building parts the design never asked for) and what inspection cut: the deputy cases are already proven by unit tests and need citing in the contract, the one real unknown becomes a one-point probe, and the kb page ships on one timed trial with the second framework split out. No image or container; the delivery is one skill-script and a recipe on plain bashy.
 
+## sprint-944-master-execution-plan.md
+
+Plan for Sprint 944, written 2026-12-19 after the owner gave the go to edit the public dhnt sentence list. Two supervisors of different vendors had each filed a person-only decision with a sentence that carries no risk tag, so the request stopped short of the person. The plan adds two sentences, the two short sentences a person says to seat a manager or a supervisor, and six role words, all additive, each run by bashy's sentence test and kept only when agents of two vendors write it right from the page alone.
+
 ## sprint-937-master-execution-plan.md
 
 Sprint 937 tests whether an assistant can follow one kb page to seat CrewAI and then Pydantic AI. The plan ties one isolated duty to a recorded deputy decision, checks that forbidden tools stay inaccessible and sets a four-hour box for three reviewed stories.
