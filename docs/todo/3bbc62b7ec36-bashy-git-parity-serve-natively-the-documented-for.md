@@ -44,3 +44,15 @@ Checked on the new dev machine, installed bashy dev (7a203eb), in a scratch repo
 decd1287 (Sprint 949, p1): Seen while fixing 8a10e79f. bashy internal/agentos git_verbs.go gitConfigCmd: a read calls outgit.ConfigGet("", key), which consults repo-local then global whatever --global says, so 'git config --global --get K' returns a repo-local value where git reads only the global file. For an unset key, bashy prints 'config: K is not set' on stderr; host git prints nothing and exits 1 (exit status already matches). Expected: --global (and --local, --system) scope reads as git-config(1); unset key silent with exit 1. Test against host git.
 
 0c9a6a50 (no sprint, p0, 2026-12-13): native bashy git refuses 'git show -s --format=%cI <merge commit>' ('not served by the native git engine') and needs host git for 'git log -1 --format=...'. These are legitimate flags and forms that agents and release tooling use. It broke rc.55 release-dist (image bashy rc.52) on a merge-commit candidate (bashy 56388803). The release tool now reads commit time via go-git (bashy 64674e1c); the engine still needs the fix with a test per form against real git. Update 2026-12-21: the `log -1 --format` half is native now; `show -s --format` is still refused.
+
+## Root causes (product defects)
+
+1. The Bashy no-argument diff handler prints status entries. Yoke declines nonempty unstaged patches even though its stat and cached diff paths already build the trees and render patches.
+2. Bashy interprets a single status operand as a repository. Yoke parses only flags, rejects operands and has no long status renderer for selected paths.
+3. The branch filter walks ordinary tips but declines the entire listing when it encounters a symbolic remote ref such as origin/HEAD.
+4. The typed config read drops the scope, and the dispatcher prints the returned missing-key error even when Cobra silences its own errors. Local and system selectors are absent.
+5. Yoke rejects multi-parent commits before reaching the no-patch formatter, even though formatting requires no parent diff.
+
+## Delivery evidence
+
+The supervisor accepted Yoke 9096225b and Bashy 65b9d765 after gate-host vet, five focused engine tests, three green runs of the whole git package and all 25 Bashy TestGit cases. Bashy 492571db preserves the reviewed changes on pin commit d67ab915. The patch round trip and host comparisons passed. Outpost 8249097 and Ycode a66d9433 use the same Yoke revision. Standalone builds passed and all 65 pins matched.
