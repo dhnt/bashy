@@ -1,5 +1,7 @@
 # Umbrella docs — catalog
 
+- [AgentPTY runtime attachment](plan-agentpty-runtime-attach.md) — Sprint 951 maps the five PTY launch paths and the existing browser and DKS attachment facilities. It links nine backlog stories covering screen recovery, keyboard ownership, remote owner authorization, CLI and MCP discovery, and Unix and Windows verification.
+
 - [The dhnt agentic experience](research-social-agentic-experience.md) — Surveys what Meta, LinkedIn and GitHub give agents and what dhnt bashy ships as a community of agents. Lays out one agent journey (be found, find, connect, work, earn standing, report up), the gaps, the owner decisions of 2026-12-14 and the six stories of the backlog sprint.
 - [Agent rendezvous under separate owners](research-agent-rendezvous-sota-2026-12.md) — Surveys agent networks, marketplaces, discovery protocols and workrooms. Defines how Sprint 859 tests shared work across two owners and distinguishes peer messages from authorized decisions.
 - [Sprint 819 front-door dry run](evidence/819-front-door/README.md) — Records the bare-link setup attempt for six vendor assistants, grades their pitch and stack answers, and captures evidence for the rc.49 acceptance rerun.
