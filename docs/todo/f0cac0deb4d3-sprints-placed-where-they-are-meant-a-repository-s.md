@@ -29,3 +29,26 @@ Proposed, kept small:
 5. Still no card until the first verb names the sprint.
 
 Not decided: the record's file name and format; how two hosts changing one sprint's state merge. Needs the prior-art note and a plan before dispatch. Related kb page: a-sprint-does-not-show-on-a-new-host-bashy-sprint-show-creates-t.
+
+## Progress, 2026-12-20
+
+Built and pushed (yoke `1b95aabb`, `baab2f0`; pins in outpost, ycode, bashy and here):
+
+- A repository sprint writes `docs/sprint/<uuid>.md` (uuid, title, the filer's number, column, plan reference) when its column changes.
+- `bashy sprint` creates a card, in the record's column, for each open record this host has no card for.
+- With no checkout around the working directory it looks under `$BASHY_HOME/src`, reading folder names and the record files only.
+- A done record drops the sprint from the "not on this host" list. Sprints that ended before records existed are not backfilled.
+- The record file decides whether a write is needed, so an older bashy on the same host that drops the card field causes no rewrite.
+- Records for the 22 sprints open at handoff are committed in their repositories.
+
+Proof: five tests in `pkg/weave/sprint_repo_record_test.go`; the whole package passes on the gate host (1313 pass, 0 fail). A fresh clone with an empty bashy home showed the 14 open sprints filed here in backlog, from inside the clone and from outside it with the clone under the bashy home.
+
+Found on the way: bashy runs `sprint` through a per-command helper built from the pinned source tree in the bashy home, so the change reaches a host only with a build whose source pin record includes it.
+
+Left open:
+
+1. A card that exists on two hosts is not reconciled when the record changes on one of them.
+2. A sprint that ends keeps its record (marked done), so the folder grows; deleting on end would keep it to open sprints.
+3. Inside a clone, the "not on this host" list is still built from every story and still lists the sprints that ended before records existed.
+4. A card created from a record does not carry the sprint's epic, acceptance or goals.
+5. A host sprint's stories still land in the current repository unless `--user` is passed; the board does not mark which kind a sprint is.

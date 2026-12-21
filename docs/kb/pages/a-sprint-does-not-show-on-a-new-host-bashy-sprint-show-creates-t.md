@@ -16,6 +16,14 @@ source:
 created: "2026-12-21T02:01:23Z"
 ---
 
+Since 2026-12-20 an open sprint shows up without being named: a repository
+sprint writes its state to `docs/sprint/<uuid>.md`, and `bashy sprint` creates
+a card for each open record this host has none for, in the clone around the
+working directory or, with none, in the repositories under `$BASHY_HOME/src`.
+Commit that file with the sprint's stories. The rest of this page still holds
+for a bashy built before that change, and for sprints that ended before
+records existed.
+
 A sprint filed on one host does not appear on the board of another host
 until that host names it. This is by design, and one command creates the
 card.
