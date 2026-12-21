@@ -27,3 +27,8 @@ The owner's default from the brief above: a token or key that is easy to issue i
 Not carried, by the owner's narrowing: every other entry of the old vault stays behind and is recreated only when a task needs it.
 
 Order I propose, by what unblocks work soonest: 2 (gate host, so this machine can run its own gate tests), then 1 only if gh is needed beyond what already works, then 3 and 4 when a task first needs a droplet or a satellite. Each is one `bashy ask` when the owner is ready. Nothing here waits: Sprint 947's other stories go on meanwhile.
+
+## Row 2 done on this side; rows 1, 3, 4 deferred, 2026-12-21
+
+- Row 2 (fleet SSH): the owner said yes. A new ED25519 key pair was made on this machine with bashy (host ssh-keygen registered as a bashy command, todo filed for a native verb). The private half is in the user's ssh folder, mode 0600, never printed or committed. Only the public half (comment new-dev-machine) was handed to the supervisor, who authorizes it on the gate host and gives the host alias and the route to the Linux lane. Closes when a connection from this machine succeeds.
+- Rows 1, 3 and 4 (GitHub token, DigitalOcean, AWS): deferred until a task needs them, per the owner's narrowing. GitHub already works through the managed gh helper; DigitalOcean and AWS are asked through bashy ask, one at a time, when a task first needs a droplet or a satellite.
