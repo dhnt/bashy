@@ -3,12 +3,15 @@ id: 200fcfa2ecdb
 kind: task
 title: 'Give the new dev machine the system access it needs (cloud providers, GitHub, the fleet): move or recreate, whichever fits'
 seq: 4935
-status: todo
+status: done
 priority: p1
 created: 2026-12-20T13:17:27.916256Z
+assignee: claude-opus5.5
 sprint: 947
 sprint_id: e6a39621-5526-532e-9003-7bb2092f9921
 sprint_title: 'First work on the new dev machine: secrets, four open defects and decisions, and the saved kb'
+closed: 2026-12-21T11:39:33.341417Z
+closed_by: claude-opus5.5
 ---
 
 Owner, 2026-12-20, narrowing the scope: NOT all 99 vault entries move. Only system access is carried, when it is needed: the cloud providers (AWS, DigitalOcean), GitHub, and access to the fleet's own machines. For each one decide whether to move the existing credential or to create a new one on the new machine, whichever is more appropriate; creating a new one and revoking the old is the better default for a token or key that is easy to issue (a GitHub token, a cloud access key, an SSH key), and moving fits what cannot be reissued. Everything else in the old vault stays behind and is recreated only when a task needs it. Done with the owner present. Vendor tool sign-ins are made fresh on the new machine. The new machine pairs its outpost as itself.
@@ -32,3 +35,7 @@ Order I propose, by what unblocks work soonest: 2 (gate host, so this machine ca
 
 - Row 2 (fleet SSH): the owner said yes. A new ED25519 key pair was made on this machine with bashy (host ssh-keygen registered as a bashy command, todo filed for a native verb). The private half is in the user's ssh folder, mode 0600, never printed or committed. Only the public half (comment new-dev-machine) was handed to the supervisor, who authorizes it on the gate host and gives the host alias and the route to the Linux lane. Closes when a connection from this machine succeeds.
 - Rows 1, 3 and 4 (GitHub token, DigitalOcean, AWS): deferred until a task needs them, per the owner's narrowing. GitHub already works through the managed gh helper; DigitalOcean and AWS are asked through bashy ask, one at a time, when a task first needs a droplet or a satellite.
+
+## Row 2 done, 2026-12-21
+
+The supervisor authorized the new public key on the gate host. From this machine, a connection with the new key succeeds: the gate host's Linux lane answered a harmless command (`uname -a`, rc 0). The server's host key was checked against the fingerprint the supervisor gave before first use, and only that key is trusted. The connection facts live only in this machine's user ssh config under a role alias; the system ssh is registered as a bashy command and used only as that command. Heavy runs on the lane take a bashy claim first. Rows 1, 3 and 4 stay deferred until a task needs them, per the owner's narrowing.
