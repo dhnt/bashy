@@ -42,3 +42,5 @@ Tally of refused flags from ~/.bashy/wishes/flags.jsonl on 2026-12-18 (count, to
   2  bashy member --owner-secret  (last 2026-12-08)
   2  bashy schedule --format  (last 2026-12-13)
   2  bashy todo --priority  (last 2026-12-15)
+
+2026-12-21: one more sighting of `bashy claim --ttl 2h --note "..."`. The agent took the gate-host lane for a bundle build and wanted the lease to last the length of the job; `--note` was meant as `--intent`. That makes claim --ttl 5 sightings. The owner allowed the triage of feedback item fb-a29b2dd7968f (approval f5fbadc7), which is folded in here.
