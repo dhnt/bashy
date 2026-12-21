@@ -9,6 +9,9 @@ labels:
     - account
 reporter: claude
 created: 2026-12-21T19:04:24.597455Z
+sprint: 953
+sprint_id: 7ea804c4-e03b-5c1e-8168-dc98264193b0
+sprint_title: 'bashy account hardening: dry-run, refresh, console refresh and the command doc'
 ---
 
 Found by code reading on 2026-12-21; not yet reproduced at run time.
