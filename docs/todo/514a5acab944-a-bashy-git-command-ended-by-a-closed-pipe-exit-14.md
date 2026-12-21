@@ -3,16 +3,19 @@ id: 514a5acab944
 kind: bug
 title: A bashy git command ended by a closed pipe (exit 141) prints a shaping recommendation on stderr
 seq: 4946
-status: todo
+status: done
 priority: p2
 labels:
     - git
     - shell
 reporter: claude-fable5.2
 created: 2026-12-21T09:14:44.650406Z
+assignee: claude-opus5.5
 sprint: 948
 sprint_id: 6b691ac5-3c0f-59b0-8cac-4be344d2a4a7
 sprint_title: 'Bashy self-build under bashy: close the gaps the new-machine build found (submodule status, home-source refresh, pipe noise, dag effect cap)'
+closed: 2026-12-21T10:12:34.160525Z
+closed_by: claude-opus5.5
 ---
 
 Found 2026-12-21 on the new dev machine while `script/bootstrap.sh` ran under bashy.
