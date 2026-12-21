@@ -12,3 +12,9 @@ sprint_title: 'First work on the new dev machine: secrets, four open defects and
 ---
 
 Seen 2026-12-20 on the dev box: tar -czf OUT -T list.txt printed 'tar: -T is recorded as a missing flag' and wrote nothing. Expected per tar(1): archive the paths listed one per line in FILE. Task: packing a list of evidence files. Worked around with the system tar.
+
+## Root cause, 2026-12-21
+
+Still refused on bashy dev (7a203eb): `bashy tar -czf out.tgz -T list.txt` exits 2 and writes nothing. `yoke/cmds/tar/tar.go` never declares `-T`/`--files-from`: it is not in the pflag set, in `tarLongOptions`, in the old-style letters of `expandOldStyle`, or in `orderedCreateOperands`. So `flagwish` records it as a missing flag.
+
+Fix: `-T FILE` / `--files-from=FILE` (and old-style `T`) read names one per line from FILE, with `-` meaning stdin and the path relative to the invocation directory. Empty lines are skipped. The names stand where `-T` stands, so an earlier `--exclude` applies to them in order, as with operands. With `-c` they are files to archive; with `-t`/`-x` they are members. GNU tar also reads option lines (`-C DIR`) inside the file; such a line is refused with an error naming it, never silently taken as a file name. Test: create from a list file and from stdin, list and extract by a list, exclusion order, old-style `cTf`, the option-line refusal, and an empty list refused like an empty archive.
