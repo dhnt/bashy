@@ -29,3 +29,9 @@ All three are in yoke `pkg/gomod`.
 3. `--only yoke`: `Sync` matches `--only` against the sibling's module path or its workspace name exactly, so `yoke` matches `github.com/qiangli/yoke` and not `yoke/pkg/core`, `yoke/external/go-billy` and the rest.
 
 Fix (smallest, no new verb): (1) a `gomod.GoCommand` seam that `gotoolchain` sets at init to `Ensure` plus the environment `bashy go` builds; `RunGo` uses it when set, and is unchanged when a binary does not link the toolchain. (2) `mod drift|sync DIR` also take a module inside the workspace root that has a go.mod but is not in the `use` list; its sibling pins resolve against the workspace as usual. (3) `--only NAME` also matches NAME's nested modules (`NAME/...`).
+
+## Merged, 2026-12-21
+
+Accepted by the supervisor (gate host: vet ok; whole pkg/gomod and external/gotoolchain pass; the four named tests pass). Merged as yoke `13d2554a`.
+
+Remaining, not part of this story: `bashy mod sync` moves go.mod and go.sum, but the yoke pin record in bashy `internal/agentos/src_mount.go` (the commit the source checkout is held at) is still edited by hand in every yoke pin move. The `TestSrcPinsMatchLinkedModules` test (run with GOWORK=off) catches a missed edit.
