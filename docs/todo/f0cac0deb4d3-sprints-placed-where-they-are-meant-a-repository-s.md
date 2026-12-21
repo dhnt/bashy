@@ -52,3 +52,8 @@ Left open:
 3. Inside a clone, the "not on this host" list is still built from every story and still lists the sprints that ended before records existed.
 4. A card created from a record does not carry the sprint's epic, acceptance or goals.
 5. A host sprint's stories still land in the current repository unless `--user` is passed; the board does not mark which kind a sprint is.
+
+## Seen on the new dev machine, 2026-12-21
+
+- Item 4 in practice: the card for Sprint 947, created here from its record, had no primary goal and no spec, so `sprint take 947` refused ("requires a primary goal and master execution plan"). I restored both from the plan doc with `sprint edit`.
+- `sprint edit N --spec` sets the card but does not rewrite `docs/sprint/<uuid>.md`. The record picks up `spec_ref` only on the next column change (Sprint 948's record gained it at `sprint end`). Until then another host gets the sprint without its plan.

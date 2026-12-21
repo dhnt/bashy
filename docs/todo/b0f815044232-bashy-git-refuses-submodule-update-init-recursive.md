@@ -3,13 +3,14 @@ id: b0f815044232
 kind: bug
 title: bashy git refuses submodule update --init --recursive and pull --ff-only; script/bootstrap.sh fails on a host where bash is bashy
 seq: 4942
-status: todo
+status: done
 priority: p0
 labels:
     - git
     - onboarding
 reporter: claude-fable5.2
 created: 2026-12-21T08:24:25.952013Z
+closed: 2026-12-21T10:17:39.228306Z
 ---
 
 Found 2026-12-21 on a new macOS host with bashy v1.0.0-rc.57 installed and no prior setup, while building bashy from source by the kb route.
@@ -38,3 +39,7 @@ Fix: serve `submodule update --init --recursive` natively (the script's exact fo
 - Still open: run `script/bootstrap.sh` itself under bashy on the new host once its installed bashy carries the fix.
 - Second gap found by running `script/bootstrap.sh` under bashy on the new host: `git submodule foreach --quiet CMD` (the script's second git call) was refused. Fixed: the engine serves `foreach [--quiet] [--recursive] CMD` when its embedder supplies a shell (yoke `8f5ac2ea`), and bashy supplies itself (`8a9730f0`). Test `TestNativeSubmoduleForeach` passed on the gate host. A scratch build listed the umbrella's submodules with `$name` and `$sha1` and returned 128 on a failing command.
 - Third gap, found on the new host: `git pull --ff-only` refused any fast-forward that moved a submodule pin while the superproject had an unrelated untracked file ("fast-forward touches submodule ..., which cannot be updated with a dirty worktree"). Cause: the hand-applied tree diff in `ffUpdate` refused every gitlink change. Fixed in yoke `4bde17d6`: the gitlink moves in the index and the submodule checkout is left for `submodule update`, as git does it. Test `TestPullMovesSubmodulePinWithUnrelatedUntrackedFile` checks the result against host git's own `status`; the whole `git` package passed on the gate host.
+
+## Closed as fixed, 2026-12-21
+
+Confirmed on the new dev machine with installed bashy dev (7a203eb), umbrella 17693e37: `script/bootstrap.sh` run directly (bash and git are bashy's) exits 0. It runs submodule update --init --recursive, foreach, the hook install and native `submodule status` to the end, and prints no recommendation lines. `git pull --ff-only origin main` with bashy's git fast-forwards, including across submodule pin moves with an unrelated untracked file present (yoke 4bde17d6). The last gap, native `git submodule status`, was closed as c1e46467 in Sprint 948. Check: `script/bootstrap.sh; echo rc=$?`.
