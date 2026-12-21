@@ -1,0 +1,32 @@
+---
+id: 689518062f3d
+kind: bug
+title: bashy dag install of a newer source build moves the bashy home source back to the old release
+seq: 4943
+status: todo
+priority: p1
+labels:
+    - install
+    - src
+reporter: claude-fable5.2
+created: 2026-12-21T08:46:02.395201Z
+---
+
+Found 2026-12-21 on the new dev machine, by the agent building bashy from source there.
+
+What happened:
+- The installed bashy was a stamped release. A newer bashy was built from source (an unstamped build, version `dev`).
+- The bashy home source had been moved forward to the new commit with `bashy src upgrade bashy <commit>`, as the warning text instructs, and `bashy sprint` then used the new helper.
+- `bashy dag install` was run by the bashy on PATH, which was still the old release. Before running the targets, that old binary did its own first-use refresh and, being stamped, moved the home source back: "refreshing the source checkout ... to this release (NEW -> OLD)".
+- The newly installed binary is unstamped, so it will not move the home source forward again. Result: the new binary runs helpers (such as `sprint`) built from the old source, and prints the "not at this release ... was not refreshed" warning on every call.
+
+Effect: after a source build and install, commands served through a helper silently behave like the old release until someone runs `src upgrade` again.
+
+Cause class: product defect in the source refresh rule (`internal/agentos/src_refresh.go` in bashy). Not yet root-caused beyond the log above.
+
+Ideas, none chosen:
+- the refresh never moves `pristine` to an ancestor of where it is;
+- `dag install` runs the refresh with the binary it just installed;
+- the default source build carries a stamp, so the installed binary refreshes on first use.
+
+Related: todo f0cac0de (a repository sprint's state travels) depends on the helper being current on the new host.

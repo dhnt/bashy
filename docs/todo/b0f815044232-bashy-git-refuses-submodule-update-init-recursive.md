@@ -33,3 +33,6 @@ Fix: serve `submodule update --init --recursive` natively (the script's exact fo
 - `pull --ff-only`: already accepted on main since bashy `8fd3574f`; the installed release on the new host predates it. No change needed.
 - Left open: confirm on the new host with a binary built from these pins, then close.
 - Seen on the gate host while testing, not caused by this change (fails the same way on the commit before it): `TestLogDatePlaceholdersParity` for `%cI`/`%aI` at a zero offset. bashy prints `Z`; the gate host's git 2.43 prints `+00:00`. Newer git prints `Z`. Cause class: the test compares against whatever git the host has, and git changed this output between versions. Not fixed here.
+- Confirmed on the new host with a binary built from these pins: `git submodule update --init --recursive` and `git pull --ff-only origin main` both exit 0 through bashy's own git.
+- The date-format test is fixed in yoke `c97693c2` (test defect: it now reads the older git's `+00:00` as the same value as `Z`). The whole `git` package passes on the gate host. Pinned through bashy `2b1295b5`.
+- Still open: run `script/bootstrap.sh` itself under bashy on the new host once its installed bashy carries the fix.
