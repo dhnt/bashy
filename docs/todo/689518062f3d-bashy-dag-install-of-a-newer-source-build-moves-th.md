@@ -3,16 +3,19 @@ id: 689518062f3d
 kind: bug
 title: bashy dag install of a newer source build moves the bashy home source back to the old release
 seq: 4943
-status: todo
+status: done
 priority: p1
 labels:
     - install
     - src
 reporter: claude-fable5.2
 created: 2026-12-21T08:46:02.395201Z
+assignee: claude-opus5.5
 sprint: 948
 sprint_id: 6b691ac5-3c0f-59b0-8cac-4be344d2a4a7
 sprint_title: 'Bashy self-build under bashy: close the gaps the new-machine build found (submodule status, home-source refresh, pipe noise, dag effect cap)'
+closed: 2026-12-21T09:59:04.440876Z
+closed_by: claude-opus5.5
 ---
 
 Found 2026-12-21 on the new dev machine, by the agent building bashy from source there.
