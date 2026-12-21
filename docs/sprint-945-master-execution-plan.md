@@ -12,7 +12,7 @@ and meaning. Keep the original translation, peer and delegation comparisons.
 Treat each vocabulary and taxonomy as a starting point. Measure whether agents
 can improve them as tasks, tools and membership change.
 
-The sprint card and stories are authoritative. The eight deliverables below
+The sprint card and stories are authoritative. The nine deliverables below
 also preserve the goal mapping for checkouts that materialize a local card.
 All remain open until independently checked. Respect the dependency order
 even when the board lists S945.1 first.
@@ -27,6 +27,45 @@ even when the board lists S945.1 first.
 | S945.4 | `8de3d2d8d45d` | S945.1 | Report delegation evidence per tested pair and design a reverse teaching comparison. |
 | S945.8 | `0aa02ed2b880` | S945.1, S945.7 | Exercise evolution, transfer, turnover and rollback in reproducible simulations and price live trials. |
 | S945.5 | `876061aa4906` | S945.2, S945.3, S945.4, S945.8 | Publish an evidence-linked decision table and request the three owner decisions. |
+| S945.9 | `4b1b4536a052` | S945.5, S945.8 | Prepare a human-approved paper and independently reproduced research package for submission. |
+
+## Research design before the harness freeze
+
+Start publication preparation in S945.6 and S945.7. S945.9 depends on the
+results for final assembly. Earlier stories do not wait for S945.9.
+
+**S945.6 — novelty review.** Search arXiv, ACL Anthology and the AAMAS
+proceedings for agent communication, controlled languages, emergent
+conventions, cultural transmission and verifiable commitments. Record dates,
+queries, inclusion criteria, exclusions and versions. Follow citations in
+both directions. Compare the nearest studies by task, vendor diversity,
+turnover, baselines, scoring, oversight and full cost accounting. Report
+where prior work already demonstrates a proposed contribution.
+
+**S945.7 — methods review.** Have an independent reviewer check the proposed
+claims against the design before S945.1 freezes the harness. Record how each
+objection was resolved. The initial questions are:
+
+| Question | Comparison and unit | Evidence limit |
+|---|---|---|
+| Does executable phrasing improve verified completion? | Primary B comparison, matched nl and bashsharp relays by situation, pair and direction | Reused situations and models limit independence |
+| Does it reduce total tokens per verified outcome? | Secondary paired cost analysis for B and C, including failures and retrieval | Missing usage precludes a cost winner |
+| Can learned conventions survive turnover and reduce cost? | Compare held-out tasks across the three evolution conditions after replacing inventors | Simulations validate the experiment. Claims about live learners require separately approved live evidence |
+
+Treat A as translator selection and C as exploratory delegation evidence.
+Before looking at results, document expected discordant counts, detectable
+effects under the available sample, clustering by situation and model pair,
+uncertainty, handling of multiple comparisons, incomplete pairs, exclusions,
+stopping rules and what would falsify each hypothesis. If power is inadequate,
+limit the claim to pilot evidence or seek approval for a larger design.
+
+**S945.1 — freeze and replay.** Record the dated, reviewed protocol and
+commit ID before any live measurements. Pin the analysis code, task selection,
+model manifest and scoring rules. Separate later amendments from the original
+and label post hoc analysis. A repository freeze alone is not public
+preregistration. Record the registry and timestamp only if authorized and
+completed before measurement. Exercise the complete reporting path offline
+with fake data, including missing usage and negative results.
 
 ## Foundations and pilot
 
@@ -178,3 +217,39 @@ a gate host. Metered usage requires `--allow-metered`. No changes to routing,
 roster, ladder, approval behavior or the public sentence list. No new A2A
 integration, production language adoption or publication. External prior art
 contributes ideas only. No third-party implementation is imported.
+
+## S945.9 — Scientific publication and reproducible research
+
+Prepare one paper provisionally titled *dhnt-lang: Evolving Verifiable
+Communication Languages for Heterogeneous Agent Societies*. Choose the
+final title and scope from the evidence. If evolution remains simulated,
+describe the protocol and its limitations explicitly. Do not imply a
+demonstrated improvement in live agents.
+
+1. Assemble a LaTeX manuscript, bibliography, figures, source archive and
+   PDF. Include the literature comparison, hypotheses, deviations, methods,
+   all outcomes, uncertainty, threats to validity, ethics, contributions,
+   funding, competing interests and AI-assistance disclosures. Obtain
+   approval of the exact version and attribution from every human author.
+2. Prepare a GitHub release candidate and a [Zenodo archive](https://help.zenodo.org/docs/get-started/quickstart/)
+   with versioned benchmark, redistributable inputs, scrubbed trial records,
+   data dictionary, environment lock, seeds, analysis scripts, licensing
+   review and citation metadata. Keep raw private logs outside the package.
+   Document withheld fields and any limits on independent reproduction.
+3. Link each empirical claim to trial IDs, protocol revision, analysis
+   command and output. A second researcher must rebuild the PDF and
+   regenerate reported tables and figures from the prepared data in a clean
+   environment without model calls. Record versions, tolerances, differences
+   and reviewer verdict. Resolve discrepancies or remove unsupported claims.
+4. Prepare [arXiv cs.MA](https://arxiv.org/category_taxonomy) metadata and
+   a plain-language dhnt.io summary. Assess the next suitable AAMAS call
+   and consider ACL or EMNLP if language learning is the main contribution.
+   Check the applicable call's anonymity, preprint, disclosure and artifact
+   policies before recommending release order. The [AAMAS 2027 guidance](https://warwick.ac.uk/fac/sci/dcs/aamas2027/guidelines-and-policies/qa/)
+   is a reference for that cycle only.
+
+Close on reviewed submission materials, reproduction evidence and human
+author sign-off. External registration, uploads, submission and publication
+each require explicit owner authorization. Record persistent links only
+after release. Editorial acceptance and subsequent revisions are separate
+from sprint closure.

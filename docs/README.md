@@ -1392,7 +1392,7 @@ Plan for Sprint 944, written 2026-12-19 after the owner gave the go to edit the 
 
 ## sprint-945-master-execution-plan.md
 
-Eight stories cover the interaction catalog, language design, sentence exam, three owner-gated channels, simulated turnover and synthesis. The plan preserves the 1,504-session baseline, prices additional comparisons separately and specifies how to measure verified results, learning cost, transfer and drift. No live runs or production changes are authorized.
+Nine stories cover the interaction catalog, language design, sentence exam, three owner-gated channels, simulated turnover, synthesis and scientific publication preparation. Independent methods review precedes the harness freeze. Submission materials require offline reproduction and human author approval. The plan preserves the 1,504-session baseline, prices additional comparisons separately and specifies how to measure verified results, learning cost, transfer and drift. No live runs or production changes are authorized.
 
 ## sprint-937-master-execution-plan.md
 

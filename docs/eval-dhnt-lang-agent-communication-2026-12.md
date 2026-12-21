@@ -7,7 +7,7 @@ backlog; every run waits for the owner's go.
 This record extends section 3 of `eval-dhnt-positioning-sota-2026-12.md`
 and does not repeat it.
 
-Updated 2026-12-21. [Design, taxonomy and 90 case outlines](dhnt-language-evolution.md) · [Eight-story execution plan](sprint-945-master-execution-plan.md).
+Updated 2026-12-21. [Design, taxonomy and 90 case outlines](dhnt-language-evolution.md) · [Nine-story execution plan](sprint-945-master-execution-plan.md).
 The sections below distinguish repository observations, external research
 and proposed experiments. There are no measured Sprint 945 outcomes yet.
 

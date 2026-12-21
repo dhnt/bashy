@@ -18,4 +18,4 @@ depends:
     - 0aa02ed2b880
 ---
 
-Plan: docs/sprint-945-master-execution-plan.md (S945.5). Update docs/eval-dhnt-lang-agent-communication-2026-12.md with evidence links, coverage gaps, efficiency including learning costs and uncertainty. File one todo per failing sentence. Ask through bashy approve request for owner decisions on translator, delegation floors and documented message form. Separate evolution proposals from measured results. No changes to sentence list, routing, approval, roster or ladder.
+Plan: docs/sprint-945-master-execution-plan.md (S945.5). Update docs/eval-dhnt-lang-agent-communication-2026-12.md with evidence links, coverage gaps, efficiency including learning costs and uncertainty. File one todo per failing sentence. Ask through bashy approve request for owner decisions on translator, delegation floors and documented message form. Separate evolution proposals from measured results. No changes to sentence list, routing, approval, roster or ladder. Supply S945.9 with a claim-to-evidence index, protocol deviations, uncertainty and negative or inconclusive outcomes. Separate exploratory findings from preregistered comparisons.
