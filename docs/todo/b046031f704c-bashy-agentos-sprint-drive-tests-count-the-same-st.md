@@ -1,0 +1,14 @@
+---
+id: b046031f704c
+kind: bug
+title: 'bashy agentos: sprint drive tests count the same story repo twice (''story matches 2 repos ... pass --repo'')'
+seq: 4973
+status: todo
+priority: p2
+labels:
+    - agentos
+reporter: claude-opus5.5
+created: 2026-12-21T13:18:04.570437Z
+---
+
+Found 2026-12-21 classifying Sprint 949 story 2c0c0c11 (bashy internal/agentos at 76925b58/255cbeeb); not caused by the agent session: fails in a plain environment too. Tests: TestSprintDriveThreeStoriesStallReworkResumeAndMetrics, TestSprintDriveSecondRejectionReplacesWorker, TestSprintDrivePrepareGateAndUnpreparable, TestSprintDriveIgnoresForeignVerdict, TestSprintDriveQueueModeWithRemoteRunnerAndLane, TestSprintDriveFlowSettingsAndStallStatus. Error (sprint_drive_test.go:669 and the others): bashy [sprint goal add 1 --id g-... --story 08e136ba612d] exited 1: sprint goal add: story "08e136ba612d" matches 2 repos in sprint #1 (repo (08e136ba612d), repo (08e136ba612d)); pass --repo <root>. Fails on macOS and on the Linux gate lane, so not only a /var vs /private/var symlink. Bisect the story-resolution change that started counting one repo twice (repo discovery from tracked roots and submodules).
