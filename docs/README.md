@@ -1398,3 +1398,7 @@ Sprint 937 tests whether an assistant can follow one kb page to seat CrewAI and 
 ## sprint-947-new-dev-machine-first-work-plan.md
 
 Plan for Sprint 947, filed on 2026-12-20 when development moved to a new machine and to be taken up there. Six stories in order: move the secrets (with the owner present), `bashy tar -T`, `bashy git status` with a path, a review verdict recorded before submission, who may say the S4 sentence, and the review of the 169 kb pages saved from the first dev box. It is not sized; the review before start sets cost, venue and judge. Sprint 946 follows it.
+
+## sprint-948-bashy-self-build-under-bashy-plan.md
+
+Plan for Sprint 948, filed on 2026-12-21 after a supervised build of bashy from source on the new dev machine with bashy as the only shell. Four stories: native `git submodule status` (fixed and confirmed), `bashy dag install` moving the bashy home source back to an older release, a closed pipe making bashy git print a shaping recommendation, and the `dag` effect-cap line for `go-product.sh` on every install. Each fix needs a recorded root cause and a test; confirmation is a rerun of the bootstrap and install under bashy.

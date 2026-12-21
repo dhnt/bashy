@@ -3,16 +3,19 @@ id: c1e46467f81c
 kind: bug
 title: 'bashy git refuses ''git submodule status'': the last line of script/bootstrap.sh fails on a host where bash is bashy'
 seq: 4945
-status: todo
+status: done
 priority: p0
 labels:
     - git
     - onboarding
 reporter: claude-fable5.2
 created: 2026-12-21T09:14:44.319698Z
+assignee: claude-opus5.5
 sprint: 948
 sprint_id: 6b691ac5-3c0f-59b0-8cac-4be344d2a4a7
 sprint_title: 'Bashy self-build under bashy: close the gaps the new-machine build found (submodule status, home-source refresh, pipe noise, dag effect cap)'
+closed: 2026-12-21T09:53:12.691654Z
+closed_by: claude-opus5.5
 ---
 
 Found 2026-12-21 on the new dev machine, after the three fixes recorded on todo b0f81504 (`submodule update --init --recursive`, `submodule foreach`, a pull that moves a pin).
@@ -34,3 +37,11 @@ Fixed on the owner's instruction, in yoke `23328738` and bashy `c8f18893`.
 - Tests compare with host git: 54 describe cases over a history with a merge, annotated and lightweight tags and a repository with no tag; submodule status clean, moved off the pin, `--cached`, by path, `--recursive`, never checked out. All pass on the gate host (git 2.43).
 - On the old dev machine (git 2.50), a scratch build's `submodule status` and `submodule status --recursive` were byte-identical to host git over the umbrella's 19 submodules (28 lines with nested ones).
 - Left open: confirm `script/bootstrap.sh` exits 0 under bashy on the new host, then close.
+
+## Confirmed on the new dev machine, 2026-12-21
+
+Umbrella d99c555a, bashy c8f18893, yoke 23328738. Installed dev (c8f1889), with the bashy home source refreshed to c8f18893.
+
+- `script/bootstrap.sh` run directly (bash and git are bashy's): rc=0. It ran to the end: the hook install, the "Subprojects:" list from native `git submodule status`, then the quick-checks text.
+- Parity with host git 2.50.1 (Apple Git-155) from the umbrella root: `git submodule status` (19 lines) and `--recursive` (28 lines) are byte-identical, rc 0 on both sides. `git describe --tags`, `--all` and `--always` in yoke and bashy: all six identical in output and rc.
+- Still printed by the bootstrap: five exit-141 recommendation lines from the foreach repair's `| head -1`. That is todo 514a5aca, not this story.
