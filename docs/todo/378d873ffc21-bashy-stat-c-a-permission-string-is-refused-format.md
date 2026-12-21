@@ -9,6 +9,9 @@ labels:
     - coreutils
 reporter: claude-opus5.5
 created: 2026-12-21T11:37:17.251954Z
+sprint: 949
+sprint_id: 7e0fbd93-9fbf-5b20-b440-2b5b9391be31
+sprint_title: 'bashy git parity and test hygiene: findings from the cloudbox clone and the --get-all fix'
 ---
 
 Seen 2026-12-21 on the new dev machine (installed bashy dev bc8b542), checking file modes after creating a key: 'stat -c "%A %n" FILE...' failed with 'stat: format directive %A is not supported by pure-Go coreutils'. GNU stat documents %A (access rights in human-readable form, e.g. -rw-------) alongside %a. Expected: the same output as GNU stat for %A, with a test against the documented format for a file, a directory and a symlink. Worked around with ls -l, which never replaces the fix (owner rule on refused documented flags).
