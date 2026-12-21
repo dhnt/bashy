@@ -12,7 +12,7 @@ reporter: claude
 created: 2026-12-21T20:56:05.188412Z
 sprint: 953
 sprint_id: 7ea804c4-e03b-5c1e-8168-dc98264193b0
-sprint_title: 'bashy account hardening: dry-run, refresh, console refresh and the command doc'
+sprint_title: 'bashy account: fix the inspection findings, then the registered-command rule for credentials'
 ---
 
 Owner direction, 2026-12-21 (design discussion in the account inspection session), simplified the same day. Second half of sprint 953. Deliverable is a short contract and the checks below, not a new mechanism.
