@@ -12,3 +12,18 @@ sprint_title: 'First work on the new dev machine: secrets, four open defects and
 ---
 
 Owner, 2026-12-20, narrowing the scope: NOT all 99 vault entries move. Only system access is carried, when it is needed: the cloud providers (AWS, DigitalOcean), GitHub, and access to the fleet's own machines. For each one decide whether to move the existing credential or to create a new one on the new machine, whichever is more appropriate; creating a new one and revoking the old is the better default for a token or key that is easy to issue (a GitHub token, a cloud access key, an SSH key), and moving fits what cannot be reissued. Everything else in the old vault stays behind and is recreated only when a task needs it. Done with the owner present. Vendor tool sign-ins are made fresh on the new machine. The new machine pairs its outpost as itself.
+
+## Accesses this machine needs, 2026-12-21 (list only: no credential searched for, read or printed)
+
+The owner's default from the brief above: a token or key that is easy to issue is recreated on this machine and the old one revoked; only what cannot be reissued is moved. Each credential is the owner's, asked through `bashy ask` one at a time when the owner is ready, and kept in this machine's bashy vault (`bashy secret`), never in a file or a repository.
+
+| # | Service | What for | Move or recreate | State on this machine now |
+|---|---|---|---|---|
+| 1 | GitHub (push to the umbrella and its submodules; `gh` for PRs and releases) | every delivery: review branches, pins, the umbrella | **keep / recreate if needed**: a new token through `bashy gh auth login`; the old machine's token revoked once this one is confirmed | **works already**: pushes over HTTPS all day today, through bashy's managed gh credential helper. Its helper path is pinned to a versioned bashy cache (`.../bashy/bin/gh/v2.102.0/gh`), which breaks when gh is upgraded: story d38d9beb (Sprint 949), not this one |
+| 2 | Fleet machines: the gate host (Linux; gate-host test lanes), the Windows host, the release and test hosts | running the gate-host tests and releases from this machine | **recreate**: a new SSH key made on this machine, its public half authorized on each host through outpost (`bashy outpost ssh authorize add`) or the host's own route; the old machine's key removed from each host | **none yet**: no SSH key on this machine, so no host access. The supervisor runs the gate host today |
+| 3 | DigitalOcean API (droplets for the test lanes; satellite provisioning) | creating and deleting test droplets; the shipped kb runbook "access DigitalOcean and AWS with vault-held credentials" | **recreate**: a new API token scoped to the right team (the runbook warns that doctl can act on the wrong team), old token revoked | **none** |
+| 4 | AWS (Lightsail satellites; the budget guard) | satellite provisioning and teardown, within the monthly budget the runbook's guard enforces | **recreate**: a new access key for the same IAM user (or a narrower one), old key deactivated, then deleted | **none** |
+
+Not carried, by the owner's narrowing: every other entry of the old vault stays behind and is recreated only when a task needs it.
+
+Order I propose, by what unblocks work soonest: 2 (gate host, so this machine can run its own gate tests), then 1 only if gh is needed beyond what already works, then 3 and 4 when a task first needs a droplet or a satellite. Each is one `bashy ask` when the owner is ready. Nothing here waits: Sprint 947's other stories go on meanwhile.
