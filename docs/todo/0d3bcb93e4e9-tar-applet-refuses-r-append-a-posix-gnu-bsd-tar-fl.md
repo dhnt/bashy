@@ -15,3 +15,7 @@ What the kit writes (standalone/do-transfer.sh:73, runs on the launching machine
 Expected: append the member to an existing uncompressed archive (POSIX pax/ustar -r, GNU and BSD tar -r).
 Got: "tar: unknown shorthand flag: 'r' in -rf", exit 2. Repro: tar -cf a.tar d && tar -rf a.tar f  (under bashy).
 Blocks the targeted POSIX run s385t5 on the bashy launcher (the transfer tarball cannot be built). Fix with a test against documented -r behaviour (append after the last member, end-of-archive blocks rewritten). Not as small as find -quit: supervisor to schedule.
+
+## Root cause verified
+
+The optional tar command imports Yoke's cmds/tar. Its mode flags only implement create, list and extract. Neither the long-option table nor old-style bundles recognize append, and the creation path truncates an existing archive. The harness invocation therefore fails during parsing before any member is written.
