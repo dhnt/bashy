@@ -52,6 +52,7 @@ Left open:
 3. Inside a clone, the "not on this host" list is still built from every story and still lists the sprints that ended before records existed.
 4. A card created from a record does not carry the sprint's epic, acceptance or goals.
 5. A host sprint's stories still land in the current repository unless `--user` is passed; the board does not mark which kind a sprint is.
+6. Running `bashy sprint` at the umbrella root misses records in submodules. Sprint 651 appeared only after running it inside Yoke.
 
 ## Seen on the new dev machine, 2026-12-21
 
