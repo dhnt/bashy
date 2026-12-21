@@ -31,6 +31,8 @@ failures inside a live agent session).
 | `8afa34b9` | p1 | `TestClassSectionsTaxonomy`: featured has 36 commands, want 35 |
 | `b6a65eba` | p1 | yoke `TestNativeCommitPathspecMatchesHostGit` is flaky (holds a8947f75) |
 | `d38d9beb` | p1 | `gh auth setup-git` pins the credential helper to a versioned bashy cache path |
+| `4751f0e5` | p0 | `git switch -c BRANCH` is served natively; while it is not, the refusal exits non-zero so a script stops before committing (added 2026-12-21) |
+| `e4425d5f` | p1 | `git clone` of a private HTTPS repository asks the configured git credential helper, as `ls-remote` (via host git) already does (added 2026-12-21) |
 | `ffc83a57` | p2 | yoke `TestHandlerFeedbackPreservesCommandResult` expects one outbox file, but capture writes a `.json` and a `.local` marker |
 
 ## How it runs
