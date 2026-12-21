@@ -137,8 +137,11 @@ This page keeps the rest.
 
 ## Dev-box resources
 
-- Never start a container VM or the default podman machine on the dev box
-  (owner, 2026-11-21). Why: an untracked VM held 8 GB of memory for days.
+- Container VMs and the podman machine: on a small or shared machine,
+  prefer a test host you own; on a capable one, run them locally (owner,
+  2026-12-21, replacing a 2026-11-21 ban that was the first dev box's
+  resource limit). Either way, stop a VM you started when you are done:
+  an untracked VM once held 8 GB of memory for days.
 - Temporary leftovers: list, announce, delete. Never delete Go caches while runs are
   active (owner, 2026-12-07).
 - Starter commands on an empty machine are built into bashy, at the minimum only
