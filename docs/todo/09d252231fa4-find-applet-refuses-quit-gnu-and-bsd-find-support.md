@@ -21,3 +21,7 @@ Repro (this dev box): env -i HOME=$HOME PATH=/usr/bin:/bin "$(command -v bashy)"
 
 Two defects: (1) the find applet lacks -quit (owner rule: legitimate upstream flag refused = p0; fix with a test against documented GNU behaviour); (2) `type -a find` reports /usr/bin/find while the applet runs, so a script cannot see which find it gets.
 Release freeze rc.59 is on: fix on a review branch; landing after the freeze or with the release manager's OK.
+
+## Root cause and fix (2026-12-21, claude-2de4b155)
+Root cause: product gap. `-quit` is not in POSIX but GNU and BSD find both document it; the applet's parser never had it and returned "unknown predicate". Exposed when the POSIX harness kit's launcher began running its scripts under bashy (kit todo a40ea172).
+Fix: coreutils `review/09d25223` 8c855630 (cmds/find: quitExpr; and/or stop evaluating after -quit; the walker visits nothing more; pending -exec + still run; exit status unchanged), tests in cmds/find/quit_test.go (10 fail without the fix). The `type -a find` misreport is split out to its own todo.
