@@ -1,5 +1,7 @@
 # Umbrella docs — index
 
+- [AgentPTY runtime attachment](plan-agentpty-runtime-attach.md) — Sprint 951 design for watching and controlling running terminals through CLI, MCP and authenticated browser access.
+
 - [The dhnt agentic experience](research-social-agentic-experience.md) — social features survey (Meta, LinkedIn, GitHub), gaps in what bashy ships, and the backlog sprint "find, trust, work".
 - [Agent rendezvous under separate owners](research-agent-rendezvous-sota-2026-12.md) — Sprint 859 research and acceptance checks for cross-vendor work under separate owners.
 - [Sprint 819 front-door dry run](evidence/819-front-door/README.md) — Six vendor CLI results, first-call timings and onboarding fixes.
