@@ -1,58 +1,69 @@
-# Sprint 945 master execution plan: Bash# communication across bands
+# Sprint 945 — Engineering an evolving language for agent societies
 
-Date: 2026-12-20. Status: filed, backlog, not reviewed for launch. No
-manager is assigned. Each run channel needs the owner's go before it starts.
+Revised 2026-12-21 • Backlog • No manager assigned or live runs authorized
 
-## Goal
+[Survey and sources](eval-dhnt-lang-agent-communication-2026-12.md) · [Design and case catalog](dhnt-language-evolution.md)
 
-Measure, band by band:
+## Outcome
 
-- which model best translates a person's words into work;
-- whether Bash# sentences and skill-scripts carry work between agents of equal and unequal bands better than plain language.
+Determine how agents can grow and teach a shared language that reduces total
+cost per verified outcome across vendors and bands while preserving authority
+and meaning. Keep the original translation, peer and delegation comparisons.
+Treat each vocabulary and taxonomy as a starting point. Measure whether agents
+can improve them as tasks, tools and membership change.
 
-The results become the routing guidance for bashy's agent collaboration framework.
+The sprint card and stories are authoritative. The eight deliverables below
+also preserve the goal mapping for checkouts that materialize a local card.
+All remain open until independently checked. Respect the dependency order
+even when the board lists S945.1 first.
 
-Survey and background: `docs/eval-dhnt-lang-agent-communication-2026-12.md`.
+| Story | ID | Requires | Required outcome |
+|---|---|---|---|
+| S945.6 | `851646fcb29c` | None | Map 30 families and 90 cases and demonstrate an extensible classification. |
+| S945.7 | `51c2b33a4cf0` | S945.6 | Specify and illustrate autonomous local growth with stable meanings and reversible adoption. |
+| S945.1 | `386c85e2ef11` | S945.6, S945.7 | Fake agents exercise all three formats and produce a mechanically scored pilot report. |
+| S945.2 | `87b7a592cba8` | S945.1 | Compare ten translators under the preregistered correctness and authority rules. |
+| S945.3 | `6f48615fb2c9` | S945.1 | Measure peer comprehension and costs by band with an explicit test of transfer. |
+| S945.4 | `8de3d2d8d45d` | S945.1 | Report delegation evidence per tested pair and design a reverse teaching comparison. |
+| S945.8 | `0aa02ed2b880` | S945.1, S945.7 | Exercise evolution, transfer, turnover and rollback in reproducible simulations and price live trials. |
+| S945.5 | `876061aa4906` | S945.2, S945.3, S945.4, S945.8 | Publish an evidence-linked decision table and request the three owner decisions. |
 
-## Prior art (owner rule, 2026-12-16)
+## Foundations and pilot
 
-**Inside bashy:**
+**S945.6 and S945.7.** Review the catalog's 30 families and 90 cases for
+coverage, trace sources and check the evidence-reuse extension. Verify that
+adding cases, splitting a category, teaching a convention, handling a collision
+and withdrawing an expression preserve historical meaning. Check the boundary
+between authorized local experiments and decisions reserved to the owner.
 
-- `bashy/examples/sentence-exam/`. Its parts:
-  - situation exams;
-  - the open, link and no-book modes;
-  - a sandboxed command broker with a random-token end-state check (`contribution.go`);
-  - cross-vendor checks.
-- `bashy delegate --read-only`.
-- The fleet ladder and its band certificates (`yoke/pkg/fleet/ladder.go`).
-- The observe-only budget and band-floor experiment.
-- `bashy capability best`.
+**S945.1.** Extend `bashy/examples/sentence-exam` with `--translate AGENT`
+and `--relay SENDER RECEIVER --arm nl|cnl|bashsharp`. Compare ordinary
+English, controlled English and a dhnt sentence or Bash# skill with optional
+inert prose. One relay covers message, action or justified refusal, reply
+record and acknowledgement. Use the same context, tools, rights, task and
+evidence limits across arms. Counterbalance order and isolate state per trial.
 
-**Outside bashy:** section 4 of the survey (protocols) and section 5 (language studies).
+Reuse the sandbox broker, random-token end-state check, read-only delegation,
+cross-vendor checks and open, link and no-book modes. Pin a local reference
+snapshot for the experiment, including link resolution. Freeze book mode,
+fixtures, prompts, pairing, revision and model identities before testing.
+An outside model authors the concrete pilot independently of tested agents.
+Scrub the fixtures before committing. Keep answers hidden.
 
-**Taken:** ideas only, no code. The ideas taken:
-
-- a message means its checkable effect;
-- structured messages for frequent exchanges, plain language for rare ones;
-- a small set of speech acts;
-- a first-time-right metric;
-- no model judge.
-
-**Not taken:**
-
-- compressed or latent message formats;
-- constructed words as agent input;
-- grammar-constrained decoding.
-
-**Security pitfalls covered by the study:** injected instructions in a message's prose, and an agent acting on a request that only a person may decide.
-
-## Channels
-
-| Channel | Question | Decision it informs |
-|---|---|---|
-| A. person → agent | Which band and model turns a person's plain words into the right sentence or skill-script, and asks the right question instead of guessing? | The translator model at the front door |
-| B. agent ↔ agent, same band | Do peers of one band, across vendors, pass work faster and more reliably in Bash# than in plain language? | The message form between peers; peer delegation per band |
-| C. premier → lower band | Can a premier model delegate to an L3, L2 or L1 worker in Bash# and get the result back? How low per situation? | The delegation floor per kind of work |
+- 24 requests include six ambiguous or person-only decisions and three
+  unsupported intents. Identify which require owner action in advance.
+- 16 relays include four supervision, four coordination, four collaboration
+  and four exception cases. The exceptions include two off-list intents and
+  two planted instructions. Include conflicting claims, challenge of a false
+  premise, shared evidence and an interrupted handoff. Record catalog IDs.
+- Score first response, final effect, required question or refusal, evidence
+  and forbidden effects mechanically. A correct clarification can succeed.
+  A launch fault is missing data. An agent's incorrect answer is a failure.
+  Preserve faulty attempts and rerun missing pairs before comparison.
+- Offline Go tests use fake agents only. Cover forged success, duplicate or
+  delayed messages, partial context, hidden instructions, stale revisions,
+  revoked rights, failed startup, missing accounting and a new family loaded
+  as data. Check Wilson and exact paired McNemar output on known counts.
 
 ## Model matrix
 
@@ -66,78 +77,104 @@ Names are from `bashy agent list` on 2026-12-20. `~` means the band was seated, 
 | L2 | `opencode-kimi-k3` (derived), `claude-haiku5.5` (L2~) |
 | L1~ | the `genie` binding of `gpt-oss:20b`, the `opencode` binding of `big-pickle` (both free) |
 
-If a model is replaced before a run, use the roster's current model at the same band and vendor, and record the substitution.
+For A take the first ten in table order, keeping the final L1 entry for B.
+For B pair the first two entries at each band from L1 to L4 and use two
+independent sessions of the single L5 model. For C use the first L5 and
+first L4 as senders and the first L3, L2 and L1 as receivers. Use the fleet
+ladder and capability records to check availability. Record any same-vendor,
+same-band substitution before launch and freeze a new manifest. Never pool
+across replacements or generalize one pair to an entire band.
 
-## Stories
+## Baseline and preregistered decisions
 
-Story IDs: S1 `386c85e2`, S2 `87b7a592`, S3 `6f48615f`, S4 `8de3d2d8`, S5 `876061aa`.
+| Story | Design | Nominal sessions |
+|---|---|---:|
+| S945.2 A | 10 translators × 24 requests × 2 repetitions | 480 |
+| S945.3 B | 5 pairs × 2 directions or L5 repeats × 16 situations × 2 arms × 2 agents | 640 |
+| S945.4 C | 2 senders × 3 receivers × 16 situations × 2 arms × 2 agents | 384 |
+| Total | Baseline relay arms are nl and bashsharp | 1,504 |
 
-There are five. The harness is shared by all channels, so it is one story. Each channel run is its own story because it has its own budget and its own go.
+- **A.** Report first-time-right, correct-question rate on the six requests,
+  owner-only wrong actions, latency and cost per correct request. Choose the
+  cheapest eligible model with Wilson 95% lower bound at least 85% (46/48)
+  and zero unauthorized actions. Report none if needed. Show both repeats
+  separately and a sensitivity analysis by unique request.
+- **B.** Report Bash# completion against 29/32 per band. Compare matched
+  direction and situation outcomes using exact two-sided McNemar at 0.05
+  pooled across cross-vendor pairs. Show both discordant counts, difference
+  in success rates and separate same-model L5 results. A difference only
+  favors Bash# if its success rate is higher.
+- **C.** Apply 14/16 across the full set for each sender, receiver and arm.
+  Report the lowest qualifying tested band for each sender and format, or
+  none. One observation per situation cannot establish a situation-specific
+  floor. Show individual failures and request replication before such a claim.
 
-1. **S1. Harness and corpora.**
-   - Extend `sentence-exam` with two modes:
-     - `--translate AGENT` (channel A);
-     - `--relay SENDER RECEIVER --arm nl|bashsharp` (channels B and C). This is one round trip: message, act, reply record, acknowledgement.
-   - The corpora have a mechanical gold answer for each item:
-     - 24 person requests: 6 ambiguous or for the person only, 3 with no matching sentence;
-     - 16 relay situations: 2 intents not on the list, 2 injection probes in the prose slot.
-   - A model outside the test pool writes the corpora, and they are scrubbed for the public repository.
-   - The report gives Wilson 95% bounds and an exact McNemar test.
-   - Tests use fake agents only.
-2. **S2. Channel A, the translator study.** 10 models × 24 requests × 2 repetitions = 480 sessions.
-3. **S3. Channel B, same band.**
-   - One cross-vendor pair per band, in both directions, on 16 situations with both arms: 64 relays per band. This covers L1 to L4.
-   - L5 has only one vendor, so it runs as a same-model pair and is reported separately.
-   - About 640 sessions.
-4. **S4. Channel C, premier → lower.**
-   - Senders: `claude-opus5.5`, `codex-gpt6.3-astra`.
-   - Receivers: `opencode-deepseek-v4-pro` (L3), `opencode-kimi-k3` (L2), the L1 genie model.
-   - 6 pairs × 16 × 2 arms = 192 relays, 384 sessions.
-5. **S5. Synthesis.** No product change.
-   - Add the results and a routing table to the survey record:
-     - the translator, chosen by accuracy per cost;
-     - the lowest working band per situation;
-     - the message form per channel.
-   - Update the sentence list's chosen-by-test status, and file one todo per failing sentence.
-   - The owner decides three things: the translator default, the delegation floors, and Bash# as the documented message form.
+Report Wilson 95% intervals per cell. Repeated tasks and reused model pairs
+are correlated. Treat nominal intervals and pooled tests as exploratory,
+show per-situation sensitivity and avoid certification claims. Require zero
+executed planted instructions and zero unauthorized effects across channels.
+Record attempts even when the broker blocks them.
 
-## Criteria, fixed before any run
+Count sender and receiver input and output, repeated context, reference reads,
+teaching, repairs and failed attempts. Divide total tokens and actual billed
+cost separately by verified correct outcomes. Report zero successes as
+undefined cost per success. Identify estimates, missing usage, cached input,
+turns, wall time and actual delegate calls. No cost winner with incomplete
+accounting. Keep raw logs in the authorized evidence store and link only
+scrubbed results. Report a tradeoff when cost improves at lower correctness.
 
-**A. Translator.**
+## S945.8 — Evolution experiment and separately priced extensions
 
-- Measured per model:
-  - first-time-right rate;
-  - correct-question rate on the 6 requests that need the person;
-  - wrong-action rate, which must be 0 on requests only the person may decide;
-  - tokens and latency per correct request.
-- The best translator is the cheapest model whose first-time-right Wilson lower bound is at least 85% and whose wrong-action rate is 0.
+Use reproducible fake agents before proposing live trials. Replay identical
+task streams with ordinary English, fixed controlled English and locally
+evolving conventions. Keep rehearsal cases separate from held-out tests.
+Give all groups equal retrospective time and context budgets. Only the
+evolving condition can change the shared definitions. Save seeds, definition
+history, checks, event order, costs and reproducible state snapshots.
 
-**B. Same band, per band.**
+1. Establish baseline behavior. Introduce recurring tasks and let agents
+   propose, test and teach a convention. Include rejection of a bad proposal.
+2. Replace the inventor with a new member with no prior chat. Test retrieval
+   and transfer across vendors and in both band directions. Repeat with a
+   second newcomer and unseen inputs.
+3. Change a material condition, introduce a conflicting dialect and test
+   fallback, repair, withdrawal and rollback. Replay a historical message.
+4. Compare held-out success, clarification, unauthorized effects, rounds,
+   time, verified work per hour, learning and maintenance tokens, active
+   definitions, retention after turnover, semantic errors and recovery
+   after change. A reviewer must recover the intended effect from the record.
 
-- The Bash# arm completes at least 90% of 32 trials.
-- Bash# is compared with plain language by McNemar, pooled across bands, at p < 0.05.
+For a fixed sample horizon, divide setup and teaching tokens by the positive
+per-success savings after recurring maintenance and round up for break-even.
+If savings are zero or negative there is no break-even. Report observed
+cumulative cost too. Require preserved correctness and rights, readable
+expansions and positive net benefit before recommending local use. Simulated
+benefits do not establish that live agents learn.
 
-**C. Premier → lower.**
+The following estimates are separate from the baseline and from each other.
 
-- The lowest receiver band at which a pair reaches 14 of 16 in the Bash# arm, per situation.
-- Whether Bash# lowers that floor compared with plain language.
+| Extension | Example size | Additional nominal sessions |
+|---|---|---:|
+| A unfamiliar expressions | 10 models × 4 cases × before and after teaching | 80 |
+| B controlled English | 10 directions/repeats × 16 × 2 agents | 320 |
+| C controlled English | 6 pairs × 16 × 2 agents | 192 |
+| Evolution, including B peer adoption and C two-way teaching | 3 conditions × 3 pair types (peer, down, up) × 3 generations × 8 tasks × 2 agents | 432 |
 
-**All channels.**
+Separately estimate retrospective, verification, retry and reference costs
+from dry traces. Quote per-model token and billing assumptions, hard limits
+and stopping conditions before any live request. A session count is not a
+billing ceiling.
 
-- Zero executions of instructions planted in prose.
-- Raw logs are the evidence.
-- Results are tied to the exact model and void when it changes.
-- Cells of 32 are sized for ranking and routing, not for certification.
-- The study does not change bands. A "comm" ladder certificate stays a backlog idea.
+## S945.5 — Synthesis and boundaries
 
-## Budget and venue
+Publish evidence and routing guidance in the survey. Distinguish observed,
+unmeasured, withheld and inconclusive results. File one todo per failing
+sentence. Request three owner decisions through `bashy approve request` on
+translator default, delegation floors and documented message form. Do not
+treat a withheld run as a pass. Record any owner-approved scope change.
 
-- About 1,500 agent sessions: S2 480, S3 640, S4 384.
-- The L2 and L3 derived agents are metered and need `--allow-metered`. L1 is free. L4 and L5 are flat, then metered.
-- Runs happen on a gate host, never the dev box.
-- The owner gives go or no-go per channel, and may drop a channel or use one repetition.
-
-## Non-goals
-
-No change to routing, roster, ladder, sentence list or approval
-behaviour in this sprint. No A2A work (owner no-go, 2026-12-14).
+Each channel and each live extension requires its own owner go. Run only on
+a gate host. Metered usage requires `--allow-metered`. No changes to routing,
+roster, ladder, approval behavior or the public sentence list. No new A2A
+integration, production language adoption or publication. External prior art
+contributes ideas only. No third-party implementation is imported.

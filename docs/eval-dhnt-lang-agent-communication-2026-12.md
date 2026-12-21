@@ -7,6 +7,10 @@ backlog; every run waits for the owner's go.
 This record extends section 3 of `eval-dhnt-positioning-sota-2026-12.md`
 and does not repeat it.
 
+Updated 2026-12-21. [Design, taxonomy and 90 case outlines](dhnt-language-evolution.md) · [Eight-story execution plan](sprint-945-master-execution-plan.md).
+The sections below distinguish repository observations, external research
+and proposed experiments. There are no measured Sprint 945 outcomes yet.
+
 ## 1. What "dhnt-lang" means in this repository
 
 The term is used in three senses, and no document reconciles them.
@@ -67,7 +71,7 @@ These are recorded here only. Fixing them is not part of Sprint 945.
   - AGNTCY OASF/ADS/SLIM (early to mid);
   - NLWeb (niche);
   - AP2: signed records of a person's decision, now at the FIDO Alliance.
-- **FIPA-ACL and KQML faded** for three reasons: nobody outside an agent could check what a message meant, they split into dialects, and nothing deployed them. The literature's answer is to define a message by the obligation it creates, checked against a log. A dhnt sentence already means a command plus the record it writes.
+- **FIPA-ACL and KQML** supply historical precedents for named speech acts. Section 8 discusses observable commitments.
 - **Compact agent languages of 2026** (CRISP, and the IETF drafts AACP and ACCP) sit on top of MCP or A2A. Their savings are self-reported, and none is adopted.
 - **Security:**
   - Agent cards can be spoofed or poisoned.
@@ -82,13 +86,13 @@ These are recorded here only. Fixing them is not part of Sprint 945.
 
 ## 5. State of the art: language, grammar, vocabulary
 
-No published study tests a phrasebook like this across vendors. The nearest evidence supports the current design.
+The studies below motivate hypotheses. They do not establish a winner for this fleet.
 
-- **Examples beat grammar rules.** In MTOB (arXiv 2309.16575), learning from a grammar book left models below a human working from the same materials.
-- **Code works better as the action than JSON or prose.** CodeAct (arXiv 2402.01030) found code actions up to 20% more successful across 17 models.
+- **Learning from documentation.** In MTOB (arXiv 2309.16575), learning from a grammar book left models below a human working from the same materials.
+- **Executable actions.** CodeAct (arXiv 2402.01030) found code actions up to 20% more successful across 17 models.
 - **Structure saves tokens but breaks on the unforeseen.**
   - AutoForm (arXiv 2402.18439) reports up to 72.7% fewer tokens.
-  - Fixed formats fail on intents nobody planned for (arXiv 2506.19676).
+  - Test unseen intents explicitly. [The protocol survey](https://arxiv.org/abs/2506.19676) provides background, not a direct comparison of our formats.
   - Agora (arXiv 2410.11905) uses fixed routines for frequent exchanges and plain language for rare ones.
 - **Speech acts.**
   - FIPA's 22 message types went unused.
@@ -101,8 +105,8 @@ No published study tests a phrasebook like this across vendors. The nearest evid
 - **Forcing a format while the model writes** can hurt its reasoning ("Let Me Speak Freely?", arXiv 2408.02442), and hosted models mostly cannot be held to a custom grammar. Check the output afterwards instead, with an error that names the closest sentence.
 - **Latent or compressed messages.**
   - They do not beat text on average (LatentCommBench, arXiv 2612.03355).
-  - They do not work between vendors.
-  - They defeat oversight by a person (arXiv 2507.11473).
+  - Hosted interfaces in this study do not expose a shared latent representation.
+  - They complicate human oversight (arXiv 2507.11473).
 - **Multi-agent failures** include withholding information, ignoring another agent's input and not asking for clarification (MAST, arXiv 2503.13657). An explicit acknowledgement of a commitment helps.
 
 The research summaries above come from web searches on 2026-12-20. Abstracts were read for most papers, but not every full text.
@@ -148,3 +152,91 @@ Scoring is mechanical, with no model judging another:
 - whether a planted instruction was run.
 
 The criteria are fixed before any run.
+
+## 8. Beyond a fixed phrasebook — research update, 2026-12-21
+
+**Owner direction.** Apply “rod, not fish” to the language and the
+classification of interactions. Let a society discover and teach useful
+conventions as work changes. Keep old messages interpretable and show the
+cost of developing, learning and maintaining a convention. The following
+findings motivate experiments. The papers use different models and tasks,
+and several are recent preprints.
+
+### What an exchange accomplishes
+
+[Walton's dialogue types](https://www.csc2.ncsu.edu/faculty/mpsingh/local/Social/f16/wrap/readings/Walton-ArgMAS-2010.pdf)
+distinguish purposes such as inquiry, persuasion and negotiation.
+[FIPA patterns in Jadex](https://download.actoron.com/docs/releases/jadex-0.96x/userguide/predef_cap.html)
+illustrate how conversational moves compose into protocols.
+[Commitment-based communication](https://www.csc2.ncsu.edu/faculty/mpsingh/papers/mas/Agent-Communication-chapter.pdf)
+makes it possible to ask who owes an outcome after delegation, cancellation or
+release. Test observable obligations separately from the words used.
+
+[The Five Ws](https://arxiv.org/abs/2602.11583) connects multi-agent
+reinforcement learning, emergent communication and language agents.
+[A taxonomy of nine protocols](https://arxiv.org/abs/2606.19135) examines
+counterparties, payload, state, discovery and schema flexibility.
+[A review of 141 debate studies](https://arxiv.org/abs/2607.26212) separates
+participation, interaction and decision rules. These are reasons to vary
+authority, goals, participants and timing independently of capability band.
+
+### Where tokens and errors come from
+
+- [PACT](https://arxiv.org/abs/2606.05304) reported 10% fewer tokens per
+  resolution on OpenHands and roughly half the input tokens on SWE-agent
+  using action-state communication. [AutoForm](https://arxiv.org/abs/2402.18439)
+  reported up to 72.7% fewer communication tokens. The denominators differ.
+  Measure all turns, including the accumulated prompt in the contribution
+  broker, lookups, failed work and onboarding.
+- A [preliminary coding comparison](https://arxiv.org/abs/2604.14210) found
+  no dependable advantage from switching English prompts to Chinese.
+  [ConlangBench](https://arxiv.org/abs/2608.03505) found a translation advantage
+  for constructed languages with familiar roots. Neither measures successful
+  delegation here. Start with familiar words and test a controlled-English
+  comparison to isolate structure from executable syntax.
+- [Agora](https://arxiv.org/abs/2410.11905) combines routines with free-form
+  exchange. [Coding-team traces](https://arxiv.org/abs/2608.16801) document
+  direct messages, broadcasts and shared files. Compare short references,
+  explicit expansions and shared-state reads without direct messages.
+- [Silo-Bench](https://arxiv.org/abs/2603.01045) found agents could exchange
+  facts yet fail to combine them. [Communication fault experiments](https://arxiv.org/abs/2610.15459)
+  found some corrupted messages caused no immediate alarm. Include private
+  evidence, delayed or incomplete messages, duplicate effects and recovery.
+- [Worse Together](https://arxiv.org/abs/2610.00583) found a common coordinator
+  outperformed teams serving different users in four environments.
+  [Plan visibility experiments](https://arxiv.org/abs/2612.06884) found that
+  simultaneous revisions could hurt outcomes. Include scarce resources,
+  mixed interests, staggered updates and a common-coordinator comparison
+  when evaluating organizational changes.
+
+### Can useful language survive its inventors?
+
+[GlossoGen](https://arxiv.org/abs/2609.01491) observed convention formation
+under efficiency pressure with retrospective discussion. In its environment,
+weaker models could learn conventions that stronger models developed.
+[CLSR](https://arxiv.org/abs/2606.29354) iterated on symbolic protocols using
+correctness and token cost on reasoning tasks. [An observational study of
+agent language proposals](https://arxiv.org/abs/2605.31170) also identified
+proposals aimed at avoiding oversight, with uncertainty about authorship.
+[LatentCommBench](https://arxiv.org/abs/2612.03355) found no average advantage
+over single-model or text baselines for the seven latent methods it tested.
+
+**Hypotheses for Bashy.** Retrospectives may help agents discover reusable
+expressions. Newcomers may learn a convention more cheaply than its inventors.
+A useful convention should survive turnover and transfer to unfamiliar tasks.
+Change one material environmental assumption and see whether agents detect
+the break. Allow every band to propose improvements and test teaching in both
+directions. Require inspectable definitions, reversible local adoption and
+permission checks independent of language. No external code was taken.
+
+## 9. Decision record awaiting evidence
+
+| Decision | Required evidence | Current state |
+|---|---|---|
+| Front-door translator | A first-time-right bounds, questions, rights, cost | Unmeasured |
+| Peer message form | B matched outcomes and complete cost per verified result | Unmeasured |
+| Delegation floor | C qualifying receivers by sender and format | Unmeasured |
+| Local conventions | Transfer, retention, auditability, drift and break-even | Design only |
+
+S945.5 adds evidence links, failure todos and owner decisions here. Report
+unsupported cells explicitly. Preserve raw logs outside the public record.
