@@ -3,8 +3,8 @@ id: 01a2933c-55e1-78ba-8fd0-f11f14ea51da
 seq: 51
 form: page
 type: decision
-title: 'Where work runs: what the dev box may do, what goes to the gate host, and the Windows rules'
-description: 'The venue rules by host role: the dev box edits and runs targeted unit tests only, everything heavy runs in the official build image on the gate host, Windows work is native first; WHEN you are about to build, test, start a container or VM, launch Chrome, open pages in a loop, update a test host, or plan cross-OS work.'
+title: 'Where work runs: a dev box with limited resources, what goes to the gate host, and the Windows rules'
+description: 'The venue rules by host role: a dev box with limited resources (the first dev box) edited and ran targeted unit tests only, everything heavy runs in the official build image on the gate host, Windows work is native first; WHEN you are about to build, test, start a container or VM, launch Chrome, open pages in a loop, update a test host, or plan cross-OS work.'
 tags:
     - venue
     - dev-box
@@ -25,7 +25,13 @@ created: "2026-12-20T11:35:34Z"
 > A gap listed here may be fixed: check `--help` or run the command before relying on a detail.
 > A flag bashy refuses that the real tool documents is a defect to file, not advice to avoid the flag.
 
-## The dev box: edit, compile, targeted unit tests, conduct
+## A dev box with limited resources: edit, compile, targeted unit tests, conduct
+
+These limits were the first dev box's, set because of its limited
+resources (owner, 2026-12-21); they are not a general bashy rule. On a
+machine with room, run package-wide tests there when that is the faster
+proof. The Chrome and foreign-conformance rules below are about other
+things and still hold.
 
 Allowed (owner, clarified 2026-12-17: "compile and unit is ok, just not spin up vm/podman"):
 
@@ -40,7 +46,7 @@ Never on the dev box (owner, 2026-12-09 and 2026-12-10):
 - Any test that launches Chrome.
 - A loop that opens pages or creates apps.
 
-Why: the dev box crashed under such loads (memory, swap, disk at 96 to 99 percent) and every agent session on it died. Say the rule in every worker brief.
+Why: the first dev box crashed under such loads (memory, swap, disk at 96 to 99 percent) and every agent session on it died. On such a machine, say the rule in every worker brief.
 
 A stricter earlier ruling (owner, 2026-11-22) sent even a 50 s `bashy dag build-bashy` to the gate host, because each host keeps one shared Go module and build cache. When unsure, build on the gate host.
 

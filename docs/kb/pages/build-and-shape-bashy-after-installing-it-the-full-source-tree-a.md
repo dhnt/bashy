@@ -39,8 +39,8 @@ bashy dag install                   # installs the pair into the user bin
 - The installer (`bashy dag install`) refuses a binary that lacks the full
   command surface, so a lean or stale build cannot replace a working bashy.
   The target folder is `$DHNT_BIN_DIR`, default `~/.local/bin`.
-- `bashy dag test` runs the test suite. Heavy suites run on a gate host,
-  never on a dev box.
+- `bashy dag test` runs the test suite. On a machine with limited
+  resources, run heavy suites on a test host you have instead.
 - The task definitions are in `dag.md` of the bashy submodule; read a task
   there before relying on it.
 

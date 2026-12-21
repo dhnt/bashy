@@ -38,7 +38,7 @@ created: "2026-12-20T11:35:34Z"
 
 ## What every brief says
 
-- The test-venue rule: no VM, container or suite on the dev box. Workers run tests there unless forbidden; the disk filled to 100 percent twice.
+- On a dev box with limited resources (the first dev box): no VM, container or suite there. Workers run tests there unless forbidden; the disk filled to 100 percent twice.
 - "Push producers yourself" if you want a push. Workers often do not push producers.
 - No side clones. Submit through the harness.
 - The `Agent:` trailer to use.
@@ -54,7 +54,7 @@ created: "2026-12-20T11:35:34Z"
 
 ## The verify command
 
-- On the dev box a weave `--verify` must be light: vet, build, or a trailer check. Never a suite.
+- On a dev box with limited resources a weave `--verify` must be light: vet, build, or a trailer check. Never a suite.
 - `exit 143` in verify means a watchdog killed a test run. A worker told to run tests looped against the watchdog: 35 kills in 10 minutes.
 - A story's verify must not be satisfiable by the brief. A `grep -q` for a result line once matched the instruction text itself. Grep for a heading the brief never contains verbatim, for example with awk from a result heading.
 - The conductor checks the real tests: push the worker's commit to a `review/...` branch, and on the gate host compare failing test names between base and candidate with `comm -13`, then run the new tests by name.
@@ -77,7 +77,7 @@ created: "2026-12-20T11:35:34Z"
 
 ## Workers and tests
 
-- Workers may not run tests on the dev box, so new tests come back unrun. Expect two to four test-defect rounds.
+- Where workers may not run tests (a dev box with limited resources), new tests come back unrun. Expect two to four test-defect rounds.
 - Send the exact failure text back.
 - Decide on the gate host whether a red is a test defect or a product defect before another round.
 - Parallel workers on one package invent duplicate configuration. Give the second worker a named seam and the schema owner up front.

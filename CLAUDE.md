@@ -440,7 +440,9 @@ cd coreutils && go test ./...
 cd yoke     && go test $(go list ./... | grep -v /external/)
 ```
 
-Heavy suites run on a remote test host, never the dev box. Direction is
+Run heavy suites where they are the faster proof; on a machine with
+limited resources, run them on a test host you have (the gate lane,
+`docs/build.md`). Direction is
 load-bearing: yoke imports coreutils, never the reverse.
 
 ## Subproject docs
