@@ -9,6 +9,9 @@ labels:
     - mod
 reporter: claude-opus5.5
 created: 2026-12-21T10:17:50.378651Z
+sprint: 949
+sprint_id: 7e0fbd93-9fbf-5b20-b440-2b5b9391be31
+sprint_title: 'bashy git parity and test hygiene: findings from the cloudbox clone and the --get-all fix'
 ---
 
 Seen 2026-12-21 on the new dev machine during Sprint 948's yoke pin move (umbrella 17693e37).
@@ -16,3 +19,13 @@ Seen 2026-12-21 on the new dev machine during Sprint 948's yoke pin move (umbrel
 2. In bashy's nested modules optional/ and yoke/, 'bashy mod sync' exits 2: '. is not a module of <umbrella>/go.work'. Those modules carry yoke pins of their own, so every yoke move has to edit them some other way. Done here as a version swap plus 'GOWORK=off bashy go mod tidy', the same change as the previous bump.
 3. '--only yoke' matches only the root module path; yoke's nested modules (pkg/core, pkg/llmgw, external/go-billy, ...) stay stale, so a plain 'mod sync' was needed.
 Expected: 'bashy mod sync' uses the same Go toolchain as 'bashy go', reaches a module given by directory even when go.work does not list it (or says the next command to run), and '--only NAME' covers that sibling's nested modules. Test: a sync on a PATH with no go, and a nested module outside go.work.
+
+## Root cause, 2026-12-21
+
+All three are in yoke `pkg/gomod`.
+
+1. Bare go: `gocmd.go` `RunGo` runs `exec.CommandContext(ctx, "go", ...)`, the go on PATH. Its comment says `bashy go` provisions one, but nothing on this path does. The toolchain `bashy go` runs is `external/gotoolchain.Ensure` (`BASHY_GO_VERSION`, else `DefaultVersion`; binmgr cache; GOROOT pinned). `gomod` cannot import `gotoolchain`, which imports `gomod` (the proxy server).
+2. Nested modules: `cmd.go` `modules(dir)` accepts only a module listed in go.work's `use` (or the root). bashy's `optional/` and `yoke/` are their own modules with yoke pins but are not in the umbrella `use` list, so `mod sync bashy/optional` exits 2.
+3. `--only yoke`: `Sync` matches `--only` against the sibling's module path or its workspace name exactly, so `yoke` matches `github.com/qiangli/yoke` and not `yoke/pkg/core`, `yoke/external/go-billy` and the rest.
+
+Fix (smallest, no new verb): (1) a `gomod.GoCommand` seam that `gotoolchain` sets at init to `Ensure` plus the environment `bashy go` builds; `RunGo` uses it when set, and is unchanged when a binary does not link the toolchain. (2) `mod drift|sync DIR` also take a module inside the workspace root that has a go.mod but is not in the `use` list; its sibling pins resolve against the workspace as usual. (3) `--only NAME` also matches NAME's nested modules (`NAME/...`).
