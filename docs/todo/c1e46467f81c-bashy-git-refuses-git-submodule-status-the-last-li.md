@@ -10,6 +10,9 @@ labels:
     - onboarding
 reporter: claude-fable5.2
 created: 2026-12-21T09:14:44.319698Z
+sprint: 948
+sprint_id: 6b691ac5-3c0f-59b0-8cac-4be344d2a4a7
+sprint_title: 'Bashy self-build under bashy: close the gaps the new-machine build found (submodule status, home-source refresh, pipe noise, dag effect cap)'
 ---
 
 Found 2026-12-21 on the new dev machine, after the three fixes recorded on todo b0f81504 (`submodule update --init --recursive`, `submodule foreach`, a pull that moves a pin).
