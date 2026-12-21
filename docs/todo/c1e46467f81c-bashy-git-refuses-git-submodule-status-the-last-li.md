@@ -24,3 +24,13 @@ Why it was not fixed with the others: git prints, for each submodule, the checke
 Fix: native `describe` (default, `--tags`, `--all`, `--always`, `--contains` or a stated limit), then `submodule status [--cached] [--recursive] [PATH...]` on top of it: prefix ` `, `-` (not initialised) or `+` (checkout differs from the pin), one test per case against host git.
 
 Until then, on a bashy-only host: run the bootstrap with the system bash, or ignore the final status.
+
+## Progress, 2026-12-21
+
+Fixed on the owner's instruction, in yoke `23328738` and bashy `c8f18893`.
+
+- `git describe [--tags] [--all] [--always] [COMMIT]` is native and follows git's own walk (one name per commit by priority and tagger date, newest commit first, at most ten candidates, smallest depth). `--exact-match` is unchanged; `--long`, `--abbrev`, `--contains`, `--dirty`, `--match` are still not served.
+- `git submodule status [--cached] [--recursive] [PATH...]` is native, from the top of the work tree, with the same name fallbacks git uses. Where git would name a commit from a tag that descends from it (`describe --contains`), the command declines with the usual hint and does not guess.
+- Tests compare with host git: 54 describe cases over a history with a merge, annotated and lightweight tags and a repository with no tag; submodule status clean, moved off the pin, `--cached`, by path, `--recursive`, never checked out. All pass on the gate host (git 2.43).
+- On the old dev machine (git 2.50), a scratch build's `submodule status` and `submodule status --recursive` were byte-identical to host git over the umbrella's 19 submodules (28 lines with nested ones).
+- Left open: confirm `script/bootstrap.sh` exits 0 under bashy on the new host, then close.
