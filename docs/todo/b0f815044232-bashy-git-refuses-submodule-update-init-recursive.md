@@ -26,3 +26,10 @@ Cause: product defect in the bashy git applet. Classification by the agent on th
 Unblock used on that host: run the bootstrap under the system bash so the host git is used. That is not the fix.
 
 Fix: serve `submodule update --init --recursive` natively (the script's exact form) and accept `pull --ff-only`, each with a test against git's documented behaviour. Until then the onboarding route in the kb page "build and shape bashy after installing it" fails on a bashy-only host.
+
+## Progress, 2026-12-21
+
+- `submodule update --init --recursive`: fixed in yoke `221d2f11`. go-git already recursed; the argument parser rejected the flag. Test `TestNativeSubmoduleUpdateInitRecursive` builds a three-level fixture and checks that the nested submodule is checked out only with the flag. It passed on the gate host. Pinned through outpost, ycode, bashy (`8235fa82`) and the umbrella.
+- `pull --ff-only`: already accepted on main since bashy `8fd3574f`; the installed release on the new host predates it. No change needed.
+- Left open: confirm on the new host with a binary built from these pins, then close.
+- Seen on the gate host while testing, not caused by this change (fails the same way on the commit before it): `TestLogDatePlaceholdersParity` for `%cI`/`%aI` at a zero offset. bashy prints `Z`; the gate host's git 2.43 prints `+00:00`. Newer git prints `Z`. Cause class: the test compares against whatever git the host has, and git changed this output between versions. Not fixed here.
