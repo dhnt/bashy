@@ -36,7 +36,12 @@ fi
 mkdir -p "$hooks"
 cat > "$hooks/pre-commit" <<'HOOK'
 #!/bin/sh
-exec "$(git rev-parse --show-toplevel)/script/scrub-gate.sh"
+gate="$(git rev-parse --show-toplevel)/script/scrub-gate.sh" || exit 1
+# The system Bash on macOS lacks mapfile.
+if command -v bashy >/dev/null 2>&1; then
+  exec bashy "$gate"
+fi
+exec "$gate"
 HOOK
 chmod +x "$hooks/pre-commit" 2>/dev/null || true   # no mode bits on Windows; git runs hooks by shebang there
 
