@@ -1402,3 +1402,7 @@ Plan for Sprint 947, filed on 2026-12-20 when development moved to a new machine
 ## sprint-948-bashy-self-build-under-bashy-plan.md
 
 Plan for Sprint 948, filed on 2026-12-21 after a supervised build of bashy from source on the new dev machine with bashy as the only shell. Four stories: native `git submodule status` (fixed and confirmed), `bashy dag install` moving the bashy home source back to an older release, a closed pipe making bashy git print a shaping recommendation, and the `dag` effect-cap line for `go-product.sh` on every install. Each fix needs a recorded root cause and a test; confirmation is a rerun of the bootstrap and install under bashy.
+
+## sprint-949-bashy-git-parity-and-test-hygiene-plan.md
+
+Plan reference for Sprint 949, written on 2026-12-21 so its card carries one. It restates the card's goal and acceptance (bashy git with the flags real git documents; the git and agentos suites give the same verdict in every venue) and lists the eight stories after the triage and consolidation, including the consolidated git parity story 3bbc62b7. It adds no planning of its own.
