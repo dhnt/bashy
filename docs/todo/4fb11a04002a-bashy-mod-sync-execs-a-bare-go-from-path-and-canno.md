@@ -3,15 +3,18 @@ id: 4fb11a04002a
 kind: bug
 title: bashy mod sync execs a bare 'go' from PATH and cannot reach nested modules outside go.work, so a pin move cannot be done with bashy alone
 seq: 4956
-status: todo
+status: done
 priority: p0
 labels:
     - mod
 reporter: claude-opus5.5
 created: 2026-12-21T10:17:50.378651Z
+assignee: claude-opus5.5
 sprint: 949
 sprint_id: 7e0fbd93-9fbf-5b20-b440-2b5b9391be31
 sprint_title: 'bashy git parity and test hygiene: findings from the cloudbox clone and the --get-all fix'
+closed: 2026-12-21T10:56:38.662893Z
+closed_by: claude-opus5.5
 ---
 
 Seen 2026-12-21 on the new dev machine during Sprint 948's yoke pin move (umbrella 17693e37).
