@@ -22,3 +22,9 @@ Found 2026-12-21 on the new dev machine while `script/bootstrap.sh` ran under ba
 Expected: a command ended by a closed pipe is not a failure to correct; no recommendation for exit 141.
 
 Also seen in the same run, possibly by design: the hint "claude detected, and this repo has no agent config ... this hint shows once per repo" printed once per submodule that `foreach` visited.
+
+## Root cause, 2026-12-21
+
+`yoke/pkg/recommend/handler.go`, `commandGuidance`: for a front-door verb (`bashy git`, `bashy <verb>`), any exit status outside a hard-coded `{0, 1, 2, 125, 127}` yields a `shape` recommendation, "correct bashy <verb> failure". A command that a closed pipe ends (`git ls-tree --name-only HEAD | head -1`) exits 141 (128 + SIGPIPE). 141 is not in the set, so each occurrence printed a wish. `Policy().ShapeExcludedExits` reports the same set from a second hard-coded copy.
+
+Fix: add 141 to the excluded exits, and make the shape check read the one list that `Policy()` reports. A panic or internal-error diagnostic still asks for a shape whatever the exit. Test: `TestHandlerCases` "closed pipe" (`bashy git ls-tree ...`, exit 141, no hint) and "closed pipe after a panic" (still shape); `TestGuidancePolicy` checks the list. Without the fix, the closed-pipe case reproduces the bootstrap's exact line.
