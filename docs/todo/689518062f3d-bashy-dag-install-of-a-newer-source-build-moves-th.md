@@ -33,3 +33,15 @@ Ideas, none chosen:
 - the default source build carries a stamp, so the installed binary refreshes on first use.
 
 Related: todo f0cac0de (a repository sprint's state travels) depends on the helper being current on the new host.
+
+## Progress, 2026-12-21
+
+Fixed in bashy `0c32db74` on the owner's instruction (claude-fable5.2).
+
+Cause, two parts:
+- The refresh moved the home source to whatever commit the running binary was, backwards included. Now a checkout already past the binary's commit is left alone, with the reason and the command that moves it back on purpose (`bashy src upgrade bashy COMMIT`); `BASHY_SRC_COMMIT` still overrides.
+- `dag install` (`tools/installbashy`) never ran the installed binary's `self refresh-src`, unlike `self install`. It does now. That explicit refresh fetches first when the build is unstamped, so a commit that is on origin's default branch counts as published; the first-use refresh still never fetches.
+
+Tests, passed on the gate host: `TestRefreshSrcPinNeverMovesBack`, `TestSrcPinFetchForUnstamped`, `TestRefreshSourcePin`, and the existing source-refresh and self-install tests.
+
+Left open: confirm on the new host that after `bashy dag build` and `bashy dag install`, with no `src upgrade` by hand, `bashy sprint` prints no "not at this release" warning.
