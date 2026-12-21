@@ -20,3 +20,15 @@ Evidence: yoke 8f5ac2ea, dev box (macOS arm64), GOWORK=off go test -count=30 -ru
 Linux, git 2.43: 3 of 30 runs fail alone on yoke `c97693c2` and 3 of 30 on the commit after it; the whole package passed 6 of 6 in the same session. Host git `status` lists the edited, uncommitted files (` M a.txt` and so on) and the engine omits them; the trees are identical.
 
 Hypothesis, unverified (claude-fable5.2): the fixture rewrites files with same-length content within the same timestamp tick as the index write, and the engine status trusts size and mtime without the re-hash git does for such entries. First step: make it deterministic by giving the index and the same-size edit equal mtimes.
+
+## Root cause verified (product defect)
+
+repoState runs host Git status for both repositories. The missing change comes from the index left by commitOnlyPaths. Staging the selected paths and restoring the saved index advances its timestamp while retaining unselected entries' old stat data. A same-size edit in the original index timestamp tick can then look clean.
+
+Reproduced with a tracked b.txt rewritten from one to two, including a newline, while committing a.txt. Set core.trustctime=false and core.checkStat=minimal to simulate an indistinguishable stat, and give the indexed file, edit and pre-commit index the same fixed mtime. Host Git ls-files --debug showed size 0 and status reported the modification. The native commit left size 4 and status was empty. Moving only the starting index timestamp one second later made both sides retain size 4 and omit the edit. This isolates the timestamp boundary. See https://git-scm.com/docs/racy-git.
+
+## Product fix and verification
+
+This was a product defect. Yoke 37cf1ec1 fixes commitOnlyPaths by recording the original index timestamp before staging and clearing the cached size for unselected files that may have raced that index. Git can then detect same-size edits after the index rewrite. Staged blobs remain intact.
+
+The supervisor accepted the fix. Gate vet passed, the two pathspec tests had zero failures in 60 runs, and the full git package passed three times. TestNativeCommitPathspecRacyIndex failed when the commit_only.go change was removed, confirming the regression test detects the defect.
