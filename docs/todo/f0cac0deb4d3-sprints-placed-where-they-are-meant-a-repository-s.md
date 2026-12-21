@@ -53,6 +53,7 @@ Left open:
 4. A card created from a record does not carry the sprint's epic, acceptance or goals.
 5. A host sprint's stories still land in the current repository unless `--user` is passed; the board does not mark which kind a sprint is.
 6. Running `bashy sprint` at the umbrella root misses records in submodules. Sprint 651 appeared only after running it inside Yoke.
+   Item 6 is done in Yoke 69dd4418 (f52132576f4c). The board now reads sprint records from direct submodules.
 
 ## Seen on the new dev machine, 2026-12-21
 
