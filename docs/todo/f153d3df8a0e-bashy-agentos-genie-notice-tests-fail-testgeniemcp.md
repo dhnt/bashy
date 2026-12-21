@@ -1,0 +1,14 @@
+---
+id: f153d3df8a0e
+kind: bug
+title: 'bashy agentos: genie notice tests fail (TestGenieMCPNotice, TestGenieLocalCommandNotice)'
+seq: 4970
+status: todo
+priority: p2
+labels:
+    - agentos
+reporter: claude-opus5.5
+created: 2026-12-21T12:48:50.690563Z
+---
+
+Found 2026-12-21 classifying 2c0c0c11; fails alone and in a plain environment (gate-host Linux lane, bashy 76925b58), so it is not session-caused. genie_hooks_test.go:124: the site read_page call returns 'map[content:# About ...]' where the first call should carry a notice and the second none. genie_hooks_test.go:149: '1 &{map[] [] <nil> false map[]   <nil>} <nil>', i.e. run_tool today --json returned no content where content was expected. Find when the notice wiring changed (bisect), then classify.
