@@ -9,6 +9,9 @@ labels:
     - bashy
     - nanopipe
 created: 2026-11-30T04:15:55.309702Z
+sprint: 760
+sprint_id: b09d9004-eb2f-5410-919c-cf9321f48aa9
+sprint_title: 'Local decisions for Sprint 762: bashy decide, the training rows, and the train-gate-promote loop'
 ---
 
 Starts after the nanopipe pass-1 report and an owner go. From the domain scores (bash, Bash#, todo), decide whether the release GGUF is worth a bashy model route (check-fix suggestions, explain, bash/PowerShell rendering). Output: recorded go or no-go with the numbers.

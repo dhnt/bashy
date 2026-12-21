@@ -10,6 +10,9 @@ labels:
     - outpost
     - nanopipe
 created: 2026-11-30T04:28:18.252501Z
+sprint: 760
+sprint_id: b09d9004-eb2f-5410-919c-cf9321f48aa9
+sprint_title: 'Local decisions for Sprint 762: bashy decide, the training rows, and the train-gate-promote loop'
 ---
 
 Owner vision (2026-11-29): training and conversion are an ongoing activity specific to each outpost and its view of its surroundings, so over time bashy is aware of its environment, like a person whose relationship to the outside world is their own. Illustration: host A cannot reach B over ssh while B can reach A, so the same skill needs a different connection on each side.

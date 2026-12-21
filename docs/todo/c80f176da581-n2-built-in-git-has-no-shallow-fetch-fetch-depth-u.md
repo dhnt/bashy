@@ -9,6 +9,9 @@ labels:
     - bashy
     - nanopipe
 created: 2026-11-30T04:15:54.751903Z
+sprint: 760
+sprint_id: b09d9004-eb2f-5410-919c-cf9321f48aa9
+sprint_title: 'Local decisions for Sprint 762: bashy decide, the training rows, and the train-gate-promote loop'
 ---
 
 Seen 2026-11-29 by the nanopipe cloud runner on a fresh Linux instance (bashy rc.41): `git fetch -q --depth 1 origin <sha>` -> "unknown flag: --depth". Reproduced on the dev box under bashy. Workaround in nanopipe: git --external=true. Fix: support --depth for fetch/clone in the built-in git, or refuse with a message naming git --external=true. Regression test. Record the root cause first.

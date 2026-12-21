@@ -9,6 +9,9 @@ labels:
     - bashy
     - nanopipe
 created: 2026-11-30T04:15:55.579193Z
+sprint: 760
+sprint_id: b09d9004-eb2f-5410-919c-cf9321f48aa9
+sprint_title: 'Local decisions for Sprint 762: bashy decide, the training rows, and the train-gate-promote loop'
 ---
 
 After N3. Design an opt-in local export of labelled outcomes bashy already sees (hint followed, guard override, sandbox pass/fail, conform verdict, final todo triage): schema, scrubbing (no paths, hosts, names, secrets), nothing sent by default, every row readable before sharing. Output: design note + schema.

@@ -52,3 +52,22 @@ Latest. What is left for the new machine, on the owner's go: native QA on
 Linux, macOS and Windows (`bashy dag release-qa`), then promotion
 (`bashy dag release-promote`). Findings from this build: todos `8a634b38`
 (build budget), `cd854f04` (outpost ssh) and `e72d53de` (gate host).
+
+## Open sprints at handoff (2026-12-20)
+
+A sprint's state (backlog, doing, ended) stays on the board of the host that
+filed it; only its stories travel (todo `f0cac0de`). The first dev box had
+22 sprints not ended. On the new machine `bashy sprint`, run inside a clone,
+lists every sprint the clone's stories name; `bashy sprint show N` creates
+the card. Take these as the open set and treat every other listed sprint as
+ended:
+
+- Doing: 385, 651, 716.
+- Backlog, stories in this repository: 760, 793, 919, 920, 922, 923, 927,
+  928, 939, 941, 942, 945, 946, 947.
+- Backlog, stories in the sprint's own repository (clone that repository to
+  see them): 128, 509, 559, 761, 774. The same holds for 385 and 716, and
+  for part of 651.
+
+Sprint 760's seven stories carried no sprint link until this handoff; they
+are linked now.

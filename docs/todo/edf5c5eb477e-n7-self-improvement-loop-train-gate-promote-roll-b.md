@@ -10,6 +10,9 @@ labels:
     - genie
     - nanopipe
 created: 2026-11-30T04:29:45.044588Z
+sprint: 760
+sprint_id: b09d9004-eb2f-5410-919c-cf9321f48aa9
+sprint_title: 'Local decisions for Sprint 762: bashy decide, the training rows, and the train-gate-promote loop'
 ---
 
 Owner goal (2026-11-29): bashy and genie learn and improve on their own, using small local models (ollama) trained by nanopipe, at no cost: owned machines, open weights, the open teacher.
