@@ -25,3 +25,20 @@ Options:
 3. **Documentation only.** The supervisor and conductor skills say the verdict is recorded after the submission. No code, but it contradicts the owner's order "review before push".
 
 Recommendation: **option 1**. It is the only one that keeps "a verdict reviews exactly what is accepted" and also allows the owner's review-before-push order. It is about two record fields, one check and four tests, in yoke `pkg/weave`; the spec (skill text and contract, if the sprint surface has one) changes first.
+
+## Spec first: the contract change option 1 needs, 2026-12-21
+
+The surface is `bashy/shapeware/chain-of-command/CONTRACT.md`. It says today: "For contracted work, the owner's supervisor records approval after reviewing a submitted delivery." The verdict scan enforces exactly that order, so option 1 changes a contracted rule and the contract changes first.
+
+Proposed rule text (replacing that sentence):
+
+> For contracted work, the owner's supervisor records approval of a delivery it reviewed. A verdict names the commit it reviewed, and a submission names the commit it delivers. At acceptance a verdict counts for the delivery whose commit it names, whether it was recorded before the submission or after it, within the same delivery round (claim to accept). A verdict that names another commit, or none, counts only when it was recorded after the submission, as before. A later request-changes on the same commit still wins.
+
+Proposed assertions (one per case):
+1. Approve recorded before submit, same commit: accept succeeds and names the verdict.
+2. Approve recorded before submit, different commit: accept refused, naming `bashy sprint review N STORY` for the submitted commit.
+3. Approve recorded after submit with no commit (today's records): accept succeeds, unchanged.
+4. Approve before submit, then request-changes on the same commit: accept refused.
+5. A verdict from an earlier delivery round (before a reject or a new claim): never counts, unchanged.
+
+Code after the contract: `sprint submit --commit REPO@SHA` (optional; the evidence keeps working without it), `sprint review-result --commit REPO@SHA`, the scan in `requireSprintReviewer`, and tests for the five cases. The judge is `bashy dag -f shapeware/chain-of-command/dag.md test` on a gate lane.
