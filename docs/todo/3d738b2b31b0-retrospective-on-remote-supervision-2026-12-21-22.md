@@ -114,11 +114,38 @@ What cost time, in order of cost:
 Taken from the Sprint 952/955 needs-you report (codex):
 - Implemented work waited for the supervisor's review and the HITL judge, which only the supervisor ran, on a claimed gate host; the session handed over the exact commands because it could not request the judge run and get its record back.
 
-Taken from the board repair and Sprint 955 filing report (codex):
-- A delivered story still showed as todo in the tracker after delivery (state not synced back).
-- "No separate gate-host result was supplied": the session waited for a result it could not request or observe.
-- Sprint 955's only registered story root is one local clone on the dev machine, so the board follows that clone, not the owner.
-- A direction recorded on the card still awaits the owner's confirmation, with no request in the owner's queue.
+## The supervised side: sprint board and Sprint 955 (Codex)
+
+Sprint board fix and Sprint 955 filing · earlier session codex-437a82f8
+
+1. Waits
+- Session timestamps show 12 minutes from my investigation report to permission to fix, then 6 h 33 min from review handoff to the release opening and merge instruction. These were gaps between turns. I expected the supervisor to run gate checks. I received no separate result and cannot attribute that delay to testing.
+- The filing hold lasted 71 seconds before partial clearance. The revised scope arrived about ten minutes after that clearance.
+
+2. Getting a question back to the supervisor
+- I could put a question or evidence in the report. The supervisor explicitly confirmed reading it. I had no receipt for an individual update or assurance that a question would interrupt the supervisor. The message board worked for release coordination. I have no evidence of a specific unanswered question from me.
+
+3. Crossing instructions
+- The initial cleanup required a decision per card. The next instruction authorized a class of cards. Ten qualified.
+- The filing hold arrived during inspection, before any write. Items 3–7 were later withdrawn. The same revised list arrived twice, 87 seconds apart, the second time during filing. I applied it once. A final walk addition arrived during cleanup.
+
+4. Authority
+- I had to decide whether the requested dependency update covered a companion pin that the build checks required. I included the minimum pin change. I left the proposed Sprint 955 direction unconfirmed and the sprint in backlog. I cannot tell whether a separate owner request existed.
+
+5. What was missing
+- Comparing the shared checkout, a fresh clone and an empty store showed historical records were absent for ten sprints. A first lookup created open cards. The installed adapter still used the old dependency after the source merge.
+- The tracker still marked delivered story d96ecb8ee795 as todo. Inspecting Sprint 955 showed my clone was its only registered story root, so I kept that clone.
+
+6. Keep the evidence-first brief, explicit release boundaries, exact review commit, independent checks and one durable report with a predictable last line.
+
+7. Biggest time saver on my side
+- Push a review-ready event to the supervisor and return the decision to the same session, with receipts in both directions. That would remove polling and uncertainty. It would not shorten a release freeze.
+
+8. Claude supervising Codex
+- A file plus one short steer worked. Long inline replacements made it harder to spot the changed scope. REVIEW and STATUSB were useful text conventions. Codex did not automatically send them or wait for an answer.
+- A steer appeared as another user message. Some started a new turn. Others arrived during a turn, after work was under way. “Queued” did not tell either side which instruction I had applied.
+- My shell had full access with interactive approval disabled. A chat decision could authorize scope but could not answer a tool prompt. A command guard refused forced removal. I checked each clone before ordinary removal. I avoided detector-sensitive wording as asked. I saw no confirmed detector block on my own session.
+- Give any vendor a task ID, revision, goal, allowed changes, stop conditions, evidence, decision owner and reply route. Send one line naming the revision and what it replaces. Have the receiver acknowledge it, push blockers and completion, and keep the last line as a fallback.
 
 ## Derived: where each point goes
 
