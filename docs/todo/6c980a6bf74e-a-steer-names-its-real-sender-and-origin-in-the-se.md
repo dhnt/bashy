@@ -22,3 +22,5 @@ Acceptance: tests for a local person, a local agent session, a remote agent and 
 Relates, not refiled: 11b466509957 (a steer returns a delivery state, Sprint 956), 840f8f3eab1c (calls through a vendor assistant carry the owner's identity), 3d738b2b31b0 (the remote supervision retrospective).
 
 Cause, read in yoke `pkg/chat/interact.go` (`principalName`): with no sender named, the sender is `BASHY_PRINCIPAL` when set, otherwise the OS account name. A remote shell therefore signs as the account's owner, and the variable is whatever the caller sets. Where the empty actors come from was not traced.
+
+Second example, 2026-12-22, on the message board: one agent session asked another a question by steer; the answer, sent with `bashy mb send`, arrived with the owner's account name as sender. The receiving agent could have taken it for the owner's own word. The fix covers board messages as well as steers.
