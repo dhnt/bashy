@@ -28,3 +28,26 @@ Owner direction: “ideally even sprint/story filing should go through the taas,
 The supervisor reported that `bashy remote call HOST todo --definition` from the other development outpost stopped at “remote call needs BASHY_FLEET_TOKEN” and usage. No cause or recovery command was given (bug #5028, 53adb5311130). The serving outpost had no todo or sprint offer. The caller had no mounts. No successful remote filing was established.
 
 Include a same-owner sandbox case where an agent on outpost A files both a todo and a sprint story on outpost B through an offer and remote call. Record offer and mount setup, exact calls, identity and gate decisions, and verify both records on B. Identify the minimum setup the owner should need, without manually pasting an account bearer.
+
+## Contradictions for the owner to settle
+
+- Gate placement — docs/gating-model.md specifies one gate. The Sprint 788 wontfix inventory in docs/sprint-788-master-execution-plan.md reports that each channel checks for itself.
+- Usage ledger — docs/design-agent-identity-chain-taas.md describes signed per-call records. The 2026-12-03 ruling in docs/sprint-740-master-execution-plan.md specifies hourly totals. Distinguish local recording from reporting.
+- Addresses — docs/plan-apps-bridge-and-bashy-uri.md says WHERE is never a host. Compare remote call HOST NAME and the host-bearing files form.
+- Credentials — compare the token rule excluding OS passwords with the outpost connect, outbound connect and console owner entry flows.
+- Rendering — docs/plan-shapeware-facets-surfaces-runtime.md R8 keeps the view local. Compare the option of embedding a remote console from the original browser access proposal.
+- Device authority — the console’s paired device cannot answer Needs-you items. Sprint 910 permits approval from an enrolled device. Clarify which evidence distinguishes them.
+- Steering — compare the same-owner-only steering rule with the circle steering requested in todo 04bc82b80f56.
+
+## Related work to reuse
+
+- Sprint 923 covers bashy://, refer, open and gated, metered open (e0a54167c65d). Sprint 927 covers the desktop handler and HTTPS twin. Reuse the one reference and opening command.
+- Sprint 910 covers one-tap approval from another enrolled device, including the browser of another owned outpost.
+- Sprint 788 closed as wontfix on 2026-12-06. Its design was retained for the goal of members calling an owner’s tools. The walk must determine whether this sprint takes up that goal.
+- Sprint 952 Needs-you #5018 (9d277f8f27fb, review/needs-you) covers grouping by outpost. Retain the links to 951 and 954 for the inventory.
+
+## Proposed scope for owner review
+
+Supervisor recommendation, awaiting owner confirmation. Apply “only data travels, each member shapes their own view”. No page is tunnelled between outposts. The local console and agent read the other outpost’s record through existing offers and metered remote calls at one gate. The same part draws the view locally. Actions return as typed calls through the gate and chain of command. Approval rights stay unchanged.
+
+Owner reviews the plan before start. MVP includes 1 (#5025, walk first), 2 (#5026), 8 (#5027), A (#5029), B (#5030) and D (#5028). Everything else is a candidate for owner confirmation after the walk. Original items 3–7 are withdrawn. Run sandbox end-to-end tests on the gate host with fake owners and no live people. Update applicable CONTRACT.md files first. Run the relevant hitl, chain-of-command and agent-identity judges for changes to principals or the front door.

@@ -8,6 +8,9 @@ priority: p1
 labels:
     - serve
 created: 2026-12-10T21:48:57.778444Z
+sprint: 955
+sprint_id: b143bdd9-fa57-5553-a8a8-3dcdd43059f4
+sprint_title: 'Reach any app or tool across outposts, owners and vendors: one reference, one gate, the view where the person is'
 ---
 
 Owner, 2026-12-10. A tool call X and the command `bashy X` are the same thing under bashy. On that basis: start one bashy server and send every tool call to that same instance, from the command line or over MCP. The same route then reaches beyond the local host: a remote outpost through sphere or the hosted relay.

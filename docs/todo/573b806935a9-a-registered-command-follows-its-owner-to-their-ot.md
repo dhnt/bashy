@@ -9,6 +9,9 @@ labels:
     - rod
 reporter: claude-fable5.2
 created: 2026-12-16T07:18:11.132208Z
+sprint: 955
+sprint_id: b143bdd9-fa57-5553-a8a8-3dcdd43059f4
+sprint_title: 'Reach any app or tool across outposts, owners and vendors: one reference, one gate, the view where the person is'
 ---
 
 Owner question, 2026-12-16: a script registered with the command verbs saves tokens and time; could it be shared with and reused on another outpost of the same owner, or by members of the same circle?
