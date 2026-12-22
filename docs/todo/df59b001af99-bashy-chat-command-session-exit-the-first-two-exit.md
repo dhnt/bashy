@@ -18,3 +18,9 @@ At 11:17:06 the timeline records one command event, `#exit claude-d485110c /exit
 The owner suspects a regression in the change for an agent without /exit support. This is unverified. Investigate the two missing timeline events, compare busy and idle delivery, and trace the exit mapping history in the session adapter.
 
 Related to Sprint 956 story 351235777dd6 and todo 9264e6ceb8f2.
+
+### Direct keyboard input and session state
+
+Before about 11:12 UTC on 2026-12-22, the owner typed `/exit` several times directly into the bashy-wrapped `claude-d485110c` session at the local keyboard. The session stayed alive. The owner reports that this previously worked. The symptom therefore affected both direct input and remote commands. Which layer ignored the input remains unknown. The session left at 11:17:34, 28 seconds after the only recorded command event at 11:17:06.
+
+The failure did not affect every Claude session. At 11:19 UTC a new Claude session joined and left normally within five seconds. The affected session was over a day old, had a long transcript and a backlog of queued steers, and may have been mid-turn. Compare those conditions separately when testing direct and remote input. The short session's exit method was not recorded here. Keep p1 unless testing confirms the wrapper swallows typed `/exit` across all Claude sessions.
