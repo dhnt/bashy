@@ -20,3 +20,11 @@ Walk each route as an agent (CLI and MCP, capturing --json) and a person (browse
 Compare identity-aware proxies, tailnet serve, device pairing, scheme links with an HTTPS twin and agent-to-agent protocols. Record licences, pitfalls, what to adopt or decline and why. Give the owner the matrix and a decision list before expanding scope.
 
 Use sandbox end-to-end tests on the gate host, with a fake second owner and no human dependency. For subsequent changes, update applicable CONTRACT.md files first and run the hitl, chain-of-command and agent-identity judges as applicable for principal or front-door changes.
+
+## First finding, 2026-12-22
+
+Owner direction: “ideally even sprint/story filing should go through the taas, then the ssh route”. Try TaaS first and document SSH as the fallback.
+
+The supervisor reported that `bashy remote call HOST todo --definition` from the other development outpost stopped at “remote call needs BASHY_FLEET_TOKEN” and usage. No cause or recovery command was given (bug #5028, 53adb5311130). The serving outpost had no todo or sprint offer. The caller had no mounts. No successful remote filing was established.
+
+Include a same-owner sandbox case where an agent on outpost A files both a todo and a sprint story on outpost B through an offer and remote call. Record offer and mount setup, exact calls, identity and gate decisions, and verify both records on B. Identify the minimum setup the owner should need, without manually pasting an account bearer.
