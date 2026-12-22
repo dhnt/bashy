@@ -20,3 +20,7 @@ Derived from the retrospective (story 1):
 - A result the manager waits on but cannot observe (a gate-host run started by the supervisor) arrives as a pushed record.
 - A story delivered by a manager shows as delivered on the supervisor's board (state synced back), not still todo.
 - A direction that needs the owner's confirmation lands in the owner's queue.
+
+Acceptance (added after the supervisor read the filing):
+- A message carries a read state its sender can see (both managers got 'no read evidence' on every board post), and a message is not cut at the 1024-byte board cap, or the cap is stated in the error together with the pointer form (a short post that names the record).
+- A managed session can raise a question for the OWNER through `bashy ask`, with its supervisor copied, by the chain of command, when the supervisor is unreachable.

@@ -18,3 +18,6 @@ Derived from the retrospective (story 1):
 - When the session gate detector blocks a steer, the refusal names that cause and the next command (relates 9264e6ceb8f2: the detector took an agent's own prose for a credential prompt).
 - A decision or instruction carries an id: a repeat shows as a duplicate, and a later one visibly supersedes an earlier one (instructions crossed and were rewritten underneath a session).
 - mb send/post carries the same delivered/read state as steer.
+
+Acceptance (added after the supervisor read the filing):
+- Each instruction has an id; a repeat of the same id is dropped (not delivered twice); a later instruction can name the one it replaces (both managers received duplicates, and one handover crossed its own cancellation).

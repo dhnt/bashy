@@ -15,3 +15,6 @@ sprint_title: 'Validate remote supervision: the full cycle through tools as a se
 
 Start and stop a session on the other outpost as typed calls: start with a brief, wrap-up, exit; with the owner's approval where the gate asks for one. Today sessions are started by the owner by hand.
 Relates 9e8109a9a1ff (sphere run/steer with no SSH) and 573b806935a9 (a command follows its owner to their other outposts).
+
+Acceptance (added after the supervisor read the filing):
+- The brief states the authority the managers had to guess: who owns the shared installed binary, the shared hosts and the cloud budget, and what counts as a retry (whether a rerun after a recorded root cause counts toward the three-failure pause; relates 76945659).
