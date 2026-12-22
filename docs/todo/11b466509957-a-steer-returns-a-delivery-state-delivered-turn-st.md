@@ -21,3 +21,6 @@ Derived from the retrospective (story 1):
 
 Acceptance (added after the supervisor read the filing):
 - Each instruction has an id; a repeat of the same id is dropped (not delivered twice); a later instruction can name the one it replaces (both managers received duplicates, and one handover crossed its own cancellation).
+- Each steer names the brief revision and identifies what it replaces. The receiver acknowledges the revision it applied.
+- For a delivered steer, the delivery state distinguishes a line that started a new turn from one that arrived during an active turn.
+- The session’s approval mode is set at start. A decision sent through chat cannot answer a tool approval prompt.
