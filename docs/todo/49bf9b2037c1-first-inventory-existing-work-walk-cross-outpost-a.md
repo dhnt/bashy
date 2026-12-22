@@ -51,3 +51,9 @@ Include a same-owner sandbox case where an agent on outpost A files both a todo 
 Supervisor recommendation, awaiting owner confirmation. Apply “only data travels, each member shapes their own view”. No page is tunnelled between outposts. The local console and agent read the other outpost’s record through existing offers and metered remote calls at one gate. The same part draws the view locally. Actions return as typed calls through the gate and chain of command. Approval rights stay unchanged.
 
 Owner reviews the plan before start. MVP includes 1 (#5025, walk first), 2 (#5026), 8 (#5027), A (#5029), B (#5030) and D (#5028). Everything else is a candidate for owner confirmation after the walk. Original items 3–7 are withdrawn. Run sandbox end-to-end tests on the gate host with fake owners and no live people. Update applicable CONTRACT.md files first. Run the relevant hitl, chain-of-command and agent-identity judges for changes to principals or the front door.
+
+## Named case — supervise a remote sprint manager from start to exit
+
+One supervisor on outpost A runs a full cycle for a sprint manager on outpost B under the same owner. After the initial go-ahead, no person types anything. Start a session, assign the brief, receive pushed progress without polling, route questions up the chain and answers back down, then request wrap-up and verify exit. Record evidence of delivery and completion at each step, including how the supervisor distinguishes a queued request from work begun. Use the existing sandbox and simulate decisions without changing approval authority.
+
+The owner reported these gaps on 2026-12-22. Sessions started by hand. Steering returned only “queued”, so progress required polling a report file. The link needed an OS credential every hour. The gate detector blocked steering (45ac2f126). Exit required a chat command. Compare each step with the existing session and steering work before proposing changes.
