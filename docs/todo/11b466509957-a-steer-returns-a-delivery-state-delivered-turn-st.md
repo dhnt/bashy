@@ -29,5 +29,5 @@ Acceptance (added after the supervisor read the filing):
 
 Two remote exit requests reported `sent` without indicating whether they were waiting behind an active turn. Neither had a corresponding timeline event. Typing `/exit` directly into the busy session gave no visible acknowledgement. These feedback defects apply whether the session queued or lost the requests.
 
-- Tell the sender when exit is queued behind the current turn. Record each request and its eventual outcome in the timeline.
+- For every command sent to a busy session, tell the sender the session is busy and record a timeline event for the request and its eventual outcome.
 - Show the person at the keyboard when a typed `/exit` is pending.
