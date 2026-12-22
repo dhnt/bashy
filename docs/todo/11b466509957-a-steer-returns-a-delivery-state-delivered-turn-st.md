@@ -1,0 +1,20 @@
+---
+id: 11b466509957
+kind: feature
+title: A steer returns a delivery state (delivered, turn started, refused and why) in its record
+seq: 5046
+status: todo
+priority: p1
+labels:
+    - supervision
+created: 2026-12-22T10:59:57.111569Z
+sprint: 956
+sprint_id: 33ea31b0-a7cd-5879-a89f-f1d056eae2ea
+sprint_title: 'Validate remote supervision: the full cycle through tools as a service, SSH only as the fallback'
+---
+
+A steer returns a delivery state in its record: delivered, turn started, or refused and why. Today steer answers "queued" and some sends return nothing at all.
+Derived from the retrospective (story 1):
+- When the session gate detector blocks a steer, the refusal names that cause and the next command (relates 9264e6ceb8f2: the detector took an agent's own prose for a credential prompt).
+- A decision or instruction carries an id: a repeat shows as a duplicate, and a later one visibly supersedes an earlier one (instructions crossed and were rewritten underneath a session).
+- mb send/post carries the same delivered/read state as steer.
