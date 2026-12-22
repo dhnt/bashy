@@ -7,3 +7,5 @@ status: todo
 priority: p2
 created: 2026-12-02T10:47:06.0512Z
 ---
+
+Test fixture depends on venue. On the outpost tree published at 7b66f0f, short fb_archives tests with TTY failed TestSSHProxyDirectFirstNeitherFailsFastNoPrompt at ssh_proxy_test.go:238. The stub counts haveTTY() as a prompt and ssh.go:418 opens the controlling terminal. On the same tree headless the named test passed. Isolate terminal detection in the fixture. This explains the paired local observations. The historical Linux failure still needs its own venue evidence.
