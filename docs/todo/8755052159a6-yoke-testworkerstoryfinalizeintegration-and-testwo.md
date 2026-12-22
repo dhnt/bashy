@@ -1,0 +1,25 @@
+---
+id: 8755052159a6
+kind: bug
+title: 'yoke TestWorkerStoryFinalizeIntegration and TestWorkerStoryLaunchClaimsBeforeExecution fail: worker does not submit its committed story'
+seq: 5059
+status: todo
+priority: p2
+labels:
+    - test
+    - yoke
+    - weave
+created: 2026-12-22T12:52:03.806605Z
+sprint: 957
+sprint_id: 44c410df-a8f2-5800-8711-f02a9a626999
+sprint_title: 'Stale test expectations and non-hermetic tests: eight red tests on yoke 9d3a3f2e / bashy eff40172'
+---
+
+Fail at yoke 9d3a3f2e on the dev box (2026-12-22), also with every BASHY_* session variable removed and TMPDIR=/tmp/rt. Listed among the 34 tests of 9f369f533538 (broad, unscoped); this story takes only these two.
+
+weave_worker_story_test.go:214: finalize did not submit committed story.
+weave_worker_story_test.go:269: normal wrapper failed to submit story: Flag --issue has been deprecated, use --run: a weave queue item is a run (one agent x one issue); bashy issue is now the issue register.
+
+First lead: the test's worker wrapper still calls the deprecated --issue spelling; check whether the deprecation warning, or a behaviour change behind it, makes submit fail (test defect) or whether submit itself regressed (product defect). Same symptom family as TestResumeHandoffLaunchAndRollback (e32c42cd8d69: replacement did not submit its committed story).
+
+Done when: cause recorded here; both tests pass on the dev box and the Linux gate lane; go test ./pkg/weave/ shows no other change by name.

@@ -1,0 +1,23 @@
+---
+id: ce328d78eb31
+kind: bug
+title: 'yoke TestNativeAgentsRenderUnchangedBesideBedrockSeeds fails: opencode launch env now carries XDG_DATA_HOME=$HOME/.local/share/bashy-managed'
+seq: 5058
+status: todo
+priority: p2
+labels:
+    - test
+    - yoke
+created: 2026-12-22T12:51:25.685812Z
+sprint: 957
+sprint_id: 44c410df-a8f2-5800-8711-f02a9a626999
+sprint_title: 'Stale test expectations and non-hermetic tests: eight red tests on yoke 9d3a3f2e / bashy eff40172'
+---
+
+Fails on yoke origin main at be70572a and 9d3a3f2e (2026-12-22, dev box, GOWORK=off go test ./pkg/agentlaunch/ -run TestNativeAgentsRenderUnchangedBesideBedrockSeeds).
+
+bedrock_test.go:185: opencode-glm-5.3 env = [OPENCODE_DISABLE_AUTOUPDATE=1 OPENCODE_DISABLE_SHARE=1 DO_NOT_TRACK=1 XDG_DATA_HOME=$HOME/.local/share/bashy-managed], want exactly the first three.
+
+Root cause: not yet recorded. The test asserts native agents render UNCHANGED beside the Bedrock seeds; something added XDG_DATA_HOME to opencode's launch env. Find that commit (git log -S XDG_DATA_HOME in pkg/fleet/baseline/tools/opencode.yaml and pkg/agentlaunch) and decide: intended managed-data isolation (update the test's expectation, citing the commit) or an unintended leak into native launches (product defect).
+
+Done when: cause recorded here; the test passes on the dev box and the Linux gate lane; go test ./pkg/agentlaunch/ shows no other change by name.

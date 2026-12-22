@@ -9,6 +9,11 @@ labels:
     - test
 reporter: pool-cpyrvqfmzydyuqnu
 created: 2026-12-20T04:33:49.84828Z
+sprint: 957
+sprint_id: 44c410df-a8f2-5800-8711-f02a9a626999
+sprint_title: 'Stale test expectations and non-hermetic tests: eight red tests on yoke 9d3a3f2e / bashy eff40172'
 ---
 
 Seen 2026-12-20 during Sprint 936 on the dev box: TestResumeHandoffLaunchAndRollback/{story-success,killed-story-success} fail ('replacement did not submit its committed story') at yoke 3234dec2 and later when run from an agent session, and pass under env -i with only HOME/PATH/GO* set. Test defect (environment isolation), not product: the test should clear the session's BASHY_*/CLAUDE*/CODEX*/AI_AGENT/WEAVE_* variables itself. Gate lane runs pass.
+
+2026-12-22 (Sprint 957): still fails at yoke 9d3a3f2e on the dev box, AND with the session's BASHY_* variables removed (env -u for each BASHY_* set by the claude session; TMPDIR=/tmp/rt). So clearing the inherited agent env is not sufficient on its own: record what else differs from the passing env -i run (CLAUDE*/CODEX*/AI_AGENT/WEAVE_* were still set in this run, HOME was real). The sibling tests TestWorkerStoryFinalizeIntegration / TestWorkerStoryLaunchClaimsBeforeExecution fail in the same run (story filed separately on this sprint).
