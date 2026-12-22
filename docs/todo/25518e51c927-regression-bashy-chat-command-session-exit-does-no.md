@@ -63,3 +63,8 @@ Relates:
 - 9264e6ceb8f2 (agentpty gate detector takes an agent's own prose for a vendor prompt): the same adapter reads the screen to decide what a session is doing. Check whether the detector's view of this session (idle, at a prompt, gated) played a part in how the exit line was delivered or in what was reported.
 
 Test once the cause is known: on a real idle Claude session and a real mid-turn one, bashy chat command SESSION exit ends the vendor process, the timeline records the leave, and the verb exits non-zero with the next command to run when the session is still alive after the timeout. The same test for each vendor in the command table.
+
+Third run, by the witness on its own session, mid-turn (2026-12-22T11:17:06Z, after this todo was filed):
+  bashy chat command claude-d485110c exit --force --json
+It first warned "claude-d485110c did not settle within 25s; sending command anyway", then returned outcome ok, exit_code 0, and the timeline recorded the command. The wrapper, the vendor process under it (started 2026-12-21) and the witness's background job were all still running afterwards. Unlike the two idle runs, the old transcript got no new /exit record this time, and nothing was shown to the witness. So busy and idle differ in what the vendor logs, and in neither does the session end or the verb report a failure.
+Also observed then: the vendor process of 2026-12-21 is still alive under the wrapper, next to the background job that now answers steers for the same label. Which of the two a steer or an exit reaches is a thing to check (item 2 and item 5).
