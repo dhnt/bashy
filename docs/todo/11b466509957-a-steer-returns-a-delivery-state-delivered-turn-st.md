@@ -24,3 +24,10 @@ Acceptance (added after the supervisor read the filing):
 - Each steer names the brief revision and identifies what it replaces. The receiver acknowledges the revision it applied.
 - For a delivered steer, the delivery state distinguishes a line that started a new turn from one that arrived during an active turn.
 - The session’s approval mode is set at start. A decision sent through chat cannot answer a tool approval prompt.
+
+### Exit delivery feedback (df59b001af99)
+
+Two remote exit requests reported `sent` without indicating whether they were waiting behind an active turn. Neither had a corresponding timeline event. Typing `/exit` directly into the busy session gave no visible acknowledgement. These feedback defects apply whether the session queued or lost the requests.
+
+- Tell the sender when exit is queued behind the current turn. Record each request and its eventual outcome in the timeline.
+- Show the person at the keyboard when a typed `/exit` is pending.
