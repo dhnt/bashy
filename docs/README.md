@@ -1451,3 +1451,9 @@ Plan for Sprint 948, filed on 2026-12-21 after a supervised build of bashy from 
 ## sprint-949-bashy-git-parity-and-test-hygiene-plan.md
 
 Plan reference for Sprint 949, written on 2026-12-21 so its card carries one. It restates the card's goal and acceptance (bashy git with the flags real git documents; the git and agentos suites give the same verdict in every venue) and lists the eight stories after the triage and consolidation, including the consolidated git parity story 3bbc62b7. It adds no planning of its own.
+
+## sprint-969-master-execution-plan.md
+
+How an agent adds a vendor tool's feature to bashy as a data record, through the
+command registration route. What already exists, a classification of vendor
+features, five gaps, four stories, the owner decision on connectors and the checks.
