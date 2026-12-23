@@ -3,7 +3,7 @@ id: bc41aabac29a
 kind: feature
 title: bashy refer prints a bashy:// link and bashy open returns its record
 seq: 4768
-status: assigned
+status: done
 priority: p1
 created: 2026-12-17T20:58:10.042582Z
 assignee: codex-gpt6.3-astra
@@ -13,6 +13,10 @@ sprint_title: 'Name it, call it, find it: bashy:// references, one-request Googl
 depends:
     - b45997110dda
 points: 5
+closed: 2026-12-23T19:39:39.991182Z
+closed_by: codex-gpt6.3-astra
+submitted_by: codex-gpt6.3-astra
+submitted: 2026-12-23T19:39:39.340238Z
 ---
 
 ParseLocator reads and prints bashy:// links as the ref-uri contract states. bashy refer REF prints the full form. bashy open URI resolves through the ref registry (bashy/internal/agentos/refs.go) and returns the record as data; it starts nothing. A files link goes to sharedfiles.ParseTarget; the three existing files parsers stay as they are. Another person's reference is refused with the fix: gated opening across owners is story e0a54167c65d in Sprint 955. A link is never placed into a shell command.
