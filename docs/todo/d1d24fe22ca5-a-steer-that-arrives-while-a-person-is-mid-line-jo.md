@@ -3,15 +3,20 @@ id: d1d24fe22ca5
 kind: bug
 title: A steer that arrives while a person is mid-line joins their line and submits it
 seq: 5062
-status: todo
+status: done
 priority: p1
 labels:
     - agentpty
 created: 2026-12-22T18:24:52.544484Z
+assignee: muse-spark1.3
 sprint: 964
 sprint_id: 14773961-f23e-56fd-8267-9323c4346046
 sprint_title: 'Clear messages: nothing lands in a half-typed line, and every message says which agent sent it'
 points: 3
+closed: 2026-12-23T20:28:14.963696Z
+closed_by: muse-spark1.3
+submitted_by: muse-spark1.3
+submitted: 2026-12-23T19:50:49.727503Z
 ---
 
 For story 43eec872b99f (Sprint 951, keyboard control and agent steering), whose file is not on origin yet.

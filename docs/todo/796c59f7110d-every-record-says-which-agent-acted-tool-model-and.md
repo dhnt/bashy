@@ -3,15 +3,20 @@ id: 796c59f7110d
 kind: feature
 title: Every record says which agent acted (tool:model) and who started it, the same way on every surface
 seq: 5118
-status: todo
+status: done
 priority: p1
 labels:
     - identity
 created: 2026-12-23T19:38:01.924385Z
+assignee: muse-spark1.3
 sprint: 964
 sprint_id: 14773961-f23e-56fd-8267-9323c4346046
 sprint_title: 'Clear messages: nothing lands in a half-typed line, and every message says which agent sent it'
 points: 5
+closed: 2026-12-23T20:28:16.284044Z
+closed_by: muse-spark1.3
+submitted_by: muse-spark1.3
+submitted: 2026-12-23T19:56:00.780645Z
 ---
 
 Owner rule, 2026-12-23: identity must be consistent. Every record answers two questions, in the same form everywhere:
