@@ -3,13 +3,18 @@ id: 1dbb9042f71f
 kind: feature
 title: AS.04 directory search names the agent behind each offer
 seq: 5009
-status: todo
+status: done
 priority: p2
 created: 2026-12-21T22:15:42.715437Z
+assignee: codex-gpt6.3-astra
 sprint: 963
 sprint_id: 9b179893-e687-5075-be6e-aa6927bd7eab
 sprint_title: 'Name it, call it, find it: bashy:// references, one-request Google Meet, agents findable by name'
 points: 3
+closed: 2026-12-23T19:43:54.761684Z
+closed_by: codex-gpt6.3-astra
+submitted_by: codex-gpt6.3-astra
+submitted: 2026-12-23T19:43:54.095053Z
 ---
 
 bashy directory search names the agent behind each offer. After verifying each signed listing, read the sponsor's public card with the existing profile client and match offers to agents by skills and terms. Return agents: [{name, skills, terms}] beside today's fields.
