@@ -1392,6 +1392,10 @@ Plan for Sprint 943, written 2026-12-19 at the re-review of the two stories Spri
 Plan for Sprint 944, written 2026-12-19 after the owner gave the go to edit the public dhnt sentence list. Two supervisors of different vendors had each filed a person-only decision with a sentence that carries no risk tag, so the request stopped short of the person. The plan adds two sentences, the two short sentences a person says to seat a manager or a supervisor, and six role words, all additive, each run by bashy's sentence test and kept only when agents of two vendors write it right from the page alone.
 
 
+## sprint-956-master-execution-plan.md
+
+The MVP cut of Sprints 955 and 956, for the owner, admin and contractor (A/O/C) workflow. Lists what already works across vendors, owners and outposts (chat, meet, offers, shared sprint sessions), the four gaps, and five stories: owner-only offers called with nothing pasted, clear errors, sprint commands and work sessions as a service, and one end-to-end run of the solo and contractor cases.
+
 ## sprint-964-master-execution-plan.md
 
 Master execution plan for Sprint 964 (2026-12-23), a short sprint of three

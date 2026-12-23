@@ -4,14 +4,15 @@ kind: feature
 title: A steer returns a delivery state (delivered, turn started, refused and why) in its record
 seq: 5046
 status: todo
-priority: p1
+priority: p2
 labels:
     - supervision
 created: 2026-12-22T10:59:57.111569Z
-sprint: 956
-sprint_id: 33ea31b0-a7cd-5879-a89f-f1d056eae2ea
-sprint_title: 'Validate remote supervision: the full cycle through tools as a service, SSH only as the fallback'
 ---
+
+Backlog from Sprints 955 and 956 on 2026-12-23. The MVP reports delivered, held or refused; revisions and replacements come later.
+
+## Original scope (background only)
 
 A steer returns a delivery state in its record: delivered, turn started, or refused and why. Today steer answers "queued" and some sends return nothing at all.
 Derived from the retrospective (story 1):

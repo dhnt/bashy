@@ -4,14 +4,15 @@ kind: feature
 title: 'Up-traffic: a manager''s status and question reach the supervisor''s host pushed, not polled'
 seq: 5045
 status: todo
-priority: p1
+priority: p2
 labels:
     - supervision
 created: 2026-12-22T10:59:56.827419Z
-sprint: 956
-sprint_id: 33ea31b0-a7cd-5879-a89f-f1d056eae2ea
-sprint_title: 'Validate remote supervision: the full cycle through tools as a service, SSH only as the fallback'
 ---
+
+Backlog from Sprints 955 and 956 on 2026-12-23. `sprint session` and the rooms already carry questions between hosts; the end-to-end run proves the path.
+
+## Original scope (background only)
 
 Up-traffic: a manager's status change and question reach the supervisor's host pushed, not polled, through the existing rooms and chain of command (Sprint 846 fleet steering contract). Includes the blocked case: a manager whose question waits is visible as waiting, with the question, on the supervisor's host.
 Derived from the retrospective (story 1):

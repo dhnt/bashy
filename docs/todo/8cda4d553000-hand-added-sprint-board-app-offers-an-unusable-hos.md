@@ -4,12 +4,13 @@ kind: bug
 title: Hand-added sprint board app offers an unusable host-owner link
 seq: 5026
 status: todo
-priority: p1
+priority: p2
 created: 2026-12-22T10:25:40.935593Z
-sprint: 955
-sprint_id: b143bdd9-fa57-5553-a8a8-3dcdd43059f4
-sprint_title: 'Reach any app or tool across outposts, owners and vendors: one reference, one gate, the view where the person is'
 ---
+
+Backlog from Sprints 955 and 956 on 2026-12-23. A console bug, separate from this workflow.
+
+## Original scope (background only)
 
 A hand-added board app entry that requires an authenticated user and has no trusted identity offers a host-owner link that appears unusable. This is a code-reading hypothesis. Confirm the root cause in a sandbox before changing anything.
 

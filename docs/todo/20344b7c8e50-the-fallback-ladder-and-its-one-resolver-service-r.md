@@ -4,14 +4,15 @@ kind: feature
 title: 'The fallback ladder and its one resolver: service route, SSH, or install first; the record names the route'
 seq: 5047
 status: todo
-priority: p1
+priority: p2
 labels:
     - supervision
 created: 2026-12-22T10:59:57.38954Z
-sprint: 956
-sprint_id: 33ea31b0-a7cd-5879-a89f-f1d056eae2ea
-sprint_title: 'Validate remote supervision: the full cycle through tools as a service, SSH only as the fallback'
 ---
+
+Backlog from Sprints 955 and 956 on 2026-12-23. The SSH fallback, once the service route is in use.
+
+## Original scope (background only)
 
 The fallback ladder and its one resolver: paired means the service route; unpaired but reachable means SSH; a brand new host means `bashy remote install` first (existing verb), then pair or stay on SSH. The record names the route and why; an error names the next command.
 Derived from the retrospective (story 1):

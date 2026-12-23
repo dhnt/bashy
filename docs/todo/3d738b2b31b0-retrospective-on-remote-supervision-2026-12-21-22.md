@@ -4,14 +4,15 @@ kind: doc
 title: 'Retrospective on remote supervision, 2026-12-21/22: the requirements record'
 seq: 5042
 status: todo
-priority: p1
+priority: p3
 labels:
     - supervision
 created: 2026-12-22T10:59:55.963347Z
-sprint: 956
-sprint_id: 33ea31b0-a7cd-5879-a89f-f1d056eae2ea
-sprint_title: 'Validate remote supervision: the full cycle through tools as a service, SSH only as the fallback'
 ---
+
+Backlog from Sprints 955 and 956 on 2026-12-23. The requirements record is written below; kept for reference.
+
+## Original scope (background only)
 
 Requirements record for Sprint 956: what remote supervision cost on 2026-12-21/22. Hosts by role. Each point is mapped to a story or a todo under "Derived" at the end.
 

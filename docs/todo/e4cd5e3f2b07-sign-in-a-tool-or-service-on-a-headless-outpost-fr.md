@@ -4,16 +4,17 @@ kind: story
 title: Sign in a tool or service on a headless outpost from another outpost
 seq: 4576
 status: todo
-priority: p1
+priority: p2
 labels:
     - fleet
     - onboarding
 reporter: claude-fable5.2
 created: 2026-12-15T21:59:20.414601Z
-sprint: 955
-sprint_id: b143bdd9-fa57-5553-a8a8-3dcdd43059f4
-sprint_title: 'Reach any app or tool across outposts, owners and vendors: one reference, one gate, the view where the person is'
 ---
+
+Backlog from Sprints 955 and 956 on 2026-12-23. Useful for setting up a second outpost; not needed once its tools are signed in.
+
+## Original scope (background only)
 
 Owner request, 2026-12-15: 'we need to support remote signin for the tools and services, i.e. from the dev box for tools on a remote outpost' and 'this is general for headless outposts'.
 

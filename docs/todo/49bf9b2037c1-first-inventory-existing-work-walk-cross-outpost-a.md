@@ -4,12 +4,13 @@ kind: story
 title: First inventory existing work, walk cross-outpost app access and compare prior art
 seq: 5025
 status: todo
-priority: p1
+priority: p3
 created: 2026-12-22T10:25:15.913295Z
-sprint: 955
-sprint_id: b143bdd9-fa57-5553-a8a8-3dcdd43059f4
-sprint_title: 'Reach any app or tool across outposts, owners and vendors: one reference, one gate, the view where the person is'
 ---
+
+Backlog from Sprints 955 and 956 on 2026-12-23. The inventory for this workflow is in docs/sprint-956-master-execution-plan.md. The browser and guest walk remains.
+
+## Original scope (background only)
 
 First inventory Sprints 739, 788, 791, 846, 923, 927, 951 and 954 and their documents. Map each capability to a design, shipped behaviour, backlog item or gap. Reuse existing work. Start with docs/plan-apps-bridge-and-bashy-uri.md, docs/gating-model.md, docs/design-agent-identity-chain-taas.md and docs/design-agent-ui-portal.md. Preserve the bashy:// grammar, bashy open, the gate and the approval path from 923 and 927.
 

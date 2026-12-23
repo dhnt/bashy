@@ -4,15 +4,16 @@ kind: story
 title: A registered command follows its owner to their other outposts, and can be offered to a circle
 seq: 4657
 status: todo
-priority: p1
+priority: p2
 labels:
     - rod
 reporter: claude-fable5.2
 created: 2026-12-16T07:18:11.132208Z
-sprint: 955
-sprint_id: b143bdd9-fa57-5553-a8a8-3dcdd43059f4
-sprint_title: 'Reach any app or tool across outposts, owners and vendors: one reference, one gate, the view where the person is'
 ---
+
+Backlog from Sprints 955 and 956 on 2026-12-23. The MVP offers commands from the owning outpost; copying them can wait for real use.
+
+## Original scope (background only)
 
 Owner question, 2026-12-16: a script registered with the command verbs saves tokens and time; could it be shared with and reused on another outpost of the same owner, or by members of the same circle?
 

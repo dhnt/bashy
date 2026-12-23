@@ -6,13 +6,14 @@ seq: 4775
 status: todo
 priority: p2
 created: 2026-12-17T20:58:28.230198Z
-sprint: 955
-sprint_id: b143bdd9-fa57-5553-a8a8-3dcdd43059f4
-sprint_title: 'Reach any app or tool across outposts, owners and vendors: one reference, one gate, the view where the person is'
 depends:
     - bc41aabac29a
 points: 5
 ---
+
+Backlog from Sprints 955 and 956 on 2026-12-23. Opening another owner's link; the workflow uses offers instead.
+
+## Original scope (background only)
 
 A reference is an address, never a grant. An open by another person passes the owner's gate and offer (audience, limit, expiry) and is counted in the usage ledger; an unshared reference is refused with the fix and raises an approval for its owner. Contract assertions first. Verify: a second fake person opens a reference; one ledger row; the unshared case is refused. Plan and prior-art record: docs/plan-apps-bridge-and-bashy-uri.md.
 

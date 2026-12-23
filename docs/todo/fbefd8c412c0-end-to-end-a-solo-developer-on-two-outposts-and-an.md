@@ -1,7 +1,7 @@
 ---
 id: fbefd8c412c0
 kind: test
-title: 'End-to-end validation: the full supervision cycle through the service route, the SSH fallback, and a brand new host'
+title: 'End to end: a solo developer on two outposts, and an owner with a contractor'
 seq: 5044
 status: todo
 priority: p1
@@ -11,7 +11,24 @@ created: 2026-12-22T10:59:56.535829Z
 sprint: 956
 sprint_id: 33ea31b0-a7cd-5879-a89f-f1d056eae2ea
 sprint_title: 'Validate remote supervision: the full cycle through tools as a service, SSH only as the fallback'
+depends:
+    - b409deb98456
+    - 53adb5311130
+    - ce15df1c50cf
+    - 351235777dd6
+points: 5
 ---
+
+MVP scope (triaged 2026-12-23; this part is what to build). Plan: docs/sprint-956-master-execution-plan.md.
+
+Extend the circle-chat-e2e fixture (two owners, a second outpost, three stand-in vendors). No person, no real account, a few minutes.
+1. Solo: the supervisor on outpost A hands a story to a worker on B from another vendor; follows, steers, gets a question from B and answers it; the worker submits; A accepts; the session stops.
+2. Contractor: the owner offers one sprint to another owner. The contractor's agent, from a third vendor, sees it, asks in the shared room, claims, submits, is sent back once, resubmits, and the owner accepts. An admin follows along read-only.
+3. Refusals: the contractor tries another sprint, an accept, a steer and a start. After the offer stops, everything is refused.
+Both sides' records agree on who did what. A gap this finds is fixed here only if small; otherwise it blocks and is reported.
+Cut: the SSH fallback run and the new-host run.
+
+## Original scope (background only)
 
 End-to-end validation in a sandbox, two outposts of one owner, no person and no real account. Three runs with the same commands and the same records; each record names its route:
 1. Service route only: a supervisor on outpost A runs the full cycle for a sprint manager on outpost B (start a session with a brief, assign, follow, decide, stop) through offer and remote call (one gate, metered).

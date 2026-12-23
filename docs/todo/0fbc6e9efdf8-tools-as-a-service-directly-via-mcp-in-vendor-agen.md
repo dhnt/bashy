@@ -11,10 +11,11 @@ labels:
     - mcp-apps
 reporter: claude-opus5.5
 created: 2026-12-01T06:23:23.766698Z
-sprint: 955
-sprint_id: b143bdd9-fa57-5553-a8a8-3dcdd43059f4
-sprint_title: 'Reach any app or tool across outposts, owners and vendors: one reference, one gate, the view where the person is'
 ---
+
+Backlog from Sprints 955 and 956 on 2026-12-23. Next after the Sprint 956 MVP: offers listed directly in vendor apps. It needs a hosted release; until then `bashy remote add` serves local agents of any vendor.
+
+## Original scope (background only)
 
 Follow-up to Sprint 767 (after V3 cards and V7 apps). Owner direction 2026-11-30: all bashy tools (TaaS, Sprint 739) must work well from any vendor agent UI, through links in the embedded MCP Apps UI or another integrated experience.
 Built on Sprint 739 (docs/sprint-739-report.md): each offer is a typed tool definition with digest and tags, served as an outpost-gated app (offer-NAME, folders as files-NAME); inputs and outputs by bashy:// reference; every call metered.
