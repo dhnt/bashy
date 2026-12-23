@@ -8,10 +8,17 @@ priority: p1
 reporter: claude-opus5.5
 created: 2026-12-17T23:34:50.277494Z
 assignee: codex-e7fdbc75
-sprint: 928
-sprint_id: 279516ac-e3cc-5548-8464-ee2905caa7f5
-sprint_title: 'Paid work: close-out of Sprint 926 (remaining defects, real-API check, batched e2e)'
+sprint: 965
+sprint_id: 7c1b26a0-ca02-54bb-b3d0-428d961badbe
+sprint_title: 'Both demos work on current code: Riverside Bikes and the on-call elf (Santa Mode)'
+points: 3
 ---
+
+MVP scope (2026-12-23, moved from Sprint 928; this part is what to do):
+
+The recipe code is merged. Run recipe-paid-work seated in containers on the gate host, on the current pins, and fix only what the run shows. Every step passes by name; no step may be skipped for a product gap. Fakes only: no real money, no real contracting site.
+
+## Original text
 
 Plan docs/plan-paid-work-workflow-e2e.md, story S5 (read sections "Assumption", "One runbook", "The workflow" first). Add the recipe-paid-work row to bashy/tests/starter-gate-e2e (README.md explains the harness; members_test.go is the closest journey: card, directory publish/search, sign-up, chat, meet shape claim, team setup, shape wish/verify/approve; recipe-aoc is the A/O/C row on Riverside Bikes). Reuse that harness; add no new transport, runner or sandbox.
 

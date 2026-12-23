@@ -4,18 +4,25 @@ kind: story
 title: 'S898.7 Sandbox row: stand-in assistant, hub and two outposts with no satellite; seat, message, reply, approval; non-owner and unconfirmed hub change refused'
 seq: 4586
 status: ready
-priority: p0
+priority: p1
 labels:
     - gateway
 reporter: claude-fable5.2
 created: 2026-12-15T22:23:53.28583Z
-sprint: 910
-sprint_id: 614fac95-0ab6-56c3-8c5d-0053e8a6a61e
-sprint_title: 'One-tap approval for the person: on the machine now, from a phone next'
+sprint: 965
+sprint_id: 7c1b26a0-ca02-54bb-b3d0-428d961badbe
+sprint_title: 'Both demos work on current code: Riverside Bikes and the on-call elf (Santa Mode)'
+points: 3
 prepared_by: codex-gpt6-astra
 prepared: 2026-12-16T17:49:28.560728Z
 prepared_digest: sha256:674a40eb61df53f48ee8ef07eb331db72c00b8eaa768598008879330b9a9a187
 ---
+
+MVP scope (2026-12-23, moved from Sprint 910; this part is what to do):
+
+One automated test of the ordinary approval path both demos rely on: an assistant asks, the request reaches the owner, the owner's answer through the assistant settles it, and the work continues. One stand-in assistant, a hostile stand-in hub, two outposts, no satellite. Refused with no effect: a non-owner, a forged or unconfirmed answer, a changed plan, the wrong outpost, a replay. Approvals reserved to the person (deploy, money, access) are NOT part of this and stay refused as today. The 'execution clearance' and freeze notes in the original text no longer apply.
+
+## Original text
 
 See docs/plan-dogfood-release-assistant-from-phone.md stage 2 S7 (G8). Preparation only per MB20475; upstream Yoke frozen at 5a3bbe0c01a3cac3e8d5cc60f04a8ef281b0126a. No dispatch clearance implied by ready.
 
