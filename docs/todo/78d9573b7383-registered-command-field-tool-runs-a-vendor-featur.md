@@ -22,3 +22,9 @@ Add one optional field, tool:, to fleet.Command (yoke pkg/core/fleet/types.go), 
 commands add refuses, naming the fix: an unknown tool; an argv whose program is not that tool's binary; a permission-bypass flag; missing effects. The caller's text stays one operand, so it can never become a vendor flag (Sprint 626 F1).
 
 Done when tests with a fake vendor binary show: a record with tool: uses the managed launch and its environment; each refusal; text such as --version arrives as text; a record that declares spend or send is refused without --yes; a record without tool: behaves exactly as before. The agent-identity judge passes.
+
+Added at handoff, 2026-12-23 (supervisor):
+- S1a: every check that commands add makes on a tool: record is made again when the record runs, so a record edited by hand or copied in is refused the same way.
+- S1b: the program must be the managed binary; a path or a file of the same name elsewhere is refused.
+- S1c: a tool: record cannot set or remove environment, except the one allowed unset_env name (story 6a26e8b6f440).
+- S1d: shell, providers and mcp serve all refuse spend and send without the confirmation; no door skips it.

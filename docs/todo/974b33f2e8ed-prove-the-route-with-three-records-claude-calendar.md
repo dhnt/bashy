@@ -29,3 +29,7 @@ Also: service-door rows calendar and review in examples/defaults/bashy-defaults.
 Related: 6c5ddbb761b0 (mail, calendar and files through the assistant's own connector), f146abe89f41 (capability map); this delivers part of each and closes neither.
 
 Done when each record has a passing live probe or a recorded failure, the defaults and service-door tests pass, and search-claude still returns cited results. claude-calendar declares unset_env as story 6a26e8b6f440 defines it (owner said yes, 2026-12-23), if the connectors prove hidden. agy-image needs the owner's go first if it uses paid credits.
+
+Added at handoff, 2026-12-23 (supervisor):
+- S4a: this repository is public. A live calendar, mail or drive probe records outcome, count, time and version only: never a title, name, address, body or link. The same holds for logs and board posts.
+- S4b: agy-image waits for the owner's go if it uses paid credits; ask through bashy approve request, and finish the rest meanwhile.

@@ -121,4 +121,9 @@ the story 1 worker adds one if the design changes.
 - Overlap: `85dbf0335b15` (Sprint 967) edits the same yoke seed test. Start from
   heads that include it.
 
+Added at handoff and written on the stories (S1a to S1d, S2a, S2b, S4a, S4b):
+checks run again at run time; managed binary only; no environment change except the
+one name; no door skips confirmation; `unset_env` never with send, write or spend;
+probe records carry no personal content; paid images wait for the owner.
+
 Rollback: `bashy commands rm NAME` per record; story 1 is one additive field.
