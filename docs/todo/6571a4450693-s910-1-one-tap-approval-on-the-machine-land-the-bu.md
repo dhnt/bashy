@@ -3,7 +3,7 @@ id: 6571a4450693
 kind: story
 title: 'S910.1 One-tap approval on the machine: land the built branch, one confirmation, no terminal'
 seq: 4605
-status: assigned
+status: todo
 priority: p1
 labels:
     - approval
