@@ -17,7 +17,7 @@ registry. Use a dedicated workspace separate from configuration and secrets.
 |---|---|---|
 | NP.1 | AGY | Add, list, show, update and remove. Reject invalid entries and duplicate creates. Existing sessions retain their snapshot until stopped. |
 | NP.2 | Muse | Feed the same literal requests to a restricted shell and MCP. Navigation permits only ls, cd and pwd. No script interpreter or generic dispatcher. |
-| NP.3 | GLM via ZCode | Resolve the binding at launch. Refuse child expansion, root changes, stale grants, unsupported clients and native tools outside the policy. |
+| NP.3 | GLM via OpenCode | Resolve the binding at launch. Refuse child expansion, root changes, stale grants, unsupported clients and native tools outside the policy. |
 
 The restricted shell accepts a JSON argument array per line. This preserves
 literal arguments including spaces. A successful call returns output.
@@ -33,7 +33,7 @@ end-to-end confinement. No installed changes or production rollout here.
 |---|---|---|
 | NP.4 | Gemini Neon | Check the grant and all ancestors before an operation. Exercise changes and removals in live sessions. |
 | NP.5 | Muse | Document vendor controls, independently verify the effective tool list and test denials. Block unverified routes. |
-| NP.6 | Gemini Carbon | Review the implementation separately from the authors and verify fixes. |
+| NP.6 | Muse Ember | Review the implementation separately from the authors and verify fixes. |
 
 A parent passes an open workspace handle to its child. A child may only
 narrow a live grant. A comparison of saved lists cannot authorize a launch.
@@ -54,3 +54,17 @@ an unlisted command, an out-of-root read, an unapproved write, a network
 request and a nested launch. Verify refusal and unchanged fixtures from
 outside the client. Repeat with an empty list and after revocation. Any
 unverified path or unexpected effect blocks admission.
+
+## Verification at Bashy 512d1e5e
+
+The focused Go tests passed for profile management, child binding, grant
+validation, shell and MCP. The compiled binary exposed only ls, cd and pwd
+for navigation. Both interfaces refused further operations after observing
+an empty replacement list, including after the original list returned.
+An edit reversed between two checks can go unseen. Stop the process for
+immediate revocation.
+
+Muse Ember reviewed the revised shell and MCP code independently. The
+remaining work is to bind grants in actual agent and delegation launchers
+and demonstrate native client enforcement. The internal grant tests cover
+parent and child policy only.
