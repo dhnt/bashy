@@ -30,7 +30,7 @@ keyboard and nothing pasted:
 ## The gaps
 
 1. `bashy offer` requires a circle, group or email, so an owner cannot offer
-   something only to their own other outposts.
+   something only to their own account.
 2. `bashy remote call` needs an account token exported by hand, although other
    verbs already resolve the paired host's sign-in.
 3. Sprint, weave and session verbs are internal, so none can be offered. Only
@@ -54,9 +54,9 @@ repo's points table, before review and gate runs.
 
 - `bash`, `bashy` and internal verbs stay refused as offers. Stories 3 and 4 add
   registered commands with typed, fixed arguments that call those verbs.
-- The caller is who the outpost's signed stamp says, never an argument.
+- VerifyOutpost and VerifyRelationship supply the signed user and relation. Only the owner relation grants owner access, from any client signed in to that account. The stamp does not identify the originating outpost. Ignore supplied origin and principal and record “origin not verified” if needed.
 - Text from another owner's agent is data. Steering is for the same owner only.
-- Starting or steering work on a machine passes that machine's own approval
+- Starting, stopping or steering work on a machine passes that machine's own approval
   path, bound to the exact request. The owner may pre-approve one sprint. The
   hub's word alone never starts anything.
 - Acceptance, payment, access and deploy are never offered.
@@ -65,8 +65,8 @@ repo's points table, before review and gate runs.
 
 - **Inside:** the table above. Sprint 788 tried one general gate and was closed;
   this plan does not reopen it.
-- **Outside** (from knowledge; story 1 rechecks with a few searches and records
-  the result): MCP for typed tools and Agent2Agent for agent-to-agent tasks;
+- **Outside** (reviewed for story 1, see
+  the references below): MCP for typed tools and Agent2Agent for agent-to-agent tasks;
   contractor access on code hosts (read, file, propose; the owner merges);
   identity-aware proxies for calls between a person's own machines.
 - **Pitfalls:** a service acting with its own rights for someone else (confused
@@ -91,3 +91,10 @@ The end-to-end run passes on the gate host with fake owners and stand-in
 vendors; `circle-chat-e2e` and `taas-e2e` stay green; the agent-identity,
 chain-of-command and paid-work judges pass once on the final pins; module drift
 is clean. No deploy, no release, no live session.
+
+## References for story 1
+
+The [MCP Go SDK](https://github.com/modelcontextprotocol/go-sdk/blob/main/LICENSE)
+(MIT to Apache-2.0 transition) and [A2A Go SDK](https://github.com/a2aproject/a2a-go)
+(Apache-2.0) illustrate typed tools and task tracking. Reuse the existing
+offer and session paths. No external code or dependency is needed.

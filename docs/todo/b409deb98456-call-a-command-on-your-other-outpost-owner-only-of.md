@@ -3,9 +3,10 @@ id: b409deb98456
 kind: story
 title: 'Call a command on your other outpost: owner-only offers, nothing pasted'
 seq: 5029
-status: todo
+status: assigned
 priority: p1
 created: 2026-12-22T10:34:46.138242Z
+assignee: codex-gpt6.3-astra
 sprint: 956
 sprint_id: 33ea31b0-a7cd-5879-a89f-f1d056eae2ea
 sprint_title: 'Validate remote supervision: the full cycle through tools as a service, SSH only as the fallback'
@@ -15,11 +16,11 @@ points: 5
 MVP scope (triaged 2026-12-23; this part is what to build). Plan: docs/sprint-956-master-execution-plan.md.
 
 Contract first: bashy/shapeware/remote-work (CONTRACT.md, dag.md), with the rules in the plan and one assertion per case for stories 1, 3 and 4.
-- `bashy offer NAME --owner`: only the owner's own outposts may call it. Never combined with another audience.
+- `bashy offer NAME --owner`: any client with the verified owner account may call it. Never combined with another audience.
 - `bashy remote call` and `remote add` use the paired host's existing sign-in when no token is set (the resolver other verbs already use). The token is sent only to the paired server, never printed or passed to the command.
-- The verified caller (owner or member, and which outpost) reaches the offered command as data it cannot be given by argument. Check first whether it does today.
+- VerifyOutpost and VerifyRelationship establish the user and relation passed to the command. Only the owner relation qualifies for --owner. The originating outpost is unverified. If needed, record “origin not verified”. Ignore caller claims of origin or principal. Check first whether it does today.
 - Each call may carry a request id; a repeat returns the first result and does nothing twice.
-Tests: owner on a second outpost admitted; member, other owner and unsigned caller refused; existing circle, group and email offers unchanged.
+Tests: verified owner admitted from any client. Refuse members, other accounts, absent or bad signatures and stale timestamps. Supplied origin and principal cannot change authority; existing circle, group and email offers unchanged.
 
 ## Original scope (background only)
 
