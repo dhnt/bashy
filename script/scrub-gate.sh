@@ -25,9 +25,20 @@ fi
 mode=${1:-staged}
 files=()
 if [ "$mode" = "--all" ]; then
-  mapfile -t files < <(git ls-files)
+  if ! file_list=$(git ls-files); then
+    echo "scrub-gate: REFUSED — git ls-files failed; cannot scan tracked files (fix git or run with a working git on PATH)" >&2
+    exit 1
+  fi
 else
-  mapfile -t files < <(git diff --cached --name-only --diff-filter=ACMR)
+  if ! file_list=$(git diff --cached --name-only --diff-filter=ACMR); then
+    echo "scrub-gate: REFUSED — git diff --cached --name-only --diff-filter=ACMR failed; cannot scan staged files (fix git or run with a working git on PATH)" >&2
+    exit 1
+  fi
+fi
+if [ -n "$file_list" ]; then
+  while IFS= read -r f; do
+    [ -n "$f" ] && files+=("$f")
+  done <<< "$file_list"
 fi
 [ ${#files[@]} -eq 0 ] && exit 0
 
@@ -80,7 +91,7 @@ fi
 ip_allow='(^|[^0-9.])(127\.[0-9]+\.[0-9]+\.[0-9]+|0\.0\.0\.0|192\.0\.2\.[0-9]+|198\.51\.100\.[0-9]+|203\.0\.113\.[0-9]+)([^0-9.]|$)'
 
 fail=0
-for p in "${builtin_patterns[@]}" "${local_patterns[@]}"; do
+for p in "${builtin_patterns[@]}" ${local_patterns[@]+"${local_patterns[@]}"}; do
   # POSIX ERE only: BSD grep (stock macOS) has no -P.
   if hits=$(grep -nE -- "$p" "${text[@]}" 2>/dev/null); then
     case "$p" in *'[0-9]{1,3}'*) hits=$(printf '%s\n' "$hits" | grep -vE -- "$ip_allow" || true);; esac
