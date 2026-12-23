@@ -3,7 +3,7 @@ id: b409deb98456
 kind: story
 title: 'Call a command on your other outpost: owner-only offers, nothing pasted'
 seq: 5029
-status: assigned
+status: submitted
 priority: p1
 created: 2026-12-22T10:34:46.138242Z
 assignee: codex-gpt6.3-astra
@@ -11,6 +11,8 @@ sprint: 956
 sprint_id: 33ea31b0-a7cd-5879-a89f-f1d056eae2ea
 sprint_title: 'Validate remote supervision: the full cycle through tools as a service, SSH only as the fallback'
 points: 5
+submitted_by: codex-gpt6.3-astra
+submitted: 2026-12-23T21:49:11.824253Z
 ---
 
 MVP scope (triaged 2026-12-23; this part is what to build). Plan: docs/sprint-956-master-execution-plan.md.
