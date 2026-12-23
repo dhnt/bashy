@@ -3,13 +3,18 @@ id: b45997110dda
 kind: feature
 title: 'bashy:// contract: the URI grammar and one assertion per case'
 seq: 4767
-status: todo
+status: done
 priority: p1
 created: 2026-12-17T20:58:09.618413Z
+assignee: codex-gpt6.3-astra
 sprint: 963
 sprint_id: 9b179893-e687-5075-be6e-aa6927bd7eab
 sprint_title: 'Name it, call it, find it: bashy:// references, one-request Google Meet, agents findable by name'
 points: 2
+closed: 2026-12-23T19:33:58.113471Z
+closed_by: codex-gpt6.3-astra
+submitted_by: codex-gpt6.3-astra
+submitted: 2026-12-23T19:33:57.521212Z
 ---
 
 Contract first, a new surface: bashy/shapeware/ref-uri (CONTRACT.md and dag.md). One assertion per case:
