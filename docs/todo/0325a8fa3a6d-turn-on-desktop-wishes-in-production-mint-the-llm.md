@@ -4,14 +4,15 @@ kind: task
 title: 'Turn on desktop wishes in production: mint the llm:chat token from an owner session, then add the four DESKTOP_WISH_* keys to the live master spec'
 seq: 379
 status: todo
-priority: p1
+priority: p2
 labels:
     - vendor-gateway
 created: 2026-11-16T04:31:50.409835Z
-sprint: 919
-sprint_id: 158c92b9-fb5c-5895-850a-636abc441cd2
-sprint_title: 'Everyday users A: consolidate and verify what ships'
 ---
+
+Triage 2026-12-23: needs a token only the owner's signed-in session can create, and a hosted change. Neither demo needs it.
+
+## Original text
 
 The operator approved this on 2026-11-15, relayed by Sprint 641 and confirmed in Sprint 646.
 

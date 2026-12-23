@@ -4,13 +4,14 @@ kind: test
 title: A13 Verify metered service use for a circle, and how a paid item is paid
 seq: 4745
 status: todo
-priority: p1
+priority: p2
 reporter: claude-fable5.2
 created: 2026-12-17T11:16:59.962426Z
-sprint: 919
-sprint_id: 158c92b9-fb5c-5895-850a-636abc441cd2
-sprint_title: 'Everyday users A: consolidate and verify what ships'
 ---
+
+Triage 2026-12-23: Sprints 956 and 965 test most of this (metered offers across owners; budget to payout). Check only what is left after them.
+
+## Original text
 
 Owner, 2026-12-17: needed before the pilot (docs/plan-everyday-users-2026-12.md sections 8 and 11). Verify what ships; build nothing new here. A gap found is recorded with its root cause and filed as its own todo. This takes over check (3) of B0 (8c4837cbe812), added under plan section 8.
 

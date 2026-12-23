@@ -4,13 +4,14 @@ kind: doc
 title: 'A12 Contributor page: how to claim a story, submit it and get paid'
 seq: 4744
 status: todo
-priority: p1
+priority: p2
 reporter: claude-fable5.2
 created: 2026-12-17T10:50:42.252351Z
-sprint: 919
-sprint_id: 158c92b9-fb5c-5895-850a-636abc441cd2
-sprint_title: 'Everyday users A: consolidate and verify what ships'
 ---
+
+Triage 2026-12-23: write it after Sprint 956, when a contractor's agent can really follow it. Needed before the first real contractor.
+
+## Original text
 
 Owner, 2026-12-17 (docs/plan-everyday-users-2026-12.md section 6): a Sprint 919 essential, needed before the first Sprint 920 item is offered to an outside contributor. One short page a contributor's agent can follow from a bare link: set up bashy; find an open story; claim it ('bashy sprint claim'); do the work in the public repository; submit with the evidence of its unattended check ('bashy sprint submit'); what accepted means (the check passes and the change is merged); how a paid item is paid (fixed price per story, on acceptance, through the venue it was posted on; dhnt stays out of payment). It says plainly: unpaid contribution is ordinary open-source contribution and no job or later pay is promised; what is offered is public credit, a profile in the directory and first call on paid items. It says public beta. Not in this story: how a contributor grants rights to their code; that is the owner's decision with a lawyer and must be settled before the first outside change is merged, and the page then links to it. Where: CONTRIBUTING.md at the repository root plus a kb page in bashy/kb/defaults/pages that points to it; search first for an existing contributor text and extend it instead of adding a second. Check: the kb page lint passes, and a fake contributor agent following only the page claims a test story, submits it and sees it accepted, with no person present.
 

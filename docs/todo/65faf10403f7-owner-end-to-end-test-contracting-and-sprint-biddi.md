@@ -6,11 +6,12 @@ seq: 4912
 status: todo
 priority: p1
 created: 2026-12-19T20:48:03.080435Z
-sprint: 942
-sprint_id: 1fc6f34e-bd8f-518f-bd62-6f469698f24c
-sprint_title: 'Contract to merge from the vendor assistant: propose upstream from the chat, attribution, live vendor facts'
 depends:
     - 16bf36912fd3
 ---
+
+Triage 2026-12-23: next after Sprint 956, which builds and tests the cross-owner route this needs. Run it with stand-ins first, then the owner's own try.
+
+## Original text
 
 Owner, 2026-12-19: the owner tests the end-to-end flow for contracting and sprint bidding: an owner posts sprint work, a contractor bids and takes it, shapes the change from their vendor assistant, proposes it upstream from the chat (16bf3691) with the owner's go, and it merges through the sdlc lane. Record per step what worked, what blocked, and each blocker as a todo with evidence. Acceptance: the run is recorded on this card (pass, or the filed gaps).

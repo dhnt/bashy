@@ -6,9 +6,18 @@ seq: 4098
 status: todo
 priority: p1
 created: 2026-12-11T17:15:15.394867Z
-sprint: 941
-sprint_id: c81a26b2-3432-5ec6-90af-f67d6ed20c5f
-sprint_title: 'Store first call: clean sign-in, correct tool labels, OpenAI directory'
+sprint: 966
+sprint_id: 16cd67a7-21f4-58b2-961c-ffeac20579fb
+sprint_title: Easy first connection, and a safe design for one-tap approval
+points: 2
 ---
+
+MVP scope (2026-12-23, Sprint 966):
+
+As written: read-only tools say plainly that they are not destructive. Test over every hosted tool. Hosted change, planned outside this public repository; merged to dev only.
+
+Triage 2026-12-23: stays in 941, first. Hosted change: merge to dev, ships with the release train.
+
+## Original text
 
 Found 2026-12-11 in Gemini Developer Mode (Tool schemas tab, 57/57 tools synced): tools whose descriptions say Read-only carry both labels. MCP's destructiveHint defaults to true when omitted, so read-only tools must send destructiveHint=false. Needed before the Google Connected Apps review.

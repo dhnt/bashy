@@ -4,21 +4,24 @@ kind: story
 title: 'S910.1 One-tap approval on the machine: land the built branch, one confirmation, no terminal'
 seq: 4605
 status: assigned
-priority: p0
+priority: p1
 labels:
     - approval
 reporter: claude-fable5.2
 created: 2026-12-16T03:16:36.202341Z
 assignee: pool-jr5k5npeoow2ozml
-sprint: 910
-sprint_id: 614fac95-0ab6-56c3-8c5d-0053e8a6a61e
-sprint_title: 'One-tap approval for the person: on the machine now, from a phone next'
 depends:
     - 5866b8bac32f
     - fb26e92d4ff3
     - 0a89845a96c7
     - b8e5ddbe8579
 ---
+
+Backlog since 2026-12-23: waits for the design in Sprint 966 (5866b8bac32f); built in the sprint that follows it.
+
+Triage 2026-12-23: stays in 910, after 652e4cadc516.
+
+## Original text
 
 Owner, 2026-12-16: 'are there better ways to get the approvals from the human owner than copying/running a terminal command?' It followed a deploy go that took two spoken yeses, one refused command and a second terminal (defect dc3991348bc0). Rule already standing: no agent hands a person a command to type.
 

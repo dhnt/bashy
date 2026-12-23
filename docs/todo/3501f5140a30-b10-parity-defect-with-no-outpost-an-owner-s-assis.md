@@ -4,14 +4,15 @@ kind: bug
 title: 'B10 Parity defect: with no outpost, an owner''s assistant cannot manage members, read profiles and cards, create a pairing code, or send a Shape request to the owner'
 seq: 3829
 status: todo
-priority: p1
+priority: p2
 labels:
     - release
     - parity
 created: 2026-12-08T08:05:46.182664Z
-sprint: 919
-sprint_id: 158c92b9-fb5c-5895-850a-636abc441cd2
-sprint_title: 'Everyday users A: consolidate and verify what ships'
 ---
+
+Triage 2026-12-23: needs a hosted release. The Riverside recipes run on outposts and do not hit it.
+
+## Original text
 
 Web: members page (list, invite, set circle, remove), profile pages (own pages, visibility, a person's card), hosts page (pairing code), Shape button (suggest a refused wish to the owner). CLI verbs exist for all of them (member, profile show, paired-host invite, desktop request). Inviting sends email, so the tool should ask for approval the way the local member_invite tool does. Also: no tool lists pending profile-write approvals, so an assistant cannot find the one it is asked to settle. Rule (owner): every web UI operation has a CLI or MCP equivalent, and the person's primary interface is a vendor assistant over the hosted MCP gateway, including for an account with no outpost. Found by the 2026-12-08 parity sweep: on the gateway, every community tool needs a host; only desktop, apps, kb, next steps, own tasks and settling a profile-write approval work without one. Fix shape: gateway tools that act on the signed-in account directly, no host argument, same checks and errors as the web route. Acceptance with fakes: an account with no outpost does each operation from a fake OAuth assistant; rows added to bashy docs/ui-cli-parity.md with an MCP column. Hosted half ships on the release train. Plan: docs/sprint-813-master-execution-plan.md.
