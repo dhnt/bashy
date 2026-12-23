@@ -22,31 +22,48 @@ if [ "${SCRUB_ALLOW:-}" = "1" ]; then
   exit 0
 fi
 
+tmp_dir=$(mktemp -d)
+trap 'rm -rf "$tmp_dir"' EXIT
+list_tmp="$tmp_dir/files"
+err_tmp="$tmp_dir/grep.err"
+
 mode=${1:-staged}
 files=()
 if [ "$mode" = "--all" ]; then
-  if ! file_list=$(git ls-files); then
-    echo "scrub-gate: REFUSED — git ls-files failed; cannot scan tracked files (fix git or run with a working git on PATH)" >&2
+  if ! git ls-files -z >"$list_tmp"; then
+    echo "scrub-gate: REFUSED — git ls-files -z failed; cannot scan tracked files (fix git or run with a working git on PATH)" >&2
     exit 1
   fi
 else
-  if ! file_list=$(git diff --cached --name-only --diff-filter=ACMR); then
-    echo "scrub-gate: REFUSED — git diff --cached --name-only --diff-filter=ACMR failed; cannot scan staged files (fix git or run with a working git on PATH)" >&2
+  if ! git diff --cached --name-only -z --diff-filter=ACMR >"$list_tmp"; then
+    echo "scrub-gate: REFUSED — git diff --cached --name-only -z --diff-filter=ACMR failed; cannot scan staged files (fix git or run with a working git on PATH)" >&2
     exit 1
   fi
 fi
-if [ -n "$file_list" ]; then
-  while IFS= read -r f; do
-    [ -n "$f" ] && files+=("$f")
-  done <<< "$file_list"
-fi
+while IFS= read -r -d '' f; do
+  [ -n "$f" ] && files+=("$f")
+done <"$list_tmp"
 [ ${#files[@]} -eq 0 ] && exit 0
 
 # Submodule gitlinks and binaries are not text to scan.
 text=()
 for f in "${files[@]}"; do
-  [ -f "$f" ] || continue
   case "$f" in *.png|*.jpg|*.jpeg|*.gif|*.pdf|*.zip|*.gz|*.woff|*.woff2|*.ico) continue;; esac
+  if [ "$mode" = "--all" ]; then
+    [ -f "$f" ] || continue
+  else
+    # In staged mode, skip submodule gitlinks (mode 160000) via the index;
+    # keep regular files even if removed or modified in the working copy.
+    stage_tmp="$tmp_dir/stage"
+    if ! git ls-files --stage -z -- "$f" >"$stage_tmp"; then
+      echo "scrub-gate: REFUSED — git ls-files --stage failed for $f (fix git or run with a working git on PATH)" >&2
+      exit 1
+    fi
+    if [ -s "$stage_tmp" ]; then
+      IFS= read -r -d '' entry <"$stage_tmp" || true
+      case "$entry" in 160000\ *) continue;; esac
+    fi
+  fi
   text+=("$f")
 done
 [ ${#text[@]} -eq 0 ] && exit 0
@@ -90,16 +107,55 @@ fi
 # the RFC 5737 documentation ranges, and version-looking dotted quads.
 ip_allow='(^|[^0-9.])(127\.[0-9]+\.[0-9]+\.[0-9]+|0\.0\.0\.0|192\.0\.2\.[0-9]+|198\.51\.100\.[0-9]+|203\.0\.113\.[0-9]+)([^0-9.]|$)'
 
+# Materialize staged index content into temp files so the gate scans what will
+# actually be committed (not a cleaned working copy), while preserving names.
+scan_files=()
+scan_labels=()
+if [ "$mode" = "--all" ]; then
+  for f in "${text[@]}"; do
+    scan_files+=("$f")
+    scan_labels+=("$f")
+  done
+else
+  i=0
+  for f in "${text[@]}"; do
+    blob="$tmp_dir/blob-$i"
+    if ! git show ":$f" >"$blob"; then
+      echo "scrub-gate: REFUSED — git show :$f failed; cannot read staged content (fix git or run with a working git on PATH)" >&2
+      exit 1
+    fi
+    scan_files+=("$blob")
+    scan_labels+=("$f")
+    i=$((i + 1))
+  done
+fi
+
 fail=0
 for p in "${builtin_patterns[@]}" ${local_patterns[@]+"${local_patterns[@]}"}; do
   # POSIX ERE only: BSD grep (stock macOS) has no -P.
-  if hits=$(grep -nE -- "$p" "${text[@]}" 2>/dev/null); then
+  j=0
+  for sf in "${scan_files[@]}"; do
+    label="${scan_labels[$j]}"
+    j=$((j + 1))
+    : >"$err_tmp"
+    rc=0
+    hits=$(grep -nE -- "$p" "$sf" 2>"$err_tmp") || rc=$?
+    if [ "$rc" -ge 2 ]; then
+      echo "scrub-gate: REFUSED — malformed pattern /$p/ (fix the regex in .scrub-patterns.local or script/scrub-gate.sh)" >&2
+      if [ -s "$err_tmp" ]; then
+        cat "$err_tmp" >&2
+      fi
+      exit 1
+    fi
+    [ "$rc" -eq 1 ] && continue
     case "$p" in *'[0-9]{1,3}'*) hits=$(printf '%s\n' "$hits" | grep -vE -- "$ip_allow" || true);; esac
     [ -z "$hits" ] && continue
     fail=1
     echo "scrub-gate: pattern /$p/" >&2
-    printf '%s\n' "$hits" | sed -E 's/(gh[pousr]_|github_pat_|sk-|xox[abpr]-|AKIA|SG\.)[A-Za-z0-9._-]+/\1<redacted>/g' | head -20 >&2
-  fi
+    printf '%s\n' "$hits" | sed -E 's/(gh[pousr]_|github_pat_|sk-|xox[abpr]-|AKIA|SG\.)[A-Za-z0-9._-]+/\1<redacted>/g' | head -20 | while IFS= read -r hline; do
+      printf '%s:%s\n' "$label" "$hline"
+    done >&2
+  done
 done
 
 if [ "$fail" -ne 0 ]; then
