@@ -84,7 +84,53 @@ an empty replacement list, including after the original list returned.
 An edit reversed between two checks can go unseen. Stop the process for
 immediate revocation.
 
-Muse Ember reviewed the revised shell and MCP code independently. The
-remaining work is to bind grants in actual agent and delegation launchers
-and demonstrate native client enforcement. The internal grant tests cover
-parent and child policy only.
+Muse Ember reviewed the shell and MCP code independently.
+
+## Agent launch and delegation
+
+The verified route uses the managed OpenCode 1.18.35 client and the
+`opencode-glm-5.3` binding. Bashy checks the executable version, native
+tool settings and effective permissions before allowing a restricted turn.
+The parent retains delegation authority. Participants receive a separate
+MCP endpoint for their own grant. Unsupported clients are refused.
+
+From a trusted terminal, create profiles and start a parent session.
+Use an absolute path to a disposable workspace and an absolute grant path
+in a private directory outside that workspace. A live provider session
+uses the configured account and may consume quota.
+
+```sh
+bashy mcp profile add navigation ls cd pwd
+bashy mcp profile add locate pwd
+bashy chat --agent opencode-glm-5.3 --profile navigation --root "$WORKSPACE" \
+  --grant-file "$GRANT" --hold-grant --json -m "List this workspace."
+```
+
+Keep the parent input open. In a second trusted terminal on the same host,
+set GRANT to the same path and delegate a narrower task.
+
+```sh
+bashy delegate --parent-grant "$GRANT" --profile locate \
+  --agent opencode-glm-5.3 --json "Report the current directory."
+```
+
+The child inherits the root. It cannot list files or change directories.
+Closing the parent invalidates the grant. A session that observed a
+revocation stays denied even after the original list returns.
+
+### Reproducing the client check
+
+Run from the Bashy module with the pinned client and provider dependencies
+cached. Set the required-client flag for admission so missing prerequisites
+fail the test. Ordinary unit runs may skip the two integration tests if
+the executable is absent.
+
+```sh
+BASHY_REQUIRE_PROFILE_OPENCODE=1 bashy go test -count=1 -v ./internal/agentos \
+  -run '^Test(ProfileAgent|ProfileGrantHost|OpenCodeVersion|SentinelZai|LiveSessionAncestor)'
+```
+
+The test uses the real client with a local recorder and scripted answers.
+It checks exact tool inventories, denied operations, unchanged fixtures,
+empty grants, nested launches and revocation. Title-generation requests
+must have no tools. This verifies client behavior without remote inference.
