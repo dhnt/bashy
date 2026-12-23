@@ -3,7 +3,7 @@ id: d9acbaacde2a
 kind: test
 title: 'M3 automated market end to end: shop + one-item seller + buyer agent, sandbox'
 seq: 4910
-status: assigned
+status: done
 priority: p1
 labels:
     - marketplace
@@ -15,6 +15,10 @@ sprint_title: 'Agentic marketplace: publish and find items, star ratings'
 depends:
     - 748f453db7b9
 points: 5
+closed: 2026-12-23T21:12:32.5224Z
+closed_by: codex-gpt6.3-astra
+submitted_by: codex-gpt6.3-astra
+submitted: 2026-12-23T21:12:08.411176Z
 ---
 
 MVP scope (triaged 2026-12-23; this part is what to build):
