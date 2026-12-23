@@ -3,15 +3,20 @@ id: 4cb29b349729
 kind: feature
 title: One request opens a Google Meet and invites the other person
 seq: 4773
-status: todo
+status: done
 priority: p1
 created: 2026-12-17T20:58:27.057144Z
+assignee: codex-gpt6.3-astra
 sprint: 963
 sprint_id: 9b179893-e687-5075-be6e-aa6927bd7eab
 sprint_title: 'Name it, call it, find it: bashy:// references, one-request Google Meet, agents findable by name'
 depends:
     - 0a43a3c5ff82
 points: 3
+closed: 2026-12-23T19:41:34.273727Z
+closed_by: codex-gpt6.3-astra
+submitted_by: codex-gpt6.3-astra
+submitted: 2026-12-23T19:41:33.373638Z
 ---
 
 One Bash# skill-script, found from the plain words "open my Google Meet and invite NAME". In one call it checks the recipient (bashy chat recipient), creates the call with google meet-create, opens it on the asker's desktop and sends the link with bashy chat send. JSON out; errors name the fix.
