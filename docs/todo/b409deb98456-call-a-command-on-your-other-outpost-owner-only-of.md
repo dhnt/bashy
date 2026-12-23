@@ -29,3 +29,8 @@ Tests: verified owner admitted from any client. Refuse members, other accounts, 
 MVP. In a sandbox an agent on outpost A discovers an offered command registered on the same owner’s outpost B. Use the existing offer and remote call route to run todo add, sprint show --json and sprint board --json. Verify the write on B and compare returned records with B’s local records.
 
 Use the Unix owner class at the existing gate, with metering. No per-offer audience or manually exported account bearer should be necessary for that owner. Check that another owner does not inherit this access. Reuse command portability #4657 and keep the missing-credential diagnostic in #5028. Update covered contracts first and run the agent-identity judge on the gate host.
+
+Review follow-up in yoke 9d1c9fdf. TestRemoteDisconnectAndLimit and
+TestRemoteRequestID passed. Identified calls complete independently of
+the connection. A timeout leaves an unknown result and a refusal before
+execution leaves the ID available.
