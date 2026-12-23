@@ -3,13 +3,18 @@ id: 0a43a3c5ff82
 kind: feature
 title: google meet-create returns a Google Meet link
 seq: 4772
-status: todo
+status: done
 priority: p1
 created: 2026-12-17T20:58:26.47208Z
+assignee: codex-gpt6.3-astra
 sprint: 963
 sprint_id: 9b179893-e687-5075-be6e-aa6927bd7eab
 sprint_title: 'Name it, call it, find it: bashy:// references, one-request Google Meet, agents findable by name'
 points: 2
+closed: 2026-12-23T19:35:12.767468Z
+closed_by: codex-gpt6.3-astra
+submitted_by: codex-gpt6.3-astra
+submitted: 2026-12-23T19:35:12.164398Z
 ---
 
 Add meet-create to the registered google tool (bashy/examples/google/google.bsh), beside calendar-create: insert a Calendar event with a conference request and return its Google Meet link as JSON. Re-read the event when the link is still pending, within a bounded wait. Support dry_run. Add no attendees, so Google sends no mail.

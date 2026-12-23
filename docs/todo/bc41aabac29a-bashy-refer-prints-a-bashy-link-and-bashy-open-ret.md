@@ -3,9 +3,10 @@ id: bc41aabac29a
 kind: feature
 title: bashy refer prints a bashy:// link and bashy open returns its record
 seq: 4768
-status: todo
+status: assigned
 priority: p1
 created: 2026-12-17T20:58:10.042582Z
+assignee: codex-gpt6.3-astra
 sprint: 963
 sprint_id: 9b179893-e687-5075-be6e-aa6927bd7eab
 sprint_title: 'Name it, call it, find it: bashy:// references, one-request Google Meet, agents findable by name'
