@@ -4,7 +4,7 @@ kind: security
 title: scrub gate passes without scanning when git diff --cached is refused by the native git engine
 seq: 5117
 status: todo
-priority: p1
+priority: p0
 created: 2026-12-23T19:24:23.054243Z
 ---
 
