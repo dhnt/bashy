@@ -3,12 +3,28 @@ id: 906911b3ff4e
 kind: enhancement
 title: 'Partition long test runs into suites: parallel, per-suite evidence, rerun only failed suites'
 seq: 97
-status: todo
+status: assigned
 priority: p1
 labels:
     - test
 created: 2026-11-10T20:37:23.405538Z
+assignee: agy-gemini4-carbon
 ---
+
+STEP 1, build only this now (owner's go, 2026-12-23): split bashy `internal/agentos` by test name into groups that run at the same time.
+
+- Extend what exists (scripts/test-groups.txt and the bashy dag targets). No new runner.
+- Build the test binary once and run the groups from it. Each group gets its own temp folder and HOME.
+- Balance groups by measured time. A new test must land in a group by itself, never be left out: the run fails if the groups together do not cover exactly the package's test list.
+- Cap how many groups run at once from the machine's CPUs and memory.
+- A failure prints the test name and the command that reruns only that test.
+- A test that fails only when groups run together: find the shared resource and fix it, or keep that test in a group that runs alone. No skips, no longer timeouts to hide it.
+
+Acceptance: on the Linux gate host, the same commit run whole and run split gives the same tests with the same results, compared by name; the split run is green three times in a row; both times are recorded here. Target: about 5 minutes instead of 24.
+
+Then leave this story open for the remaining steps below, which stay in the backlog.
+
+## Full story
 
 Operator direction 2026-11-10 after S606/S583 closure ran 3h+ over, largely re-running unrelated tests.
 
