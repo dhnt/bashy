@@ -1,0 +1,18 @@
+---
+id: 2d9308635d7c
+kind: feature
+title: S961.3 Version a minimal dhnt-lang vocabulary and test safe evolution
+seq: 5109
+status: todo
+priority: p1
+labels:
+    - dhnt-lang
+created: 2026-12-23T17:01:23.138964Z
+sprint: 961
+sprint_id: f948f63f-d477-5dc4-b8f2-41abb592b51e
+sprint_title: Agent Societies — Validate dhnt-lang against English on unseen handoffs
+depends:
+    - cbb6cdf8a84d
+---
+
+Using development cases only, choose changes from the failure matrix. Keep skill prose open to any language. Define the executable subset with Bashy verbs, typed entities, arguments and modifiers. Exercise vocabulary CRUD, exact expansion, version negotiation, explicit clarification on unknown or conflicting meanings and rollback. Test teaching a fresh agent from a shared catalog without expanding permissions. Measure cold and reused reference cost, including learning overhead. Freeze candidate and tests by hash. Implementation stays in Bashy or Yoke.
