@@ -3,17 +3,20 @@ id: ce15df1c50cf
 kind: feature
 title: 'Sprint commands as a service: see, file, claim and submit on one sprint'
 seq: 5043
-status: todo
+status: submitted
 priority: p1
 labels:
     - supervision
 created: 2026-12-22T10:59:56.241739Z
+assignee: codex-gpt6.3-astra
 sprint: 956
 sprint_id: 33ea31b0-a7cd-5879-a89f-f1d056eae2ea
 sprint_title: 'Validate remote supervision: the full cycle through tools as a service, SSH only as the fallback'
 depends:
     - b409deb98456
 points: 5
+submitted_by: codex-gpt6.3-astra
+submitted: 2026-12-23T22:01:59.332129Z
 ---
 
 MVP scope (triaged 2026-12-23; this part is what to build). Plan: docs/sprint-956-master-execution-plan.md.
