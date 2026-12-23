@@ -3,9 +3,10 @@ id: 86046e6dfc61
 kind: security
 title: scrub gate still misses a leak in three cases after the fail-closed fix
 seq: 5121
-status: todo
+status: done
 priority: p1
 created: 2026-12-23T19:41:06.127981Z
+closed: 2026-12-23T19:45:28.442638Z
 ---
 
 Found 2026-12-23 while checking f02354d3 (49389c3d55ff) with host git and /bin/bash. Each exits 0 and must exit 1:
