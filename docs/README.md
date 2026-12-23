@@ -1396,6 +1396,18 @@ Plan for Sprint 944, written 2026-12-19 after the owner gave the go to edit the 
 
 The MVP cut of Sprints 955 and 956, for the owner, admin and contractor (A/O/C) workflow. Lists what already works across vendors, owners and outposts (chat, meet, offers, shared sprint sessions), the four gaps, and five stories: owner-only offers called with nothing pasted, clear errors, sprint commands and work sessions as a service, and one end-to-end run of the solo and contractor cases.
 
+## sprint-965-master-execution-plan.md
+
+Runs the two demos, Riverside Bikes and the on-call elf with Santa Mode, on
+current code with fakes only, and fixes what broke. Story order, rules and
+checks.
+
+## sprint-967-master-execution-plan.md
+
+What must be fixed before a candidate is frozen for certification: a Windows
+panic and a macOS hang in the shell engine, git forms that are wrong or refused,
+and five red yoke tests. Three lanes, rules, checks and what was left out.
+
 ## sprint-964-master-execution-plan.md
 
 Master execution plan for Sprint 964 (2026-12-23), a short sprint of three

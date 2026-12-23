@@ -4,15 +4,20 @@ kind: bug
 title: 'yoke TestResumeHandoffLaunchAndRollback fails inside an agent session: inherited agent env leaks into the test'
 seq: 4924
 status: todo
-priority: p3
+priority: p1
 labels:
     - test
 reporter: pool-cpyrvqfmzydyuqnu
 created: 2026-12-20T04:33:49.84828Z
-sprint: 957
-sprint_id: 44c410df-a8f2-5800-8711-f02a9a626999
-sprint_title: 'Stale test expectations and non-hermetic tests: eight red tests on yoke 9d3a3f2e / bashy eff40172'
+sprint: 967
+sprint_id: 43322e77-4ee4-5e63-a869-7d03a6aa030d
+sprint_title: 'Ready to freeze: two shell bugs, git that never does the wrong thing, green tests'
+points: 1
 ---
+
+MVP: same symptom as 8755052159a6; do them together. Clearing BASHY_* alone was not enough.
+
+## Original
 
 Seen 2026-12-20 during Sprint 936 on the dev box: TestResumeHandoffLaunchAndRollback/{story-success,killed-story-success} fail ('replacement did not submit its committed story') at yoke 3234dec2 and later when run from an agent session, and pass under env -i with only HOME/PATH/GO* set. Test defect (environment isolation), not product: the test should clear the session's BASHY_*/CLAUDE*/CODEX*/AI_AGENT/WEAVE_* variables itself. Gate lane runs pass.
 

@@ -4,16 +4,21 @@ kind: bug
 title: 'yoke TestWorkerStoryFinalizeIntegration and TestWorkerStoryLaunchClaimsBeforeExecution fail: worker does not submit its committed story'
 seq: 5059
 status: todo
-priority: p2
+priority: p1
 labels:
     - test
     - yoke
     - weave
 created: 2026-12-22T12:52:03.806605Z
-sprint: 957
-sprint_id: 44c410df-a8f2-5800-8711-f02a9a626999
-sprint_title: 'Stale test expectations and non-hermetic tests: eight red tests on yoke 9d3a3f2e / bashy eff40172'
+sprint: 967
+sprint_id: 43322e77-4ee4-5e63-a869-7d03a6aa030d
+sprint_title: 'Ready to freeze: two shell bugs, git that never does the wrong thing, green tests'
+points: 3
 ---
+
+Triage 2026-12-23, reproduced on bashy a14e0bb2 / yoke 80b2b106: both still fail, and so does e32c42cd8d69 with the same symptom: a worker's committed story is not submitted. If it is the product, agents' finished work is not being handed in, so settle that first.
+
+## Original
 
 Fail at yoke 9d3a3f2e on the dev box (2026-12-22), also with every BASHY_* session variable removed and TMPDIR=/tmp/rt. Listed among the 34 tests of 9f369f533538 (broad, unscoped); this story takes only these two.
 
