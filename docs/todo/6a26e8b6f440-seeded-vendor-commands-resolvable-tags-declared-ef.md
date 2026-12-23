@@ -27,3 +27,8 @@ Done when a baseline test checks that every seeded tag resolves and every seeded
 Added at handoff, 2026-12-23 (supervisor):
 - S2a: unset_env is refused on a command that declares send, write or spend.
 - S2b: the recorded connection list holds host names of the vendor's and third-party services only, nothing of ours.
+
+G3 finding, 2026-12-23 (claude 2.1.355, count-only Gmail read, outcomes only):
+- Not confirmed. With the managed switches and CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1 the connector answered in 3 of 3 runs; without that switch 3 of 3.
+- The real cause: connectors load after the session starts. When the prompt let Claude answer at once, 8 of 9 runs answered without the connector, with and without the switch, and every one reported success.
+- So step 4 (unset_env) is not built, and S2a and S2b have nothing to apply to. A run whose connector returned no result is unavailable.
