@@ -3,7 +3,7 @@ id: 61df56bd076a
 kind: task
 title: Reconcile sibling pins, integration checks and preserved sprint changes
 seq: 5107
-status: assigned
+status: doing
 created: 2026-12-23T17:25:27.17216Z
 assignee: codex-gpt6-astra
 sprint: 962

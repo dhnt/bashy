@@ -134,3 +134,14 @@ The test uses the real client with a local recorder and scripted answers.
 It checks exact tool inventories, denied operations, unchanged fixtures,
 empty grants, nested launches and revocation. Title-generation requests
 must have no tools. This verifies client behavior without remote inference.
+
+### Live subscription check
+
+Sprint 962 verified one Windows turn with managed OpenCode 1.18.35 and
+`opencode-glm-5.3` on `zai-coding-plan/glm-5.3`. The parent supplied the
+configured coding-plan credential through Bashy secret execution. The
+participant received a profile containing only `pwd`. The receipt recorded
+permission verification, zero enabled native tools, one MCP tool
+(`profile_pwd`), one invocation of that tool and a successful exit.
+This check covered a standalone session. Delegation and revocation were
+tested separately with the local recorder.
