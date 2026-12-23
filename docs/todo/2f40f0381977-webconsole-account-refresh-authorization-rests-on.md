@@ -13,7 +13,14 @@ created: 2026-12-21T19:04:25.135668Z
 sprint: 953
 sprint_id: 7ea804c4-e03b-5c1e-8168-dc98264193b0
 sprint_title: 'bashy account: fix the inspection findings, then the registered-command rule for credentials'
+points: 3
 ---
+
+MVP scope (triaged 2026-12-23; this part is what to build):
+
+As written. Checked on 2026-12-23: the outer handler strips the forwarded header from non-loopback peers only, so the case to settle is a LOOPBACK caller that forges it, above all when sign-in is required. Write that test first. If it is admitted, use the existing stricter owner check (cloudOwnerVerified); keep a genuine signed owner request through the portal working, with a test.
+
+## Original scope (background only)
 
 Found by code reading on 2026-12-21. The first item is suspected, not proven.
 

@@ -2,6 +2,12 @@
 
 Sprint 939 (backlog). Stories: M1 748f453db7b9, M2 b8c08968cd09, M3 d9acbaacde2a.
 
+**MVP scope, triaged 2026-12-23.** Sprint 939 builds only item records
+(publish, search, withdraw, expiry; M1) and one automated run on fakes (M3).
+Star ratings and the feedback question (M2), the seller entry and publishing a
+whole catalog are backlog. The stories hold the exact scope; the rest of this
+plan is the direction, not the sprint.
+
 Owner decisions, 2026-12-19:
 
 - A marketplace app is outdated. What remains is one entry point where

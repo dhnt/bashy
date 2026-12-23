@@ -1,6 +1,6 @@
 ---
 id: 9ac154e705f6
-kind: spike
+kind: feature
 title: 'Design: every external connection goes through a registered bashy command, so agents use credentials without holding them'
 seq: 5004
 status: todo
@@ -13,7 +13,21 @@ created: 2026-12-21T20:56:05.188412Z
 sprint: 953
 sprint_id: 7ea804c4-e03b-5c1e-8168-dc98264193b0
 sprint_title: 'bashy account: fix the inspection findings, then the registered-command rule for credentials'
+depends:
+    - 2f40f0381977
+    - fbe0c2a50214
+points: 5
 ---
+
+MVP scope (triaged 2026-12-23; this part is what to build):
+
+A short CONTRACT.md and dag.md for the account surface, with the rule in plain words, the callers that must keep working (a person, a dispatched agent, the outpost's own services, a script), and assertions for checks 1 and 2 only:
+1. A command run with --account never prints that account's value, one case per path that takes --account.
+2. In an agent session the vault values are stripped and the verbs that reveal a value are refused; list any verb that still returns one.
+A gap the checks find is fixed here only if it is small; otherwise it becomes one backlog todo.
+Cut: checks 3, 4 and 5 (scanning logs, board and commits; the use record; the list of unregistered services). They stay below as backlog material.
+
+## Original scope (background only)
 
 Owner direction, 2026-12-21 (design discussion in the account inspection session), simplified the same day. Second half of sprint 953. Deliverable is a short contract and the checks below, not a new mechanism.
 

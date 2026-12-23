@@ -5,6 +5,12 @@ kept forever, because agentic tools use them as context. Disk pressure and
 online storage limits are real, so bashy provides `prune` subcommands that
 remove messages by date and by fields, on request.
 
+**MVP scope, triaged 2026-12-23.** Sprint 793 mounts `bashy prune` first (R3),
+then adds board and room pruning (R1) by `--older`, `--before`, `--from` and
+`--topic` or `--room`. Unread directed messages are always kept. Meet and chat
+pruning (R2), the other filters, the `--include-unread` override and the
+per-entry pruned record are backlog. The stories hold the exact scope.
+
 ## What exists today (checked 2026-12-04, dev box)
 
 - Nothing deletes messages. The message board (`pkg/bus/archive.go`) and

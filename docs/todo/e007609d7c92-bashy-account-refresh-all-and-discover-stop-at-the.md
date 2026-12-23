@@ -12,7 +12,14 @@ created: 2026-12-21T19:04:24.856103Z
 sprint: 953
 sprint_id: 7ea804c4-e03b-5c1e-8168-dc98264193b0
 sprint_title: 'bashy account: fix the inspection findings, then the registered-command rule for credentials'
+points: 2
 ---
+
+MVP scope (triaged 2026-12-23; this part is what to build):
+
+As written.
+
+## Original scope (background only)
 
 Found by code reading on 2026-12-21.
 

@@ -4,16 +4,17 @@ kind: enhancement
 title: 'Protect credential data at rest: seal what holds values, and ask the owner for sensitive account changes'
 seq: 5005
 status: todo
-priority: p1
+priority: p2
 labels:
     - account
     - security
 reporter: claude
 created: 2026-12-21T21:17:17.288096Z
-sprint: 953
-sprint_id: 7ea804c4-e03b-5c1e-8168-dc98264193b0
-sprint_title: 'bashy account: fix the inspection findings, then the registered-command rule for credentials'
 ---
+
+Backlog from Sprint 953 on 2026-12-23: it needs the account contract (9ac154e7) first, plus a key store and a recovery path. Next account story after that contract lands.
+
+## Original scope
 
 Owner request, 2026-12-21: protect the account data and file, encrypt and decrypt, and require owner approval. Part of the second half of sprint 953; design with 9ac154e7, build as a follow-on.
 
