@@ -3,14 +3,17 @@ id: d91fb38d534e
 kind: bug
 title: 'bashy zcode does not start: managed build fails on missing vitest, and the self-repair then fails too'
 seq: 5124
-status: assigned
+status: done
 priority: p1
 labels:
     - zcode
     - self-heal
 created: 2026-12-23T21:46:14.501873Z
 assignee: claude-opus5.6
+closed: 2026-12-23T22:31:52.14632Z
 ---
+
+Done 2026-12-23. yoke ac800ad8 (build without upstream's test files; probe under the delegate guard), bashy 0f5d7d35 and 1408e29e (fix picks only a fixer that delegate admits). Clean install from an empty cache reached the prompt; on the owner's machine the existing install repaired itself and reached the prompt with GLM-5.4, /exit returned 0. That machine also had no GLM key; the missing-key behaviour is 69302e69.
 
 Reported by the owner, 2026-12-23. Running "bashy zcode" ended with no session. Two separate failures:
 
