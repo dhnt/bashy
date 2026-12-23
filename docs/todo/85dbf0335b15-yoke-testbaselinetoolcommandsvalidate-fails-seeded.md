@@ -9,10 +9,15 @@ labels:
     - test
     - yoke
 created: 2026-12-22T12:51:25.424982Z
-sprint: 957
-sprint_id: 44c410df-a8f2-5800-8711-f02a9a626999
-sprint_title: 'Stale test expectations and non-hermetic tests: eight red tests on yoke 9d3a3f2e / bashy eff40172'
+sprint: 967
+sprint_id: 43322e77-4ee4-5e63-a869-7d03a6aa030d
+sprint_title: 'Ready to freeze: two shell bugs, git that never does the wrong thing, green tests'
+points: 1
 ---
+
+Triage 2026-12-23, reproduced on bashy a14e0bb2 / yoke 80b2b106: still fails. Check against d91fb38d534e (zcode work in progress) before changing the seed.
+
+## Original
 
 Fails on yoke origin main at be70572a and 9d3a3f2e (2026-12-22, dev box, GOWORK=off go test ./pkg/fleet/ -run TestBaselineToolCommandsValidate).
 

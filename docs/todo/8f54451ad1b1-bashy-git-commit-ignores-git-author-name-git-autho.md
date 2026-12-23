@@ -4,15 +4,20 @@ kind: bug
 title: bashy git commit ignores GIT_AUTHOR_NAME/GIT_AUTHOR_EMAIL, and its missing-identity error names no fix
 seq: 5003
 status: todo
-priority: p0
+priority: p1
 labels:
     - git
 reporter: claude
 created: 2026-12-21T19:11:51.752273Z
-sprint: 952
-sprint_id: c163ec67-9ae3-54b8-b9f3-f0175e826749
-sprint_title: 'rc.59 follow-ups: Windows exit-code panic (first, before the certification freeze), then bashy git parity 2'
+sprint: 967
+sprint_id: 43322e77-4ee4-5e63-a869-7d03a6aa030d
+sprint_title: 'Ready to freeze: two shell bugs, git that never does the wrong thing, green tests'
+points: 1
 ---
+
+Triage 2026-12-23, reproduced on bashy a14e0bb2 / yoke 80b2b106: still fails. A fix is written and unmerged, together with 15e80f9e7a9a: bashy branch fix/15e80f9e-git-commit-dry-run-identity (91e8eae1). Rebase, review, merge.
+
+## Original
 
 Sighting (2026-12-21, umbrella checkout, no user.name/user.email in any git config): 'bashy git commit -m ...' failed with only 'commit: author field is required'. Retried with GIT_AUTHOR_NAME, GIT_AUTHOR_EMAIL, GIT_COMMITTER_NAME and GIT_COMMITTER_EMAIL exported: same error. Host git accepts that environment (git-commit(1), ENVIRONMENT) and its missing-identity message names the config commands.
 

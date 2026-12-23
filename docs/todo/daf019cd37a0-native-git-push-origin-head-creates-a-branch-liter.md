@@ -6,9 +6,14 @@ seq: 5055
 status: todo
 priority: p0
 created: 2026-12-22T11:39:49.097155Z
-sprint: 952
-sprint_id: c163ec67-9ae3-54b8-b9f3-f0175e826749
-sprint_title: 'rc.59 follow-ups: Windows exit-code panic, darwin process-substitution hang (both before the certification freeze), then bashy git parity 2'
+sprint: 967
+sprint_id: 43322e77-4ee4-5e63-a869-7d03a6aa030d
+sprint_title: 'Ready to freeze: two shell bugs, git that never does the wrong thing, green tests'
+points: 1
 ---
+
+Triage 2026-12-23, reproduced on bashy a14e0bb2 / yoke 80b2b106: git push origin HEAD succeeds and creates refs/heads/HEAD on the remote. Wrong result with no error, so before the refused forms. Detached HEAD with no destination is refused with the command to use.
+
+## Original
 
 Isolated PATH proof during Sprint 385: initialize bare destination and source on main, commit a file, configure origin, run bashy git push -q origin HEAD. Destination refs/heads contains HEAD instead of main. git/git.go Push currently concatenates the branch argument with refs/heads/ even for HEAD. Resolve HEAD to the current local branch and reject detached HEAD with no explicit destination. Verify with a disposable bare repository. No public remote was used in the reproduction.

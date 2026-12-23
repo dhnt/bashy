@@ -4,15 +4,20 @@ kind: bug
 title: bashy git commit --dry-run refused as an unknown flag (refused legitimate flag)
 seq: 5002
 status: todo
-priority: p0
+priority: p1
 labels:
     - git
 reporter: claude
 created: 2026-12-21T19:06:57.345201Z
-sprint: 952
-sprint_id: c163ec67-9ae3-54b8-b9f3-f0175e826749
-sprint_title: 'rc.59 follow-ups: Windows exit-code panic (first, before the certification freeze), then bashy git parity 2'
+sprint: 967
+sprint_id: 43322e77-4ee4-5e63-a869-7d03a6aa030d
+sprint_title: 'Ready to freeze: two shell bugs, git that never does the wrong thing, green tests'
+points: 1
 ---
+
+MVP: same branch and commit as 8f54451ad1b1 (91e8eae1).
+
+## Original
 
 Sighting (2026-12-21, umbrella checkout): 'bashy git commit --allow-empty --dry-run -m x' failed with 'unknown flag: --dry-run'. Expected: as documented in git-commit(1), --dry-run creates no commit and prints what would be committed. Task: checking that a newly configured author identity is accepted without creating a commit. Unblocked by making a real commit; that does not replace the fix.
 

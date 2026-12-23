@@ -3,16 +3,18 @@ id: 2305cd8a6986
 kind: bug
 title: 'bashy TestFleetExamplesHeadersAndSecretsGuard fails: 15 fleet example tool files where 16 expected, crewai.yaml lacks a ''# status:'' header'
 seq: 5060
-status: todo
+status: done
 priority: p2
 labels:
     - test
     - bashy
 created: 2026-12-22T12:52:04.068416Z
-sprint: 957
-sprint_id: 44c410df-a8f2-5800-8711-f02a9a626999
-sprint_title: 'Stale test expectations and non-hermetic tests: eight red tests on yoke 9d3a3f2e / bashy eff40172'
+closed: 2026-12-23T21:58:04.636548Z
 ---
+
+Fixed on current code, closed 2026-12-23. Passes by name on macOS at bashy a14e0bb2; the full internal/agentos suite was green on the Linux gate host at 0f02a330.
+
+## Original
 
 Fails at bashy eff40172 on the dev box (2026-12-22), also with every BASHY_* session variable removed and TMPDIR=/tmp/rt; named among the 18 tests of cc5c479bd122 (broad); this story takes only this one.
 

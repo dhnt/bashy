@@ -3,16 +3,18 @@ id: c71a1db9db41
 kind: test
 title: 'bashy agentos: TestFailedManagedSessionRepair builds a control socket path over the macOS unix socket limit'
 seq: 4971
-status: todo
+status: done
 priority: p2
 labels:
     - agentos
 reporter: claude-opus5.5
 created: 2026-12-21T12:48:50.960705Z
-sprint: 957
-sprint_id: 44c410df-a8f2-5800-8711-f02a9a626999
-sprint_title: 'Stale test expectations and non-hermetic tests: eight red tests on yoke 9d3a3f2e / bashy eff40172'
+closed: 2026-12-23T21:58:07.375173Z
 ---
+
+Fixed on current code, closed 2026-12-23. Passes by name on macOS (owner-no and owner-yes) at bashy a14e0bb2; the full suite was green on the Linux gate host at 0f02a330.
+
+## Original
 
 Found 2026-12-21 classifying 2c0c0c11 on macOS: managed_repair_test.go:177: exit control socket path <TMPDIR>/TestFailedManagedSessionRepairowner-no.../001/ctl/<id>.sock is 123 bytes, over the 103-byte unix socket limit; set BASHY_HOME to a shorter directory. macOS TMPDIR (/var/folders/...) makes t.TempDir() long. It also failed in the gate-host Linux plain run (cause there not yet read). Expected: the test uses a short base (as runAgentOSTests does with /tmp/bashy-agentos-*) for its socket directory.
 
