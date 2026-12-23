@@ -4,10 +4,14 @@ kind: feature
 title: Every record says which agent acted (tool:model) and who started it, the same way on every surface
 seq: 5118
 status: todo
-priority: p2
+priority: p1
 labels:
     - identity
 created: 2026-12-23T19:38:01.924385Z
+sprint: 964
+sprint_id: 14773961-f23e-56fd-8267-9323c4346046
+sprint_title: 'Clear messages: nothing lands in a half-typed line, and every message says which agent sent it'
+points: 5
 ---
 
 Owner rule, 2026-12-23: identity must be consistent. Every record answers two questions, in the same form everywhere:
@@ -35,3 +39,7 @@ First cut (smallest useful): the shared value, stamped and shown on mb posts, sp
 Assert: attended session shows agent and owner; a manager's worker shows agent and manager; a worker's worker shows the whole chain; an ordinary shell shows the person and no agent; false environment names change nothing; unknown model says unknown; an old post still prints; the fields do not satisfy a person-only action.
 
 Related: 840f8f3eab1c (gateway calls recorded as the host, not the person), 794d3af5cddf (supersede and the owner). Dispatch only after the prior-art record and the split into stories. Touches pkg/bus and pkg/principal: the agent-identity judge is required.
+
+## Scope in this sprint (2026-12-23)
+
+The contract, the shared value with its one printer, and two surfaces: mb posts and sprint comments. The session list is the next story. Claim, todo, weave, approve, handoff and the assignee field are a backlog todo.
