@@ -1402,6 +1402,12 @@ Runs the two demos, Riverside Bikes and the on-call elf with Santa Mode, on
 current code with fakes only, and fixes what broke. Story order, rules and
 checks.
 
+## sprint-968-master-execution-plan.md
+
+Makes the system stats on the sprint board show each number once, in one image,
+and corrects readings that warn or go missing without a reason. Two stories,
+rules and checks.
+
 ## sprint-967-master-execution-plan.md
 
 What must be fixed before a candidate is frozen for certification: a Windows
