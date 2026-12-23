@@ -98,6 +98,15 @@ dhnt/bashy stack, reached through the person's vendor assistant. There are
 no other dependencies; anything an operation needs from outside the stack
 is registered with bashy as a tool and used only as that tool.
 
+## Host files and temporary work
+
+Prefer `bashy mb` and `bashy handoff` for coordination. Never put generated
+briefs, reports, steering notes, logs or hidden scratch files directly in `~/`.
+Keep durable host files in a private session directory under
+`${BASHY_HOME:-$HOME/.bashy}/handoff/` (use `umask 077`). For transient logs
+and scratch work use `bashy mktemp -d` and remove the directory after the
+last reader finishes. Pass the exact path and this rule to delegates.
+
 ## Agents are the customer
 
 Owner rule (2026-12-05): bashy's tools are built for agents, and an agent
