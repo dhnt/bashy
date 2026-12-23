@@ -11,11 +11,31 @@ empty list grants nothing. Missing, malformed, conflicting and unknown
 entries stop launch. Management commands stay outside the participant
 registry. Use a dedicated workspace separate from configuration and secrets.
 
+## Minimum delivery
+
+A supervisor can define an exact command list, use it for one real agent
+launch and delegate a narrower task. The child must inherit the workspace
+and lose access when its grant or an ancestor is revoked. Verify each
+promised behavior with an executable assertion. A saved-list comparison
+and a simulated parent alone do not establish a working delegation.
+
+Use one representative supported route for the full task. Reject other
+routes before starting a participant unless their controls are verified.
+Additional clients, profile libraries and command adapters can be added as
+needed. Each new route must pass the same checks before it is enabled.
+
+Demonstrate extension without rebuilding Bashy. Create navigation with
+ls, cd and pwd, then create inspect with pwd and cat through the same
+profile interface. For both profiles, compare discovery with the exact
+list, exercise allowed operations and verify a denied write leaves no
+file. These are independent profiles. A navigation session cannot delegate
+inspect because it would gain cat.
+
 ## Acceptance
 
 | Story | Owner | Test |
 |---|---|---|
-| NP.1 | AGY | Add, list, show, update and remove. Reject invalid entries and duplicate creates. Existing sessions retain their snapshot until stopped. |
+| NP.1 | AGY | Add, list, show, update and remove. Reject invalid entries and duplicate creates. A session cannot acquire new commands from edits. A detected change disables the session. |
 | NP.2 | Muse | Feed the same literal requests to a restricted shell and MCP. Navigation permits only ls, cd and pwd. No script interpreter or generic dispatcher. |
 | NP.3 | GLM via OpenCode | Resolve the binding at launch. Refuse child expansion, root changes, stale grants, unsupported clients and native tools outside the policy. |
 
