@@ -4,11 +4,8 @@ kind: feature
 title: 'bashy bridge new / check: scaffold a rod from the category contract and judge it'
 seq: 4771
 status: todo
-priority: p1
+priority: p3
 created: 2026-12-17T20:58:25.982963Z
-sprint: 923
-sprint_id: e2f2ad04-bae1-5ced-8c96-b64ca26df368
-sprint_title: 'Apps bridge: one bashy:// reference, one bridge standard for outside apps, shared through taas'
 depends:
     - 6e91c72e355d
 points: 5

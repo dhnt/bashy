@@ -4,11 +4,8 @@ kind: feature
 title: venues on the card and bashy meet jump picks the app the room shares
 seq: 4802
 status: todo
-priority: p2
+priority: p3
 created: 2026-12-18T18:10:38.574904Z
-sprint: 923
-sprint_id: e2f2ad04-bae1-5ced-8c96-b64ca26df368
-sprint_title: 'Apps bridge: one bashy:// reference, one bridge standard for outside apps, shared through taas'
 depends:
     - 4cb29b349729
 points: 5

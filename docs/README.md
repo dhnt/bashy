@@ -1392,6 +1392,15 @@ Plan for Sprint 943, written 2026-12-19 at the re-review of the two stories Spri
 Plan for Sprint 944, written 2026-12-19 after the owner gave the go to edit the public dhnt sentence list. Two supervisors of different vendors had each filed a person-only decision with a sentence that carries no risk tag, so the request stopped short of the person. The plan adds two sentences, the two short sentences a person says to seat a manager or a supervisor, and six role words, all additive, each run by bashy's sentence test and kept only when agents of two vendors write it right from the page alone.
 
 
+## sprint-963-master-execution-plan.md
+
+Master execution plan for Sprint 963, approved 2026-12-23 and in backlog. It
+cuts the 29 stories of Sprints 923, 927 and 954 to five: the `bashy://`
+reference contract, `bashy refer` and `bashy open`, a Google Meet verb, a
+one-request Meet invitation, and directory search that names the agent behind
+an offer. Records what inspection found, the triage of the other 24 stories,
+prior art and acceptance.
+
 ## sprint-945-master-execution-plan.md
 
 Nine stories cover the interaction catalog, language design, sentence exam, three owner-gated channels, simulated turnover, synthesis and scientific publication preparation. Independent methods review precedes the harness freeze. Submission materials require offline reproduction and human author approval. The plan preserves the 1,504-session baseline, prices additional comparisons separately and specifies how to measure verified results, learning cost, transfer and drift. No live runs or production changes are authorized.

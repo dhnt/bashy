@@ -1,5 +1,9 @@
 # DHNT agent society
 
+> **Superseded for execution, 2026-12-23.** Sprint 954 was replaced by Sprint
+> 963; see [sprint-963-master-execution-plan.md](sprint-963-master-execution-plan.md)
+> for the current scope. This document stays as the survey and long-term design.
+
 Survey and proposed design, 2026-12-21 · [Sprint #954](sprint/66b0d6f3-04a0-5c75-9ea5-467462d551f9.md) · AS.01
 
 **Can an agent find a specialist it has never met, verify who will do the

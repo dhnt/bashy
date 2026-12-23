@@ -4,11 +4,8 @@ kind: feature
 title: AS.10 Collective intelligence, education and mentorship
 seq: 5016
 status: todo
-priority: p2
+priority: p3
 created: 2026-12-21T22:15:49.528293Z
-sprint: 954
-sprint_id: 66b0d6f3-04a0-5c75-9ea5-467462d551f9
-sprint_title: DHNT Agent Society — Identity, relationships, trust, communities and economy
 depends:
     - d67352494af4
     - d1656ddb140e

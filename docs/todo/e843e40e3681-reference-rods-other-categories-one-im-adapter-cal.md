@@ -4,11 +4,8 @@ kind: feature
 title: 'Reference rods, other categories: one im adapter, calendar, note'
 seq: 4801
 status: todo
-priority: p2
+priority: p3
 created: 2026-12-18T18:10:38.154147Z
-sprint: 923
-sprint_id: e2f2ad04-bae1-5ced-8c96-b64ca26df368
-sprint_title: 'Apps bridge: one bashy:// reference, one bridge standard for outside apps, shared through taas'
 depends:
     - 867eff48e8ca
 points: 5

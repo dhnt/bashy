@@ -4,11 +4,8 @@ kind: feature
 title: 'launch role: one standard way to start a host app or the browser, on macOS, Windows and Linux'
 seq: 4798
 status: todo
-priority: p1
+priority: p3
 created: 2026-12-18T17:44:21.076335Z
-sprint: 923
-sprint_id: e2f2ad04-bae1-5ced-8c96-b64ca26df368
-sprint_title: 'Apps bridge: one bashy:// reference, one bridge standard for outside apps, shared through taas'
 depends:
     - 6e91c72e355d
 points: 3

@@ -1,5 +1,9 @@
 # dhnt bashy as the operating system behind the apps people already use
 
+> **Superseded for execution, 2026-12-23.** Sprint 923 (with 927) was replaced by Sprint
+> 963; see [sprint-963-master-execution-plan.md](sprint-963-master-execution-plan.md)
+> for the current scope. This document stays as the design and prior-art record.
+
 Plan of record for Sprint 923 (filed 2026-12-17, backlog, owner review before
 start). It documents the leading meeting applications and how an agent reaches
 each one, and designs one coherent solution in three parts: one `bashy://`

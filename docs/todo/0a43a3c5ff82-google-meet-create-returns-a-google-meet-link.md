@@ -1,18 +1,25 @@
 ---
 id: 0a43a3c5ff82
 kind: feature
-title: 'Reference rods, meeting: Google Meet and Jitsi'
+title: google meet-create returns a Google Meet link
 seq: 4772
 status: todo
 priority: p1
 created: 2026-12-17T20:58:26.47208Z
-sprint: 923
-sprint_id: e2f2ad04-bae1-5ced-8c96-b64ca26df368
-sprint_title: 'Apps bridge: one bashy:// reference, one bridge standard for outside apps, shared through taas'
-depends:
-    - 867eff48e8ca
-points: 5
+sprint: 963
+sprint_id: 9b179893-e687-5075-be6e-aa6927bd7eab
+sprint_title: 'Name it, call it, find it: bashy:// references, one-request Google Meet, agents findable by name'
+points: 2
 ---
+
+Add meet-create to the registered google tool (bashy/examples/google/google.bsh), beside calendar-create: insert a Calendar event with a conference request and return its Google Meet link as JSON. Re-read the event when the link is still pending, within a bounded wait. Support dry_run. Add no attendees, so Google sends no mail.
+Before coding, confirm at Google's documentation that the Calendar events scope the tool already asks for is enough.
+Verify: test_e2e_loopback.py with its fake API: link returned, link pending then ready, link never ready (error names the fix), dry run.
+Not in this story: Jitsi, the bridge contract, bridge check.
+
+Plan: docs/sprint-963-master-execution-plan.md.
+
+## Original scope (kept as a record; replaced by the text above on 2026-12-23)
 
 Proof of the standard, on parts that exist: Google Meet through the registered google tool, Jitsi as a URL, one existing feed adapter for im.link/im.send, Google Calendar and examples/calendar for calendar, notepad for note. Each passes bashy bridge check against a fake API; no real account. Plan and prior-art record: docs/plan-apps-bridge-and-bashy-uri.md.
 

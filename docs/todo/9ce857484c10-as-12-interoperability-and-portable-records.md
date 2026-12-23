@@ -4,11 +4,8 @@ kind: feature
 title: AS.12 Interoperability and portable records
 seq: 5017
 status: todo
-priority: p2
+priority: p3
 created: 2026-12-21T22:15:50.561125Z
-sprint: 954
-sprint_id: 66b0d6f3-04a0-5c75-9ea5-467462d551f9
-sprint_title: DHNT Agent Society — Identity, relationships, trust, communities and economy
 depends:
     - 1dbb9042f71f
     - d67352494af4

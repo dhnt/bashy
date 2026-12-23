@@ -6,11 +6,23 @@ seq: 4767
 status: todo
 priority: p1
 created: 2026-12-17T20:58:09.618413Z
-sprint: 923
-sprint_id: e2f2ad04-bae1-5ced-8c96-b64ca26df368
-sprint_title: 'Apps bridge: one bashy:// reference, one bridge standard for outside apps, shared through taas'
-points: 3
+sprint: 963
+sprint_id: 9b179893-e687-5075-be6e-aa6927bd7eab
+sprint_title: 'Name it, call it, find it: bashy:// references, one-request Google Meet, agents findable by name'
+points: 2
 ---
+
+Contract first, a new surface: bashy/shapeware/ref-uri (CONTRACT.md and dag.md). One assertion per case:
+- bashy://WHERE/KIND/ID and the short form bashy:KIND/ID round-trip through ref.Locator; ref.Parse and Ref are unchanged;
+- WHERE is a person or team, never a host. An unkeyed @X means a host in ParseLocator today, so the link maps to a new keyed scope, KIND:ID@owner:WHERE; the meaning of @host is unchanged;
+- the closed kind table wins; any other first segment is an app command; app/COMMAND/ID is always valid; an app id stays one segment; the prefix files- is reserved and the files form is unchanged;
+- hostile input is refused with the fix: user part, query, fragment, encoded slash, dot segments, control characters;
+- bashy open returns data and starts nothing; another person's reference is refused with the fix, never fetched; bashy open is a front-door verb only, so plain open in the shell still reaches the system's command.
+Note the experimental tier in bashy/docs/release-roadmap-and-versioning.md. Closes when the contract and its judge exist and fail for the missing behaviour.
+
+Plan: docs/sprint-963-master-execution-plan.md.
+
+## Original scope (kept as a record; replaced by the text above on 2026-12-23)
 
 Contract first. State the where-first form bashy://WHERE/APP-OR-KIND/ID, the short form bashy:APP/ID, the unchanged file form, and that it is the link spelling of the pkg/core/ref grammar (uid, slug, parent/seq, app kind). One assertion per case, including who else parses refs today and must keep working, and malformed and hostile input. Note the experimental tier in bashy/docs/release-roadmap-and-versioning.md. Closes when the contract and its judge target exist and fail for the missing behaviour. Plan and prior-art record: docs/plan-apps-bridge-and-bashy-uri.md.
 

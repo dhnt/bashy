@@ -4,11 +4,8 @@ kind: test
 title: AS.13 Agent society end-to-end acceptance scenarios
 seq: 5018
 status: todo
-priority: p2
+priority: p3
 created: 2026-12-21T22:15:51.7559Z
-sprint: 954
-sprint_id: 66b0d6f3-04a0-5c75-9ea5-467462d551f9
-sprint_title: DHNT Agent Society — Identity, relationships, trust, communities and economy
 depends:
     - d1656ddb140e
     - 578d345f8323

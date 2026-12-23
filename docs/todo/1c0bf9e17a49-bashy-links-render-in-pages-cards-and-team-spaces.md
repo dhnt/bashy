@@ -6,9 +6,6 @@ seq: 4769
 status: todo
 priority: p2
 created: 2026-12-17T20:58:10.470399Z
-sprint: 923
-sprint_id: e2f2ad04-bae1-5ced-8c96-b64ca26df368
-sprint_title: 'Apps bridge: one bashy:// reference, one bridge standard for outside apps, shared through taas'
 depends:
     - bc41aabac29a
 points: 3

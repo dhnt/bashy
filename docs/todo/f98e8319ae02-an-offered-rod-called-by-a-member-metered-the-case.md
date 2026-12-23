@@ -4,11 +4,8 @@ kind: feature
 title: 'An offered rod called by a member, metered: the case beside taas-e2e'
 seq: 4776
 status: todo
-priority: p2
+priority: p3
 created: 2026-12-17T20:58:28.729349Z
-sprint: 923
-sprint_id: e2f2ad04-bae1-5ced-8c96-b64ca26df368
-sprint_title: 'Apps bridge: one bashy:// reference, one bridge standard for outside apps, shared through taas'
 depends:
     - 867eff48e8ca
 points: 2

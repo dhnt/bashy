@@ -4,11 +4,8 @@ kind: feature
 title: 'Bridge contract: meeting, im, calendar and note roles in the service rod contract'
 seq: 4770
 status: todo
-priority: p1
+priority: p3
 created: 2026-12-17T20:58:25.474573Z
-sprint: 923
-sprint_id: e2f2ad04-bae1-5ced-8c96-b64ca26df368
-sprint_title: 'Apps bridge: one bashy:// reference, one bridge standard for outside apps, shared through taas'
 points: 3
 ---
 
