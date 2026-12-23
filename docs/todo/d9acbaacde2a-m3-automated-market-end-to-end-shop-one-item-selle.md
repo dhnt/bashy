@@ -3,11 +3,12 @@ id: d9acbaacde2a
 kind: test
 title: 'M3 automated market end to end: shop + one-item seller + buyer agent, sandbox'
 seq: 4910
-status: todo
+status: assigned
 priority: p1
 labels:
     - marketplace
 created: 2026-12-19T18:33:53.216447Z
+assignee: codex-gpt6.3-astra
 sprint: 939
 sprint_id: 5790ef9d-2bd5-5259-87df-af651e8e3bf3
 sprint_title: 'Agentic marketplace: publish and find items, star ratings'

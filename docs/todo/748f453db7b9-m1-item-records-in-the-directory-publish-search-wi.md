@@ -3,7 +3,7 @@ id: 748f453db7b9
 kind: feature
 title: 'M1 item records in the directory: publish, search, withdraw, expiry'
 seq: 4908
-status: assigned
+status: done
 priority: p1
 labels:
     - marketplace
@@ -13,6 +13,10 @@ sprint: 939
 sprint_id: 5790ef9d-2bd5-5259-87df-af651e8e3bf3
 sprint_title: 'Agentic marketplace: publish and find items, star ratings'
 points: 8
+closed: 2026-12-23T21:10:16.839745Z
+closed_by: codex-gpt6.3-astra
+submitted_by: codex-gpt6.3-astra
+submitted: 2026-12-23T21:10:09.180585Z
 ---
 
 MVP scope (triaged 2026-12-23; this part is what to build):
