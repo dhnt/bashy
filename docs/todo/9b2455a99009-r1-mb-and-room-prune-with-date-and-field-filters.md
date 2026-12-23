@@ -3,7 +3,7 @@ id: 9b2455a99009
 kind: feature
 title: 'R1: mb and room prune with date and field filters'
 seq: 3615
-status: submitted
+status: done
 priority: p1
 created: 2026-12-04T22:54:56.115108Z
 assignee: muse-spark1.3
@@ -13,6 +13,8 @@ sprint_title: 'Message retention: keep forever, prune by date and fields'
 depends:
     - a270b978b37b
 points: 5
+closed: 2026-12-23T20:47:48.363105Z
+closed_by: muse-spark1.3
 submitted_by: muse-spark1.3
 submitted: 2026-12-23T20:42:02.259531Z
 ---
