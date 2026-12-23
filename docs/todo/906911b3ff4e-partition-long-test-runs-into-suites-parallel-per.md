@@ -21,3 +21,5 @@ Goal: a long gate is a set of named suites (package sets or e2e scenarios). Suit
 5. E2e: cache the build stage by source SHAs (no rebuild or reship when unchanged). Optional E2E_KEEP fixture for iterating on one scenario, never for closure evidence.
 
 Acceptance: a deliberately failing package reruns only its suite; an unchanged suite reuses its evidence; the closure evidence lists suites with fresh/reuse provenance.
+
+Measured 2026-12-23 on Sprint 963's Linux gate: internal/agentos took 1450 s for 2203 tests, run one at a time (load 2 on 32 CPUs). The 10 slowest tests are 56% of the time, the 30 slowest 85%; the longest single test is 178 s. The sprint ran this package three times. Smallest useful first step: split this one package by test name into groups that run at the same time. The other steps can wait.

@@ -3,17 +3,22 @@ id: 2f40f0381977
 kind: bug
 title: 'webconsole account refresh: authorization rests on a forwarded header being present, and replies carry raw error text'
 seq: 5000
-status: todo
+status: done
 priority: p1
 labels:
     - account
     - security
 reporter: claude
 created: 2026-12-21T19:04:25.135668Z
+assignee: agy-gemini4-carbon
 sprint: 953
 sprint_id: 7ea804c4-e03b-5c1e-8168-dc98264193b0
 sprint_title: 'bashy account: fix the inspection findings, then the registered-command rule for credentials'
 points: 3
+closed: 2026-12-23T20:46:17.923571Z
+closed_by: agy-gemini4-carbon
+submitted_by: agy-gemini4-carbon
+submitted: 2026-12-23T20:46:02.805481Z
 ---
 
 MVP scope (triaged 2026-12-23; this part is what to build):

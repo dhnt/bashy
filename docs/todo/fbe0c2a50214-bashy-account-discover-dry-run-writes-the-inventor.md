@@ -3,16 +3,21 @@ id: fbe0c2a50214
 kind: bug
 title: bashy account discover --dry-run writes the inventory through the cloudbox observation hook
 seq: 4998
-status: todo
+status: done
 priority: p1
 labels:
     - account
 reporter: claude
 created: 2026-12-21T19:04:24.597455Z
+assignee: agy-gemini4-carbon
 sprint: 953
 sprint_id: 7ea804c4-e03b-5c1e-8168-dc98264193b0
 sprint_title: 'bashy account: fix the inspection findings, then the registered-command rule for credentials'
 points: 2
+closed: 2026-12-23T20:46:19.25071Z
+closed_by: agy-gemini4-carbon
+submitted_by: agy-gemini4-carbon
+submitted: 2026-12-23T20:46:03.103012Z
 ---
 
 MVP scope (triaged 2026-12-23; this part is what to build):

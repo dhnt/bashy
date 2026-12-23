@@ -3,13 +3,14 @@ id: 9ac154e705f6
 kind: feature
 title: 'Design: every external connection goes through a registered bashy command, so agents use credentials without holding them'
 seq: 5004
-status: todo
+status: done
 priority: p1
 labels:
     - account
     - security
 reporter: claude
 created: 2026-12-21T20:56:05.188412Z
+assignee: agy-gemini4-carbon
 sprint: 953
 sprint_id: 7ea804c4-e03b-5c1e-8168-dc98264193b0
 sprint_title: 'bashy account: fix the inspection findings, then the registered-command rule for credentials'
@@ -17,6 +18,10 @@ depends:
     - 2f40f0381977
     - fbe0c2a50214
 points: 5
+closed: 2026-12-23T20:46:22.030402Z
+closed_by: agy-gemini4-carbon
+submitted_by: agy-gemini4-carbon
+submitted: 2026-12-23T20:46:03.653532Z
 ---
 
 MVP scope (triaged 2026-12-23; this part is what to build):

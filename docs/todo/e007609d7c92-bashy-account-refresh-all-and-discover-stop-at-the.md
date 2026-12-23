@@ -3,16 +3,21 @@ id: e007609d7c92
 kind: bug
 title: bashy account refresh --all and discover stop at the first failing account or adapter
 seq: 4999
-status: todo
+status: done
 priority: p1
 labels:
     - account
 reporter: claude
 created: 2026-12-21T19:04:24.856103Z
+assignee: agy-gemini4-carbon
 sprint: 953
 sprint_id: 7ea804c4-e03b-5c1e-8168-dc98264193b0
 sprint_title: 'bashy account: fix the inspection findings, then the registered-command rule for credentials'
 points: 2
+closed: 2026-12-23T20:46:20.571478Z
+closed_by: agy-gemini4-carbon
+submitted_by: agy-gemini4-carbon
+submitted: 2026-12-23T20:46:03.377208Z
 ---
 
 MVP scope (triaged 2026-12-23; this part is what to build):

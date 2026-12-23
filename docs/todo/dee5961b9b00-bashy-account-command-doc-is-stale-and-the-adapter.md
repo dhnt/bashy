@@ -3,17 +3,22 @@ id: dee5961b9b00
 kind: doc
 title: 'bashy account: command doc is stale and the adapter-link test may not test linking'
 seq: 5001
-status: todo
+status: done
 priority: p2
 labels:
     - account
     - docs
 reporter: claude
 created: 2026-12-21T19:04:25.411581Z
+assignee: agy-gemini4-carbon
 sprint: 953
 sprint_id: 7ea804c4-e03b-5c1e-8168-dc98264193b0
 sprint_title: 'bashy account: fix the inspection findings, then the registered-command rule for credentials'
 points: 1
+closed: 2026-12-23T20:46:23.516205Z
+closed_by: agy-gemini4-carbon
+submitted_by: agy-gemini4-carbon
+submitted: 2026-12-23T20:46:03.940746Z
 ---
 
 MVP scope (triaged 2026-12-23; this part is what to build):

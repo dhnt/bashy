@@ -3,13 +3,18 @@ id: a270b978b37b
 kind: feature
 title: 'R3: mount bashy prune, the overview of what can be freed'
 seq: 3617
-status: todo
+status: done
 priority: p1
 created: 2026-12-04T22:54:57.039714Z
+assignee: muse-spark1.3
 sprint: 793
 sprint_id: 7dd26da5-18d7-58ca-b5fe-bcdf301c763e
 sprint_title: 'Message retention: keep forever, prune by date and fields'
 points: 2
+closed: 2026-12-23T20:47:44.016229Z
+closed_by: muse-spark1.3
+submitted_by: muse-spark1.3
+submitted: 2026-12-23T20:35:05.383988Z
 ---
 
 MVP scope (triaged 2026-12-23; this part is what to build):
