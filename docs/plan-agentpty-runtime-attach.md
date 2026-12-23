@@ -4,6 +4,13 @@
 
 The canonical identity is `3911abbb-b2b8-5284-a145-21b18c4482db`. Sprint numbers are host-local. Read the card and linked stories through `bashy sprint` before starting work.
 
+**MVP scope, triaged 2026-12-23.** Sprint 951 builds only keyboard takeover from
+another local terminal: `bashy chat attach ID --control`, over the existing control
+channel (`43eec872b99f`, then `6ee4f6878c54`). Watching, steering and interrupting
+already work. Browser control, remote access, MCP links, screen emulation, new
+verbs and shared DKS code are backlog. The two stories hold the exact scope; the
+rest of this plan is the direction, not the sprint.
+
 ## Outcome
 
 Let the authenticated owner find an already running Bashy-managed interactive terminal, watch from a browser or CLI, give an agent an instruction, take the keyboard, and disconnect. The same application, workspace and process must continue throughout. A remote owner should be able to do this from a phone or laptop over the existing Outpost connection.
@@ -128,8 +135,8 @@ The linked story records carry the acceptance checks. Follow the dependencies be
 | 1 | [Share attachment lifecycle and replay with DKS](todo/eda117a63d1a-agentpty-1-9-share-attachment-lifecycle-and-replay.md) | None | Ordered replay, two viewers, transfer and DKS compatibility |
 | 2 | [Attach to live Unix PTY and Windows ConPTY sessions](todo/76a005ffd8e2-agentpty-2-9-attach-to-live-unix-pty-and-windows-c.md) | 1 | Foreground and captured sessions on Unix and Windows |
 | 3 | [Synchronize terminal screens and bound replay](todo/3cf7449ea461-agentpty-3-9-synchronize-terminal-screens-and-boun.md) | 2 | Accurate late join and bounded slow-client recovery |
-| 4 | [Arbitrate human keyboard control and agent steering](todo/43eec872b99f-agentpty-4-9-arbitrate-human-keyboard-control-and.md) | 2 | Exclusive input, local reclaim and dialog safety |
-| 5 | [Expose session discovery and local CLI attachment](todo/6ee4f6878c54-agentpty-5-9-expose-session-discovery-and-local-cl.md) | 3, 4 | Structured discovery, shell and vi detach |
+| 4 | [Arbitrate human keyboard control and agent steering](todo/43eec872b99f-a-running-session-accepts-one-keyboard-controller.md) | 2 | Exclusive input, local reclaim and dialog safety |
+| 5 | [Expose session discovery and local CLI attachment](todo/6ee4f6878c54-bashy-chat-attach-control-take-the-keyboard-of-a-r.md) | 3, 4 | Structured discovery, shell and vi detach |
 | 6 | [Reuse xterm.js for browser watch, steering and takeover](todo/0d54d0051ea6-agentpty-6-9-reuse-xterm-js-for-browser-watch-stee.md) | 3, 4, 5 | Desktop and mobile browser reconnect |
 | 7 | [Authorize remote owner attachment through Outpost](todo/bb56b45a83fb-agentpty-7-9-authorize-remote-owner-attachment-thr.md) | 6 | Verified owner and negative relay tests |
 | 8 | [Provide MCP discovery and human attachment links](todo/cf2aab126445-agentpty-8-9-provide-mcp-discovery-and-human-attac.md) | 5, 7 | Authenticated links and denied privilege escalation |
