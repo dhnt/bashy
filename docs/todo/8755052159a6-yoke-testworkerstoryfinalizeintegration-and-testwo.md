@@ -3,17 +3,22 @@ id: 8755052159a6
 kind: bug
 title: 'yoke TestWorkerStoryFinalizeIntegration and TestWorkerStoryLaunchClaimsBeforeExecution fail: worker does not submit its committed story'
 seq: 5059
-status: todo
+status: done
 priority: p1
 labels:
     - test
     - yoke
     - weave
 created: 2026-12-22T12:52:03.806605Z
+assignee: agy-gemini4-carbon
 sprint: 967
 sprint_id: 43322e77-4ee4-5e63-a869-7d03a6aa030d
 sprint_title: 'Ready to freeze: two shell bugs, git that never does the wrong thing, green tests'
 points: 3
+closed: 2026-12-24T03:00:51.182387Z
+closed_by: agy-gemini4-carbon
+submitted_by: agy-gemini4-carbon
+submitted: 2026-12-23T23:01:46.344024Z
 ---
 
 Triage 2026-12-23, reproduced on bashy a14e0bb2 / yoke 80b2b106: both still fail, and so does e32c42cd8d69 with the same symptom: a worker's committed story is not submitted. If it is the product, agents' finished work is not being handed in, so settle that first.

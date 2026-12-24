@@ -3,16 +3,21 @@ id: ce328d78eb31
 kind: bug
 title: 'yoke TestNativeAgentsRenderUnchangedBesideBedrockSeeds fails: opencode launch env now carries XDG_DATA_HOME=$HOME/.local/share/bashy-managed'
 seq: 5058
-status: todo
+status: done
 priority: p2
 labels:
     - test
     - yoke
 created: 2026-12-22T12:51:25.685812Z
+assignee: agy-gemini4-carbon
 sprint: 967
 sprint_id: 43322e77-4ee4-5e63-a869-7d03a6aa030d
 sprint_title: 'Ready to freeze: two shell bugs, git that never does the wrong thing, green tests'
 points: 1
+closed: 2026-12-24T03:01:00.759053Z
+closed_by: agy-gemini4-carbon
+submitted_by: agy-gemini4-carbon
+submitted: 2026-12-23T23:01:46.953803Z
 ---
 
 Triage 2026-12-23, reproduced on bashy a14e0bb2 / yoke 80b2b106: still fails. Decide whether the added XDG_DATA_HOME is intended, and fix that side.

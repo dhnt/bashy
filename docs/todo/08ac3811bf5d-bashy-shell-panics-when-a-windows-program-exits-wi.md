@@ -3,15 +3,20 @@ id: 08ac3811bf5d
 kind: bug
 title: bashy shell panics when a Windows program exits with a code whose low byte is 0 (exit 256, PowerShell -File missing = -196608)
 seq: 4998
-status: todo
+status: done
 priority: p0
 labels:
     - windows
 created: 2026-12-21T19:00:55.394322Z
+assignee: agy-gemini4-carbon
 sprint: 967
 sprint_id: 43322e77-4ee4-5e63-a869-7d03a6aa030d
 sprint_title: 'Ready to freeze: two shell bugs, git that never does the wrong thing, green tests'
 points: 3
+closed: 2026-12-24T03:00:28.393701Z
+closed_by: agy-gemini4-carbon
+submitted_by: agy-gemini4-carbon
+submitted: 2026-12-23T23:01:43.074665Z
 ---
 
 MVP, first. The panic is still in the engine (interp/api.go, a non-nil error with a zero code). A 32-bit exit code whose low byte is 0 must not panic and must not read as success. Windows test for 256 and -196608; sealed Bash gate 86/86 both modes.

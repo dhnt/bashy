@@ -3,13 +3,18 @@ id: a7d3c91e5b20
 kind: bug
 title: 'split: K/N chunk forms, -u, --filter and pipes with r/N refused; -x and wide suffix names differ from GNU'
 seq: 5141
-status: todo
+status: done
 priority: p0
 reporter: claude-44adbcd5
 created: 2026-12-24T00:58:11.502204Z
+assignee: agy-gemini4-carbon
 sprint: 967
 sprint_id: 43322e77-4ee4-5e63-a869-7d03a6aa030d
 sprint_title: 'Ready to freeze: two shell bugs, git that never does the wrong thing, green tests'
+closed: 2026-12-24T03:01:16.329487Z
+closed_by: agy-gemini4-carbon
+submitted_by: agy-gemini4-carbon
+submitted: 2026-12-24T01:01:07.042995Z
 ---
 
 Found 2026-12-24 while reviewing 34414a7ca18b (coreutils 51351189): 26 forms

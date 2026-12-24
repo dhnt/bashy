@@ -3,16 +3,21 @@ id: e32c42cd8d69
 kind: bug
 title: 'yoke TestResumeHandoffLaunchAndRollback fails inside an agent session: inherited agent env leaks into the test'
 seq: 4924
-status: todo
+status: done
 priority: p1
 labels:
     - test
 reporter: pool-cpyrvqfmzydyuqnu
 created: 2026-12-20T04:33:49.84828Z
+assignee: agy-gemini4-carbon
 sprint: 967
 sprint_id: 43322e77-4ee4-5e63-a869-7d03a6aa030d
 sprint_title: 'Ready to freeze: two shell bugs, git that never does the wrong thing, green tests'
 points: 1
+closed: 2026-12-24T03:00:56.099876Z
+closed_by: agy-gemini4-carbon
+submitted_by: agy-gemini4-carbon
+submitted: 2026-12-23T23:01:46.647738Z
 ---
 
 MVP: same symptom as 8755052159a6; do them together. Clearing BASHY_* alone was not enough.
