@@ -12,4 +12,6 @@ sprint_id: 39a22065-566c-57f2-982d-14076b4e11e6
 sprint_title: 'Release train: bashy v1.0.0-rc.60, outpost and hosted plane, after Sprints 965, 971 and 972 close'
 ---
 
-Todos 26bff6924d8c (owner-only rooms) and 769054bf640b (details private) are both still open on the board. Test each on the frozen candidate, not only by reading code. Both must pass, or be fixed, before the hosted plane goes live. Record outcomes here in neutral words; details stay in the private folder.
+26bff6924d8c — PASS. Room task access follows the machine's current owner. Evidence from claude-b8cad51d, reviewed by claude-44adbcd5.
+
+769054bf640b — Pending verification on the frozen candidate. Confirm both results on the frozen revisions before deployment. Keep details private.
