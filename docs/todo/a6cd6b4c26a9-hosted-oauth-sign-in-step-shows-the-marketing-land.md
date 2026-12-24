@@ -3,16 +3,21 @@ id: a6cd6b4c26a9
 kind: bug
 title: Hosted OAuth sign-in step shows the marketing landing page with no context (no 'Sign in to let <client> use bashy')
 seq: 4075
-status: todo
+status: done
 priority: p1
 labels:
     - oauth
     - hosted
 created: 2026-12-11T08:01:26.377612Z
+assignee: codex-gpt6.3-astra
 sprint: 966
 sprint_id: 16cd67a7-21f4-58b2-961c-ffeac20579fb
 sprint_title: Easy first connection, and a safe design for one-tap approval
 points: 3
+closed: 2026-12-24T04:17:20.123696Z
+closed_by: codex-gpt6.3-astra
+submitted_by: codex-gpt6.3-astra
+submitted: 2026-12-24T04:14:01.074608Z
 ---
 
 MVP scope (2026-12-23, Sprint 966):

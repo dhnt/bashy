@@ -3,13 +3,18 @@ id: 45b34ab7fcf4
 kind: task
 title: 'hosted MCP read-only tools also advertise destructive (Gemini shows app_open, apps_list, apps_discover, apps_host_list as Destructive + Read-only): set destructiveHint=false explicitly on read-only tools; Google Connected Apps review checks readOnlyHint/destructiveHint'
 seq: 4098
-status: todo
+status: done
 priority: p1
 created: 2026-12-11T17:15:15.394867Z
+assignee: codex-gpt6.3-astra
 sprint: 966
 sprint_id: 16cd67a7-21f4-58b2-961c-ffeac20579fb
 sprint_title: Easy first connection, and a safe design for one-tap approval
 points: 2
+closed: 2026-12-24T04:17:18.196203Z
+closed_by: codex-gpt6.3-astra
+submitted_by: codex-gpt6.3-astra
+submitted: 2026-12-24T04:11:11.834026Z
 ---
 
 MVP scope (2026-12-23, Sprint 966):
