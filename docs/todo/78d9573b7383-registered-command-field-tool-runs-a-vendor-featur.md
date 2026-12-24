@@ -3,16 +3,21 @@ id: 78d9573b7383
 kind: feature
 title: 'Registered command field tool: runs a vendor feature through the managed launcher'
 seq: 5130
-status: todo
+status: done
 priority: p1
 labels:
     - vendor-services
 reporter: claude-opus5.6
 created: 2026-12-23T23:08:59.072623Z
+assignee: claude-fc54dc6e
 sprint: 969
 sprint_id: 3f21b6e6-c0f1-5a84-9508-7a3e438e67c0
 sprint_title: 'Vendor features as registered commands: agents add them as data'
 points: 5
+closed: 2026-12-24T03:20:53.641515Z
+closed_by: claude-fc54dc6e
+submitted_by: claude-fc54dc6e
+submitted: 2026-12-23T23:41:23.569491Z
 ---
 
 Spec: docs/sprint-969-master-execution-plan.md (G1). Repos: yoke, bashy.

@@ -3,16 +3,21 @@ id: 6a26e8b6f440
 kind: bug
 title: 'Seeded vendor commands: resolvable tags, declared effects, and a missing connector is unavailable'
 seq: 5131
-status: todo
+status: done
 priority: p1
 labels:
     - vendor-services
 reporter: claude-opus5.6
 created: 2026-12-23T23:08:59.355145Z
+assignee: claude-fc54dc6e
 sprint: 969
 sprint_id: 3f21b6e6-c0f1-5a84-9508-7a3e438e67c0
 sprint_title: 'Vendor features as registered commands: agents add them as data'
 points: 5
+closed: 2026-12-24T03:20:55.227048Z
+closed_by: claude-fc54dc6e
+submitted_by: claude-fc54dc6e
+submitted: 2026-12-23T23:46:01.529205Z
 ---
 
 Spec: docs/sprint-969-master-execution-plan.md (G3, G4, G5). Repo: yoke.
