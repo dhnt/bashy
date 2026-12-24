@@ -33,3 +33,16 @@ Done when each record has a passing live probe or a recorded failure, the defaul
 Added at handoff, 2026-12-23 (supervisor):
 - S4a: this repository is public. A live calendar, mail or drive probe records outcome, count, time and version only: never a title, name, address, body or link. The same holds for logs and board posts.
 - S4b: agy-image waits for the owner's go if it uses paid credits; ask through bashy approve request, and finish the rest meanwhile.
+
+## Results (2026-12-24, claude 2.1.355, claude-fc54dc6e)
+
+| Record | Probe | Time | Outcome |
+|---|---|---|---|
+| claude-calendar | count of events, next 7 days | 6.2 s | unavailable: not registered |
+| claude-review | one inline function with a planted defect | 5.4 s | success; through `bashy review` in a small repository it found the defect in 9 s and changed nothing |
+| agy-image | not run | - | waits for the owner's go; it may use paid credits |
+
+- claude-calendar: the record is right and the tool was called, but the vendor answered that the calendar connector needs to be connected in the account. The vendor's own connector list says "Connected" all the same. Next: the owner renews that sign-in, then the probe is run again.
+- Neither record needed a Go change.
+- search-claude stays a script. `bashy search` accepts its answer only when the vendor's raw output counts a real web search, and a tool: record's result does not carry that count. With the record it was refused: "did not use WebSearch". Moving it needs a Go change that keeps this check; dropping the check would let an answer from memory pass as a search result.
+- The review door now runs the vendor in the caller's folder. It ran in an empty one, so there was nothing to review.
