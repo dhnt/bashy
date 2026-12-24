@@ -55,7 +55,10 @@ Fix: one checkout path for the front door and the engine. Work out every path th
 - Callers of the library `Checkout`: `pkg/shape/verify` (verify.go) and
   `pkg/src` (fetch, upgrade, patch, branch, pr, declare): green. Callers of
   the engine's checkout: `pkg/weave`, `pkg/feed`, `pkg/sdlc`: green. Outpost
-  imports yoke git; it was not run.
+  calls the library in `git checkout` (cmd/outpost/git.go) and in `build`
+  (build.go): its `TestGit*` are green against the yoke branch, and the built
+  binary keeps staged work on `checkout -b` and refuses a conflicting switch
+  with nothing changed. Outpost gets the fix with its next yoke pin.
 - `pkg/shape` has one red test, `TestProfilePageVerifyRefusesCandidateFixtures`.
   It fails the same way on the base commit (todo `92fc2509ba0c`).
 - bashy `TestGit*` green, with `TestGitCheckoutKeepsLocalWork` new.
