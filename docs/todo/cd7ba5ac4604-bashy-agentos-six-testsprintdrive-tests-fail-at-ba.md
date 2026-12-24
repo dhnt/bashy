@@ -3,12 +3,20 @@ id: cd7ba5ac4604
 kind: test
 title: 'bashy agentos: six TestSprintDrive* tests fail at bashy 30fa0997 (sprint goal add: story matches 2 repos in sprint #1)'
 seq: 4786
-status: todo
+status: done
 priority: p3
 labels:
     - test
 reporter: claude-opus5.5
 created: 2026-12-18T00:01:33.301525Z
+assignee: codex-gpt6.3-astra
+sprint: 973
+sprint_id: 39a22065-566c-57f2-982d-14076b4e11e6
+sprint_title: 'Release train: bashy v1.0.0-rc.60, outpost and hosted plane, after Sprints 965, 971 and 972 close'
+closed: 2026-12-24T10:00:28.328057Z
+closed_by: codex-gpt6.3-astra
+submitted_by: codex-gpt6.3-astra
+submitted: 2026-12-24T10:00:27.304533Z
 ---
 
 Triage 2026-12-23: five of the six tests passed by name on the gate host on 2026-12-23, and the full run's only failure was another test. Confirm the sixth, then close.
