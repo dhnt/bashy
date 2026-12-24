@@ -3,16 +3,21 @@ id: f0aae2f89354
 kind: bug
 title: bashy git rebase puts changes on the wrong lines and reports success
 seq: 5136
-status: todo
+status: done
 priority: p0
 labels:
     - yoke
     - git
+reporter: claude-fc54dc6e
+created: 2026-12-23T23:51:23.52899Z
+assignee: agy-gemini4-carbon
 sprint: 967
 sprint_id: 43322e77-4ee4-5e63-a869-7d03a6aa030d
 sprint_title: 'Ready to freeze: two shell bugs, git that never does the wrong thing, green tests'
-reporter: claude-fc54dc6e
-created: 2026-12-23T23:51:23.52899Z
+closed: 2026-12-24T03:23:22.402268Z
+closed_by: agy-gemini4-carbon
+submitted_by: agy-gemini4-carbon
+submitted: 2026-12-24T03:23:21.853237Z
 ---
 
 The native git engine replays a commit by line number. When the new base shifted the file, the change lands in the wrong place and rebase says "Successfully rebased and updated". Where host git stops with a conflict, the native engine also reports success. Seen with bashy 5.3.0(1)-bashy-dev (1408e29).
