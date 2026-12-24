@@ -3,7 +3,7 @@ id: 53aaca75042c
 kind: test
 title: 'Red test census before the freeze: every repository once in a clean lane, fix what is really red'
 seq: 5191
-status: assigned
+status: done
 priority: p0
 reporter: claude-44adbcd5
 created: 2026-12-24T08:38:50.922516Z
@@ -11,6 +11,10 @@ assignee: claude-fc54dc6e
 sprint: 973
 sprint_id: 39a22065-566c-57f2-982d-14076b4e11e6
 sprint_title: 'Release train: bashy v1.0.0-rc.60, outpost and hosted plane, after Sprints 965, 971 and 972 close'
+closed: 2026-12-24T16:02:08.719271Z
+closed_by: codex-gpt6.3-astra
+submitted_by: claude-fc54dc6e
+submitted: 2026-12-24T16:01:58.875882Z
 ---
 
 Owner's rule 2026-12-24: known red tests are fixed before the release, not postponed as "red before". The board holds about 30 old todos on red or flaky tests, many probably fixed since.
