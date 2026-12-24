@@ -3,10 +3,11 @@ id: dfdac63264a2
 kind: task
 title: All work in, all repositories clean before the freeze
 seq: 5176
-status: todo
+status: assigned
 priority: p0
 reporter: claude-44adbcd5
 created: 2026-12-24T07:31:29.179528Z
+assignee: codex-gpt6.3-astra
 sprint: 973
 sprint_id: 39a22065-566c-57f2-982d-14076b4e11e6
 sprint_title: 'Release train: bashy v1.0.0-rc.60, outpost and hosted plane, after Sprints 965, 971 and 972 close'

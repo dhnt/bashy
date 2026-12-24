@@ -3,15 +3,20 @@ id: a0da1cad713f
 kind: feature
 title: 'Storefront: the confirmation page of a pickup order shows the order and says cash at pickup'
 seq: 5179
-status: todo
+status: done
 priority: p1
 labels:
     - shop
 reporter: instance/b0c5fd5c-40f7-410e-8824-73ddcb8f2919
 created: 2026-12-24T07:56:36.787637Z
+assignee: claude-fc54dc6e
 sprint: 973
 sprint_id: 39a22065-566c-57f2-982d-14076b4e11e6
 sprint_title: 'Release train: bashy v1.0.0-rc.60, outpost and hosted plane, after Sprints 965, 971 and 972 close'
+closed: 2026-12-24T08:39:36.665517Z
+closed_by: codex-gpt6.3-astra
+submitted_by: claude-fc54dc6e
+submitted: 2026-12-24T08:38:13.543197Z
 parent: ed642c41e24a
 depth: 1
 ---

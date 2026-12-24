@@ -3,11 +3,16 @@ id: 9d277f8f27fb
 kind: enhancement
 title: Needs you by outpost with shared sign-in, copy, chain and request context
 seq: 5018
-status: todo
+status: done
 created: 2026-12-21T22:42:25.314039Z
+assignee: codex-gpt6.3-astra
 sprint: 973
 sprint_id: 39a22065-566c-57f2-982d-14076b4e11e6
 sprint_title: 'Release train: bashy v1.0.0-rc.60, outpost and hosted plane, after Sprints 965, 971 and 972 close'
+closed: 2026-12-24T08:39:29.727781Z
+closed_by: codex-gpt6.3-astra
+submitted_by: codex-gpt6.3-astra
+submitted: 2026-12-24T08:38:13.945287Z
 ---
 
 Group by record outpost. One owner sign-in per outpost, approve or reject with optional note, copy command, show asker, chain and reason, expandable 100-word request shared with approve list/show. Test one and two outposts unattended. Prior art: dashboard renderNeeds and accounts copy, steward fixed login destination. Django (BSD-3-Clause) validates next. Adopt only the idea with a local allowlist, no external code. Prevent open redirects, CSRF on decisions and session fixation with fresh cookies.
