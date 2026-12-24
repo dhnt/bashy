@@ -24,10 +24,13 @@ Follows story 974b33f2e8ed, which is closed. The owner allowed one test with AI 
 - The record needed no Go change. It is on bashy branch `feat/agy-image-record`, not merged and not registered.
 - It declares spend, so each call needs `--yes`: with that setting on, a run past the plan's quota takes credits.
 
+## Second probe (2026-12-24 04:48 UTC, agy 1.6.0, credits still off)
+
+Passed in 71.6 s: one real 1024x1024 JPEG, saved in the run folder under agy's own sandbox, matching the request. No credits, purchase or quota message. The first failure was the vendor's capacity.
+
+- The record that passed is unchanged on bashy branch `feat/agy-image-record` (`0aea2569`), shipped as an example record like `claude-review`.
+- `vendor-features add` accepts it in a scratch command store. A call without `--yes` is refused, because it declares spend.
+
 ## Next
 
-One more probe when the vendor has capacity, credits still off:
-
-    bashy vendor-features probe examples/vendor-features/records/agy-image.yaml --yes --expect 'image\.(png|jpg|webp)' -- "a plain blue circle on a white background"
-
-Pass: merge the record and add it. Asked for credits, or quota used up: record it as unavailable without credits.
+The reviewer decides on the merge to bashy main; then close this todo.
