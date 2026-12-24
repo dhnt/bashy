@@ -3,7 +3,7 @@ id: 41e7daeeeec7
 kind: bug
 title: chat steer and mb send show an agent's message as sent by the owner
 seq: 5140
-status: assigned
+status: submitted
 priority: p1
 reporter: claude-44adbcd5
 created: 2026-12-24T00:54:49.639903Z
@@ -11,6 +11,8 @@ assignee: codex-gpt6.3-astra
 sprint: 970
 sprint_id: 8c773beb-4853-595c-987d-03a3ef05b069
 sprint_title: A stopped agent is reported, and a message shows who sent it
+submitted_by: codex-gpt6.3-astra
+submitted: 2026-12-24T02:11:36.89884Z
 ---
 
 Seen 2026-12-24. A reviewer agent sent a decision with `bashy chat steer`. The
@@ -40,3 +42,5 @@ Done when tests cover, for both verbs: a person at a terminal, a registered
 agent, an agent with no registration, and a dispatched worker; in the record,
 in the delivered line and in `chat timeline`. The agent-identity contract gets
 these cases first.
+
+The attended process speaker identifies the person for authorization. Using it alone as the displayed author hides the agent. Steer also discarded the sender stamp when queueing and delivering. Initial regressions found an instance UUID replacing the extension label and frame tests expecting anonymous text. Keep the verified extension label and assert the attribution on authored frames.
