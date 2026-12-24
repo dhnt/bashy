@@ -7,6 +7,7 @@ filing does not authorize starting it. No manager is appointed.
 
 A person can use bashy with the Pi agent and with a Shopify store from
 `bashy/examples/`, and the two open proof gaps of software shaping are closed.
+Added by the owner on 2026-12-23: the data-loss fix in story 7.
 
 ## Why now
 
@@ -99,7 +100,9 @@ cheap.
 | 5 | KI-1: group shaping with a real agent | p2 | The group loop passes once with a real agent; evidence recorded |
 | 6 | `software-shaping.md`: one finished example first, current status table | p2 | Every "shipped" row names current evidence |
 
-Order: 1, 2 and 3 are independent. 4 before 5, since both touch the shape
+| 7 | `bashy git checkout -b` keeps staged changes (`676ed25e`, data loss) | p0 | `-b` and `-B` at HEAD leave the index and working tree untouched, as host git does; tests cover staged, unstaged and untracked changes |
+
+Order: 7 first, since it can destroy any agent's work. 1, 2 and 3 are independent. 4 before 5, since both touch the shape
 surface. 6 last, so its table can cite the results.
 
 **Owner input, later:** a Shopify store to test with (2 and 3) and consent on

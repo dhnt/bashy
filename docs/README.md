@@ -1471,7 +1471,8 @@ to quoted words, and steers and board messages show the agent that sent them.
 
 ## sprint-972-master-execution-plan.md
 
-Sprint 972 (backlog), six stories. A survey of software shaping in dhnt bashy, what
+Sprint 972 (backlog), seven stories. A survey of software shaping in dhnt bashy, what
 was found about Shopify Shell (launched 2026-12-21) and how the two could connect.
 The stories add the Pi agent and a Shopify store to `bashy/examples/`, close the
-shape surface's known issues KI-1 and KI-2, and refresh `software-shaping.md`.
+shape surface's known issues KI-1 and KI-2, refresh `software-shaping.md`, and stop
+`bashy git checkout -b` from discarding staged changes.
