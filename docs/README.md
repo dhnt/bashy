@@ -1468,3 +1468,10 @@ Sprint 970, three stories. bashy detects that a session it runs has stopped on a
 plan limit, a vendor error or a state it cannot leave, marks the session and
 sends one notice to the supervisor. The login-prompt detector no longer reacts
 to quoted words, and steers and board messages show the agent that sent them.
+
+## sprint-972-master-execution-plan.md
+
+Sprint 972 (backlog), six stories. A survey of software shaping in dhnt bashy, what
+was found about Shopify Shell (launched 2026-12-21) and how the two could connect.
+The stories add the Pi agent and a Shopify store to `bashy/examples/`, close the
+shape surface's known issues KI-1 and KI-2, and refresh `software-shaping.md`.
