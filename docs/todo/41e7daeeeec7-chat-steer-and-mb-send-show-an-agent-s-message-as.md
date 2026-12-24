@@ -1,0 +1,38 @@
+---
+id: 41e7daeeeec7
+kind: bug
+title: chat steer and mb send show an agent's message as sent by the owner
+seq: 5140
+status: todo
+priority: p1
+reporter: claude-44adbcd5
+created: 2026-12-24T00:54:49.639903Z
+---
+
+Seen 2026-12-24. A reviewer agent sent a decision with `bashy chat steer`. The
+manager wrote on its card that the decision "reached me from the owner". It had
+not: the agent sent it.
+
+What is recorded:
+
+- `chat steer`: the timeline event has `actor` set to the login name of the
+  person, and the board copy has `from` set to it, with no `identity` at all.
+  Nothing shows that an agent sent it.
+- `mb send`: `from` is the person too, but `identity` names the tool and the
+  session. The delivered line shows only "[mb] from PERSON".
+- `sprint` posts by the same sessions carry the agent's name correctly.
+
+The sending session had `BASHY_AGENT` set to its agent name.
+
+Why it matters: an agent's words are taken for the owner's go. Approvals,
+scope changes and go/no-go answers travel this way.
+
+Wanted: a steer or a board message sent from an agent session shows and records
+the agent, and who started it. The person's name alone appears only when a
+person typed it. When the sender cannot be told, say so; never fall back to the
+person.
+
+Done when tests cover, for both verbs: a person at a terminal, a registered
+agent, an agent with no registration, and a dispatched worker; in the record,
+in the delivered line and in `chat timeline`. The agent-identity contract gets
+these cases first.
