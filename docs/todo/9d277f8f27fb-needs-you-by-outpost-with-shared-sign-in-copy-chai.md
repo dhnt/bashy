@@ -5,9 +5,9 @@ title: Needs you by outpost with shared sign-in, copy, chain and request context
 seq: 5018
 status: todo
 created: 2026-12-21T22:42:25.314039Z
-sprint: 952
-sprint_id: c163ec67-9ae3-54b8-b9f3-f0175e826749
-sprint_title: 'rc.59 follow-ups: Windows exit-code panic (first, before the certification freeze), then bashy git parity 2'
+sprint: 973
+sprint_id: 39a22065-566c-57f2-982d-14076b4e11e6
+sprint_title: 'Release train: bashy v1.0.0-rc.60, outpost and hosted plane, after Sprints 965, 971 and 972 close'
 ---
 
 Group by record outpost. One owner sign-in per outpost, approve or reject with optional note, copy command, show asker, chain and reason, expandable 100-word request shared with approve list/show. Test one and two outposts unattended. Prior art: dashboard renderNeeds and accounts copy, steward fixed login destination. Django (BSD-3-Clause) validates next. Adopt only the idea with a local allowlist, no external code. Prevent open redirects, CSRF on decisions and session fixation with fresh cookies.
@@ -17,3 +17,5 @@ TestNeedsContext exposed a product gap. RaiseNeed stores only sanitizePrompt(tit
 ## Recovery in Sprint 973
 
 Story dfdac63264a2 carries this work forward on cleanup-973-needs. See the [HITL contract](https://github.com/qiangli/bashy/commit/a965e54f) and the [board changes](https://github.com/qiangli/yoke/commit/d74df943) with [review corrections](https://github.com/qiangli/yoke/commit/e10afcdd).
+
+Originally filed in Sprint 952. Delivered in yoke fbec0b82 and 7467bc70 and Bashy 4d9856e2 and dd719c37. The focused webconsole, ask, team and git tests and all 13 browser cases passed. Awaiting Sprint 973 acceptance.
