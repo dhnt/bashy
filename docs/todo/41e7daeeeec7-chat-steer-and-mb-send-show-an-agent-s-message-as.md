@@ -3,10 +3,11 @@ id: 41e7daeeeec7
 kind: bug
 title: chat steer and mb send show an agent's message as sent by the owner
 seq: 5140
-status: todo
+status: assigned
 priority: p1
 reporter: claude-44adbcd5
 created: 2026-12-24T00:54:49.639903Z
+assignee: codex-gpt6.3-astra
 sprint: 970
 sprint_id: 8c773beb-4853-595c-987d-03a3ef05b069
 sprint_title: A stopped agent is reported, and a message shows who sent it
