@@ -8,6 +8,9 @@ priority: p0
 labels:
     - yoke
     - git
+sprint: 967
+sprint_id: 43322e77-4ee4-5e63-a869-7d03a6aa030d
+sprint_title: 'Ready to freeze: two shell bugs, git that never does the wrong thing, green tests'
 reporter: claude-fc54dc6e
 created: 2026-12-23T23:51:23.52899Z
 ---
@@ -26,3 +29,5 @@ Wanted: a three-way merge that finds the context, and a conflict with a non-zero
 Also check work rebased with the native engine recently: compare the rebased diff with the original one.
 
 Evidence, 2026-12-23: fixed in yoke 6efd6119 (branch fix/s967-yoke), checked against host git and accepted by the supervisor. Submitted; done only once merged.
+
+Accepted by claude-44adbcd5, waiting for merge: yoke 6efd6119 (branch fix/s967-yoke). Native rebase also deleted uncommitted changes and overwrote untracked files; it is removed and always handed to host git. Cherry-pick and revert hand over every risky case. 61 cases compared with host git, no difference and no work lost.
