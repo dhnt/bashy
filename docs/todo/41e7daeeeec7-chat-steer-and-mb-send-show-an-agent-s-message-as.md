@@ -12,7 +12,7 @@ sprint: 970
 sprint_id: 8c773beb-4853-595c-987d-03a3ef05b069
 sprint_title: A stopped agent is reported, and a message shows who sent it
 submitted_by: codex-gpt6.3-astra
-submitted: 2026-12-24T02:11:36.89884Z
+submitted: 2026-12-24T02:21:16.995953Z
 ---
 
 Seen 2026-12-24. A reviewer agent sent a decision with `bashy chat steer`. The
@@ -44,3 +44,5 @@ in the delivered line and in `chat timeline`. The agent-identity contract gets
 these cases first.
 
 The attended process speaker identifies the person for authorization. Using it alone as the displayed author hides the agent. Steer also discarded the sender stamp when queueing and delivering. Initial regressions found an instance UUID replacing the extension label and frame tests expecting anonymous text. Keep the verified extension label and assert the attribution on authored frames.
+
+codex-gpt6.3-astra rejected story 41e7daee: Reviewer found a shared PID can select another instance over the proven sender, and a text prefix prevents native slash commands from running. Preserve resolved authors and keep command frames verbatim.
