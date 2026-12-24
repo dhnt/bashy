@@ -34,3 +34,34 @@ Causes:
 4. With Create set, the library function writes the branch reference without looking whether it exists.
 
 Fix: one checkout path for the front door and the engine. Work out every path that differs between the current and the target commit first; refuse, naming the files, if one has staged, unstaged or untracked work; otherwise change only those paths, and move the references last. Paths that do not differ are never touched.
+
+## Submission (2026-12-23)
+
+- yoke branch `s972-676ed25e`, commit `4a81b75`; bashy branch
+  `s972-676ed25e`, commit `847aeea`. The bashy branch builds once its yoke
+  pin carries `CheckoutArgs`; it was tested against the yoke branch through a
+  temporary modfile.
+- Correction: the comparison has 80 cases, not 160. Stray error lines of the
+  script were counted as equal cases. Before the fix: 25 equal, 15 succeeded
+  with a different result (14 of them lost staged work), 40 refused with a
+  different result. After: all 80 equal, run with the built binary.
+- yoke `git`: whole package green on macOS. `TestCheckoutKeepsLocalWork` has
+  378 cases against host git (18 local states, 21 forms); before the fix 233
+  of its then 342 cases failed. `TestCheckoutSpecialStatesMatchHostGit` covers
+  another worktree, detached HEAD, an unmerged index, exec bit, symlinks, a
+  nested repository and names that differ in case.
+  `TestCheckoutPartialWriteKeepsHead` breaks a write half way and restores
+  from the message.
+- Callers of the library `Checkout`: `pkg/shape/verify` (verify.go) and
+  `pkg/src` (fetch, upgrade, patch, branch, pr, declare): green. Callers of
+  the engine's checkout: `pkg/weave`, `pkg/feed`, `pkg/sdlc`: green. Outpost
+  imports yoke git; it was not run.
+- `pkg/shape` has one red test, `TestProfilePageVerifyRefusesCandidateFixtures`.
+  It fails the same way on the base commit (todo `92fc2509ba0c`).
+- bashy `TestGit*` green, with `TestGitCheckoutKeepsLocalWork` new.
+- Visible change: the front door prints git's messages and exit codes. Four
+  older assertions that named the old refusal or wording were updated, and
+  one test now breaks an object to make a write fail, because an empty
+  directory in the way no longer does.
+- Not run yet: Linux (the test binary is cross-built) and the agent-identity
+  judge. Both wait for the gate lane.
