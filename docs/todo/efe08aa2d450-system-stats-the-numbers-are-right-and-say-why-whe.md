@@ -3,13 +3,18 @@ id: efe08aa2d450
 kind: bug
 title: 'System stats: the numbers are right and say why when they are not'
 seq: 4460
-status: todo
+status: done
 priority: p1
 created: 2026-12-15T00:22:50.334975Z
+assignee: zcode-glm-5.4
 sprint: 968
 sprint_id: 0ee03783-2440-5f4f-94f5-1ee875e41726
 sprint_title: 'Sprint board: clear system stats, one image each'
 points: 3
+closed: 2026-12-24T06:55:28.435967Z
+closed_by: claude-44adbcd5
+submitted_by: zcode-glm-5.4
+submitted: 2026-12-23T23:44:11.948762Z
 ---
 
 Scope for Sprint 968 (2026-12-23), checked against today's readings. The original report is below.

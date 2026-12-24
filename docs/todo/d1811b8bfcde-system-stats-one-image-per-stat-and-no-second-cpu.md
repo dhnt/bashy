@@ -3,15 +3,20 @@ id: d1811b8bfcde
 kind: bug
 title: 'System stats: one image per stat, and no second CPU, memory and disk block'
 seq: 5128
-status: todo
+status: done
 priority: p1
 labels:
     - ui
 created: 2026-12-23T22:38:56.973844Z
+assignee: zcode-glm-5.4
 sprint: 968
 sprint_id: 0ee03783-2440-5f4f-94f5-1ee875e41726
 sprint_title: 'Sprint board: clear system stats, one image each'
 points: 2
+closed: 2026-12-24T06:55:26.460553Z
+closed_by: claude-44adbcd5
+submitted_by: zcode-glm-5.4
+submitted: 2026-12-23T23:19:30.036577Z
 ---
 
 Owner, 2026-12-23: "use only one image to show the numbers instead of two, it is ugly", and "also remove the duplicate stats for" cpu, memory and disk.

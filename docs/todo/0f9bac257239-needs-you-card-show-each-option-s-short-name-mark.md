@@ -3,14 +3,19 @@ id: 0f9bac257239
 kind: enhancement
 title: 'Needs-you card: show each option''s short name, mark the default, and say what Decline all does'
 seq: 4762
-status: todo
+status: done
 priority: p1
 labels:
     - ui
 created: 2026-12-17T17:07:11.252025Z
+assignee: zcode-glm-5.4
 sprint: 968
 sprint_id: 0ee03783-2440-5f4f-94f5-1ee875e41726
 sprint_title: 'Sprint board: clear system stats, one image each'
+closed: 2026-12-24T06:55:34.308285Z
+closed_by: claude-44adbcd5
+submitted_by: zcode-glm-5.4
+submitted: 2026-12-24T05:42:01.385885Z
 ---
 
 Sprint 968 scope (2026-12-23, the owner asked again: "no details for needs you"). One shared card, all of the original text below, and:
