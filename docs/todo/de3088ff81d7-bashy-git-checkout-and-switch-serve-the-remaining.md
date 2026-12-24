@@ -19,6 +19,8 @@ is refused and changes nothing, so no work is lost:
 - checkout -b NAME --track REMOTE/BRANCH, checkout -t REMOTE/BRANCH
 - checkout - and switch -
 - checkout --orphan NAME
+- checkout -f REV with a local change, when REV adds a new directory: fails
+  with "entry not found" (go-git; the engine only, seen on main too)
 - checkout -b NAME on a branch with no commit yet
 - checkout REV -- FILE and checkout REV FILE
 
