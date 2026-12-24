@@ -30,6 +30,10 @@ software shaping), what should three everyday experiences be?
   the team space app, at `niwota.info/teamspace/OWNER/GROUP`, the team
   counterpart of the personal page.
 
+**Amended 2026-12-24:** the local Today page also gets a chat with the person's
+assistant. This is a deliberate exception to the owner's rule of 2026-12-14 that
+nothing else is added to it; see [design-today-team.md](design-today-team.md).
+
 ## What exists
 
 Read at source on 2026-12-08; nothing was run except `--help` on the commands
