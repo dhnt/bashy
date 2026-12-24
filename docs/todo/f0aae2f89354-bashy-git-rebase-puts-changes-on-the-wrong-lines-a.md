@@ -24,3 +24,5 @@ Real case: yoke 42a74192 onto acd33fec. Two checks in pkg/toolcmd/print.go and r
 Wanted: a three-way merge that finds the context, and a conflict with a non-zero exit when it cannot. Check cherry-pick, stash apply and pull --rebase for the same engine. Until fixed, the native engine should refuse rebase and name `bashy git rebase --external=true`: a refusal is safe, a wrong success is not.
 
 Also check work rebased with the native engine recently: compare the rebased diff with the original one.
+
+Evidence, 2026-12-23: fixed in yoke 6efd6119 (branch fix/s967-yoke), checked against host git and accepted by the supervisor. Submitted; done only once merged.
