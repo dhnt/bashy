@@ -3,17 +3,22 @@ id: 6ee4f6878c54
 kind: feature
 title: 'bashy chat attach --control: take the keyboard of a running session'
 seq: 4992
-status: todo
+status: done
 priority: p1
 labels:
     - agentpty
 created: 2026-12-21T18:37:59.988283Z
+assignee: muse-wonder
 sprint: 951
 sprint_id: 3911abbb-b2b8-5284-a145-21b18c4482db
 sprint_title: AgentPTY — Runtime terminal attachment, human intervention and remote browser access
 depends:
     - 43eec872b99f
 points: 5
+closed: 2026-12-24T00:48:06.974481Z
+closed_by: muse-wonder
+submitted_by: muse-wonder
+submitted: 2026-12-23T21:27:08.296005Z
 ---
 
 MVP scope (triaged 2026-12-23; this part is what to build):

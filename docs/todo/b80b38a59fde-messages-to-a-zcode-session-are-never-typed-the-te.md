@@ -3,15 +3,20 @@ id: b80b38a59fde
 kind: bug
 title: 'Messages to a zcode session are never typed: the terminal''s own replies count as a half-typed line'
 seq: 5129
-status: todo
+status: done
 priority: p0
 labels:
     - agents
 created: 2026-12-23T22:43:02.536682Z
+assignee: muse-wonder
 sprint: 951
 sprint_id: 3911abbb-b2b8-5284-a145-21b18c4482db
 sprint_title: Take the keyboard of a running agent session from another terminal
 points: 2
+closed: 2026-12-24T00:48:08.754085Z
+closed_by: muse-wonder
+submitted_by: muse-wonder
+submitted: 2026-12-23T22:50:17.70959Z
 ---
 
 Seen on 2026-12-23 on the dev box, bashy 1408e29e (yoke ac800ad8): a sprint handoff and a `bashy chat steer` to a fresh, idle zcode session stayed "pending" for over ten minutes. The session showed an empty prompt. Nothing told the sender why.
