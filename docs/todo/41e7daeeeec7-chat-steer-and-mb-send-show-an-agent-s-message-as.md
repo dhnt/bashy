@@ -46,3 +46,5 @@ these cases first.
 The attended process speaker identifies the person for authorization. Using it alone as the displayed author hides the agent. Steer also discarded the sender stamp when queueing and delivering. Initial regressions found an instance UUID replacing the extension label and frame tests expecting anonymous text. Keep the verified extension label and assert the attribution on authored frames.
 
 codex-gpt6.3-astra rejected story 41e7daee: Reviewer found a shared PID can select another instance over the proven sender, and a text prefix prevents native slash commands from running. Preserve resolved authors and keep command frames verbatim.
+
+The Linux gate at Bashy ee2efae6 showed the shortcut fake receiving attributed PING and quit lines. It expected bare quit as a command. Keep PING as an attributed text assertion and use the native /quit command for teardown. This exercises both delivery rules without exempting a plain word from attribution.
