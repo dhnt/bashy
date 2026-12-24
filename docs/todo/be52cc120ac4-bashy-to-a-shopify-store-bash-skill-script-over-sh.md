@@ -3,7 +3,7 @@ id: be52cc120ac4
 kind: feature
 title: 'bashy to a Shopify store: Bash# skill-script over shopify store execute'
 seq: 5161
-status: submitted
+status: done
 priority: p1
 labels:
     - examples
@@ -12,6 +12,8 @@ assignee: claude-opus5.6
 sprint: 972
 sprint_id: f06c6c92-db3b-5615-aabe-6278402c4fab
 sprint_title: 'Shopify Shell and Pi: comparison published, both connected in examples, two shaping gaps closed'
+closed: 2026-12-24T07:46:31.639008Z
+closed_by: claude-opus5.6
 submitted_by: claude-opus5.6
 submitted: 2026-12-24T07:36:37.366945Z
 ---

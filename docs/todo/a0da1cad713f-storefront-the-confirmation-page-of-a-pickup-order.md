@@ -9,6 +9,9 @@ labels:
     - shop
 reporter: instance/b0c5fd5c-40f7-410e-8824-73ddcb8f2919
 created: 2026-12-24T07:56:36.787637Z
+sprint: 973
+sprint_id: 39a22065-566c-57f2-982d-14076b4e11e6
+sprint_title: 'Release train: bashy v1.0.0-rc.60, outpost and hosted plane, after Sprints 965, 971 and 972 close'
 parent: ed642c41e24a
 depth: 1
 ---

@@ -3,7 +3,7 @@ id: 676ed25e7a5b
 kind: bug
 title: bashy git checkout silently discards staged changes, and -b moves an existing branch (data loss)
 seq: 5165
-status: submitted
+status: done
 priority: p0
 labels:
     - git
@@ -12,6 +12,8 @@ assignee: claude-opus5.6
 sprint: 972
 sprint_id: f06c6c92-db3b-5615-aabe-6278402c4fab
 sprint_title: 'Shopify Shell and Pi: comparison published, both connected in examples, two shaping gaps closed'
+closed: 2026-12-24T07:46:26.479803Z
+closed_by: claude-opus5.6
 submitted_by: claude-opus5.6
 submitted: 2026-12-24T07:13:04.154081Z
 ---

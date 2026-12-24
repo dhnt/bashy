@@ -3,7 +3,7 @@ id: a163795b986b
 kind: feature
 title: 'Pi agent in examples/fleet: tool recipe, guide and offline check'
 seq: 5159
-status: submitted
+status: done
 priority: p1
 labels:
     - examples
@@ -12,6 +12,8 @@ assignee: claude-fc54dc6e
 sprint: 972
 sprint_id: f06c6c92-db3b-5615-aabe-6278402c4fab
 sprint_title: 'Shopify Shell and Pi: comparison published, both connected in examples, two shaping gaps closed'
+closed: 2026-12-24T07:46:28.114396Z
+closed_by: claude-opus5.6
 submitted_by: claude-fc54dc6e
 submitted: 2026-12-24T07:17:16.284662Z
 ---
