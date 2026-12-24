@@ -3,7 +3,7 @@ id: 5866b8bac32f
 kind: task
 title: 'Design: one-tap approval that no agent can answer for the person'
 seq: 4617
-status: submitted
+status: done
 priority: p1
 created: 2026-12-16T04:00:33.119825Z
 assignee: codex-gpt6.3-astra
@@ -13,6 +13,8 @@ sprint_title: Easy first connection, and a safe design for one-tap approval
 depends:
     - 652e4cadc516
 points: 3
+closed: 2026-12-24T04:21:26.707852Z
+closed_by: codex-gpt6.3-astra
 submitted_by: codex-gpt6.3-astra
 submitted: 2026-12-24T04:15:16.269418Z
 ---
