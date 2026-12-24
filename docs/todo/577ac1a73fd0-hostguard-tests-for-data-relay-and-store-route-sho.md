@@ -3,13 +3,14 @@ id: 577ac1a73fd0
 kind: task
 title: hostguard tests for data relay and store route should go through the real start functions
 seq: 1798145994
-status: todo
+status: done
 priority: p2
 labels:
     - security
     - test
     - sprint-973
-created: 2026-12-24T20:59:54.000000Z
+created: 2026-12-24T20:59:54Z
+closed: 2026-12-24T23:28:51.581694Z
 ---
 
 After the release (Sprint 973 follow-up).
