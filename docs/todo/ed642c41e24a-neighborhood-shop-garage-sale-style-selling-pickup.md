@@ -8,6 +8,9 @@ priority: p1
 labels:
     - shop
 created: 2026-12-24T07:53:13.882465Z
+sprint: 974
+sprint_id: 59e3105c-933a-5054-9b6f-5713d7035575
+sprint_title: 'First real paid run: a test shop with one-tap payment, and one job on Freelancer.com in both directions'
 ---
 
 Owner direction, 2026-12-23: the first real shop is garage-sale style. (a) Buyers in the near neighborhood pick up. (b) Others pay extra for shipping. It can sell home-made food, used items and hand crafts ("Etsy, but pickup"). It avoids head-on competition with eBay or Shopify, and it could bring many people on board.
