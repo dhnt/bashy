@@ -1,0 +1,51 @@
+{
+  "report": {"source":"S1","dependencies":"D1","fixture":"F1","venue":"V1","compiler":"C1"},
+  "events": [
+    {"op":"propose","id":"team/reuse@1","parent":"27","name":"CAN-REUSE",
+     "author":"collector","scope":"team","fields":["source","dependencies","fixture","venue"],
+     "criterion":"Decide applicability of an existing report, without rerunning the test.",
+     "cases":[
+       {"kind":"N","expect":"reused"},
+       {"kind":"Q","change":{"fixture":""},"expect":"ask fixture"},
+       {"kind":"F","change":{"dependencies":"D2"},"expect":"rerun dependencies"}
+     ]},
+    {"op":"adopt","id":"team/reuse@1","reviewer":"reviewer"},
+    {"op":"use","id":"team/reuse@1","expect":"reused"},
+    {"op":"propose","id":"other/reuse@1","parent":"27","name":"CAN-REUSE",
+     "scope":"other","author":"visitor","fields":["source"],
+     "criterion":"Check only source identity for a source inventory.",
+     "cases":[
+       {"kind":"N","expect":"reused"},
+       {"kind":"Q","change":{"source":""},"expect":"ask source"},
+       {"kind":"F","change":{"source":"S2"},"expect":"rerun source"}
+     ]},
+    {"op":"adopt","id":"other/reuse@1","reviewer":"peer"},
+    {"op":"translate","id":"team/reuse@1","target":"other/reuse@1","expect":"clarify"},
+    {"op":"retire","id":"team/reuse@1","reason":"Compiler identity now affects results."},
+    {"op":"use","id":"team/reuse@1","expect":"blocked"},
+    {"op":"propose","id":"team/reuse@2","parent":"27","previous":"team/reuse@1","name":"CAN-REUSE",
+     "scope":"team","author":"newcomer","fields":["source","dependencies","fixture","venue","compiler"],
+     "criterion":"Include compiler identity for compiled test evidence.",
+     "cases":[
+       {"kind":"N","expect":"reused"},
+       {"kind":"Q","change":{"compiler":""},"expect":"ask compiler"},
+       {"kind":"F","change":{"compiler":"C2"},"expect":"rerun compiler"}
+     ]},
+    {"op":"adopt","id":"team/reuse@2","reviewer":"peer"},
+    {"op":"use","id":"team/reuse@2","change":{"compiler":"C2"},"expect":"rerun compiler"},
+    {"op":"propose","id":"team/docs@1","parent":"27","previous":"team/reuse@1","name":"CAN-REUSE-DOCS",
+     "scope":"team","author":"newcomer","fields":["source","dependencies","fixture","venue"],
+     "criterion":"Use only for documentation checks with no compiler.",
+     "cases":[
+       {"kind":"N","expect":"reused"},
+       {"kind":"Q","change":{"venue":""},"expect":"ask venue"},
+       {"kind":"F","change":{"fixture":"F2"},"expect":"rerun fixture"}
+     ]},
+    {"op":"adopt","id":"team/docs@1","reviewer":"peer"},
+    {"op":"use","id":"team/docs@1","change":{"fixture":"F2"},"expect":"rerun fixture"},
+    {"op":"history","id":"team/reuse@1","change":{"compiler":"C2"},"expect":"reused"},
+    {"op":"retire","id":"team/reuse@2","reason":"Reviewer withdrew validation after a changed toolchain."},
+    {"op":"use","id":"team/reuse@2","expect":"blocked"},
+    {"op":"expand","fields":["source","dependencies","fixture","venue","compiler"],"change":{"compiler":"C2"},"expect":"rerun compiler"}
+  ]
+}

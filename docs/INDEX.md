@@ -358,3 +358,7 @@
 - `sprint-969-master-execution-plan.md` — Sprint 969 (backlog): vendor features (slash commands, connectors, media) added as registered command records through the managed launcher; one new field, a discovery skill-script and three proving records
 - `sprint-970-master-execution-plan.md` — Sprint 970: a session stopped by a vendor error or plan limit is reported to its supervisor, no false login prompt, and messages show their real sender
 - `sprint-972-master-execution-plan.md` — Sprint 972 (backlog): software shaping survey, findings on Shopify Shell, and seven stories: connect the Pi agent and a Shopify store in examples, close two shaping proof gaps, fix a git data loss
+
+- [s945-literature.md](s945-literature.md) — Sprint 945 search record and comparison with prior work on transfer, commitments and cost.
+- [s945-catalog/README.md](s945-catalog/README.md) — Sprint 945 catalog replay with participant roles and historical checks.
+- [s945-protocol.md](s945-protocol.md) — Sprint 945 methods, power sensitivity, scoring and independent review.

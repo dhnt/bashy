@@ -29,6 +29,8 @@ even when the board lists S945.1 first.
 | S945.5 | `876061aa4906` | S945.2, S945.3, S945.4, S945.8 | Publish an evidence-linked decision table and request the three owner decisions. |
 | S945.9 | `4b1b4536a052` | S945.5, S945.8 | Prepare a human-approved paper and independently reproduced research package for submission. |
 
+[Literature review](s945-literature.md) · [Catalog replay](s945-catalog/README.md) · [Methods and review dispositions](s945-protocol.md)
+
 ## Research design before the harness freeze
 
 Start publication preparation in S945.6 and S945.7. S945.9 depends on the

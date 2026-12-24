@@ -1,0 +1,31 @@
+id,family,initiator,counterparty
+01,Supervision,manager,worker
+02,Delegation,assigner,worker
+03,Governance,policy owner,team member
+04,Authorization,requester,authorized owner
+05,Escalation,blocked worker,decision maker
+06,Accountability,auditor,action owner
+07,Coordination,dependency consumer,producer
+08,Collaboration,patch author,coauthor
+09,Cooperation,platform tester,coverage coordinator
+10,Synchronization,baseline publisher,consumer
+11,Handoff,predecessor,successor
+12,Resource allocation,bidder,allocator
+13,Discovery,requester,candidate peer
+14,Information exchange,reader,source custodian
+15,Consultation,requester,expert
+16,Teaching,teacher,newcomer
+17,Joint reasoning,first observer,second observer
+18,Collective memory,lesson author,later reader
+19,Deliberation,option proposer,decision group
+20,Critique,reviewer,author
+21,Negotiation,reservation requester,resource holder
+22,Consensus,voter,quorum recorder
+23,Arbitration,parties in dispute,independent arbiter
+24,Competition,contestants,evaluator
+25,Identity and trust,introducer,recipient
+26,Commitment,promisor,beneficiary
+27,Verification,submitter,independent reviewer
+28,Notification,event producer,subscriber
+29,Recovery,interrupted worker,recovery agent
+30,Communication repair,sender,receiver

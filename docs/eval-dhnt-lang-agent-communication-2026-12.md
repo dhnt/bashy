@@ -9,7 +9,7 @@ and does not repeat it.
 
 Updated 2026-12-21. [Design, taxonomy and 90 case outlines](dhnt-language-evolution.md) · [Nine-story execution plan](sprint-945-master-execution-plan.md).
 The sections below distinguish repository observations, external research
-and proposed experiments. There are no measured Sprint 945 outcomes yet.
+and proposed experiments. The offline pilot has been checked. No live model outcome has been measured.
 
 ## 1. What "dhnt-lang" means in this repository
 
@@ -136,7 +136,7 @@ The owner asked for the communication to be measured in three channels. The resu
 |---|---|---|
 | A. person → agent | Which band and model best turns a person's plain words into the right sentence or skill-script, and asks the right question instead of guessing? | The "translator" model at the front door |
 | B. agent ↔ agent, same band | Do peers of one band, across vendors, pass work more reliably in Bash# than in plain language? | The message form between peers; peer delegation per band |
-| C. premier → lower band | How low can a premier model delegate in Bash# and still get the work back right, per kind of work? | The delegation floor per situation |
+| C. premier → lower band | Which tested receivers reach 14/16 across all situations? | Lowest qualifying tested band per sender and format |
 
 **Bands are the fleet ladder's L1–L5** (`yoke/pkg/fleet/ladder.go`).
 
@@ -229,6 +229,10 @@ the break. Allow every band to propose improvements and test teaching in both
 directions. Require inspectable definitions, reversible local adoption and
 permission checks independent of language. No external code was taken.
 
+The [focused literature review](s945-literature.md) traces prior work on
+protocol adoption, cross-model transfer, changing environments and costs.
+The [protocol](s945-protocol.md) records the independent methods review.
+
 ## 9. Decision record awaiting evidence
 
 | Decision | Required evidence | Current state |
@@ -240,3 +244,66 @@ permission checks independent of language. No external code was taken.
 
 S945.5 adds evidence links, failure todos and owner decisions here. Report
 unsupported cells explicitly. Preserve raw logs outside the public record.
+
+## 10. Offline evidence and live preflight • 2026-12-22
+
+The pilot materials are on the [Bashy review branch at eb23eef6](https://github.com/qiangli/bashy/tree/eb23eef6de848a29cc4ad711780a201cf293c0fa/examples/sentence-exam).
+The reviewed design is at umbrella revision `ea6921e0`. No deployed pin or
+routing rule changes here. See [protocol v0.2](s945-protocol.md) for review
+decisions and [the catalog fixtures](s945-catalog/README.md) for extensions.
+
+| Question | Evidence and replay | Limit |
+|---|---|---|
+| Can a new family reuse a comparison? | Catalog test checks 30 families, 90 case outlines, an 18-event history and six invalid histories. | Additional effects still require broker checks. |
+| Is the experimental schedule consistent? | Assignment seed 945 generates 736 blocks and 992 arm assignments with 1,504 nominal sessions. Rebuilding and verifying the template matched. | Names are unresolved until a live manifest is approved. |
+| Does scoring replay? | Full example tree tests and vet passed locally. New pilot, analysis, scheduling and evolution tests and vet also passed in a clean Linux gate archive. The 72-record dry ledger reproduced the report byte for byte. | Scripted responses use gold. This establishes bookkeeping, not model accuracy. |
+| Can the experiment detect costs after turnover? | Seed 945 produced 216 synthetic relays. Direct and replayed summaries matched locally and on the Linux gate. See the [simulator assumptions](https://github.com/qiangli/bashy/tree/eb23eef6de848a29cc4ad711780a201cf293c0fa/examples/sentence-exam/evolution). | All scripted policies solve the cases by construction. Cost units count words, time is modeled and vendor token efficiency remains unknown. |
+
+For each simulated direction, conventional prose, fixed controlled English
+and evolving conventions used 1,938, 738 and 654 modeled units over 24
+successes each. The evolving policy also spent more simulated time on
+teaching and maintenance. Changing the assumed teaching cost changes the
+result. This is an example of a tradeoff the benchmark must capture, not
+evidence for choosing the evolving policy.
+
+The first wrapper smoke failed because its direct Go invocation was
+unavailable in the managed shell. The wrapper now uses the Bashy Go tool.
+Open, link and no-book dry runs passed. An independent review identified
+trust in stored scores, missing receiver state and ambiguous timeouts.
+Replay now reconstructs the decisions from recorded turns, verifies the
+state and receipt, and rejects edited evidence. Indeterminate launch
+failures require infrastructure review. These checks do not authenticate
+provider records. The Linux gate used a source archive of the example and
+its pinned reference with Go 1.27.5. Its development runner reported missing
+source metadata before successfully invoking Go. This isolated test did
+not run the full product integration or release gates.
+
+### Remaining decisions before live measurements
+
+The gate catalog lacked the planned Codex gpt6.3-astra, Claude haiku5.5 and
+Genie gpt-oss:20b entries. Codex gpt6.2-astra is a possible L4 replacement
+subject to independent fixture review and binding verification. No equivalent
+L2 Claude or L1 Genie binding was listed. Using another Kimi wrapper for an
+L2 pair would not establish cross-vendor performance. Model registration
+alone does not confirm tool installation, authentication or available quota.
+
+| Channel | Missing coverage | Baseline open-book calls before retries |
+|---|---|---:|
+| A | Three translator bindings unresolved | 480–960 |
+| B | L1, L2 and L4 pairs affected | 960–1,280 |
+| C | One sender and the L1 receiver affected | 576–768 |
+
+These ranges assume a complete first pass with one translator call per
+request or a sender, receiver and acknowledgement per relay, plus at most
+one repair. Early failures can use fewer calls. A full repeat of every
+assignment would double the upper estimate from 3,008 to 6,016. Only
+missing cases qualify for a single retry. Link mode requires a separate
+lookup allowance. Without verified rates, quota, token ceilings and
+metered authorization there is no defensible monetary estimate.
+
+Keep the full design pending a verified roster, or explicitly authorize
+a smaller exploratory cohort with a separate manifest and revised power
+assessment. Do not turn absent cells into failures, infer a cross-band
+floor from incomplete coverage or rank cost from partial usage. No live
+cell, channel decision, publication approval or production action is
+implied by this preflight.

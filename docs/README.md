@@ -1476,3 +1476,15 @@ was found about Shopify Shell (launched 2026-12-21) and how the two could connec
 The stories add the Pi agent and a Shopify store to `bashy/examples/`, close the
 shape surface's known issues KI-1 and KI-2, refresh `software-shaping.md`, and stop
 `bashy git checkout -b` from discarding staged changes.
+
+## s945-literature.md
+
+Sprint 945 traces 13 prior contributions and distinguishes existing results from an open question about retaining correct authorized behavior after agent and environment changes.
+
+## s945-catalog/README.md
+
+The offline replay verifies the 90 catalog outlines, participant roles, local adoption, retirement, cross-society ambiguity and historical interpretation. Includes negative controls.
+
+## s945-protocol.md
+
+The Sprint 945 pilot protocol defines scoring, missing data, assignments, power limits, reporting and review dispositions before live measurements.

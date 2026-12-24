@@ -174,5 +174,6 @@ If version 2 fails, roll back to the explicit comparison including the compiler.
 Retain both revisions and their decisions. A later taxonomy split can link
 old cases to new children without rewriting the original classifications.
 
-This is a proposed data extension using existing comparisons. S945.1 and
-S945.8 must demonstrate it with fixtures before claiming implementation.
+The [offline catalog replay](s945-catalog/README.md) checks these comparison
+rules, history and withdrawal using synthetic records. Whether agents learn
+and apply the distinction independently remains an empirical question.
