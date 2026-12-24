@@ -3,19 +3,24 @@ id: 3dcc085216c6
 kind: story
 title: 'S898.7 Sandbox row: stand-in assistant, hub and two outposts with no satellite; seat, message, reply, approval; non-owner and unconfirmed hub change refused'
 seq: 4586
-status: ready
+status: done
 priority: p1
 labels:
     - gateway
 reporter: claude-fable5.2
 created: 2026-12-15T22:23:53.28583Z
+assignee: agy-gemini4-carbon
 sprint: 965
 sprint_id: 7c1b26a0-ca02-54bb-b3d0-428d961badbe
 sprint_title: 'Both demos work on current code: Riverside Bikes and the on-call elf (Santa Mode)'
 points: 3
+closed: 2026-12-24T07:14:46.398173Z
+closed_by: agy-gemini4-carbon
 prepared_by: codex-gpt6-astra
 prepared: 2026-12-16T17:49:28.560728Z
 prepared_digest: sha256:674a40eb61df53f48ee8ef07eb331db72c00b8eaa768598008879330b9a9a187
+submitted_by: agy-gemini4-carbon
+submitted: 2026-12-24T03:41:19.363127Z
 ---
 
 MVP scope (2026-12-23, moved from Sprint 910; this part is what to do):

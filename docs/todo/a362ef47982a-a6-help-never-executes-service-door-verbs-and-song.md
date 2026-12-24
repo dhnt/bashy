@@ -3,14 +3,19 @@ id: a362ef47982a
 kind: bug
 title: 'A6 --help never executes: service-door verbs and song print usage and exit 0'
 seq: 4731
-status: todo
+status: done
 priority: p1
 reporter: claude-fable5.2
 created: 2026-12-17T10:26:36.270479Z
+assignee: agy-gemini4-carbon
 sprint: 965
 sprint_id: 7c1b26a0-ca02-54bb-b3d0-428d961badbe
 sprint_title: 'Both demos work on current code: Riverside Bikes and the on-call elf (Santa Mode)'
 points: 2
+closed: 2026-12-24T07:14:44.006359Z
+closed_by: agy-gemini4-carbon
+submitted_by: agy-gemini4-carbon
+submitted: 2026-12-24T03:36:55.327927Z
 ---
 
 MVP scope (2026-12-23, moved from Sprint 919; this part is what to do):

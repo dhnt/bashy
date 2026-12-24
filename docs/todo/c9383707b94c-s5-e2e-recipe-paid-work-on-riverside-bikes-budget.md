@@ -3,15 +3,19 @@ id: c9383707b94c
 kind: test
 title: 'S5 E2E recipe-paid-work on Riverside Bikes: budget to payout, agents only, fakes only'
 seq: 4784
-status: todo
+status: done
 priority: p1
 reporter: claude-opus5.5
 created: 2026-12-17T23:34:50.277494Z
-assignee: codex-e7fdbc75
+assignee: agy-gemini4-carbon
 sprint: 965
 sprint_id: 7c1b26a0-ca02-54bb-b3d0-428d961badbe
 sprint_title: 'Both demos work on current code: Riverside Bikes and the on-call elf (Santa Mode)'
 points: 3
+closed: 2026-12-24T07:39:24.777267Z
+closed_by: agy-gemini4-carbon
+submitted_by: agy-gemini4-carbon
+submitted: 2026-12-24T07:39:24.11575Z
 ---
 
 MVP scope (2026-12-23, moved from Sprint 928; this part is what to do):

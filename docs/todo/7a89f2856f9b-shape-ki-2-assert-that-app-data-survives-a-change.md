@@ -3,11 +3,12 @@ id: 7a89f2856f9b
 kind: test
 title: 'Shape KI-2: assert that app data survives a change and a restore'
 seq: 5162
-status: todo
+status: assigned
 priority: p2
 labels:
     - shaping
 created: 2026-12-24T05:55:11.068931Z
+assignee: claude-fc54dc6e
 sprint: 972
 sprint_id: f06c6c92-db3b-5615-aabe-6278402c4fab
 sprint_title: 'Shopify Shell and Pi: comparison published, both connected in examples, two shaping gaps closed'
