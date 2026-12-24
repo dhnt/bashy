@@ -7,6 +7,9 @@ status: todo
 priority: p1
 reporter: claude-44adbcd5
 created: 2026-12-24T00:54:49.639903Z
+sprint: 970
+sprint_id: 8c773beb-4853-595c-987d-03a3ef05b069
+sprint_title: A stopped agent is reported, and a message shows who sent it
 ---
 
 Seen 2026-12-24. A reviewer agent sent a decision with `bashy chat steer`. The

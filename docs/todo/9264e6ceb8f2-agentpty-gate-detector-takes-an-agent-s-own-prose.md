@@ -10,6 +10,9 @@ labels:
     - agents
 reporter: claude-2de4b155
 created: 2026-12-22T01:38:47.700491Z
+sprint: 970
+sprint_id: 8c773beb-4853-595c-987d-03a3ef05b069
+sprint_title: A stopped agent is reported, and a message shows who sent it
 ---
 
 Seen 2026-12-21 on the release manager session for rc.59, twice: 16:30-16:50 and from 17:05 PST. The session quoted a failed push's error, whose text is one of the phrases in yoke pkg/agentpty/gate.go authGateSignatures (line 107; matched around line 496). The detector matched it in the screen tail and treated the session as waiting at a vendor credential prompt. bashy then refused every steer to it, so the supervisor could not answer it. The publish step had to be handed to another agent.

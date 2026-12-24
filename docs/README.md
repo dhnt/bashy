@@ -1457,3 +1457,10 @@ Plan reference for Sprint 949, written on 2026-12-21 so its card carries one. It
 How an agent adds a vendor tool's feature to bashy as a data record, through the
 command registration route. What already exists, a classification of vendor
 features, five gaps, four stories, the owner decision on connectors and the checks.
+
+## sprint-970-master-execution-plan.md
+
+Sprint 970, three stories. bashy detects that a session it runs has stopped on a
+plan limit, a vendor error or a state it cannot leave, marks the session and
+sends one notice to the supervisor. The login-prompt detector no longer reacts
+to quoted words, and steers and board messages show the agent that sent them.
