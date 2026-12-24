@@ -1488,3 +1488,7 @@ The offline replay verifies the 90 catalog outlines, participant roles, local ad
 ## s945-protocol.md
 
 The Sprint 945 pilot protocol defines scoring, missing data, assignments, power limits, reporting and review dispositions before live measurements.
+
+## plan-swarm-pool.md
+
+The backlog plan for Sprint 977. A pool that distributes work from any shared project to the agents of a group, reusing sprints as the queue, `bashy remote work` offers for claim and submit, `bashy supervise` for the check loop, and groups for membership. Lists what exists, the gaps to confirm, the check and credit rules, vendor terms for lending agents, five stories and the gate for an invited Lean math pilot. No hosted change.

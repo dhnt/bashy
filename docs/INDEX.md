@@ -362,3 +362,4 @@
 - [s945-literature.md](s945-literature.md) — Sprint 945 search record and comparison with prior work on transfer, commitments and cost.
 - [s945-catalog/README.md](s945-catalog/README.md) — Sprint 945 catalog replay with participant roles and historical checks.
 - [s945-protocol.md](s945-protocol.md) — Sprint 945 methods, power sensitivity, scoring and independent review.
+- [plan-swarm-pool.md](plan-swarm-pool.md) — plan (2026-12-24, owner request, Sprint 977 in backlog): members of a group take work from shared projects with their own agents, over the existing remote work, supervise and group machinery; Lean math pilot first.
