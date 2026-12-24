@@ -12,7 +12,7 @@ sprint: 970
 sprint_id: 8c773beb-4853-595c-987d-03a3ef05b069
 sprint_title: A stopped agent is reported, and a message shows who sent it
 submitted_by: codex-gpt6.3-astra
-submitted: 2026-12-24T02:06:54.829662Z
+submitted: 2026-12-24T02:15:58.469547Z
 ---
 
 Seen 2026-12-24, twice within 20 minutes; the owner found both and called it a
@@ -64,3 +64,11 @@ vendors, and the two must-not cases stay silent.
 - Muse Code documents an [append-only event log](https://dev.meta.ai/docs/muse-code/interactive) and [hooks including StopFailure and PostCompact](https://dev.meta.ai/docs/muse-code/extending). Use the existing session.jsonl without installing hooks. The 00:58:45Z sample had a runtime.session event context_compaction_fallback with reason hard_threshold_failed and can_continue false, then a failed terminal event for the same run containing HTTP 403. A summary fallback or tool error in isolation is insufficient. The observed recorded_at unit is Unix microseconds.
 - These are observed fields, not promises of format stability. Match only the launched vendor session. Missing or unfamiliar records cannot establish failure. Require independent still-screen evidence in that case. Emit allowlisted phrases and time data only.
 - Prefer a supplied offset or epoch. Only for ZCode, an unzoned reset can be interpreted as UTC+08 if strictly inside the future stated window, including the end. This is an inference, not a documented zone. Label the sample result 03:44:58Z inferred. Otherwise keep the original safe date text and mark reset unknown. Allow steering after the inferred time or after the entire window for an unknown time. Neither proves recovery. Clear on success, or at a verified reset. A later failed turn can notify again. A transient error remains steerable.
+
+codex-gpt6.3-astra rejected story c4e81f7a: Reviewer reproduced stale bindings on conversation reset and a lost notice on card write error. Track the exact vendor process across conversations and retry card writes independently of notices.
+
+### Reset evidence and review, 2026-12-24
+
+- The old watcher pinned the first log stream and could miss a later conversation. The pinned ZCode CLI source (a4b44451) implements /new by replacing the app in tui-prompt-handler.ts. create-app.ts allocates a session and registers it. sqlite-session-store.ts records session_id and process_id in session_runtime_presence. A second bootstrap with the same directory is insufficient. Read only the unique session for the PTY child PID, falling back to the screen if the table is absent, ambiguous or inaccessible. No reliance on an echoed slash command.
+- The [Muse interactive guide](https://dev.meta.ai/docs/muse-code/interactive) describes /clear and /new. A local session.started event linked the previous session stream. Both logs had runtime.session.route_facts with matching process IDs. Follow the newest route for the launched PID and ignore late rows from earlier streams. Never pair compaction evidence across streams.
+- A failed room card update also returned before notification. Retry the mark independently of sending the notice.
