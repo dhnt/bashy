@@ -100,7 +100,7 @@ cheap.
 | 5 | KI-1: group shaping with a real agent | p2 | The group loop passes once with a real agent; evidence recorded |
 | 6 | `software-shaping.md`: one finished example first, current status table | p2 | Every "shipped" row names current evidence |
 
-| 7 | `bashy git checkout -b` keeps staged changes (`676ed25e`, data loss) | p0 | `-b` and `-B` at HEAD leave the index and working tree untouched, as host git does; tests cover staged, unstaged and untracked changes |
+| 7 | `bashy git checkout` never loses local work (`676ed25e`, data loss) | p0 | `-b`, `-B` and a plain branch switch match host git for staged, unstaged, untracked and staged-deleted files, with and without a start point; a real conflict refuses and touches nothing |
 
 Order: 7 first, since it can destroy any agent's work. 1, 2 and 3 are independent. 4 before 5, since both touch the shape
 surface. 6 last, so its table can cite the results.
