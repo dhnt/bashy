@@ -1,5 +1,7 @@
 # Design: security of a person's approval given through a vendor assistant
 
+> **Update approved 2026-12-23.** [One tap for one decision](design-one-tap-approval.md) supersedes the confirmation and delivery rules below. Browsers and assistants can open a request. Only a protected prompt or paired app can take the answer.
+
 Owner question, 2026-12-16. Story `6571a4450693`, Sprint 898.
 
 A person answers a person-only request (deploy, spend, access) from the

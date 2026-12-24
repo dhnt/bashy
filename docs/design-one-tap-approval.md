@@ -1,6 +1,8 @@
 # One tap for one decision
 
-Sprint 966 · 5866b8bac32f · proposal for owner approval
+Sprint 966 · 5866b8bac32f · approved by the owner on 2026-12-23
+
+**Design approval only.** Only the small proof in step 1 may be planned next, in a later sprint. Ask the owner again and wait for permission before starting it. Steps 2–4 require a new owner decision after the proof.
 
 ## What changes from [16 December](design-remote-approval-security.md)?
 
@@ -13,7 +15,7 @@ Sprint 966 · 5866b8bac32f · proposal for owner approval
 1. Require the protected prompt or paired app, even if work must wait? **Yes.**
 2. Reserve both Allow and Deny for the person, even with delegation? **Yes.**
 3. Permit delegation only for work safe for any local agent to decide? **Yes.**
-4. Require a separate service and move execution credentials under it? **Yes.**
+4. Require a separate service and move execution credentials under it? **Yes, in principle.** Where a typed password can elevate the login, reserved approvals stay off. The small proof must test whether a captured password permits elevation.
 5. Use a simulated person only in the isolated paid-work demo? **Yes.**
 
 ## When I say yes in chat

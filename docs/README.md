@@ -1296,6 +1296,10 @@ withdrawn.
 
 Plan (2026-12-15) for a release the owner can test from a vendor assistant on a phone: what is live and what is not, what already works through the gateway, eight gaps with evidence, two stages (deploy what is merged; then the assistant seat from the phone, Sprint 898), the owner's checklist and three decisions.
 
+## design-one-tap-approval.md
+
+[One tap for one decision](design-one-tap-approval.md) records the owner’s decisions of 2026-12-23 on protected confirmation, delegation and isolation. Only a small proof may be planned next. Starting it requires fresh permission.
+
 ## design-remote-approval-security.md
 
 Security design (2026-12-16) for answering a person-only request from Needs-you through a third-party vendor assistant: a tool call is never an approval; the answer is a signature from the person's own device, verified by the outpost, with the hub only a carrier. Lists thirteen concerns with their prevention, the settings, the sandbox validation tests and the known limit.
