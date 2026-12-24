@@ -3,7 +3,7 @@ id: d6ac00152047
 kind: bug
 title: 'Four red tests in examples/site and examples/desk: old source folder, and the form''s outdated core digest'
 seq: 5189
-status: submitted
+status: done
 priority: p1
 reporter: claude-44adbcd5
 created: 2026-12-24T08:26:48.103165Z
@@ -11,6 +11,8 @@ assignee: claude-opus5.6
 sprint: 973
 sprint_id: 39a22065-566c-57f2-982d-14076b4e11e6
 sprint_title: 'Release train: bashy v1.0.0-rc.60, outpost and hosted plane, after Sprints 965, 971 and 972 close'
+closed: 2026-12-24T15:26:20.266718Z
+closed_by: codex-gpt6.3-astra
 submitted_by: claude-opus5.6
 submitted: 2026-12-24T11:54:10.363894Z
 ---
