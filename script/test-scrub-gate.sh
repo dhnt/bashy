@@ -4,7 +4,7 @@ set -euo pipefail
 
 script_dir=$(cd "$(dirname "$0")" && pwd)
 gate="$script_dir/scrub-gate.sh"
-git_bin=$(command -v git)
+git_bin=$(type -P git)
 
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
@@ -107,3 +107,26 @@ EOF
 chmod +x "$tmp/bin-fail/git"
 expect_fail "failing-git-staged" "scrub-gate: REFUSED" env -C "$r6" PATH="$tmp/bin-fail:/usr/bin:/bin" bash "$gate"
 expect_fail "failing-git-all" "scrub-gate: REFUSED" env -C "$r6" PATH="$tmp/bin-fail:/usr/bin:/bin" bash "$gate" --all
+
+# 7. Made-up API keys are refused wherever one can start; a name that only
+# contains "sk-" passes. The prefix is split so this file holds no key.
+r7="$tmp/keys"
+new_repo "$r7"
+k="sk"
+k="${k}-aB3dE5gH7jK9mN1pQ3sT5vW7"
+q="'"
+n=0
+for line in "$k" "KEY=$k" "\"$k\"" "$q$k$q" "key $k" "my_$k" "https://example.com/?key=$k" \
+  "https://example.com/$k/x" "Bearer:$k" "(${k})" 'log\n'"$k" "	$k" \
+  "https://example.com/?key%3D$k" "%22$k" '\u0022'"$k" '\x22'"$k" \
+  "${k/-/-ant-}" "KEY=${k/-/-ant-}" "x${k/-/-ant-}" "x${k/-/-proj-}" \
+  "x${k/-/-svcacct-}" "x${k/-/-admin-}"; do
+  n=$((n + 1))
+  printf '%s\n' "$line" > "$r7/key.txt"
+  "$git_bin" -C "$r7" add key.txt
+  expect_fail "made-up-key-$n" "scrub-gate: REFUSED" env -C "$r7" bash "$gate"
+done
+printf '%s\n' "- [should-i-ask-or-decide-alone-who-decides](pages/should-i-ask-or-decide-alone-who-decides.md)" \
+  "task-management-for-many-agents" > "$r7/key.txt"
+"$git_bin" -C "$r7" add key.txt
+expect_pass "page-name-with-sk" env -C "$r7" bash "$gate"

@@ -72,7 +72,10 @@ builtin_patterns=(
   # credentials
   'gh[pousr]_[A-Za-z0-9]{20,}'
   'github_pat_[A-Za-z0-9_]{20,}'
-  'sk-(ant-)?[A-Za-z0-9_-]{20,}'
+  # "sk-" inside a word is a name (should-i-ask-...), not a key. An escaped
+  # character (\n, \x22, \u0022, %3D) ends in a letter or digit but is an edge.
+  '(^|[^A-Za-z0-9]|\\[nrt]|\\x[0-9A-Fa-f]{2}|\\u[0-9A-Fa-f]{4}|%[0-9A-Fa-f]{2})sk-[A-Za-z0-9_-]{20,}'
+  'sk-(ant|proj|svcacct|admin)-[A-Za-z0-9_-]{20,}'
   'xox[abpr]-[A-Za-z0-9-]{10,}'
   'AKIA[0-9A-Z]{16}'
   'SG\.[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}'
