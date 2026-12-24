@@ -15,7 +15,7 @@ sprint: 970
 sprint_id: 8c773beb-4853-595c-987d-03a3ef05b069
 sprint_title: A stopped agent is reported, and a message shows who sent it
 submitted_by: codex-gpt6.3-astra
-submitted: 2026-12-24T01:50:52.449578Z
+submitted: 2026-12-24T01:53:05.071649Z
 ---
 
 Seen 2026-12-21 on the release manager session for rc.59, twice: 16:30-16:50 and from 17:05 PST. The session quoted a failed push's error, whose text is one of the phrases in yoke pkg/agentpty/gate.go authGateSignatures (line 107; matched around line 496). The detector matched it in the screen tail and treated the session as waiting at a vendor credential prompt. bashy then refused every steer to it, so the supervisor could not answer it. The publish step had to be handed to another agent.
@@ -27,3 +27,6 @@ Test: a screen tail whose last message quotes each signature inside agent prose 
 Focused red: TestQuotedGateSignatures held ordinary prose, fenced output and quoted tool rows because ClassifyGate flattened the screen and matched substrings.
 First implementation lost cursor-positioned trust prompts by normalizing rows twice, and missed a selected trust option after a redraw. Preserve the row layout once and keep the selected dialog held.
 An un-fenced Tool output heading followed by a signature still held the session in the extended case. Treat the labelled block as transcript text.
+Review cases on a238c8c8 reproduced missed boxed, wrapped, partial-fence and device dialogs. A prose row starting with a login phrase also held. Use nearby live choices as layout evidence.
+
+codex-gpt6.3-astra rejected story 9264e6ce: Review found missed boxed, wrapped, partial fence and device flow prompts. Retain all supplied layouts as A-83 regression assertions.
