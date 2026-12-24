@@ -3,9 +3,10 @@ id: 335094d0caab
 kind: test
 title: agentos baseline failure in TestSuperviseFindingSandbox
 seq: 4846
-status: todo
+status: done
 reporter: instance/0e718929-249b-462a-bb9e-08865f4b85c7
 created: 2026-12-18T22:57:25.238374Z
+closed: 2026-12-24T10:17:37.577567Z
 parent: ed2945e6ca0e
 depth: 1
 ---

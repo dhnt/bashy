@@ -3,9 +3,10 @@ id: 7ba109de2626
 kind: test
 title: agentos baseline failure in TestConfirmHarnessLoop
 seq: 4833
-status: todo
+status: done
 reporter: instance/0e718929-249b-462a-bb9e-08865f4b85c7
 created: 2026-12-18T22:40:59.76188Z
+closed: 2026-12-24T10:17:54.695405Z
 parent: 93b2de720fd6
 depth: 1
 ---

@@ -3,9 +3,10 @@ id: aa93c524ad67
 kind: test
 title: agentos baseline failure in TestAutopilotOverrideOnce
 seq: 4827
-status: todo
+status: done
 reporter: instance/0e718929-249b-462a-bb9e-08865f4b85c7
 created: 2026-12-18T22:40:57.23002Z
+closed: 2026-12-24T10:18:11.871951Z
 parent: 93b2de720fd6
 depth: 1
 ---

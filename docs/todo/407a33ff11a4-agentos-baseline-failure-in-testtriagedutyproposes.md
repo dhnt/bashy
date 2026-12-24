@@ -3,9 +3,10 @@ id: 407a33ff11a4
 kind: test
 title: agentos baseline failure in TestTriageDutyProposesDispatchWhenAutoOff
 seq: 4849
-status: todo
+status: done
 reporter: instance/0e718929-249b-462a-bb9e-08865f4b85c7
 created: 2026-12-18T22:59:00.249553Z
+closed: 2026-12-24T10:17:41.530715Z
 parent: ed2945e6ca0e
 depth: 1
 ---

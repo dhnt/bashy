@@ -3,9 +3,10 @@ id: 3ab8aba89659
 kind: test
 title: agentos baseline failure in TestFrontDoorPanicFeedback
 seq: 4838
-status: todo
+status: done
 reporter: instance/0e718929-249b-462a-bb9e-08865f4b85c7
 created: 2026-12-18T22:43:20.444584Z
+closed: 2026-12-24T10:17:39.671684Z
 parent: 93b2de720fd6
 depth: 1
 ---

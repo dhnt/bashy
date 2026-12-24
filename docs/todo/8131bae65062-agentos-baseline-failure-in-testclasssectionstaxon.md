@@ -3,9 +3,10 @@ id: 8131bae65062
 kind: test
 title: agentos baseline failure in TestClassSectionsTaxonomy
 seq: 4828
-status: todo
+status: done
 reporter: instance/0e718929-249b-462a-bb9e-08865f4b85c7
 created: 2026-12-18T22:40:57.67397Z
+closed: 2026-12-24T10:17:56.641452Z
 parent: 93b2de720fd6
 depth: 1
 ---

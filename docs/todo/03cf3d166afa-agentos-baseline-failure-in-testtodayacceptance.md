@@ -3,9 +3,10 @@ id: 03cf3d166afa
 kind: test
 title: agentos baseline failure in TestTodayAcceptance
 seq: 4847
-status: todo
+status: done
 reporter: instance/0e718929-249b-462a-bb9e-08865f4b85c7
 created: 2026-12-18T22:57:25.612871Z
+closed: 2026-12-24T10:17:35.726496Z
 parent: 93b2de720fd6
 depth: 1
 ---

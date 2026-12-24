@@ -3,9 +3,10 @@ id: ce5cadfda888
 kind: test
 title: agentos baseline failure in TestSelfShapingE2E
 seq: 4844
-status: todo
+status: done
 reporter: instance/0e718929-249b-462a-bb9e-08865f4b85c7
 created: 2026-12-18T22:43:22.953746Z
+closed: 2026-12-24T10:18:19.447393Z
 parent: 93b2de720fd6
 depth: 1
 ---

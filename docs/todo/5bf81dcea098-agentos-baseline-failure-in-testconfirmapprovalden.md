@@ -3,9 +3,10 @@ id: 5bf81dcea098
 kind: test
 title: agentos baseline failure in TestConfirmApprovalDenyStaysRefused
 seq: 4830
-status: todo
+status: done
 reporter: instance/0e718929-249b-462a-bb9e-08865f4b85c7
 created: 2026-12-18T22:40:58.511049Z
+closed: 2026-12-24T10:17:47.202329Z
 parent: 93b2de720fd6
 depth: 1
 ---

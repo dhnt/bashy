@@ -3,9 +3,10 @@ id: ad159b9c5bd7
 kind: test
 title: agentos baseline failure in TestGenieMCPNotice
 seq: 4841
-status: todo
+status: done
 reporter: instance/0e718929-249b-462a-bb9e-08865f4b85c7
 created: 2026-12-18T22:43:21.699434Z
+closed: 2026-12-24T10:18:13.840275Z
 parent: 93b2de720fd6
 depth: 1
 ---

@@ -3,13 +3,16 @@ id: d6ac00152047
 kind: bug
 title: 'Four red tests in examples/site and examples/desk: old source folder, and the form''s outdated core digest'
 seq: 5189
-status: todo
+status: submitted
 priority: p1
 reporter: claude-44adbcd5
 created: 2026-12-24T08:26:48.103165Z
+assignee: claude-opus5.6
 sprint: 973
 sprint_id: 39a22065-566c-57f2-982d-14076b4e11e6
 sprint_title: 'Release train: bashy v1.0.0-rc.60, outpost and hosted plane, after Sprints 965, 971 and 972 close'
+submitted_by: claude-opus5.6
+submitted: 2026-12-24T11:54:10.363894Z
 ---
 
 Owner's rule 2026-12-24: known red tests are fixed before the release, not postponed.

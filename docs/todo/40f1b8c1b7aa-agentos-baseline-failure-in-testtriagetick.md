@@ -3,9 +3,10 @@ id: 40f1b8c1b7aa
 kind: test
 title: agentos baseline failure in TestTriageTick
 seq: 4850
-status: todo
+status: done
 reporter: instance/0e718929-249b-462a-bb9e-08865f4b85c7
 created: 2026-12-18T22:59:00.623718Z
+closed: 2026-12-24T10:17:43.381703Z
 parent: ed2945e6ca0e
 depth: 1
 ---

@@ -3,9 +3,10 @@ id: 611d8c8b0998
 kind: test
 title: agentos baseline failure in TestConfirmResumeAnswers
 seq: 4834
-status: todo
+status: done
 reporter: instance/0e718929-249b-462a-bb9e-08865f4b85c7
 created: 2026-12-18T22:41:00.193076Z
+closed: 2026-12-24T10:17:51.00242Z
 parent: 93b2de720fd6
 depth: 1
 ---

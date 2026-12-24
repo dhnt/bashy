@@ -3,9 +3,10 @@ id: a2ec99764edf
 kind: test
 title: agentos baseline failure in TestShapingMVPE2E
 seq: 4845
-status: todo
+status: done
 reporter: instance/0e718929-249b-462a-bb9e-08865f4b85c7
 created: 2026-12-18T22:43:23.371166Z
+closed: 2026-12-24T10:18:09.979148Z
 parent: 93b2de720fd6
 depth: 1
 ---

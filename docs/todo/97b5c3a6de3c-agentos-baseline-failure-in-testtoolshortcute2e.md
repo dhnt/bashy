@@ -3,9 +3,10 @@ id: 97b5c3a6de3c
 kind: test
 title: agentos baseline failure in TestToolShortcutE2E
 seq: 4848
-status: todo
+status: done
 reporter: instance/0e718929-249b-462a-bb9e-08865f4b85c7
 created: 2026-12-18T22:58:59.860843Z
+closed: 2026-12-24T10:18:07.988627Z
 parent: 93b2de720fd6
 depth: 1
 ---
