@@ -46,3 +46,4 @@ Added at handoff, 2026-12-23 (supervisor):
 - Neither record needed a Go change.
 - search-claude stays a script. `bashy search` accepts its answer only when the vendor's raw output counts a real web search, and a tool: record's result does not carry that count. With the record it was refused: "did not use WebSearch". Moving it needs a Go change that keeps this check; dropping the check would let an answer from memory pass as a search result.
 - The review door now runs the vendor in the caller's folder. It ran in an empty one, so there was nothing to review.
+- Round 2: the claude-review record let `git diff`, `git log` and `git show` write a file with `--output`. That flag is now denied. Live in a throwaway repository, six ways to write a file were denied and none appeared; `git diff --external=true HEAD` still ran. The prompt asks for `--external=true` until every install has the fix for 7d2ee7f00ab5. Probed again: success, 6.1 s.
