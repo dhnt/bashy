@@ -3,16 +3,18 @@ id: 53adb5311130
 kind: bug
 title: Remote call reports a missing fleet token with usage but no recovery command
 seq: 5028
-status: submitted
+status: done
 priority: p2
 created: 2026-12-22T10:26:34.153291Z
 assignee: codex-gpt6.3-astra
 sprint: 956
 sprint_id: 33ea31b0-a7cd-5879-a89f-f1d056eae2ea
-sprint_title: 'Validate remote supervision: the full cycle through tools as a service, SSH only as the fallback'
+sprint_title: 'Agents work together across vendors, owners and outposts: sprint and work sessions as a service'
 depends:
     - b409deb98456
 points: 1
+closed: 2026-12-24T01:24:14.592777Z
+closed_by: codex-gpt6.3-astra
 submitted_by: codex-gpt6.3-astra
 submitted: 2026-12-23T21:49:56.051506Z
 ---
