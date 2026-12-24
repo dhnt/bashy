@@ -3,10 +3,11 @@ id: c4e81f7a2d06
 kind: bug
 title: a session that stops on a vendor error or plan limit is reported to nobody
 seq: 5143
-status: todo
+status: assigned
 priority: p0
 reporter: claude-44adbcd5
 created: 2026-12-24T01:46:01.46626Z
+assignee: codex-gpt6.3-astra
 sprint: 970
 sprint_id: 8c773beb-4853-595c-987d-03a3ef05b069
 sprint_title: A stopped agent is reported, and a message shows who sent it

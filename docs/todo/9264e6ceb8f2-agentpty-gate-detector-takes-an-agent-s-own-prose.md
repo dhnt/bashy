@@ -3,16 +3,19 @@ id: 9264e6ceb8f2
 kind: bug
 title: agentpty gate detector takes an agent's own prose for a vendor credential prompt, so supervisors cannot steer it
 seq: 5021
-status: todo
+status: submitted
 priority: p1
 labels:
     - yoke
     - agents
 reporter: claude-2de4b155
 created: 2026-12-22T01:38:47.700491Z
+assignee: codex-gpt6.3-astra
 sprint: 970
 sprint_id: 8c773beb-4853-595c-987d-03a3ef05b069
 sprint_title: A stopped agent is reported, and a message shows who sent it
+submitted_by: codex-gpt6.3-astra
+submitted: 2026-12-24T01:50:52.449578Z
 ---
 
 Seen 2026-12-21 on the release manager session for rc.59, twice: 16:30-16:50 and from 17:05 PST. The session quoted a failed push's error, whose text is one of the phrases in yoke pkg/agentpty/gate.go authGateSignatures (line 107; matched around line 496). The detector matched it in the screen tail and treated the session as waiting at a vendor credential prompt. bashy then refused every steer to it, so the supervisor could not answer it. The publish step had to be handed to another agent.
@@ -20,3 +23,7 @@ Cause: the signatures match anywhere in the screen tail, including the agent's o
 Workaround in use: agents avoid ending a message with those phrases ('credential' or 'token' instead).
 Expected: a quoted error in the agent's own text does not raise the credential gate; the gate keys on the vendor tool's prompt layout or state, not on free text. The supervisor can steer the session.
 Test: a screen tail whose last message quotes each signature inside agent prose (and inside a tool-output block) does not raise the gate; a real vendor credential prompt still does.
+
+Focused red: TestQuotedGateSignatures held ordinary prose, fenced output and quoted tool rows because ClassifyGate flattened the screen and matched substrings.
+First implementation lost cursor-positioned trust prompts by normalizing rows twice, and missed a selected trust option after a redraw. Preserve the row layout once and keep the selected dialog held.
+An un-fenced Tool output heading followed by a signature still held the session in the extended case. Treat the labelled block as transcript text.
