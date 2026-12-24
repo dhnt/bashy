@@ -4,13 +4,25 @@ kind: enhancement
 title: 'Needs-you card: show each option''s short name, mark the default, and say what Decline all does'
 seq: 4762
 status: todo
-priority: p2
+priority: p1
 labels:
     - ui
 created: 2026-12-17T17:07:11.252025Z
+sprint: 968
+sprint_id: 0ee03783-2440-5f4f-94f5-1ee875e41726
+sprint_title: 'Sprint board: clear system stats, one image each'
 ---
 
-Triage 2026-12-23: a clearer card; the demos work without it.
+Sprint 968 scope (2026-12-23, the owner asked again: "no details for needs you"). One shared card, all of the original text below, and:
+
+1. The card opens to the details: who asks, in plain words what happened or will run, what each answer does, the sprint or todo it belongs to, and what it may cost. Same fields as `bashy approve show`.
+2. A report that needs no decision (kind info or triage from the automatic error intake) is never drawn as a decision. It stands apart, folded, with its count and one "Clear all reports" button.
+3. A report whose text is fully redacted is not sent to a person at all: it stays in the host intake (see abf74abba84e for the redaction itself).
+4. An open request never closes or changes under the reader while the board refreshes.
+
+Prior art: inside, `approve show` and the shared card part (eea58459, 69cfb091); outside, GitHub's review requests and phone notification groups keep reports apart from actions. Only the idea is taken. Pitfall: a clear-all must never answer an approval, a decision or a tagged request (money, credentials, security, access, delete, deploy).
+
+Tests: one per point, on the shared part and on the page; clear-all with one real approval among five reports leaves the approval open.
 
 ## Original text
 
