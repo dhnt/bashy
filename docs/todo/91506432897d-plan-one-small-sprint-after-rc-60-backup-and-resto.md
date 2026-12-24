@@ -11,4 +11,4 @@ created: 2026-12-24T08:10:56.784267Z
 
 Owner's go 2026-12-24. Starts after Sprint 973 (rc.60) closes; nothing in the release waits on it. First step is the prior-art look (what bashy and outpost already have for each of the three), then the smallest set of stories.
 
-Not in this sprint: the separate weekly copy of the hosted service's data. The owner moved it to after the formal v1.0.0 (own todo).
+Not in this sprint: the weekly copy at a second provider; it is todo 914ef01aea86 in Sprint 128 (v1.0.0).
