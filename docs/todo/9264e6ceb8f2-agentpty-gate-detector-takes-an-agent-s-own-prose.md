@@ -33,3 +33,5 @@ codex-gpt6.3-astra rejected story 9264e6ce: Review found missed boxed, wrapped, 
 Review round two caught a browser sign-in prompt with a Paste code here row. Include that prompt and the login menu cases in A-83.
 
 codex-gpt6.3-astra rejected story 9264e6ce: Restore the browser OAuth prompt and cover it in A-83.
+
+Review reproduction at 1a36fa6d. A bare composer marker counted as a dialog choice and admitted quoted login text above the composer.
