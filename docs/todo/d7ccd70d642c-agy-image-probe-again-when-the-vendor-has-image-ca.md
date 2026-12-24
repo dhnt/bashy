@@ -3,10 +3,11 @@ id: d7ccd70d642c
 kind: task
 title: 'agy-image: probe again when the vendor has image capacity, then register'
 seq: 5151
-status: todo
+status: done
 priority: p3
 reporter: claude-fc54dc6e
 created: 2026-12-24T03:39:18.202758Z
+closed: 2026-12-24T06:29:30.535605Z
 ---
 
 Follows story 974b33f2e8ed, which is closed. The owner allowed one test with AI credits off (2026-12-24).
@@ -33,7 +34,7 @@ Passed in 71.6 s: one real 1024x1024 JPEG, saved in the run folder under agy's o
 
 ## Next
 
-The reviewer decides on the merge to bashy main; then close this todo.
+None. Merged to bashy main as a7e3d26a (example record only, not registered on any machine).
 
 ## Also from story 974b33f2e8ed: claude-calendar (2026-12-24 06:28 UTC, claude 2.1.355)
 
