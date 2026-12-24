@@ -34,3 +34,7 @@ Passed in 71.6 s: one real 1024x1024 JPEG, saved in the run folder under agy's o
 ## Next
 
 The reviewer decides on the merge to bashy main; then close this todo.
+
+## Also from story 974b33f2e8ed: claude-calendar (2026-12-24 06:28 UTC, claude 2.1.355)
+
+Passed in 5.2 s, after the owner signed in to the connector again: a count-only request, answered by the connector with a number. It was unavailable before only because of that sign-in. The record is unchanged and already on bashy main as an example.
