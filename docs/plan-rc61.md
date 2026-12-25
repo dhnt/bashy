@@ -2,7 +2,8 @@
 
 Owner: "I want 961"; "975 976. have 975 done first so we could dogfood early"; "ok.
 prioritize the above list. mvp. less important features move out"; "I want 1/6 done first so we could
-test/dogfood using the other sprints" (Team and chat in Today); "no starting yet",
+test/dogfood using the other sprints" (Team and chat in Today); "the team/today support
+is important for non coder bashy users"; on the Team page: "yes come back and release it"; "no starting yet",
 "plan only"; on 961: "it is important too". The owner said "yes start" on 2026-12-24. That start covers this work
 and a private build on the owner's Mac. The release, a hosted update, quota for a live
 comparison and a publication are each asked for on their own.
@@ -12,7 +13,7 @@ comparison and a publication are each asked for on their own.
 | # | What | Stories | Builder |
 |---|---|---|---|
 | 1 | Team (975): a named agent on request, one team record, steering by rank. Written, not reviewed. Used here on our own agents as soon as the review and its checks pass | d8933f0b0349, cd80c8fc02b3, d1efe87ee2be | none; Claude reviews |
-| 2 | Chat with the assistant inside Today (976), right after 1; its contract first | 8167d70847d3, 33373ee3d2a8 | Gemini |
+| 2 | Chat with the assistant inside Today (976), right after 1; its contract first. Then a small Team page: who is on the team, what each one does now, a button to add or stop one. All of it for people who never use a terminal | 8167d70847d3, 33373ee3d2a8, 800d7a693c01 | Gemini: the page; Muse: the chat; Team page after them |
 | 3 | File loss and wrong results (982), mostly written | 55f7ccc649cc, 23a851449334, 74db363ab9aa, 5a111d8ce21f, 042e66641584, 7c972ed38dea, fb38816864b6, 6cc63a609fd4, 457e5e9fc8dc, 8b2f9be8755f; new: 92bc657ded13; check: acc9bd2e4705 | Gemini: 92bc657ded13 |
 | 4 | dhnt-lang (961), all six core stories, the live comparison included; the vocabulary ships off by default | cbb6cdf8a84d, f8237f749bad, 2d9308635d7c, 19f9d323e11d, a3f1b06c29c1, 3803ff8f44a0 | Gemini: S961.1; Muse: S961.2, the secret cases, checked by Claude and zcode; Codex from 2026-12-26 evening: S961.3, S961.4 |
 | 5 | Held fixes in the private release notes; the approval fix 70f871886cec needs a hosted update first | none | none; Claude |
@@ -32,7 +33,6 @@ Nothing is marked to move out if time runs short; the owner decides then.
 | What | Story | Why |
 |---|---|---|
 | `bashy team init` | a7e706a8fec1 | the team can be set up with the present commands |
-| Team page | 800d7a693c01 | the `bashy team` commands do the same |
 | Start page setting | 48ca9bf815a5 | comfort |
 | `cp -Pb` always fails | 9252838b0d51 | nothing is lost |
 | `ln -f` with a missing source | 0236d14ca4a0 | a certification question, decided with that run |
