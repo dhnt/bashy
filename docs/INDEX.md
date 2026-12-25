@@ -367,3 +367,4 @@
 - [plan-one-rule-for-built-in-tools.md](plan-one-rule-for-built-in-tools.md) — plan (2026-12-24, owner request, Sprint 981): a built-in tool does what an option says or refuses it clearly; nothing ignored or approximated, no new options; bashy's own tools stay first.
 - [plan-after-rc60-defects.md](plan-after-rc60-defects.md) — Sprint 982 (2026-12-24, owner request): the one tracked list of defects found after rc.60, with worker, order and state.
 - [plan-red-tests-after-rc60.md](plan-red-tests-after-rc60.md) — Sprint 983 (2026-12-24, owner request): the tests that fail in the rc.60 comparison run, story and cause for each.
+- [plan-rc61.md](plan-rc61.md) — rc.61 (2026-12-24, proposed): Sprint 961 plus the fixes of 982 and 983, order, agents and what waits for the owner.
