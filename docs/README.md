@@ -1496,3 +1496,7 @@ The Sprint 945 pilot protocol defines scoring, missing data, assignments, power 
 ## plan-swarm-pool.md
 
 The backlog plan for Sprint 977. A pool that distributes work from any shared project to the agents of a group, reusing sprints as the queue, `bashy remote work` offers for claim and submit, `bashy supervise` for the check loop, and groups for membership. Lists what exists, the gaps to confirm, the check and credit rules, vendor terms for lending agents, five stories and the gate for an invited Lean math pilot. No hosted change.
+
+## plan-one-rule-for-built-in-tools.md
+
+Plan for Sprint 981. Some built-in tools ignore an option or do something else with it, for example a numbered backup that loses the older copy. The plan sets one rule for all of them, four small stories and no new options. Letting the system tool run first for tools outside POSIX waits for the owner.
