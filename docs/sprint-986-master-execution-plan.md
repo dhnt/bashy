@@ -51,10 +51,19 @@ Cases:
 13. A command does the same with `--json`: list the seats, send, read the answers.
 14. Direct messages, the Steward window, `bashy chat steer` and `bashy sprint instruct` work as before.
 
-Contracts first: `today-chat` and `chain-of-command`. The acceptance test uses
-two real terminal sessions with stand-in agents, one supervisor and one manager:
-send from the page, see it arrive in each, see each answer on the page. Then
-the owner tries it with this sprint's own supervisor and manager.
+15. The reviewer named at a sprint's handoff is its supervisor: it may steer that sprint's manager, and nobody else gains anything.
+16. The owner starts a new agent session from Today: choose a member, say what it is for. It runs without a terminal window, outlives the page, and is in the "To" list at once. Whether it may work unattended is the owner's own choice there, and off unless chosen.
+17. A supervisor hands its supervision to that session: every sprint it supervises, with one brief of what is open, decided and waiting. The new session confirms it has read it, the old one loses the seat, and the managers' questions and submissions go to the new one. Running work does not stop.
+18. If the new session does not confirm, the old supervisor keeps the seat and the owner is told.
+19. From the chat the owner tells the new supervisor to start another sprint. It creates the card and plan and hands it to a manager, and both show in the "To" list.
+
+Contracts first: `today-chat` and `chain-of-command`. The automated test uses
+stand-in agents in real sessions and runs cases 2 to 5 and 16 to 19 end to end.
+
+**The owner's closing test (owner, 2026-12-25).** The owner starts a session on
+Today. The present supervisor hands its supervision to it. The owner goes on
+from there, in the chat only, and starts a new wave of sprints. The sprint
+closes after this has worked, not before.
 
 Not to build: a terminal in the page, group chat, a new message store.
 
