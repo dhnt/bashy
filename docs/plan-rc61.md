@@ -1,80 +1,47 @@
-# Plan: rc.61 (proposed, waits for the owner's go)
+# Plan: rc.61, MVP (plan only, not started)
 
-Owner, 2026-12-24: plan first, include features as in rc.60, "I want 961", and "975
-976. have 975 done first so we could dogfood early".
-**Nobody starts before the owner says go.** A go for this plan is not a go for the
-release, a hosted update, a live quota or a publication; each is asked for on its own.
+Owner: "I want 961"; "975 976. have 975 done first so we could dogfood early"; "ok.
+prioritize the above list. mvp. less important features move out"; "no starting yet",
+"plan only". **Nobody starts before the owner says start.** That start covers this work
+and a private build on the owner's Mac. The release, a hosted update, quota for a live
+comparison and a publication are each asked for on their own.
 
-## What is in
+## In, by priority
 
-| Part | Sprint | Content |
+| # | What | Stories | Builder |
+|---|---|---|---|
+| 1 | Team (975): a named agent on request, one team record, steering by rank. Written, not reviewed. Used here on our own agents as soon as the review and its checks pass | d8933f0b0349, cd80c8fc02b3, d1efe87ee2be | none; Claude reviews |
+| 2 | File loss and wrong results (982), mostly written | 55f7ccc649cc, 23a851449334, 74db363ab9aa, 5a111d8ce21f, 042e66641584, 7c972ed38dea, fb38816864b6, 6cc63a609fd4, 457e5e9fc8dc, 8b2f9be8755f; new: 92bc657ded13; check: acc9bd2e4705 | Gemini: 92bc657ded13 |
+| 3 | Held fixes in the private release notes; the approval fix 70f871886cec needs a hosted update first | none | none; Claude |
+| 4 | Red tests (983), the two p1 first | 4beb26f0613b, ace2c1fc5282, a906fb64f16a, 7f9754f5d62b, 25b830c2193f, b6a19b538a68, 6ae4fa360197 | Muse |
+| 5 | Chat with the assistant inside Today (976), after 1 is in use | 8167d70847d3, 33373ee3d2a8 | Gemini |
+| 6 | dhnt-lang (961) up to the frozen comparison; the vocabulary ships off by default | cbb6cdf8a84d, f8237f749bad, 2d9308635d7c, 19f9d323e11d | Codex from 2026-12-26 evening; Muse writes the secret cases |
+
+If time runs short, 6 goes first, then 5. 1 to 4 do not move.
+
+## Out of rc.61
+
+| What | Story | Why |
 |---|---|---|
-| Feature, first | 975 | Team: ask for a named agent and get a live session; one team to start from |
-| Feature | 976 | Today: chat with the assistant, the Team page |
-| Feature | 961 | dhnt-lang against English on unseen handoffs: does a short, versioned Bash# sentence get more checked results per token than plain English |
-| Fixes | 982 | tools that lose files or give wrong results; most code is written, on branches |
-| Green tests | 983 | the tests that fail in the full rc.60 run |
-| Held fixes | none | what the private release notes list; the approval fix 70f871886cec needs a hosted update first |
+| `bashy team init` | a7e706a8fec1 | the team can be set up with the present commands |
+| Team page | 800d7a693c01 | the `bashy team` commands do the same |
+| Start page setting | 48ca9bf815a5 | comfort |
+| `cp -Pb` always fails | 9252838b0d51 | nothing is lost |
+| `ln -f` with a missing source | 0236d14ca4a0 | a certification question, decided with that run |
+| The live comparison and its decision (961) | a3f1b06c29c1, 3803ff8f44a0 | right after the release, on the released build, with the owner's yes to the quota |
+| The three large studies and the paper | S945.2, .3, .4, .9 | too many sessions for a subscription; the paper needs the owner |
+| Backup and restore, install, uninstall | 91506432897d | next release |
+| 977, 978, 979, 980, 981 | | later |
 
-Later, not in rc.61 unless the owner adds it: backup and restore with reliable
-install and clean uninstall (91506432897d), clear errors for
-unsupported options (981), swarm (977), browser (978), errata (979), git's own test
-suite (980).
+## Rules
 
-## Sprint 975 first, used here before the release
-
-A1, A3 and A4 are written and pass their tests on a Mac; they are in the private
-release notes, not pushed. To do, in this order:
-
-1. A second reading of that code, then the three judges (chain-of-command,
-   agent-identity, shape), then Linux and Windows.
-2. A private build with it on the owner's Mac. **From here on our own agents are
-   started, steered and released through it**, the rest of rc.61 included. Every
-   friction becomes a todo; only one that blocks work is fixed at once. The present
-   bashy stays next to it, so going back is one step.
-3. A2 (`bashy team init`): first the test defect 10e918f40636, then the command.
-
-Sprint 976 starts when 1 and 2 are done: B1 chat, B2 the page frame, B3 the Team
-page, B4 the start page. Its contract comes first; the shaped feed must never read
-the chat or send as the person.
-
-## Sprint 961, cut to what answers the question
-
-In: S961.1 to S961.6. Out of rc.61, kept in the backlog: S945.2, S945.3, S945.4 (the
-three large studies; they need far more sessions than a subscription gives) and
-S945.9 (the paper; it needs the owner's review, and publication its own yes).
-
-| Step | Story | What | Who |
-|---|---|---|---|
-| 1 | S961.1 cbb6cdf8a84d | why the failed handoffs of Sprint 945 failed; old data only, no live run | Codex |
-| 1 | S961.2 f8237f749bad | new, secret test cases; whoever tunes the language never sees them | Muse, checked by Gemini and Claude |
-| 2 | S961.3 2d9308635d7c | the small versioned vocabulary, in yoke or bashy; the only part that ships | Codex |
-| 3 | S961.4 19f9d323e11d | freeze the comparison and the rule for deciding before any score | Codex, reviewed by Claude |
-| 4 | S961.5 a3f1b06c29c1 | the live comparison, both directions, on the frozen rc.61 candidate | after the owner approves its quota |
-| 5 | S961.6 3803ff8f44a0 | adopt, keep or not enough evidence, for each direction | Claude; the owner decides |
-
-What ships is off by default. The result, good or bad, does not hold the release:
-S961.4 asks for a second run before any default changes. If the quota is too small
-for a real answer, the report says "exploratory", as in Sprint 945.
-
-## Order
-
-| When | Builder 1 | Builder 2 | Claude |
-|---|---|---|---|
-| after the go | Gemini: 10e918f40636, then A2 | Muse: Sprint 983 | second reading and judges of 975, then the private build |
-| 975 in use here | Gemini: Sprint 976 | Muse: S961.2, then open rows of 982 | review; pin round of 982 |
-| Codex quota is back (2026-12-26, evening Pacific time) | Codex: S961.1, S961.3, S961.4 | Gemini: rest of 976 | review |
-| all code in | none | none | one full comparison with rc.60 (c6da967508ac), the sealed Bash gate |
-| candidate frozen | S961.5, after the owner's yes to its quota | | ask for the release |
-
-At most two builders at once, subscriptions only, no paid fallback. No agent
-reviews its own work. If time runs short, 976 B4 and then B3 move to the next
-release; 975 and the file-loss fixes do not.
+At most two builders at once, subscriptions only, no paid fallback. Own clones, never
+the shared checkout. Root cause on the story and a red-first test before a fix.
+Builders send a patch or branch; Claude reviews and merges. Friction found while using
+975 becomes a todo; only one that blocks work is fixed at once.
 
 ## Done when
 
-- Sprints 982 and 983 meet their own acceptance.
-- No test that passed in rc.60 fails, by name; the sealed Bash gate is 86/86 in both modes.
-- 975 and 976 meet their own acceptance, and 975 ran our own agents before the freeze.
-- S961.3 passes its tests with the default unchanged, and S961.5 has a result or a
-  recorded reason why it did not run.
+- The stories in "In" meet their acceptance; 975 ran our own agents before the freeze.
+- One full comparison on the final code (c6da967508ac): no test that passed in rc.60
+  fails, by name; the sealed Bash gate is 86/86 in both modes.

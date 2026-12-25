@@ -21,8 +21,8 @@ becomes a todo first; the sprint manager decides whether it joins.
 | 1 | 8b2f9be8755f p2 | error reports stay out of Needs-you | claude-b0c5fd5c (bashy pin) | yoke part merged; bashy branch todo-8b2f9be8-silent-reports still to merge |
 | 2 | c6da967508ac p0 | compare the final code with rc.60 | claude-44adbcd5 | rc.60 side running, no failure so far; final side not started |
 | 3 | 92bc657ded13 p1 | options that report success but can cost a file | none | waiting |
-| 3 | 9252838b0d51 p2 | `cp -Pb` always fails; nothing lost | none | waiting |
-| 3 | 0236d14ca4a0 p2 | `ln -f` with a missing source deletes the target, exit 1; a certification question | none | waiting, decide with the certification run |
+| 3 | 9252838b0d51 p2 | `cp -Pb` always fails; nothing lost | none | after rc.61 |
+| 3 | 0236d14ca4a0 p2 | `ln -f` with a missing source deletes the target, exit 1; a certification question | none | after rc.61, with the certification run |
 | 3 | acc9bd2e4705 p1 | git file-loss check on Windows | none | waiting |
 | 3 | ace2c1fc5282 p1 | red dependency tests, red in rc.60 too | none | moved to Sprint 983 |
 | 3 | 6ae4fa360197 p2 | ycode terminal test under load | none | moved to Sprint 983 |
@@ -30,7 +30,7 @@ becomes a todo first; the sprint manager decides whether it joins.
 ## Resume here (stopped 2026-12-24; the owner plans the next release first)
 
 The owner stopped the fixing: this sprint becomes one part of the next release
-plan. No agent is working and **nobody resumes before that plan is agreed**.
+plan. No agent is working and **nobody resumes before the owner says start**; [plan-rc61.md](plan-rc61.md) says who does what.
 None of the open branches is merged. Then, in this order:
 
 1. yoke branch `s982-final` (8675b2f9; it contains `s982-git`): a second reader for
