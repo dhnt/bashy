@@ -113,7 +113,7 @@ Owner rule (2026-12-05, corrected 2026-12-24): bashy's tools are built for
 agents, and an agent writes commands from what it knows of the real tool.
 **What bash or Bash# must have fixed to pass POSIX certification is always
 p0. Another serious bug, such as data loss or security, can be p0, and so is
-a missing feature that blocks the work.** Any other option that the real tool
+a missing feature that blocks the work with no workaround.** Any other option that the real tool
 has and a bashy tool lacks (GNU, BSD, git, tar, cp, jq and so on) is an
 ordinary feature: file a normal todo with the option, the task and what was
 expected, use a supported spelling and go on. It is planned in a sprint the
