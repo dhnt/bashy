@@ -1,0 +1,14 @@
+---
+id: 24288ab6d4ff
+kind: feature
+title: Job page from a sprint, with Open sheet for every site, Post for me where official, and a skill to add a site
+seq: 1798146065
+status: todo
+priority: p1
+created: 2026-12-25T21:49:17.566974Z
+sprint: 988
+sprint_id: 3d5601e4-02cd-5ecf-a98e-b89ef832b8e6
+sprint_title: 'Contracting with dhnt/bashy: a job page you can post anywhere, one command to start work, and a proof when it is accepted'
+---
+
+docs/plan-contracting-with-bashy.md, story 1: rule, cases 1 to 10, prior art. Contract first. Builder: Codex. Samples: Freelancer.com through its official connection, and a generic sheet; Upwork is the first recipe made with the skill. Related: 3b6005e74673 (contributor page).
