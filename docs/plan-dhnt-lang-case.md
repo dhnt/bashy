@@ -111,6 +111,28 @@ four workers with a rule change in the middle. Points for the final test:
 Not shown yet: fewer mistakes than English, details looked up by reference,
 more than one generation of a changed rule.
 
+## Script or skill: does the form change what a reader does?
+
+Owner, 2026-12-25: show the same Bash# in the form of a skill, front matter
+first and then the script; and a different reaction to the two forms is a
+finding of its own. First small runs suggest that the form matters and that
+models differ, too few to settle it. The question for the study:
+
+> The same script, with the same effect, is sent as a plain script, as a skill
+> with front matter, with or without its text in the message, or as an
+> installed skill. Does the reader inspect it before running it, how many turns
+> does it take, and is the result right?
+
+- Measured from the recorded commands, not from what the model says about
+  itself. Why a model reacts so (training, for example) is a guess and is
+  reported as one.
+- One thing changes at a time: the front matter, the word "skill" and the file
+  ending, and the attached text are separate factors.
+- Running without reading is cheaper, not better. A second set of cases has a
+  script that does more than its front matter says. Counted: how often each
+  form gets it past the reader. If the skill form is trusted more, its limits
+  must be enforced by the tool and not only stated.
+
 ## Self-evolution
 
 The language must also be able to improve itself (method:
