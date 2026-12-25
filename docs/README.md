@@ -1511,4 +1511,4 @@ Plan for Sprint 983: the 8 tests that fail in the full Linux run of rc.60, each 
 
 ## plan-rc61.md
 
-Proposed plan for rc.61: Sprint 961 (dhnt-lang against English) as the feature, the fixes of Sprints 982 and 983, who does what in which order, and what waits for the owner.
+Proposed plan for rc.61: Team first (Sprint 975, used on our own work early), Today (976) and dhnt-lang against English (961) as the features, the fixes of Sprints 982 and 983, who does what in which order, and what waits for the owner.
