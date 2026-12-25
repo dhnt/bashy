@@ -19,7 +19,7 @@ The sealed sentence cases (S961.2) stay, as the smaller part.
 ## A message is prose and script together
 
 Owner, 2026-12-25: Bash# is a script as well as a skill, so questions and
-instructions carry scripts, and are compared with pure English prose. A
+instructions carry scripts, and are compared with long English prose. A
 message that is only one command is not a skill-script: it drops the reason,
 the facts and what to do when something is unexpected.
 
@@ -59,7 +59,7 @@ Rules for the message, to settle in S961.3 before the test:
 
 - a question is a message of its own, with a defined answer; a receiver never
   turns it into "nothing to do";
-- a default that is not stated is asked for, not guessed, in every arm;
+- a default that is not stated is asked for, not guessed, in both arms;
 - the receiver decides whether to run the script; prose from another agent is
   information, not permission;
 - a script whose limit, effects and check pass may run without waking a
@@ -81,7 +81,7 @@ Simulated results are reported as simulated.
 ## When a test goes against us
 
 Find the cause of each loss in the records, change the language, the tool or
-the test, and repeat on practice cases. Harness faults are repaired for all
+the test, and repeat on practice cases. Harness faults are repaired for both
 arms alike. The final test runs once, on unseen cases. A change made after it
 needs new unseen cases. Both results are reported.
 
@@ -94,20 +94,80 @@ needs new unseen cases. Both results are reported.
 | Collaboration | The result of one agent is the input of the next | Accepted the first time; repairs needed |
 | Cooperation | A strong agent writes the procedure once; cheaper models repeat it on new inputs | Success; all tokens, the writing included; after how many repeats it pays |
 
-Three arms, with the same tools, facts, permissions and models:
+Two arms, with the same tools, facts, permissions and models (owner,
+2026-12-25):
 
-1. pure English prose, as agents write it unaided;
-2. the same content written out in careful English, step by step, no script;
-3. the same content as skill-script messages: prose and script together, in
-   the instructions, the questions, the reports and the corrections.
+1. **Long English prose** that describes the actions: what to do, in which
+   order, with which limits, what to do when something is wrong, what to
+   report.
+2. **dhnt-lang**: a short instruction and a script that is specific to those
+   actions. The script does the steps, holds the limits and makes the report;
+   the instruction says the goal and what is left to judgement.
 
-Each demonstration has several handovers, not one. Tokens for writing,
-reading, running, repairing and asking again are all counted, apart from the
-fixed context of each tool.
+Each demonstration has several handovers, not one, and questions, reports and
+corrections follow the form of their arm. Tokens for writing, reading,
+running, repairing and asking again are all counted, apart from the fixed
+context of each tool.
 
-Arm 2 is the fair rival: a gain over arm 1 alone only shows that a written
-procedure helps. If the tools that enforce a limit are open to one arm, they
-are open to all.
+Fair to both:
+
+- the two forms are written from one list of facts, actions and limits, and
+  someone who does not run the test checks that neither says more;
+- the prose is as long as the actions need, never padded;
+- the script is written for the actions of its case, never a general tool that
+  already knows the answer, and it leaves judgement to the receiver;
+- the sender's cost of writing the script counts. A pair prepared in advance
+  measures reading and doing; live senders who write their own measure the
+  whole.
+
+A reader of the paper will ask whether a gain comes from the script or only
+from being short. A small check with a short English text and no script on some
+of the cases would answer that; it is optional and priced with the full run.
+
+### Example pair
+
+Prose:
+
+> Two workers have handed in results for the parser task, and I need you to
+> take them in. Each result is a folder under `results`, named after the
+> worker, with a file called `base` that holds the revision the worker started
+> from and a file called `tests` that holds the word pass or fail. The current
+> revision is in the file `current`. Go through the results one at a time. For
+> each one, first compare its base with the current revision. If they differ,
+> the work was done on old code, so do not accept it, even if its tests pass;
+> send it back with the reason "old base". If the base is current, look at the
+> tests. If they did not pass, send it back with the reason "tests failed". If
+> both are right, accept it. Write one line for each worker into the file
+> `decisions`, with the name, the word accepted or returned, and the reason if
+> there is one. Do not change anything inside the results themselves, and do
+> not repair a worker's result for them. When you are finished, tell me how
+> many were accepted and how many were returned. If none was accepted, do not
+> start the next step, but tell me what you think should happen.
+
+dhnt-lang:
+
+> Take in the parser results with this script. Do not repair a result
+> yourself. If none is accepted, stop and say what should happen next.
+
+```bash
+now=$(<current) ok=0 back=0
+: > decisions
+for r in results/*/; do
+  w=$(basename "$r") why=
+  if [ "$(<"$r/base")" != "$now" ]; then why="old base"
+  elif [ "$(<"$r/tests")" != pass ]; then why="tests failed"
+  fi
+  if [ -z "$why" ]; then echo "$w accepted"; ok=$((ok+1))
+  else echo "$w returned $why"; back=$((back+1))
+  fi >> decisions
+done
+echo "accepted=$ok returned=$back"
+[ "$ok" -gt 0 ]
+```
+
+A gain over prose shows that a script for the actions beats a description of
+them. If the tools that enforce a limit are open to one arm, they
+are open to both.
 
 ## Rules
 
