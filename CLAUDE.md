@@ -111,8 +111,9 @@ last reader finishes. Pass the exact path and this rule to delegates.
 
 Owner rule (2026-12-05, corrected 2026-12-24): bashy's tools are built for
 agents, and an agent writes commands from what it knows of the real tool.
-**p0 is only for what bash or Bash# must have fixed to pass POSIX
-certification.** When a bashy applet lacks an
+**What bash or Bash# must have fixed to pass POSIX certification is always
+p0. Another serious bug, such as data loss or security, can be p0. A missing
+option never is.** When a bashy applet lacks an
 option that the real tool has (GNU, BSD, git, tar, cp, jq and so on), that is
 a missing feature, however popular the tool: file a normal todo with the
 option, the task and what was expected, and use a supported spelling or the
