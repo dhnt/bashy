@@ -1481,6 +1481,14 @@ The stories add the Pi agent and a Shopify store to `bashy/examples/`, close the
 shape surface's known issues KI-1 and KI-2, refresh `software-shaping.md`, and stop
 `bashy git checkout -b` from discarding staged changes.
 
+## sprint-986-master-execution-plan.md
+
+Plan of Sprint 986: the owner steers supervisors and sprint managers from the Today chat and reads their answers there; the local page updates over a stream without reloading; the same chat is on the hosted page. Rules, numbered cases, seats and limits for each story.
+
+## sprint-987-master-execution-plan.md
+
+Plan of Sprint 987: twelve apps stay with bashy in `bundled/`; the other examples and eleven rarely used tools come from one pinned commit of `dhnt/examples` and still work by name. Order, cases, risks and the way back.
+
 ## s945-literature.md
 
 Sprint 945 traces 13 prior contributions and distinguishes existing results from an open question about retaining correct authorized behavior after agent and environment changes.

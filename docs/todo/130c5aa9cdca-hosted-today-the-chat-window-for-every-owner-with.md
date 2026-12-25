@@ -15,10 +15,8 @@ sprint_title: 'Today: a steady page, live updates, and chat on the hosted page f
 
 Owner, 2026-12-25: the chat window is missing on the cloud version; add it for all users, whether or not they have a satellite, including those with only registered or paired outposts.
 
-Known: the local chat handler (yoke pkg/webconsole/today_chat.go) refuses every request that arrives through a relay, on purpose, so the window cannot work there now. That refusal is a security rule: change its contract first, then the code.
+Known: the local chat handler (yoke pkg/webconsole/today_chat.go) refuses every request that arrives through a relay, on purpose. That rule stays.
 
-Wanted: the same chat part as the local page, not a second one. The assistant answers from the owner's satellite when there is one, otherwise from a paired outpost. When none is online the message is kept and the page says plainly what it waits for. With no computer at all the window shows the one next step to pair one. Same history on the local and the hosted page. Replies arrive over a stream, not a 1.5 s poll.
+Decided shape: the hosted page asks the person's own computer to run the existing chat commands (bashy meet dm assistant send and read), over the route it already uses for Today, through a satellite or as a paired outpost. History stays on the person's computer; no chat text is stored or logged on the hosted side. When every computer is offline the unsent text stays in that browser and is sent once when one is back. The same chat part as the local page, not a second one.
 
-Security: only the signed-in owner reads or sends; a member, a visitor, another site's page or a plain token is refused; the exact-address rule for the page stays (a0e049215761). Prior art and pitfalls are written here before coding.
-
-Test with fakes: satellite; outpost only; all offline, then back; no computer; a second account refused.
+The rule, the fourteen cases and what not to build are in docs/sprint-986-master-execution-plan.md, story 3. Contract first (shapeware/today-chat). Prior art and pitfalls are written here before coding. Judged by the supervisor before anything reaches a shared branch.
