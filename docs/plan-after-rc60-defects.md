@@ -24,7 +24,7 @@ becomes a todo first; the sprint manager decides whether it joins.
 | 3 | 9252838b0d51 p2 | `cp -Pb` always fails; nothing lost | none | after rc.61 |
 | 3 | 0236d14ca4a0 p2 | `ln -f` with a missing source deletes the target, exit 1; a certification question | none | after rc.61, with the certification run |
 | 3 | acc9bd2e4705 p1 | git file-loss check on Windows | claude-opus5.6 | accepted; 11 of 11 cases safe |
-| 3 | ace2c1fc5282 p1 | red dependency tests, red in rc.60 too | none | moved to Sprint 983 |
+| 3 | ace2c1fc5282 p1 | red dependency tests, red in rc.60 too | none | fixed in Sprint 983, 17 of 17 pass |
 | 3 | 6ae4fa360197 p2 | ycode terminal test under load | none | moved to Sprint 983 |
 
 ## Resume here (stopped 2026-12-24; the owner plans the next release first)

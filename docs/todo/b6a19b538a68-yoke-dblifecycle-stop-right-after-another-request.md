@@ -3,16 +3,21 @@ id: b6a19b538a68
 kind: bug
 title: 'yoke dblifecycle: stop right after another request is refused as busy, although nobody is using the session'
 seq: 5221
-status: todo
+status: done
 priority: p3
 labels:
     - yoke
     - db
 reporter: claude-fc54dc6e
 created: 2026-12-24T18:47:25.640228Z
+assignee: claude-opus5.6
 sprint: 983
 sprint_id: d96ec70e-8a2e-505d-9776-9a71f0cc06be
 sprint_title: 'Red tests: every test in the rc.60 comparison is green'
+closed: 2026-12-25T07:15:19.811549Z
+closed_by: claude-opus5.6
+submitted_by: claude-opus5.6
+submitted: 2026-12-25T07:15:19.140801Z
 ---
 
 Seen in the rc.60 name-by-name comparison (Sprint 973) under full load on the gate host, once each: TestPersistentOwnerRestartAndMemoryOwnerLoss and TestPersistentAliasCannotBypassOwnerHold (pkg/dblifecycle). Both passed in the census.
