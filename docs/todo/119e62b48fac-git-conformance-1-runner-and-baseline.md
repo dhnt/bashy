@@ -1,0 +1,27 @@
+---
+id: 119e62b48fac
+kind: test
+title: 'Git conformance 1: runner and baseline'
+seq: 1798146014
+status: todo
+priority: p1
+labels:
+    - git
+reporter: instance/3096a3ff-12a3-4c5e-b0b3-292aa82198e9
+created: 2026-12-25T01:16:41.986785Z
+sprint: 980
+sprint_id: 16be362c-0fcb-5231-b380-d3a04cdd29a2
+sprint_title: 'Git conformance: bashy git passes git''s own tests or refuses clearly'
+parent: e639a459b729
+depth: 1
+---
+
+Look at go-git/cli conformance/run.sh first. One dag target on the gate lane: pinned suite by checksum, real-git control, then bashy git with proof that every call reached it. Start with the scripts named after reset, clean, rm, stash, checkout and worktree, in parallel, to have a first list early; then the everyday commands. Output: one line per test name with pass, fail or refused. No product change in this story.
+
+## Left ready, 2026-12-24 (nothing was run on the gate lane)
+
+- Pinned suite: git 2.56.1, sha256 fd0c0495427dc9ac445fdced8e36bb5eb6f233a14da5db3c6dfd8dcfa7f85761 as published by kernel.org; the archive is verified and kept in the private handoff folder `980-git-conformance`.
+- go-git/cli `conformance/run.sh` read: it runs the unmodified scripts through GIT_TEST_INSTALLED with a small stand-in build folder and its own test-tool, so git need not be built. Its licence is not confirmed yet. Building git in the run's own temporary folder is the alternative; it also gives the real-git control.
+- Terms from the release manager: gate lane only, own temporary folder or container, ordinary user, no network, at most 6 CPUs and 60 minutes, install nothing, remove everything afterwards, take the lane by claim. Record which git ran for every setup step. Report first, by test name, only cases that lose files or commits or give a wrong result with exit 0.
+- Not checked: whether the lane has the compiler and headers to build git.
+- Eleven known data-loss cases: `git-loss-check.sh` in the private handoff folder `posts-2026-12-29`; to be run on the rc.61 candidate.
