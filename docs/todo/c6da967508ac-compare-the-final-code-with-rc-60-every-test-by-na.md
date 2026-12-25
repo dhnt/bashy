@@ -3,7 +3,7 @@ id: c6da967508ac
 kind: test
 title: 'Compare the final code with rc.60: every test by name, the sealed Bash gate and the file-loss probes'
 seq: 1798146026
-status: doing
+status: todo
 priority: p0
 created: 2026-12-25T02:02:42.325499Z
 assignee: claude-44adbcd5
@@ -13,3 +13,7 @@ sprint_title: 'After rc.60: tools that lose files or give wrong results'
 ---
 
 Needs all fixes of this sprint merged and pinned. yoke, bashy, ycode on Linux as an ordinary user, rc.60 beside the final code; coreutils because ln and mv change. A test that passed in rc.60 and fails now blocks the close.
+
+## Where it stands 2026-12-24 (stopped by the owner, plan the release first)
+
+The rc.60 side runs on the gate lane; its results go to the private handoff folder `regression-2026-12-24`, with the runner `side2.sh` and `cmp.py`. The final side runs once, on the final code of the next release, not before the owner agreed the release plan.

@@ -3,7 +3,7 @@ id: 8b2f9be8755f
 kind: bug
 title: Automatic error reports from agents' commands land in the owner's Needs-you list
 seq: 5153
-status: doing
+status: todo
 priority: p2
 reporter: claude-44adbcd5
 created: 2026-12-24T03:50:11.619921Z
@@ -52,3 +52,9 @@ bashy 5b23b5f2).
 heads, then merges both branches to main — nothing landed on main yet; (2) p3
 todo `d676add088f5` retires the now-inert `ClearReports` / clear-reports board
 button (left in place, tested as a no-op).
+
+## Where it stands 2026-12-24 (stopped by the owner, plan the release first)
+
+The yoke half is on yoke main (d2f81b95). The bashy half is branch `todo-8b2f9be8-silent-reports` (1119a562): contract A-70 to A-75 and the yoke pin; its judge passed 75 of 75. It merges with the pin round. The umbrella keeps the yoke pin before d2f81b95 until then, so both halves arrive together.
+
+Still to do: tests on Linux and Windows, the pin round, the comparison with rc.60. Order: docs/plan-after-rc60-defects.md, Resume here.

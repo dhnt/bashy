@@ -3,7 +3,7 @@ id: 55f7ccc649cc
 kind: bug
 title: 'ln -f, mv: three cases lose a file and report success; same-named files are overwritten'
 seq: 1798146018
-status: doing
+status: todo
 priority: p0
 labels:
     - coreutils
@@ -47,3 +47,9 @@ POSIX.1-2008, 2016 edition:
 - install is not in POSIX.
 
 Evidence: 44 new cases failed on the old code and pass now. The whole suite has the same results as its base (cd738ac0) by test name; the one failure, TestEnvChdirArgv0AndSplitString, is in both. The tests of the four tools also pass on Linux as an ordinary user. 260 command lines were compared with GNU 9.13 on a Mac and 9.4 on Linux; the project's stated reference, 9.11, was not run.
+
+## Where it stands 2026-12-24 (stopped by the owner, plan the release first)
+
+Code: coreutils branch `s982-file-loss` (0f60df44), reviewed, not on main. Suite equal to its base by test name on a Mac; the four tools' tests pass on Linux.
+
+Still to do: tests on Linux and Windows, the pin round, the comparison with rc.60. Order: docs/plan-after-rc60-defects.md, Resume here.
