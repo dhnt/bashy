@@ -33,4 +33,5 @@ Fix: serve each form natively with host-git parity, one differential test per fo
 
 ## Priority (2026-12-24)
 
-Owner: git is not part of POSIX certification, so this is not p0. The kit only uses git as a helper; it should call the system git by its full path instead of waiting for these forms in the native engine.
+Owner: git is not part of POSIX certification, so this is not p0 for that reason; a missing feature that blocks the work is p0. To check before the next certification run: does the kit still need these forms? If it does, this is p0.
+The retrospective 3d738b2b31b0 records later runs (s385t6, s385t7) that stopped for other reasons, so it did not block them.

@@ -31,7 +31,11 @@ with a partial one of ours.
 
 For every tool of ours: an option is never ignored and never approximated. A
 refusal exits non-zero, changes nothing, names the option, and gives the
-command that works (the system tool by its full path where there is one).
+supported bashy form where there is one. It never points to the system's tool:
+bashy exists to behave the same on every machine, and a third-party tool
+defeats that (owner, 2026-12-24).
+
+A missing feature that blocks the work is p0. Any other is a normal feature.
 
 ## Stories
 
@@ -42,9 +46,12 @@ command that works (the system tool by its full path where there is one).
 2. **One refusal.** The shared option parser prints the message above for every
    tool; one test over all tools that a refusal changes no file.
 3. **System tool first outside POSIX: dropped.** The owner said no on
-   2026-12-24. Bashy's own tools stay first.
+   2026-12-24: a third-party tool defeats the consistency bashy is for.
 4. **Close the backlog.** Each open "tool refuses option" todo is closed as
-   solved by 2, or stays as a normal feature the owner may plan.
+   solved by 2, raised to p0 if it blocks work, or stays as a normal feature.
+   The same pass lists tools that are not common and not worth keeping right, as
+   candidates to demote to `examples/`. git, tar and jq stay. The list goes to
+   the owner; nothing moves before the OK.
 
 Order: 1, 2, 4.
 

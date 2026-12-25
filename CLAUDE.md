@@ -112,14 +112,19 @@ last reader finishes. Pass the exact path and this rule to delegates.
 Owner rule (2026-12-05, corrected 2026-12-24): bashy's tools are built for
 agents, and an agent writes commands from what it knows of the real tool.
 **What bash or Bash# must have fixed to pass POSIX certification is always
-p0. Another serious bug, such as data loss or security, can be p0. A missing
-option never is.** When a bashy applet lacks an
-option that the real tool has (GNU, BSD, git, tar, cp, jq and so on), that is
-a missing feature, however popular the tool: file a normal todo with the
-option, the task and what was expected, and use a supported spelling or the
-system's own tool to go on. It is planned like any other feature, in a sprint
-the owner agreed to. No agent starts it on its own because an option was
-refused.
+p0. Another serious bug, such as data loss or security, can be p0, and so is
+a missing feature that blocks the work.** Any other option that the real tool
+has and a bashy tool lacks (GNU, BSD, git, tar, cp, jq and so on) is an
+ordinary feature: file a normal todo with the option, the task and what was
+expected, use a supported spelling and go on. It is planned in a sprint the
+owner agreed to; no agent starts it only because an option was refused.
+
+**Bashy's own tools stay, for consistency.** The point is one behaviour on
+every machine, so bashy never hands a command to the system's tool instead,
+and a refusal does not send the caller there. A tool does what an option says,
+or shows an error and changes nothing. A tool that is not common enough to
+keep right is demoted to `examples/`, with the owner's OK; common ones such as
+git, tar and jq stay.
 
 When an agent reaches for a flag that no
 existing tool has, and it is reasonable or would make the work easier or
