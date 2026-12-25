@@ -68,6 +68,33 @@ Rules for the message, to settle in S961.3 before the test:
   each unfamiliar form costs mistakes and tokens;
 - when the prose and the script disagree, the receiver stops and asks.
 
+## Form of a message, after the first quick tests (2026-12-25)
+
+```
+todo:ID slug
+One or two short sentences: the goal, and what is left to the reader.
+Writes only: the files the script changes
+Run: bash -v FILE
+```
+
+- The script is a file named by the message, not pasted into it: a pasted
+  script is typed again by the receiver.
+- One command shows the script and its result, so the receiver needs fewer
+  turns. Each turn repeats the whole fixed context of a tool; saving a turn is
+  worth more than shortening a message.
+- The script holds only the steps in the facts, with no extra checks or
+  options.
+- The reader still decides whether to run it. `bash -v` shows a script while it
+  runs, not before, so it is for a trusted sender or behind a limit.
+
+For a rule that a team changes itself: try it on practice cases, one where it
+must act and one where it must not, before adopting it. Without that step the
+new rules became too strict. A script must not depend on an exact phrase that
+people write; that judgement stays with the reader.
+
+Not shown yet: fewer mistakes than English, longer work, details looked up by
+reference, more than one generation of a changed rule.
+
 ## Self-evolution
 
 The language must also be able to improve itself (method:
