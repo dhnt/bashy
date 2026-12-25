@@ -39,7 +39,7 @@ rc.60 `git reset --hard` deletes untracked and ignored files, and `git rm` delet
 ## Smallest version (proposal)
 
 1. Errata are an index, not a second record (owner, 2026-12-24: "the errata could just be the index to the p0 in the sprint. and dhnt.io is just the real time notification of it the installed bashy instances"). The p0 story is the source of truth: what happens, the cause, the fix, its status. `errata.json` is generated from the p0 stories labelled `errata`; nobody edits it by hand.
-   - Index entry: story id and link, title, affected versions, the command and flags to stop, the safe alternative, the fixed release. The story carries these as a few frontmatter fields; field names follow OSV where one fits.
+   - Index entry: story id and link, title, affected versions, the command and flags to stop, the safe bashy alternative if there is one, the fixed release. The story carries these as a few frontmatter fields; field names follow OSV where one fits.
    - The label is the publish step. Most p0s only mean "interrupt current work" and stay out of the index; a security p0 is labelled when it may be public.
    - Accepting the story and releasing the fix fills in the fixed release, which is what starts the healing. Removing the label withdraws the entry.
    - dhnt.io is the notification channel: it carries the signed index to installed copies at `https://dhnt.io/errata.json`, in real time to an outpost that is connected, by the periodic check to the rest. `https://dhnt.io/errata` is the same index as a page, linking to the stories. Publishing must not wait for a hosted release train.
@@ -52,7 +52,7 @@ rc.60 `git reset --hard` deletes untracked and ignored files, and `git rm` delet
 4. `bashy errata [--json]` lists what affects this install (MCP comes with it), and `bashy self heal check` gets a row.
 5. Before a listed command runs, bashy matches command and flags:
    - `warn`: one stderr line, then runs;
-   - `stop`: refuses with a non-zero exit, says why, and prints the safe command to run. Only for data loss or security.
+   - `stop`: refuses with a non-zero exit, says why, and names the safe bashy command if there is one, never the system's tool; otherwise it says that the fixed release will allow it again. Only for data loss or security.
 6. An entry stops applying when the installed version has the fix, or its story loses the label.
 
 ## Safety rules
