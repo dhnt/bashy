@@ -31,3 +31,7 @@ The earlier harness cannot decide the question. The new one needs:
 ## Widened (2026-12-24, owner's direction)
 
 The protocol covers the four demonstrations and three arms of `docs/plan-dhnt-lang-case.md`; the sealed sentence cases are the smaller part. The written English procedure is the rival to beat, not the short message.
+
+## Arms changed (2026-12-25, owner's direction)
+
+Arm 3 is prose and script together in every message, questions included, not a bare command. Arms 1 and 2 are pure English. Same facts, defaults and tools for all; several handovers per case; tokens for writing, reading, running, repair and asking again counted apart from each tool's fixed context. Improve on practice cases, then one final run on unseen cases; see `docs/plan-dhnt-lang-case.md`. The sealed cases of S961.2 hold single handovers, so longer unseen cases have to be written and sealed by someone else.

@@ -20,3 +20,7 @@ Using development cases only, choose changes from the failure matrix. Keep skill
 ## Narrowed (2026-12-24, owner's direction)
 
 The object is the skill-script, not a new vocabulary: see `docs/plan-dhnt-lang-case.md`. Done when four skill-scripts exist, one for each demonstration (supervision, coordination, collaboration, cooperation), each with its contract, its limit and a check by a program, plus the same procedure in English; and a dry run with scripted agents passes with no quota used. Vocabulary changes only where one of the four needs them.
+
+## Messages are skill-scripts (2026-12-25, owner's direction)
+
+Bash# is a script as well as a skill. Instructions, questions, reports and corrections carry prose and script together, compared with pure English prose. Settle the message rules listed in `docs/plan-dhnt-lang-case.md` (a question is a message with a defined answer; unstated defaults are asked for; when a script may run without waking a model) and give one tested example of each of the four kinds. Test self-evolution with a gap in the shared rules, first with scripted agents.
