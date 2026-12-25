@@ -21,7 +21,7 @@ Why: rc.60 git deleted files real git keeps and reported success (yoke 1cde30297
 ## Rule for every test of a command bashy git serves
 
 - PASS; or
-- REFUSED: bashy git does not serve that option. It exits non-zero, changes nothing, names the option and the way out. Allowed for uncommon options only, each on a published list with its reason; or
+- REFUSED: bashy git does not serve that option. It exits non-zero, changes nothing, names the option, and never points to the system's git. Allowed for uncommon options only, each on a published list with its reason; or
 - NOT APPLICABLE: the test is about a command bashy git does not serve, or needs one for its setup. Listed by name.
 
 Anything else is a defect. A wrong result with exit 0 is the worst kind, p0 when files are lost. Results are compared by test name, never by count. An option in common use is implemented, not refused.

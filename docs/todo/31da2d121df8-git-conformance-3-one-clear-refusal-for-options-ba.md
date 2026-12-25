@@ -16,4 +16,4 @@ parent: e639a459b729
 depth: 1
 ---
 
-Can start before 1. Every verb: an unknown or unserved option exits non-zero before anything is changed, names the option, and gives the command that works (for example the system git by path). Keep the published list of refusals with reasons, generated from the code, and a test per verb that a refusal changes no file.
+Can start before 1. Every verb: an unknown or unserved option exits non-zero before anything is changed, names the option, and says that nothing was changed. It names another bashy spelling when one does the same, and never points to the system's git (owner rule, 2026-12-24: one behaviour on every machine). Use the shared refusal message of Sprint 981 story 2 (e750b562bfee); do not build a second one. Keep the published list of refusals with reasons, generated from the code, and a test per verb that a refusal changes no file.
