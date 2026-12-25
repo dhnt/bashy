@@ -4,7 +4,7 @@ kind: bug
 title: bashy git (native engine) refuses six git forms the POSIX harness kit uses; two of them then pass safety checks silently
 seq: 4988
 status: todo
-priority: p0
+priority: p2
 labels:
     - yoke
 created: 2026-12-21T16:35:36.27341Z
@@ -30,3 +30,7 @@ Classification: product defect in yoke's native git engine (`yoke/git`), one cau
 Why it surfaced now: until the launcher change (kit f52840f4) the kit's scripts ran under a host bash, so `git` was the host's git. Under bashy, `git` is the native engine.
 The two silent passes are in the caller's reading (`2>/dev/null` and `&&`), not in the engine: the engine's refusal is loud (exit 1 with a message).
 Fix: serve each form natively with host-git parity, one differential test per form against host git (yoke review branch).
+
+## Priority (2026-12-24)
+
+Owner: git is not part of POSIX certification, so this is not p0. The kit only uses git as a helper; it should call the system git by its full path instead of waiting for these forms in the native engine.
