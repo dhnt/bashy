@@ -1504,3 +1504,7 @@ Plan for Sprint 981. Some built-in tools ignore an option or do something else w
 ## plan-after-rc60-defects.md
 
 Plan and tracking table for Sprint 982: every defect found after rc.60 where a built-in tool loses a file or gives a wrong result, one worker each, then a comparison of the final code with rc.60 by test name.
+
+## plan-red-tests-after-rc60.md
+
+Plan for Sprint 983: the 8 tests that fail in the full Linux run of rc.60, each with its story and cause, and two related red-test stories from Sprint 982.
