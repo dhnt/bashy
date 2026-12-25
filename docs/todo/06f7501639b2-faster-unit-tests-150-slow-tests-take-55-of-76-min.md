@@ -1,0 +1,26 @@
+---
+id: 06f7501639b2
+kind: feature
+title: 'Faster unit tests: 150 slow tests take 55 of 76 minutes; make them fast instead of running the full suite more often'
+seq: 1798146049
+status: todo
+priority: "1"
+created: 2026-12-25T11:04:03.673062Z
+sprint: 984
+sprint_id: 26b3c153-cfd9-5bee-a86e-a29506091dac
+sprint_title: 'Test survey and examples repo: fewer, faster tests; examples in their own repository'
+---
+
+Owner, 2026-12-25: no full run after each batch of merges; we should have faster unit tests. Works toward f3847423b8da (build and test each binary in under 5 minutes).
+
+Measured once on the Linux lane at rc.60, time per top-level test added up (not wall time):
+- yoke: 10241 tests, 23 min; 39 of 5 s or more take 9 min
+- bashy: 2586 tests, 40 min; 68 of 5 s or more take 36 min (internal/agentos and cmd/bashy first)
+- ycode: 1675 tests, 11 min; 39 of 5 s or more take 9 min (pkg/ycodecli, pkg/ycode)
+- coreutils: 4067 tests, 2 min; 4 of 5 s or more take 1 min
+
+Wanted: the slow tests give the same proof faster. Look first at why each is slow. Seen so far: several build a helper tool from source inside the test, some of these from an empty home. A shared prebuilt helper is one option. What truly needs a build, a terminal or a long wait is an end-to-end check and goes to that suite; no check is dropped.
+Also: such a test must work on unpublished code (it now asks the public module server), and ycode TestRestoredBindingDispatchesDeclaredActionsOnIt must say it timed out instead of 'a turn is running'.
+Acceptance: the same behaviours are still checked, by name; unit tests of each module finish in under 5 minutes of wall time on the lane.
+
+Owner, 2026-12-25: "we need units to catch simple errors like the above". So first, two unit tests that finish in seconds: (1) every helper module Bashy builds on demand resolves its pinned modules through the configured module source, private or public, without building it; a missing or unreachable pin is named; (2) a ycode turn that has not settled in time reports a timeout, checked with a fake clock or a fake provider that never answers, not by waiting.
