@@ -74,26 +74,42 @@ Rules for the message, to settle in S961.3 before the test:
 todo:ID slug
 One or two short sentences: the goal, and what is left to the reader.
 Writes only: the files the script changes
-Run: bash -v FILE
+Run: bash FILE
+Attached by the message tool: the text of FILE
 ```
 
-- The script is a file named by the message, not pasted into it: a pasted
-  script is typed again by the receiver.
-- One command shows the script and its result, so the receiver needs fewer
-  turns. Each turn repeats the whole fixed context of a tool; saving a turn is
-  worth more than shortening a message.
+- The script is a file. The sender names it and the message tool attaches its
+  text, so that nobody types it again.
+- A careful reader reads a script from another agent before running it. That is
+  right and must stay so. With the text attached, reading costs no extra turn;
+  without it, the reader opens the file first. An earlier form (`bash -v`,
+  which shows a script while it runs) did not help, because readers looked
+  first anyway.
+- Each turn repeats the whole fixed context of a tool; saving a turn is worth
+  more than shortening a message.
 - The script holds only the steps in the facts, with no extra checks or
   options.
-- The reader still decides whether to run it. `bash -v` shows a script while it
-  runs, not before, so it is for a trusted sender or behind a limit.
+- Later: a limit that the tool has checked could tell the reader what a script
+  is able to change, before it runs.
 
 For a rule that a team changes itself: try it on practice cases, one where it
 must act and one where it must not, before adopting it. Without that step the
 new rules became too strict. A script must not depend on an exact phrase that
 people write; that judgement stays with the reader.
 
-Not shown yet: fewer mistakes than English, longer work, details looked up by
-reference, more than one generation of a changed rule.
+Longer work was tried next: five steps by five workers, and one instruction for
+four workers with a rule change in the middle. Points for the final test:
+
+- a third form, long English prose saved as a file and attached step by step,
+  separates the gain of the script from the gain of not retelling the task;
+- strong models as writers with a cheaper model as worker, beside strong models
+  in both places;
+- file names have an extension and prose may mark them as names. A bare word
+  such as "decisions" was read as text; that is a fault of the test, not proof
+  against English.
+
+Not shown yet: fewer mistakes than English, details looked up by reference,
+more than one generation of a changed rule.
 
 ## Self-evolution
 
