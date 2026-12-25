@@ -15,7 +15,7 @@ depends:
     - e94814428b5e
 ---
 
-Rescoped with the owner's go, 2026-12-25. A new example in dhnt/examples made from Storefront; Riverside Bikes is not changed. Contract first; cases 1 to 8: docs/sprint-974-master-execution-plan.md, story 2. Builder: Muse. No food in this sprint. Do not publish a store name before the owner's trademark check.
+Rescoped with the owner's go, 2026-12-25. A new example in dhnt/examples made from Storefront; Riverside Bikes is not changed. Contract first; cases 1 to 8: docs/sprint-974-master-execution-plan.md, story 2. Builder: Muse. No food in this sprint. The site name is a setting chosen by whoever opens the store; the example has no brand.
 
 ## Earlier text
 

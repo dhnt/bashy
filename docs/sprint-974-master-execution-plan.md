@@ -8,6 +8,10 @@ Owner's go: 2026-12-25. The sprint may start before Sprint 961 finishes. The
 contracting half of the old plan is Sprint 988
 ([plan-contracting-with-bashy.md](plan-contracting-with-bashy.md)).
 
+Owner, 2026-12-25: this sprint closes on end-to-end tests with stand-in
+accounts. A real garage sale is a person's own use of bashy, not bashy work: it
+is not planned or tracked in this repository, and that person names their site.
+
 ## Seats
 
 | Seat | Who | Work |
@@ -56,8 +60,9 @@ Cases:
 
 ## Story 2: the garage-sale store (ed642c41e24a)
 
-A new example made from Storefront. The working name is with the owner and is
-not published before a trademark check.
+A new example made from Storefront, in the folder `garage-sale`. The example has
+no brand: the site's name is a setting, chosen by whoever opens the store, and
+shown on the page, the order and the agent document.
 
 - `catalog/` has one entry per item: photo, name, price, condition, pickup or shipping.
 - The buyer reserves first, which holds the item, then chooses cash or "Pay now".
@@ -74,6 +79,8 @@ Contract first. Cases:
 6. Location and device data are removed from photos before they are served.
 7. The owner adds, changes and removes an item by a verb and by a shape wish.
 8. Every case of the Storefront contract that still applies passes.
+9. The owner sets the site's name by a verb and by a shape wish. Until then the
+   page says "Garage sale" and Today reminds the owner to choose a name.
 
 Where: only in `dhnt/examples`, never in `bashy/examples`, so the move of
 Sprint 987 has nothing extra to carry. The Stripe script goes there too. The
@@ -87,16 +94,36 @@ of `dhnt/examples`, one commit per folder, rebased before each push, with
 `register.sh` if it has a command. The Go module name is
 `github.com/qiangli/bashy/examples/NAME`. Existing folders are left alone.
 
-## Story 3: real sales
+## Story 3: end-to-end tests, then close (218ee215fbce)
 
-One cash sale, one online sale and one refund, each with the owner's go. A
-neighbour can open the store from a phone. Every issue found is fixed or filed.
+One run drives the store as people and agents would, through its pages and its
+verbs, with no person present. Stand-ins: an owner, a helper, two buyers and a
+stranger, and a local Stripe that keeps state and can fail on request. No real
+account, no money and no outside network. Approvals are answered by a test delegate.
 
-## To settle in Stripe test mode, before real money
+| Case | Journey | Passes when |
+|---|---|---|
+| E1 Open | From the example's source, the owner names the site and adds three items with photos | The name and items show on the page and in the agent document; photos carry no location |
+| E2 Cash | Buyer A reserves an item; the helper marks it sold for cash | A sees order number, total, place and hours; the item is gone for B |
+| E3 Online pickup | Buyer A reserves and pays by link | Sold only after Stripe reports the payment; the link is closed |
+| E4 Shipping | Buyer B reserves and pays with the flat charge | The total includes the charge; the store holds no address |
+| E5 Refund | The owner refunds E3 | One refund after approval; the order says refunded; the item returns only if the owner relists it |
+| E6 Race | A and B reserve the same item at once | Exactly one succeeds; the other is told it is taken |
+| E7 Left unpaid | A reserves, never pays, and the owner cancels | The item is back and its links are closed |
+| E8 Bad moments | Stripe times out, answers twice, or reports a second payment | One link, one refund; the second payment is raised to the owner, never dropped |
+| E9 Refusals | A stranger reads orders, opens another buyer's payment link page, forges a "paid" return | Each is refused and nothing changes |
+| E10 No Stripe | No key set; PayPal, Venmo and Zelle details pasted in | The store sells; pasted text shows as text |
+| E11 Shape | The owner asks for a new name and price through a shape wish | Verified, approved, live, and undone |
+| E12 Hosted | E1 and E2 through a paired outpost and a stand-in hub, by a member and a stranger | Same results, and each sees only what their role allows |
 
-- Whether two buyers with the page already open can both pay a one-payment link.
-  Reserving first makes this unlikely; a second payment is refunded.
-- That the shipping link's flat charge and address form work as documented.
+Where: E1 to E11 live with the example and run by `bashy dag -f spec/dag.md e2e`.
+E12 reuses the hosted starters harness on the gate lane, so its containers never
+run on a dev box.
+
+Close when: every case passes by name on one commit, the contract judge passes on
+that commit, the security read has no open finding, and each issue found is fixed
+or filed. The example's README says what stand-ins cannot prove, so an owner tries
+a payment in Stripe's test mode before selling.
 
 ## Prior art and pitfalls
 
@@ -115,6 +142,6 @@ Food, a marketplace, delivery booking, tax handling, PayPal or Square scripts.
 
 ## Checks and the way back
 
-Loopback stand-in for every case, then Stripe test mode, then one real item.
-The store's contract judge runs in the builder's clone. Way back: deactivate the
+Stand-ins for every case; no real account is needed to close.
+The store's contract judge and E1 to E11 run in the builder's clone. Way back: deactivate the
 link and the store is cash only. No release and no deploy in this sprint.
