@@ -1,0 +1,136 @@
+# Sprint 988 plan: contracting with dhnt/bashy
+
+Outcome: an owner posts a sprint as a job on any site in minutes. A contractor
+in the owner's circle gets from the job to a ready workspace with one command,
+delivers by pull request, and receives a proof when the work is accepted.
+
+Owner's go: 2026-12-25. It may start before Sprint 961 finishes. It builds on
+Sprints 926 and 934 ([plan-paid-work-workflow-e2e.md](plan-paid-work-workflow-e2e.md)).
+Command names below are working names.
+
+## Rules decided by the owner
+
+1. A contractor needs a GitHub account and a fork of `dhnt/bashy`, and joins the owner's circle before starting.
+2. The team page always offers two ways to post: **Open sheet** for every site, and
+   **Post for me** when the site offers an official integration. Each post is approved by the owner.
+3. The owner shapes in any other site with an agent. We ship the recipe format and the skill, not a list of sites.
+4. Contract work arrives only by fork and pull request. Only the owner's supervisor merges.
+5. bashy assigns the access once the owner approves the job. Nobody visits GitHub settings.
+6. Payment is between the two parties. For a hire through a site, it stays on that site.
+
+## Seats
+
+| Seat | Who | Work |
+|---|---|---|
+| Supervisor and judge | Claude | contracts and cases, verdicts, report to the owner |
+| Manager and builder | Codex | stories 1 and 2 |
+| Builder | Muse | story 3; public code only |
+| Security reader | Antigravity | one read of the access and merge path |
+
+At most two builders at once, counted across the running sprints. Own clones only.
+
+## What exists
+
+- `bashy paid-work`: job record, team page applications, award, onboarding, claim, submit.
+- `bashy browser copysheet`: a page with a Copy button per field, on the person's own computer.
+- `sprint budget`: range, accepted bid, claims and the payment record, kept off committed files.
+- Stories in `docs/todo/` travel with a clone and rebuild the sprint card there.
+- `job onboard` adds the contractor as a collaborator with push rights. Rule 4 replaces this.
+- `examples/freelancer`: our own connector, which accepts only test addresses. It stays that way.
+
+## Story 1: job page, recipes and the skill
+
+The job page is made from a sprint: work, repositories, checks, deadline,
+requirements. Each repository to fork is named, because `dhnt/bashy` only
+points to the others. A recipe is data: a site's fields, limits, rules, sheet
+layout and, optionally, its official integration.
+
+Shipped samples: Freelancer.com through its official assistant connection, and a
+generic sheet. Upwork is the first recipe made with the skill.
+
+Cases:
+
+1. Only the owner sees the two posting buttons. The public page shows neither.
+2. Open sheet works for every recipe, with text cut to the site's limits.
+3. Post for me shows only when the recipe names an official integration.
+4. Nothing is posted without approval of the exact text; a retry posts once.
+5. When posting fails, the sheet still has all the text and the error names the fix.
+6. The version for a site carries no contact details, team link or apply button.
+7. An agent adds a made-up site from its form alone, with no code change in bashy.
+8. No recipe may drive a site with a browser or an unofficial route.
+9. The contractor gets the same sheet for a bid.
+10. Prices and budgets never enter a committed file.
+
+## Story 2: `bashy job start` and `bashy job submit`
+
+Consent is given once, when the contractor accepts the job in the circle: they
+see the repositories, tools and checks, and connect GitHub if they have not.
+
+`job start` asks nothing. It updates the `dhnt/bashy` fork, forks the job's
+repositories, checks out the pinned versions, loads the sprint, checks that the
+tools build, claims the work and opens the agent with the brief. `job submit`
+runs the agreed checks and marks the pull request ready.
+
+The paid-work contract changes first, then the code. Cases:
+
+1. On a clean machine, a member signed in to GitHub reaches a ready workspace with zero questions.
+2. Without the sign-in or the acceptance, it stops, changes nothing and names the one step missing.
+3. Public repositories: fork and pull request, no access granted.
+4. Private repositories: only in an organization, read-only, for the approved account, and removed when the job closes.
+5. Nothing gives a contractor write access. The present push grant is gone.
+6. Circle membership alone opens no repository.
+7. A stopped `job start` can be run again and continues.
+8. The supervisor runs a contractor's code in isolation, with no secrets.
+9. Only the exact commit that was checked is merged. A later push needs a new check.
+10. A contractor or their agent cannot merge or accept.
+11. Work in several repositories: one pull request each; the supervisor merges in dependency order and moves the pins.
+12. Commits carry a sign-off line under the repository's licence.
+
+Why the supervisor merges: a merge accepts the work, and acceptance makes payment
+due. A contractor who can merge approves their own pay.
+
+## Story 3: proof of work
+
+After the merge the contractor gets a public record: job, repository, merged
+commit and date. Cases: it exists only after acceptance; it can be checked
+against the commit; it shows no amount; it names the contractor only with their
+consent, and they can withdraw it.
+
+## Story 4: one real job (c6d232c976a5)
+
+A small public backlog item with clear tests: posted, awarded, started with the
+single command, delivered, merged and paid, plus one bid prepared for the owner.
+The spending limit is the owner's and is kept off this page.
+
+Before a hire through Freelancer.com, ask their support whether a contractor may
+join the circle after the award. Section 13 of their agreement keeps messages on
+the site. Until they answer, the first job can be a direct hire.
+
+## Prior art and pitfalls
+
+Read 2026-12-25:
+
+- Freelancer.com lists an official assistant connection for the hiring side: it posts projects, and hires and payments need the person's approval. Its User Agreement, section 33, still bans other automated access without written permission.
+- Upwork is reported to offer an official connection in which the person confirms each draft. Its own page could not be opened; confirm at the source before the recipe.
+- GitHub's documentation gives permission levels for collaborators only on repositories owned by an organization.
+- Taken: the fork and pull request flow of open source. Not taken: collaborator access, browser-driven posting.
+- Pitfalls: running untrusted code with secrets, merging a commit nobody checked, access that outlives the job, and a job text that sends people off the site.
+
+## With Sprint 987, the examples move
+
+Site recipes are new and go only to `dhnt/examples`. `examples/paid-work` is
+edited only after bashy has switched to `dhnt/examples` (972cc34bc450), so two
+copies never differ; until then stories 1 and 2 work on their contracts and new
+code. Agreed with the supervisor of Sprint 987, 2026-12-25; the rules for new
+folders are in the plan of Sprint 974, story 2. An outside contractor can use
+`bashy job start` only from a bashy release that has it, so story 4 waits for one.
+
+## Order and checks
+
+Stories 1 and 2 in parallel, then 3, then 4. The payment options part comes from
+Sprint 974, story 1, and is needed only for a direct hire.
+
+Tests use stand-ins for GitHub and the sites. The paid-work and agent-identity
+judges run on the gate lane. The clean-machine case of story 2 runs once per
+system. No release and no deploy in this sprint. Way back: `bashy paid-work`
+stays until `job start` and `job submit` pass their cases.

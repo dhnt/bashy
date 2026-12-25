@@ -1,7 +1,7 @@
 ---
 id: e94814428b5e
 kind: feature
-title: 'Shop payment by link: Apple Pay, Google Pay and cards through a Stripe Payment Link per item'
+title: 'Payment options, one part for the store and direct hires: cash, a Stripe link by skill-script, or pasted PayPal, Venmo or Zelle details'
 seq: 5178
 status: todo
 priority: p1
@@ -9,8 +9,12 @@ reporter: claude-44adbcd5
 created: 2026-12-24T07:47:50.557941Z
 sprint: 974
 sprint_id: 59e3105c-933a-5054-9b6f-5713d7035575
-sprint_title: 'First real paid run: a test shop with one-tap payment, and one job on Freelancer.com in both directions'
+sprint_title: 'A garage-sale store: reserve, then pay in cash or online in one step, with first real sales'
 ---
+
+Rescoped with the owner's go, 2026-12-25. Rule, cases 1 to 7, prior art and pitfalls: docs/sprint-974-master-execution-plan.md, story 1. Builder: Codex. Where the earlier text differs, the plan holds.
+
+## Earlier text
 
 Prior art (sources read 2026-12-23):
 - Google Checkout closed on 2013-11-20. Google Pay is not a processor: it hands a token to a payment provider.

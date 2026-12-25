@@ -1481,6 +1481,14 @@ The stories add the Pi agent and a Shopify store to `bashy/examples/`, close the
 shape surface's known issues KI-1 and KI-2, refresh `software-shaping.md`, and stop
 `bashy git checkout -b` from discarding staged changes.
 
+## sprint-974-master-execution-plan.md
+
+Plan of Sprint 974: a garage-sale store made from the Storefront example, where buyers reserve first and pay in cash or by link; one payment options part shared with contracting; numbered cases, what Stripe test mode must settle, and the real sales.
+
+## plan-contracting-with-bashy.md
+
+Plan of Sprint 988: a job page with a copy sheet for every site and official integrations where offered, site recipes the owner can add, `bashy job start` and `bashy job submit` for contractors in the owner's circle, supervisor-only merges and a public proof of accepted work.
+
 ## sprint-986-master-execution-plan.md
 
 Plan of Sprint 986: the owner steers supervisors and sprint managers from the Today chat and reads their answers there; the local page updates over a stream without reloading; the same chat is on the hosted page. Rules, numbered cases, seats and limits for each story.

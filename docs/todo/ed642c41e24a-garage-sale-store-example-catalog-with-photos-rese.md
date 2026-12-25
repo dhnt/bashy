@@ -1,7 +1,7 @@
 ---
 id: ed642c41e24a
 kind: feature
-title: 'Neighborhood shop: garage-sale style selling, pickup nearby or shipping for an extra charge'
+title: 'Garage-sale store example: catalog with photos, reserve first, then cash at pickup or Pay now, shipping for a flat charge'
 seq: 5178
 status: todo
 priority: p1
@@ -10,8 +10,14 @@ labels:
 created: 2026-12-24T07:53:13.882465Z
 sprint: 974
 sprint_id: 59e3105c-933a-5054-9b6f-5713d7035575
-sprint_title: 'First real paid run: a test shop with one-tap payment, and one job on Freelancer.com in both directions'
+sprint_title: 'A garage-sale store: reserve, then pay in cash or online in one step, with first real sales'
+depends:
+    - e94814428b5e
 ---
+
+Rescoped with the owner's go, 2026-12-25. A new example in dhnt/examples made from Storefront; Riverside Bikes is not changed. Contract first; cases 1 to 8: docs/sprint-974-master-execution-plan.md, story 2. Builder: Muse. No food in this sprint. Do not publish a store name before the owner's trademark check.
+
+## Earlier text
 
 Owner direction, 2026-12-23: the first real shop is garage-sale style. (a) Buyers in the near neighborhood pick up. (b) Others pay extra for shipping. It can sell home-made food, used items and hand crafts ("Etsy, but pickup"). It avoids head-on competition with eBay or Shopify, and it could bring many people on board.
 
