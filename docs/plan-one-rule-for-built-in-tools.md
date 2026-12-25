@@ -26,7 +26,7 @@ with a partial one of ours.
 | Tool | Which one runs | Options |
 |---|---|---|
 | In the POSIX certification claim | ours, always | POSIX options are right. An extra option works, or is refused. |
-| Outside POSIX, also a system tool | **proposed, owner to decide:** the system's when installed, ours only where it is missing | ours: works, or is refused |
+| Outside POSIX (git, tar, jq and others) | ours, always (owner, 2026-12-24) | works, or is refused |
 | bashy's own commands | ours | not affected |
 
 For every tool of ours: an option is never ignored and never approximated. A
@@ -41,20 +41,18 @@ command that works (the system tool by its full path where there is one).
    keeps its plain form and refuses the rest. One table test covers the list.
 2. **One refusal.** The shared option parser prints the message above for every
    tool; one test over all tools that a refusal changes no file.
-3. **System tool first outside POSIX.** Only after the owner's go. One switch,
-   in the place where a name is resolved. It must keep: the certification
-   route, hosts with no such tool (Windows, small containers), a way to ask for
-   ours by name, and `type` naming the tool that really runs.
+3. **System tool first outside POSIX: dropped.** The owner said no on
+   2026-12-24. Bashy's own tools stay first.
 4. **Close the backlog.** Each open "tool refuses option" todo is closed as
-   solved by 2 or 3, or stays as a normal feature the owner may plan.
+   solved by 2, or stays as a normal feature the owner may plan.
 
-Order: 1 and 2 first, 3 on the go, 4 last.
+Order: 1, 2, 4.
 
 ## Not in scope
 
-New options. A rewrite of any tool. The unpushed complete `cp --backup` work:
-it stays out. A release. Sprint 980 (git's own tests) waits for the decision on
-story 3, because with the system's git first it matters only where there is none.
+New options. A rewrite of any tool. Running the system's tool in place of ours.
+The unpushed complete `cp --backup` work: it stays out. A release. Git's own
+tests are Sprint 980, which stays as planned.
 
 ## Checks
 
@@ -64,9 +62,5 @@ table tests. Rollback: each story is one commit per module and can be reverted.
 
 ## Prior art
 
-BusyBox makes "own applet or system tool first" one build switch
-(`FEATURE_PREFER_APPLETS`) for all applets instead of a choice per tool. We take
-the idea of one switch, no code. GNU and BSD tools exit non-zero on an unknown
-option before doing any work; we follow that. Known pitfall: running a tool
-found through PATH can start a planted program or call back into bashy, so
-story 3 looks up the full path and refuses to start itself, as the git door does.
+GNU and BSD tools exit non-zero on an unknown
+option before doing any work; we follow that.

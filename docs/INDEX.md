@@ -364,4 +364,4 @@
 - [s945-catalog/README.md](s945-catalog/README.md) — Sprint 945 catalog replay with participant roles and historical checks.
 - [s945-protocol.md](s945-protocol.md) — Sprint 945 methods, power sensitivity, scoring and independent review.
 - [plan-swarm-pool.md](plan-swarm-pool.md) — plan (2026-12-24, owner request, Sprint 977 in backlog): members of a group take work from shared projects with their own agents, over the existing remote work, supervise and group machinery; Lean math pilot first.
-- [plan-one-rule-for-built-in-tools.md](plan-one-rule-for-built-in-tools.md) — plan (2026-12-24, owner request, Sprint 981): a built-in tool does what an option says or refuses it clearly; nothing ignored or approximated; system tool first outside POSIX is proposed and waits for the owner.
+- [plan-one-rule-for-built-in-tools.md](plan-one-rule-for-built-in-tools.md) — plan (2026-12-24, owner request, Sprint 981): a built-in tool does what an option says or refuses it clearly; nothing ignored or approximated, no new options; bashy's own tools stay first.
