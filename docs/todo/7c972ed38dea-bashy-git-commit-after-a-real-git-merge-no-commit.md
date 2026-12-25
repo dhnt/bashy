@@ -3,9 +3,10 @@ id: 7c972ed38dea
 kind: bug
 title: bashy git commit after a real git merge --no-commit drops the second parent
 seq: 1798146032
-status: todo
+status: assigned
 priority: p0
 created: 2026-12-25T02:09:43.018816Z
+assignee: claude-opus5.6
 sprint: 982
 sprint_id: 8f994a68-af0d-54c2-991d-8c060e7d67a5
 sprint_title: 'After rc.60: tools that lose files or give wrong results'

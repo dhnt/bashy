@@ -75,6 +75,15 @@ How: every option in our `--help` for 103 tools was run with valid and invalid v
 
 `stat -f FORMAT` follows GNU (`-f` is the file system) and fails with an error on the Mac's own form. `cat -u`, `touch -f`, `install -c` are documented by GNU as ignored.
 
+### Added 2026-12-24 (second reading of the code, Sprint 982)
+
+- `cp --reflink=WHEN`, `cp --sparse=WHEN`: the value is checked, then never used.
+- `shred -x`, `split -u`: read, then never used.
+
+### Refused or corrected in Sprint 982 (story 92bc657ded13); not to do again
+
+`tar -h` and `-V`; `--backup=CONTROL` of `cp`, `mv`, `install`; `-S` without `-b` of `cp`, `mv`, `install`, `ln`; `rm --one-file-system` and `-o`; `cp -a`, `-d`, `--preserve=links` when the source has hard links; `cp -s -R` with a relative source.
+
 ### Not covered
 
 - `sort` against GNU: that build does not start on this Mac. Its lines above are from our output and our own help text.

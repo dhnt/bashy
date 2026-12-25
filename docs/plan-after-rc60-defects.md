@@ -14,13 +14,13 @@ becomes a todo first; the sprint manager decides whether it joins.
 | 1 | 74db363ab9aa p0 | `git commit --amend` on a merge drops a parent | claude-b0c5fd5c | done, reviewed, tests pass on a Mac; yoke branch s982-final, not on main |
 | 1 | 5a111d8ce21f p0 | `git worktree add` drops submodules | claude-b0c5fd5c | done, reviewed, tests pass on a Mac; yoke branch s982-final, not on main |
 | 1 | 042e66641584 p1 | `git add` in a linked worktree of real git | claude-b0c5fd5c | done, reviewed, tests pass on a Mac; yoke branch s982-final, not on main |
-| 1 | fb38816864b6 p1 | committer name ignored | claude-b0c5fd5c | yoke part on s982-git, small bashy change open |
+| 1 | fb38816864b6 p1 | committer name ignored | claude-opus5.6 | done, submitted; test red before, green after on a Mac; Linux open |
 | 1 | 6cc63a609fd4 p1 | clone of a local repository with a detached HEAD | claude-b0c5fd5c | done, reviewed, tests pass on a Mac; yoke branch s982-final, not on main |
 | 1 | 457e5e9fc8dc p1 | line endings from `.gitattributes`; left out if it grows | claude-b0c5fd5c | done, reviewed, tests pass on a Mac; yoke branch s982-final, not on main |
-| 1 | 7c972ed38dea p0 | `git commit` after a real `merge --no-commit` drops a parent | claude-44adbcd5 | done, tests pass on a Mac, needs a second reader; yoke branch s982-final. Also: `git add` left a conflicted path unmerged |
-| 1 | 8b2f9be8755f p2 | error reports stay out of Needs-you | claude-b0c5fd5c (bashy pin) | yoke part merged; bashy branch todo-8b2f9be8-silent-reports still to merge |
+| 1 | 7c972ed38dea p0 | `git commit` after a real `merge --no-commit` drops a parent | claude-44adbcd5 | done, tests pass on a Mac, second reader at work; yoke branch s982-final. Also: `git add` left a conflicted path unmerged |
+| 1 | 8b2f9be8755f p2 | error reports stay out of Needs-you | claude-b0c5fd5c (bashy pin) | merged in the rc.61 working copy; not on main |
 | 2 | c6da967508ac p0 | compare the final code with rc.60 | claude-44adbcd5 | rc.60 side running, no failure so far; final side not started |
-| 3 | 92bc657ded13 p1 | options that report success but can cost a file | none | waiting |
+| 3 | 92bc657ded13 p1 | options that report success but can cost a file | agy, reviewed by claude-opus5.6 | done, submitted; tests pass on a Mac; Linux and Windows open. The rest of the list is Sprint 981 |
 | 3 | 9252838b0d51 p2 | `cp -Pb` always fails; nothing lost | none | after rc.61 |
 | 3 | 0236d14ca4a0 p2 | `ln -f` with a missing source deletes the target, exit 1; a certification question | none | after rc.61, with the certification run |
 | 3 | acc9bd2e4705 p1 | git file-loss check on Windows | none | waiting |
@@ -29,9 +29,9 @@ becomes a todo first; the sprint manager decides whether it joins.
 
 ## Resume here (stopped 2026-12-24; the owner plans the next release first)
 
-The owner stopped the fixing: this sprint becomes one part of the next release
-plan. No agent is working and **nobody resumes before the owner says start**; [plan-rc61.md](plan-rc61.md) says who does what.
-None of the open branches is merged. Then, in this order:
+**Resumed the same evening: the owner said start.** [plan-rc61.md](plan-rc61.md) says
+who does what. Steps 1 and 2 and the coreutils branch are together in one private
+working copy for rc.61, not on main. The order was:
 
 1. yoke branch `s982-final` (8675b2f9; it contains `s982-git`): a second reader for
    its last commit; Linux, Windows, the file-loss check and the private probes.
