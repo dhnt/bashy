@@ -23,6 +23,17 @@ becomes a todo first; the sprint manager decides whether it joins.
 | 3 | ace2c1fc5282 p1 | red dependency tests, red in rc.60 too | none | waiting |
 | 3 | 6ae4fa360197 p2 | ycode terminal test under load | none | waiting |
 
+## Waits for the owner's release decision
+
+Tracked here, not part of closing this sprint.
+
+| Todo | What | State |
+|---|---|---|
+| outpost 70f871886cec p0 | a request that needs approval is never collected on some machines | fix ready, needs a hosted update first |
+| outpost 81981f45e4a7 p1, 92320f91b94c p2 | its two follow-ups | not started |
+
+Five browser defects stay together in Sprint 978: no data loss.
+
 ## Already fixed after rc.60, before this sprint (record)
 
 | Todo | What | Where |
