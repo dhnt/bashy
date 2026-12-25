@@ -22,3 +22,14 @@ This is a mass change: written plan first, approved by the owner. The plan decid
 4. Where the example tests run; their failures do not hold a bashy release (owner, 2026-12-25).
 Needs the owner: the name of the new public repository and the yes to create it.
 Acceptance: bashy builds, installs and passes its tests without the examples folder; every shipped app still installs and updates; old links lead somewhere.
+
+## Decided with the owner, 2026-12-25
+
+- `dhnt/examples` is public and holds the whole folder with its history (from qiangli/bashy 887ff68d), plus the check-it-twice game. bashy is unchanged so far.
+- New folder `bundled/` in bashy for what bashy installs or needs to work: today, desk, apps, defaults, board, toolbox, tray, self-heal, wakeup, outpost-check, outpost-profile, source. These are tested for a release.
+- Everything else stays in `dhnt/examples`, is tested there and never holds a bashy release.
+- Eleven rarely used launchers move from `optional/` to the examples: karmadactl, kcat, mongosh, mosquitto, rabbitmqadmin, valkey-cli, twilio, snow, sf, m365, gam. The other optional tools stay.
+- Every tool stays available by name. The first use sets it up from the source, as `internal/agentos/shipped.go` does now. A release pins one exact commit of `dhnt/examples`, and only names in its index are fetched.
+- Go module names stay `github.com/qiangli/bashy/examples/...` until a release accepts both: installed versions trust the shared kit under that name only.
+- Customized starters record `examples/<name>` as their origin; an update must follow it to the new place.
+- Order: Sprint 986 (Today) first; then the fetch (`bashy src fetch` and `upgrade`, starter upgrades) reads the pinned `dhnt/examples`; then the moves; then the examples tests leave the release.
