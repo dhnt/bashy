@@ -1,0 +1,45 @@
+# Plan: defects found after rc.60 (Sprint 982)
+
+Owner, 2026-12-24: collect all these issues in one sprint and track them; no
+agents working on them without tracking. This page and the sprint card are the
+one place. **Nobody starts anything that is not a row below.** A new find
+becomes a todo first; the sprint manager decides whether it joins.
+
+## In work or waiting
+
+| Order | Story | What | Worker | State |
+|---|---|---|---|---|
+| 1 | 55f7ccc649cc p0 | `ln -f`, `mv` lose a file | claude-01ac4145 | in work |
+| 1 | 74db363ab9aa p0 | `git commit --amend` on a merge drops a parent | claude-b0c5fd5c | in work |
+| 1 | 5a111d8ce21f p0 | `git worktree add` drops submodules | claude-b0c5fd5c | in work |
+| 1 | 042e66641584 p1 | `git add` in a linked worktree of real git | claude-b0c5fd5c | in work |
+| 1 | fb38816864b6 p1 | committer name ignored | claude-b0c5fd5c | in work |
+| 1 | 6cc63a609fd4 p1 | clone of a local repository with a detached HEAD | claude-b0c5fd5c | in work |
+| 1 | 457e5e9fc8dc p1 | line endings from `.gitattributes`; left out if it grows | claude-b0c5fd5c | in work |
+| 1 | 8b2f9be8755f p2 | error reports stay out of Needs-you | claude-b0c5fd5c (bashy pin) | yoke part merged |
+| 2 | c6da967508ac p0 | compare the final code with rc.60 | claude-44adbcd5 | rc.60 side running |
+| 3 | 92bc657ded13 p1 | options that report success but can cost a file | none | waiting |
+| 3 | acc9bd2e4705 p1 | git file-loss check on Windows | none | waiting |
+| 3 | ace2c1fc5282 p1 | red dependency tests, red in rc.60 too | none | waiting |
+| 3 | 6ae4fa360197 p2 | ycode terminal test under load | none | waiting |
+
+## Already fixed after rc.60, before this sprint (record)
+
+| Todo | What | Where |
+|---|---|---|
+| yoke 1cde30297c94, addfc0d25f93 | git deleted files real git keeps | yoke 60c68dfe, bashy 2635bdde |
+| yoke c6e103185c94, 1cfbc651bfd6 | `git add` skipped a moved submodule; listings for the commit check | yoke cdd166a4 |
+| 4c6ac09bd878 | Mac installer | outpost 6f25960, published |
+| none | a test opened a keychain prompt | bashy 5b23b5f2 |
+
+## Rules
+
+One worker per row. Root cause on the todo, a red-first test, own clone, patch
+reviewed by the sprint manager before any push. Order 3 starts only after order
+2 is green. No missing option is added here: those are Sprints 980 and 981,
+both planned and not started.
+
+## Checks
+
+yoke, bashy, ycode and coreutils tests beside rc.60 by test name; the sealed Bash gate,
+86 of 86 in both modes; the git and `ln`/`mv` file-loss probes. No release here.

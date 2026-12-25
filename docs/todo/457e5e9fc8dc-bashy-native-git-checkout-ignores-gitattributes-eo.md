@@ -3,11 +3,14 @@ id: 457e5e9fc8dc
 kind: bug
 title: 'bashy native git: checkout ignores .gitattributes eol (writes LF where host git writes CRLF), and status refuses a tree that needs eol conversion (''not served by the native git engine'')'
 seq: 5020
-status: todo
+status: doing
 priority: p1
 labels:
     - git
 created: 2026-12-21T23:45:39.768176Z
+sprint: 982
+sprint_id: 8f994a68-af0d-54c2-991d-8c060e7d67a5
+sprint_title: 'After rc.60: tools that lose files or give wrong results'
 ---
 
 Backlog since 2026-12-23 (from Sprint 952): checkout still writes LF where host git writes CRLF; status no longer refuses. Fix with 5e0465485061.

@@ -9,6 +9,9 @@ labels:
     - test
     - yoke
 created: 2026-12-25T01:27:12.060724Z
+sprint: 982
+sprint_id: 8f994a68-af0d-54c2-991d-8c060e7d67a5
+sprint_title: 'After rc.60: tools that lose files or give wrong results'
 ---
 
 TestStandaloneHelpAndDeps in 15 packages of optional and TestOtelHelpServeAndDeps in optional/otel of the bashy repository are red, on the old and the new yoke pin: 'cal links external command package: yoke/external/gitscm' (also notrack, rclone). Cause: each yoke/cmds tool imports pkg/flagwish, which imports pkg/feedback, and that pulls pkg/todo (gitscm) and pkg/bus, pkg/social, pkg/feed/rclonestore (rclone, notrack). So a small tool carries the whole of them. Fix in yoke: flagwish only writes the count; the way to pkg/feedback goes through a function that the bashy front door sets. Then the tests pass as they are; do not change the allow list.

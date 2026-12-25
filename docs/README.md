@@ -1500,3 +1500,7 @@ The backlog plan for Sprint 977. A pool that distributes work from any shared pr
 ## plan-one-rule-for-built-in-tools.md
 
 Plan for Sprint 981. Some built-in tools ignore an option or do something else with it, for example a numbered backup that loses the older copy. The plan sets one rule for all of them, three small stories and no new options. Bashy's own tools stay first (owner decision).
+
+## plan-after-rc60-defects.md
+
+Plan and tracking table for Sprint 982: every defect found after rc.60 where a built-in tool loses a file or gives a wrong result, one worker each, then a comparison of the final code with rc.60 by test name.

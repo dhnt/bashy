@@ -3,9 +3,12 @@ id: 6cc63a609fd4
 kind: bug
 title: Native git clone from local repositories fails with object not found
 seq: 5033
-status: todo
-priority: p2
+status: doing
+priority: p1
 created: 2026-12-22T10:44:55.543507Z
+sprint: 982
+sprint_id: 8f994a68-af0d-54c2-991d-8c060e7d67a5
+sprint_title: 'After rc.60: tools that lose files or give wrong results'
 ---
 
 Backlog since 2026-12-23 (from Sprint 952): still fails: cloning a local repository whose HEAD is detached.
