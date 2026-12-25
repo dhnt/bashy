@@ -27,3 +27,7 @@ The earlier harness cannot decide the question. The new one needs:
 - the first agent alone sees its facts, the second alone sees its own; the record says whether a needed fact was left out or misread;
 - sender and receiver varied separately, not only as a fixed pair;
 - a measure that can move: longer work with many handoffs, or message and repair tokens counted apart from the fixed context of each tool.
+
+## Widened (2026-12-24, owner's direction)
+
+The protocol covers the four demonstrations and three arms of `docs/plan-dhnt-lang-case.md`; the sealed sentence cases are the smaller part. The written English procedure is the rival to beat, not the short message.

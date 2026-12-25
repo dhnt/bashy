@@ -16,3 +16,7 @@ depends:
 ---
 
 Using development cases only, choose changes from the failure matrix. Keep skill prose open to any language. Define the executable subset with Bashy verbs, typed entities, arguments and modifiers. Exercise vocabulary CRUD, exact expansion, version negotiation, explicit clarification on unknown or conflicting meanings and rollback. Test teaching a fresh agent from a shared catalog without expanding permissions. Measure cold and reused reference cost, including learning overhead. Freeze candidate and tests by hash. Implementation stays in Bashy or Yoke.
+
+## Narrowed (2026-12-24, owner's direction)
+
+The object is the skill-script, not a new vocabulary: see `docs/plan-dhnt-lang-case.md`. Done when four skill-scripts exist, one for each demonstration (supervision, coordination, collaboration, cooperation), each with its contract, its limit and a check by a program, plus the same procedure in English; and a dry run with scripted agents passes with no quota used. Vocabulary changes only where one of the four needs them.

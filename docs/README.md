@@ -1509,6 +1509,10 @@ Plan and tracking table for Sprint 982: every defect found after rc.60 where a b
 
 Plan for Sprint 983: the 8 tests that fail in the full Linux run of rc.60, each with its story and cause, and two related red-test stories from Sprint 982.
 
+## plan-dhnt-lang-case.md
+
+Plan for Sprint 961 after the owner's direction of 2026-12-24: show whether dhnt-lang/Bash# skill-scripts are promising for supervision, coordination, collaboration and cooperation between agents, against an English message and against the same procedure written in English. Holds the rules, the prior art and what must be checked first.
+
 ## plan-rc61.md
 
 Plan for rc.61, an MVP by priority: Team first (Sprint 975, used on our own work early), Today (976) and dhnt-lang against English (961) as the features, the fixes of Sprints 982 and 983, who does what in which order, and what waits for the owner.
