@@ -9,7 +9,8 @@ becomes a todo first; the sprint manager decides whether it joins.
 
 | Order | Story | What | Worker | State |
 |---|---|---|---|---|
-| 1 | 55f7ccc649cc p0 | `ln -f`, `mv` lose a file | claude-01ac4145 | in work |
+| 1 | 55f7ccc649cc p0 | `ln -f`, `mv` lose a file | claude-01ac4145 | patch approved, push with the next row |
+| 1 | 23a851449334 p0 | `mv -b`, `cp -b`, `install -b`, `ln -fb`: the backup overwrites the source | claude-01ac4145 | in work |
 | 1 | 74db363ab9aa p0 | `git commit --amend` on a merge drops a parent | claude-b0c5fd5c | in work |
 | 1 | 5a111d8ce21f p0 | `git worktree add` drops submodules | claude-b0c5fd5c | in work |
 | 1 | 042e66641584 p1 | `git add` in a linked worktree of real git | claude-b0c5fd5c | in work |
@@ -19,6 +20,8 @@ becomes a todo first; the sprint manager decides whether it joins.
 | 1 | 8b2f9be8755f p2 | error reports stay out of Needs-you | claude-b0c5fd5c (bashy pin) | yoke part merged |
 | 2 | c6da967508ac p0 | compare the final code with rc.60 | claude-44adbcd5 | rc.60 side running |
 | 3 | 92bc657ded13 p1 | options that report success but can cost a file | none | waiting |
+| 3 | 9252838b0d51 p2 | `cp -Pb` always fails; nothing lost | none | waiting |
+| 3 | 0236d14ca4a0 p2 | `ln -f` with a missing source deletes the target, exit 1; a certification question | none | waiting, decide with the certification run |
 | 3 | acc9bd2e4705 p1 | git file-loss check on Windows | none | waiting |
 | 3 | ace2c1fc5282 p1 | red dependency tests, red in rc.60 too | none | waiting |
 | 3 | 6ae4fa360197 p2 | ycode terminal test under load | none | waiting |

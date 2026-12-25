@@ -32,3 +32,18 @@ Two bugs in coreutils, not options. Both lose a file and report success. Found 2
 p0, owner: a tool that loses a file and reports success is serious. All three were reproduced on current main and on rc.60. The Mac's own `mv` also loses the file in cases 2 and 3; its `ln` fails in case 1 but the file is gone too. GNU 9.4 refuses 2 and 3 but still loses the file in case 1; 9.13 refuses all of them. Older than rc.60, not a regression.
 
 Fix: check before anything is removed. Refuse when source and target are the same file through a link; refuse to overwrite a file this same command just made (`mv`, `cp`, `ln`, `install`). A red-first test per case. POSIX behaviour otherwise unchanged.
+
+## Root cause and fix 2026-12-24
+
+Product defect, older than rc.60. `ln`, `mv` and `cp -P` compared source and destination as directory entries only, so a source that is a link to the destination passed as a different file. Nothing recorded which destinations the same command had already made.
+
+The fix checks both before anything is removed, renamed or truncated. It refuses when the source's links end at the entry about to be replaced, and when a second source would replace a file this command just made. `cp -P`, `cp -R` and `cp -a` on such a link lost the file in the same way and are fixed too. Still allowed, because nothing is lost: another hard link to the file, numbered backups, the same source given twice, `ln -s` onto a link it just made, and files merged by `cp -R`.
+
+POSIX.1-2008, 2016 edition:
+
+- mv, step 2: if the operands "resolve to either the same existing directory entry or different directory entries for the same existing file, then the destination path shall not be removed". Step 4: if the destination "was created by a previous step, it is unspecified whether this will treated as an error or the destination path will be overwritten".
+- cp, step 1: "If source_file references the same file as dest_file, cp may write a diagnostic message to standard error; it shall do nothing more with source_file". Step 3a: "The behavior is unspecified if dest_file exists and was written by a previous step".
+- ln, step 1: for a destination created by a previous step it is unspecified whether ln reports an error or continues. Step 1b requires the refusal only when the destination "names the same directory entry as the current source_file". **In case 1 the entries differ, so the refusal goes further than the text asks.** GNU 9.13 refuses it too.
+- install is not in POSIX.
+
+Evidence: 44 new cases failed on the old code and pass now. The whole suite has the same results as its base (cd738ac0) by test name; the one failure, TestEnvChdirArgv0AndSplitString, is in both. The tests of the four tools also pass on Linux as an ordinary user. 260 command lines were compared with GNU 9.13 on a Mac and 9.4 on Linux; the project's stated reference, 9.11, was not run.
