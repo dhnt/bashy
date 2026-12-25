@@ -368,3 +368,4 @@
 - [plan-after-rc60-defects.md](plan-after-rc60-defects.md) — Sprint 982 (2026-12-24, owner request): the one tracked list of defects found after rc.60, with worker, order and state.
 - [plan-red-tests-after-rc60.md](plan-red-tests-after-rc60.md) — Sprint 983 (2026-12-24, owner request): the tests that fail in the rc.60 comparison run, story and cause for each.
 - [plan-rc61.md](plan-rc61.md) — rc.61 (2026-12-24, MVP, plan only): Sprint 975 first, then 976 and 961, plus the fixes of 982 and 983, order, agents and what waits for the owner.
+- [research-devrelay-2026-12.md](research-devrelay-2026-12.md) — research (2026-12-24, owner request): DevRelay, the MCP connector that puts DEV and MLH inside a coding agent; a reference and possible outreach channel, not a competitor or dependency.
