@@ -44,3 +44,12 @@ Anything else is a defect. A wrong result with exit 0 is the worst kind, p0 when
 - git/git t/README: 1063 scripts on master on 2026-12-24; about 400 are named after 17 everyday commands.
 
 Non-goals: serving every git command, passing the whole suite, a claim of full git compatibility.
+
+## Already fixed outside this sprint, 2026-12-24
+
+Done as ad-hoc commits after rc.60, before this sprint existed; on main, not released. Listed here so the git work is in one place.
+
+- Data loss (yoke todos 1cde30297c94, addfc0d25f93): hard reset, stash, worktree remove, clean, rm, submodule update, a merge or pull with a folder in the way. Commits 4f30f061, 8783cf93, a7831b00, ef5bc516, 5c0e5f6b.
+- Wrong result: `git add` skipped a moved submodule (c6e103185c94, b16ce3ba); commands refused or used the wrong folder below the top folder (4bcb7f69, bashy 8bb5e3f1).
+- Missing forms added because the commit check needed them (1cfbc651bfd6): the `-z` listings and `show :PATH` (b16ce3ba, cdd166a4).
+- Still open: c4fcc949185f, p2, not started.
