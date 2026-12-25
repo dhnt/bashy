@@ -3,14 +3,17 @@ id: 55f7ccc649cc
 kind: bug
 title: 'ln -f, mv: three cases lose a file and report success; same-named files are overwritten'
 seq: 1798146018
-status: todo
+status: done
 priority: p0
 labels:
     - coreutils
 created: 2026-12-25T01:28:53.841178Z
+assignee: claude-opus5.6
 sprint: 982
 sprint_id: 8f994a68-af0d-54c2-991d-8c060e7d67a5
 sprint_title: 'After rc.60: tools that lose files or give wrong results'
+closed: 2026-12-25T06:43:43.249041Z
+closed_by: claude-opus5.6
 ---
 
 Two bugs in coreutils, not options. Both lose a file and report success. Found 2026-12-24 while comparing with GNU coreutils 9.13; not started.

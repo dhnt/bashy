@@ -3,13 +3,16 @@ id: 8b2f9be8755f
 kind: bug
 title: Automatic error reports from agents' commands land in the owner's Needs-you list
 seq: 5153
-status: todo
+status: done
 priority: p2
 reporter: claude-44adbcd5
 created: 2026-12-24T03:50:11.619921Z
+assignee: claude-opus5.6
 sprint: 982
 sprint_id: 8f994a68-af0d-54c2-991d-8c060e7d67a5
 sprint_title: 'After rc.60: tools that lose files or give wrong results'
+closed: 2026-12-25T06:56:07.319247Z
+closed_by: claude-opus5.6
 ---
 
 Seen 2026-12-23: all 11 open Needs-you items were automatic error reports, ten of kind triage and one session server incident. None asked a question. Examples: a mistyped verb, a timeout, a sprint not found.

@@ -3,12 +3,13 @@ id: ace2c1fc5282
 kind: bug
 title: 'Standalone tools link rclone and the todo store through pkg/flagwish: 16 dependency tests are red'
 seq: 1798146021
-status: todo
+status: assigned
 priority: p1
 labels:
     - test
     - yoke
 created: 2026-12-25T01:27:12.060724Z
+assignee: agy-gemini4-carbon
 sprint: 983
 sprint_id: d96ec70e-8a2e-505d-9776-9a71f0cc06be
 sprint_title: 'Red tests: every test in the rc.60 comparison is green'

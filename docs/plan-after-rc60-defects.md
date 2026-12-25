@@ -9,21 +9,21 @@ becomes a todo first; the sprint manager decides whether it joins.
 
 | Order | Story | What | Worker | State |
 |---|---|---|---|---|
-| 1 | 55f7ccc649cc p0 | `ln -f`, `mv` lose a file | claude-01ac4145 | done, reviewed; branch s982-file-loss, not on main |
-| 1 | 23a851449334 p0 | `mv -b`, `cp -b`, `install -b`, `ln -fb`: the backup overwrites the source | claude-01ac4145 | done, reviewed; same branch |
-| 1 | 74db363ab9aa p0 | `git commit --amend` on a merge drops a parent | claude-b0c5fd5c | done, reviewed, tests pass on a Mac; yoke branch s982-final, not on main |
-| 1 | 5a111d8ce21f p0 | `git worktree add` drops submodules | claude-b0c5fd5c | done, reviewed, tests pass on a Mac; yoke branch s982-final, not on main |
-| 1 | 042e66641584 p1 | `git add` in a linked worktree of real git | claude-b0c5fd5c | done, reviewed, tests pass on a Mac; yoke branch s982-final, not on main |
-| 1 | fb38816864b6 p1 | committer name ignored | claude-opus5.6 | done, submitted; test red before, green after on a Mac; Linux open |
-| 1 | 6cc63a609fd4 p1 | clone of a local repository with a detached HEAD | claude-b0c5fd5c | done, reviewed, tests pass on a Mac; yoke branch s982-final, not on main |
-| 1 | 457e5e9fc8dc p1 | line endings from `.gitattributes`; left out if it grows | claude-b0c5fd5c | done, reviewed, tests pass on a Mac; yoke branch s982-final, not on main |
-| 1 | 7c972ed38dea p0 | `git commit` after a real `merge --no-commit` drops a parent | claude-44adbcd5 | done, tests pass on a Mac, second reader at work; yoke branch s982-final. Also: `git add` left a conflicted path unmerged |
-| 1 | 8b2f9be8755f p2 | error reports stay out of Needs-you | claude-b0c5fd5c (bashy pin) | merged in the rc.61 working copy; not on main |
+| 1 | 55f7ccc649cc p0 | `ln -f`, `mv` lose a file | claude-01ac4145 | accepted; Mac and Linux green |
+| 1 | 23a851449334 p0 | `mv -b`, `cp -b`, `install -b`, `ln -fb`: the backup overwrites the source | claude-01ac4145 | accepted; same |
+| 1 | 74db363ab9aa p0 | `git commit --amend` on a merge drops a parent | claude-b0c5fd5c | accepted; Mac and Linux green |
+| 1 | 5a111d8ce21f p0 | `git worktree add` drops submodules | claude-b0c5fd5c | accepted; Mac and Linux green |
+| 1 | 042e66641584 p1 | `git add` in a linked worktree of real git | claude-b0c5fd5c | accepted; Mac and Linux green |
+| 1 | fb38816864b6 p1 | committer name ignored | claude-opus5.6 | accepted; Mac and Linux green |
+| 1 | 6cc63a609fd4 p1 | clone of a local repository with a detached HEAD | claude-b0c5fd5c | accepted; Mac and Linux green |
+| 1 | 457e5e9fc8dc p1 | line endings from `.gitattributes`; left out if it grows | claude-b0c5fd5c | accepted; Mac and Linux green |
+| 1 | 7c972ed38dea p0 | `git commit` after a real `merge --no-commit` drops a parent | claude-44adbcd5 | accepted; a second reader found eight more cases, all fixed; Mac and Linux green. Also: `git add` left a conflicted path unmerged |
+| 1 | 8b2f9be8755f p2 | error reports stay out of Needs-you | claude-b0c5fd5c (bashy pin) | accepted; in the rc.61 working copy |
 | 2 | c6da967508ac p0 | compare the final code with rc.60 | claude-44adbcd5 | rc.60 side running, no failure so far; final side not started |
-| 3 | 92bc657ded13 p1 | options that report success but can cost a file | agy, reviewed by claude-opus5.6 | done, submitted; tests pass on a Mac; Linux and Windows open. The rest of the list is Sprint 981 |
+| 3 | 92bc657ded13 p1 | options that report success but can cost a file | agy, reviewed by claude-opus5.6 | accepted; Mac and Linux green, Windows no worse. The rest of the list is Sprint 981 |
 | 3 | 9252838b0d51 p2 | `cp -Pb` always fails; nothing lost | none | after rc.61 |
 | 3 | 0236d14ca4a0 p2 | `ln -f` with a missing source deletes the target, exit 1; a certification question | none | after rc.61, with the certification run |
-| 3 | acc9bd2e4705 p1 | git file-loss check on Windows | none | waiting |
+| 3 | acc9bd2e4705 p1 | git file-loss check on Windows | claude-opus5.6 | accepted; 11 of 11 cases safe |
 | 3 | ace2c1fc5282 p1 | red dependency tests, red in rc.60 too | none | moved to Sprint 983 |
 | 3 | 6ae4fa360197 p2 | ycode terminal test under load | none | moved to Sprint 983 |
 

@@ -3,11 +3,12 @@ id: f8237f749bad
 kind: test
 title: S961.2 Design and seal independent unseen handoff cases
 seq: 5108
-status: todo
+status: assigned
 priority: p1
 labels:
     - dhnt-lang
 created: 2026-12-23T17:01:22.570032Z
+assignee: muse-ember
 sprint: 961
 sprint_id: f948f63f-d477-5dc4-b8f2-41abb592b51e
 sprint_title: Agent Societies — Validate dhnt-lang against English on unseen handoffs

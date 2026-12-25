@@ -17,3 +17,13 @@ depends:
 ---
 
 Specify fair concise English, frozen 945 command and revised command arms with equivalent intent, permissions and evidence. Cross both sender directions for each tool:model pair. Pin executable, version, model, prompt, reference, cache and tool policy. Counterbalance order and separate cold from reuse. Predeclare sample size based on meaningful effect, uncertainty by matched situation, correctness margin, minimum worthwhile token saving, stopping and missing-data rules. Primary measure is both agents’ total tokens per verified success including failures and retries. Require preserved correctness and no authority regression. Freeze hashes and review independently before unsealing. If quota cannot support the sample, label the test exploratory.
+
+## Needed before any run (2026-12-24, from the diagnosis in S961.1)
+
+The earlier harness cannot decide the question. The new one needs:
+
+- the same instructions for both arms: defaults, when to ask, what NONE and each ASK field mean, and that a message may itself be a question to pass on;
+- no word filter on English; every right answer accepted; free text judged by the facts it must contain;
+- the first agent alone sees its facts, the second alone sees its own; the record says whether a needed fact was left out or misread;
+- sender and receiver varied separately, not only as a fixed pair;
+- a measure that can move: longer work with many handoffs, or message and repair tokens counted apart from the fixed context of each tool.

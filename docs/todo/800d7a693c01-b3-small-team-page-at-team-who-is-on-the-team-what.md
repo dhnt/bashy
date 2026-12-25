@@ -3,7 +3,7 @@ id: 800d7a693c01
 kind: feature
 title: 'B3: small Team page at /team/: who is on the team, what each does now, add or stop one'
 seq: 5238
-status: submitted
+status: done
 priority: p1
 labels:
     - team
@@ -13,6 +13,8 @@ assignee: agy-gemini4-carbon
 sprint: 976
 sprint_id: 52fba77e-671b-519b-879f-be30041172fd
 sprint_title: 'Team B: assistant chat in Today, and the Team page'
+closed: 2026-12-25T06:43:23.713728Z
+closed_by: claude-opus5.6
 submitted_by: agy-gemini4-carbon
 submitted: 2026-12-25T05:28:44.864024Z
 ---
