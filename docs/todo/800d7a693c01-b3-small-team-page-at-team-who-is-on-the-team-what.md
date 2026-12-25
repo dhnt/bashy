@@ -3,15 +3,18 @@ id: 800d7a693c01
 kind: feature
 title: 'B3: small Team page at /team/: who is on the team, what each does now, add or stop one'
 seq: 5238
-status: todo
+status: submitted
 priority: p1
 labels:
     - team
 reporter: owner
 created: 2026-12-24T20:02:36.732732Z
+assignee: agy-gemini4-carbon
 sprint: 976
 sprint_id: 52fba77e-671b-519b-879f-be30041172fd
 sprint_title: 'Team B: assistant chat in Today, and the Team page'
+submitted_by: agy-gemini4-carbon
+submitted: 2026-12-25T05:28:44.864024Z
 ---
 
 For rc.61 (owner, 2026-12-24: "yes come back and release it"), for people who never use a terminal: plain words and buttons, no ids or commands in the main view.
