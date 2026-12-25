@@ -11,13 +11,13 @@ becomes a todo first; the sprint manager decides whether it joins.
 |---|---|---|---|---|
 | 1 | 55f7ccc649cc p0 | `ln -f`, `mv` lose a file | claude-01ac4145 | done, reviewed; branch s982-file-loss, not on main |
 | 1 | 23a851449334 p0 | `mv -b`, `cp -b`, `install -b`, `ln -fb`: the backup overwrites the source | claude-01ac4145 | done, reviewed; same branch |
-| 1 | 74db363ab9aa p0 | `git commit --amend` on a merge drops a parent | claude-b0c5fd5c | done, NOT reviewed; yoke branch s982-git |
-| 1 | 5a111d8ce21f p0 | `git worktree add` drops submodules | claude-b0c5fd5c | done, NOT reviewed; yoke branch s982-git |
-| 1 | 042e66641584 p1 | `git add` in a linked worktree of real git | claude-b0c5fd5c | done, NOT reviewed; yoke branch s982-git |
+| 1 | 74db363ab9aa p0 | `git commit --amend` on a merge drops a parent | claude-b0c5fd5c | done, reviewed, tests pass on a Mac; yoke branch s982-final, not on main |
+| 1 | 5a111d8ce21f p0 | `git worktree add` drops submodules | claude-b0c5fd5c | done, reviewed, tests pass on a Mac; yoke branch s982-final, not on main |
+| 1 | 042e66641584 p1 | `git add` in a linked worktree of real git | claude-b0c5fd5c | done, reviewed, tests pass on a Mac; yoke branch s982-final, not on main |
 | 1 | fb38816864b6 p1 | committer name ignored | claude-b0c5fd5c | yoke part on s982-git, small bashy change open |
-| 1 | 6cc63a609fd4 p1 | clone of a local repository with a detached HEAD | claude-b0c5fd5c | done, NOT reviewed; yoke branch s982-git |
-| 1 | 457e5e9fc8dc p1 | line endings from `.gitattributes`; left out if it grows | claude-b0c5fd5c | done, NOT reviewed; yoke branch s982-git |
-| 1 | 7c972ed38dea p0 | `git commit` after a real `merge --no-commit` drops a parent | none | not started |
+| 1 | 6cc63a609fd4 p1 | clone of a local repository with a detached HEAD | claude-b0c5fd5c | done, reviewed, tests pass on a Mac; yoke branch s982-final, not on main |
+| 1 | 457e5e9fc8dc p1 | line endings from `.gitattributes`; left out if it grows | claude-b0c5fd5c | done, reviewed, tests pass on a Mac; yoke branch s982-final, not on main |
+| 1 | 7c972ed38dea p0 | `git commit` after a real `merge --no-commit` drops a parent | claude-44adbcd5 | done, tests pass on a Mac, needs a second reader; yoke branch s982-final. Also: `git add` left a conflicted path unmerged |
 | 1 | 8b2f9be8755f p2 | error reports stay out of Needs-you | claude-b0c5fd5c (bashy pin) | yoke part merged; bashy branch todo-8b2f9be8-silent-reports still to merge |
 | 2 | c6da967508ac p0 | compare the final code with rc.60 | claude-44adbcd5 | rc.60 side running, no failure so far; final side not started |
 | 3 | 92bc657ded13 p1 | options that report success but can cost a file | none | waiting |
@@ -27,19 +27,20 @@ becomes a todo first; the sprint manager decides whether it joins.
 | 3 | ace2c1fc5282 p1 | red dependency tests, red in rc.60 too | none | waiting |
 | 3 | 6ae4fa360197 p2 | ycode terminal test under load | none | waiting |
 
-## Resume here (stopped 2026-12-24, owner: wrap up, spare the quota)
+## Resume here (stopped 2026-12-24; the owner plans the next release first)
 
-No agent is working. main holds nothing unreviewed. In this order:
+The owner stopped the fixing: this sprint becomes one part of the next release
+plan. No agent is working and **nobody resumes before that plan is agreed**.
+None of the open branches is merged. Then, in this order:
 
-1. Review yoke branch `s982-git` (3150b39f). Its tests pass on a Mac only; still to run:
-   Linux, Windows, the file-loss check and the probe in the private handoff folder
-   `980-git-wrong-results`.
-2. Finish the bashy half of fb38816864b6 and the not-started p0 above.
-3. Merge coreutils `s982-file-loss` (0f60df44, reviewed) and yoke `s982-git`, then one
-   pin round: yoke, ycode, all bashy modules, together with the bashy branch
-   `todo-8b2f9be8-silent-reports` (1119a562), then the umbrella.
-4. Full comparison with rc.60 (c6da967508ac): scripts and the rc.60 results in the
-   private handoff folder `regression-2026-12-24` (`side2.sh`, `cmp.py`).
+1. yoke branch `s982-final` (8675b2f9; it contains `s982-git`): a second reader for
+   its last commit; Linux, Windows, the file-loss check and the private probes.
+2. The bashy half of fb38816864b6: written, never run; a patch in the private
+   handoff folder `regression-2026-12-24`.
+3. One pin round: coreutils `s982-file-loss` (0f60df44, reviewed), yoke, ycode, all
+   bashy modules with the branch `todo-8b2f9be8-silent-reports` (1119a562), umbrella.
+4. The comparison with rc.60 (c6da967508ac), once, on the final code of the whole
+   release: `side2.sh` and `cmp.py` in the same folder.
 5. Order 3 of the table.
 
 Proposed, not yet approved by the owner: Codex for the open git work and the
