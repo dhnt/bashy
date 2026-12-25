@@ -4,7 +4,7 @@ kind: bug
 title: bashy tar refuses --format (ustar, gnu, posix) and -H
 seq: 1798145996
 status: todo
-priority: p0
+priority: p2
 labels:
     - tar
     - coreutils

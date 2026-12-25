@@ -4,7 +4,7 @@ kind: bug
 title: bashy diff refuses --exclude (and -x), a documented GNU diff flag
 seq: 1798146006
 status: todo
-priority: p0
+priority: p2
 labels:
     - diff
     - coreutils

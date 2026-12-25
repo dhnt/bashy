@@ -4,7 +4,7 @@ kind: bug
 title: 'bashy grep: support \b word boundaries in -E patterns (currently errors: ''word-boundary escape \b is not supported by the locale byte substrate'')'
 seq: 226
 status: todo
-priority: p0
+priority: p2
 labels:
     - coreutils
 created: 2026-11-13T14:30:09.590275Z

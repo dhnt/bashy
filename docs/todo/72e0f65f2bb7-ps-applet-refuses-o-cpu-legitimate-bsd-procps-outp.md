@@ -4,7 +4,7 @@ kind: bug
 title: ps applet refuses -o %cpu (legitimate BSD/procps output field)
 seq: 4564
 status: todo
-priority: p0
+priority: p2
 created: 2026-12-15T20:26:19.084894Z
 ---
 

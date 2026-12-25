@@ -4,7 +4,7 @@ kind: bug
 title: 'bashy df applet refuses -g (BSD/macOS: sizes in GiB)'
 seq: 4018
 status: todo
-priority: p0
+priority: p2
 labels:
     - applet
     - df

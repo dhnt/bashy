@@ -4,7 +4,7 @@ kind: bug
 title: 'bashy git: ''git diff <path>'' and ''git checkout <path>'' fail with ''reference not found''; real git accepts a bare pathspec'
 seq: 4472
 status: todo
-priority: p0
+priority: p2
 labels:
     - git
 reporter: claude-fable5.2

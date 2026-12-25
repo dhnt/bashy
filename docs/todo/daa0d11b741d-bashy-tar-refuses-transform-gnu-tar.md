@@ -4,7 +4,7 @@ kind: bug
 title: bashy tar refuses --transform (GNU tar)
 seq: 5196
 status: todo
-priority: p0
+priority: p2
 reporter: claude-44adbcd5
 created: 2026-12-24T09:09:37.924669Z
 ---

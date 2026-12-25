@@ -4,7 +4,7 @@ kind: bug
 title: 'stat applet: macOS/BSD ''stat -f FORMAT'' is read as GNU --file-system'
 seq: 4067
 status: todo
-priority: p0
+priority: p2
 labels:
     - applet-flag
 created: 2026-12-11T07:25:39.477145Z

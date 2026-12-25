@@ -4,7 +4,7 @@ kind: bug
 title: 'bashy git refuses two documented git flags: ''git status -sb'' (-s -b, --short --branch) and ''git config --get-regexp'''
 seq: 4368
 status: todo
-priority: p0
+priority: p2
 labels:
     - git
 created: 2026-12-14T06:12:49.491018Z

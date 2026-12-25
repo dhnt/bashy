@@ -109,16 +109,17 @@ last reader finishes. Pass the exact path and this rule to delegates.
 
 ## Agents are the customer
 
-Owner rule (2026-12-05): bashy's tools are built for agents, and an agent
-writes commands from what it knows of the real tool. When a bashy pure-Go
-applet refuses a flag that is legitimate for that tool (documented
-upstream, such as `jq --arg`), that is a top-priority product defect: file
-it p0 and fix the applet at once, with a test per flag against the real
-tool's documented behaviour. The caller may switch to a supported spelling
-to get unblocked; that never replaces the fix, and never becomes advice to
-other agents to avoid the flag.
+Owner rule (2026-12-05, corrected 2026-12-24): bashy's tools are built for
+agents, and an agent writes commands from what it knows of the real tool.
+**p0 is for POSIX certification bugs only.** When a bashy applet lacks an
+option that the real tool has (GNU, BSD, git, tar, cp, jq and so on), that is
+a missing feature, however popular the tool: file a normal todo with the
+option, the task and what was expected, and use a supported spelling or the
+system's own tool to go on. It is planned like any other feature, in a sprint
+the owner agreed to. No agent starts it on its own because an option was
+refused.
 
-The same holds one step further: when an agent reaches for a flag that no
+When an agent reaches for a flag that no
 existing tool has, and it is reasonable or would make the work easier or
 faster, that is a wish worth hearing, not a mistake. File a todo with the
 flag as the agent wrote it, what it expected and the task it was doing.

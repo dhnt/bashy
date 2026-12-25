@@ -4,7 +4,7 @@ kind: bug
 title: find applet refuses -quit (GNU and BSD find support it); inside bashy scripts it also shadows /usr/bin/find while type reports /usr/bin/find
 seq: 4981
 status: todo
-priority: p0
+priority: p2
 labels:
     - coreutils
 created: 2026-12-21T14:49:30.07365Z

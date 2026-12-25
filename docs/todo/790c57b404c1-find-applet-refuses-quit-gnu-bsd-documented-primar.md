@@ -4,7 +4,7 @@ kind: bug
 title: find applet refuses -quit (GNU/BSD documented primary)
 seq: 3886
 status: todo
-priority: p0
+priority: p2
 labels:
     - coreutils
 created: 2026-12-09T13:31:56.529742Z

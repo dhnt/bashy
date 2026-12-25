@@ -4,7 +4,7 @@ kind: bug
 title: bashy git diff with no arguments is refused by the native engine; git diff -- . works
 seq: 5227
 status: todo
-priority: p0
+priority: p2
 labels:
     - git
 created: 2026-12-24T19:21:13.215754Z

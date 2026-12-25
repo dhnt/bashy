@@ -4,7 +4,7 @@ kind: bug
 title: bashy git status refuses when a repository sets eol=crlf and file times changed
 seq: 1798146000
 status: todo
-priority: p0
+priority: p2
 labels:
     - git
     - windows

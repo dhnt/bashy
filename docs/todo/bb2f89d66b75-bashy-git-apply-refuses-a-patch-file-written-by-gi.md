@@ -4,7 +4,7 @@ kind: bug
 title: bashy git apply refuses a patch file written by git format-patch
 seq: 5253
 status: todo
-priority: p0
+priority: p2
 labels:
     - git
     - agents

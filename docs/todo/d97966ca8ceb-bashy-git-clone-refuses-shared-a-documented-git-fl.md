@@ -4,7 +4,7 @@ kind: bug
 title: bashy git clone refuses --shared, a documented git flag
 seq: 5213
 status: todo
-priority: p0
+priority: p2
 labels:
     - git
 reporter: claude-44adbcd5

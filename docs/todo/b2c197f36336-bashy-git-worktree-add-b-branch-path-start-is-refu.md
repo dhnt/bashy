@@ -4,7 +4,7 @@ kind: bug
 title: 'bashy git: worktree add -b BRANCH PATH START is refused by the native engine'
 seq: 4697
 status: todo
-priority: p0
+priority: p2
 labels:
     - git
 created: 2026-12-16T18:20:08.24044Z

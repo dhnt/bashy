@@ -4,7 +4,7 @@ kind: bug
 title: 'grep -E refuses \- (escaped hyphen) in an ERE: ''unsupported ERE escape \-''; GNU and BSD grep match a literal -'
 seq: 4999
 status: todo
-priority: p0
+priority: p2
 labels:
     - coreutils
 reporter: claude-2de4b155

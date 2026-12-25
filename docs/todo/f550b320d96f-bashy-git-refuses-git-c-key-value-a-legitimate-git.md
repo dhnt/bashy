@@ -4,7 +4,7 @@ kind: task
 title: bashy git refuses 'git -c KEY=VALUE ...', a legitimate git flag that Go's own build runs
 seq: 4663
 status: todo
-priority: p0
+priority: p2
 created: 2026-12-16T08:05:03.594501Z
 ---
 
