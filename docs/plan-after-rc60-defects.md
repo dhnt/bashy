@@ -9,8 +9,8 @@ becomes a todo first; the sprint manager decides whether it joins.
 
 | Order | Story | What | Worker | State |
 |---|---|---|---|---|
-| 1 | 55f7ccc649cc p0 | `ln -f`, `mv` lose a file | claude-01ac4145 | patch approved, push with the next row |
-| 1 | 23a851449334 p0 | `mv -b`, `cp -b`, `install -b`, `ln -fb`: the backup overwrites the source | claude-01ac4145 | in work |
+| 1 | 55f7ccc649cc p0 | `ln -f`, `mv` lose a file | claude-01ac4145 | done, reviewed; branch s982-file-loss, not on main |
+| 1 | 23a851449334 p0 | `mv -b`, `cp -b`, `install -b`, `ln -fb`: the backup overwrites the source | claude-01ac4145 | done, reviewed; same branch |
 | 1 | 74db363ab9aa p0 | `git commit --amend` on a merge drops a parent | claude-b0c5fd5c | in work |
 | 1 | 5a111d8ce21f p0 | `git worktree add` drops submodules | claude-b0c5fd5c | in work |
 | 1 | 042e66641584 p1 | `git add` in a linked worktree of real git | claude-b0c5fd5c | in work |

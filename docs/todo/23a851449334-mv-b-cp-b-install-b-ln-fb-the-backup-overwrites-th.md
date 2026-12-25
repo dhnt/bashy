@@ -14,3 +14,9 @@ sprint_title: 'After rc.60: tools that lose files or give wrong results'
 ---
 
 Found 2026-12-24 while fixing 55f7ccc649cc; not started. In an empty folder: echo A >a; echo B >a~; mv -b a~ a. Seen: only a remains and holds "A"; "B" is gone, exit 0. The backup step removes or replaces a~, which is the source. cp -b and install -b lose "B" the same way, and so does ln -fb. Expected: both files untouched, exit 1. GNU 9.13 refuses for mv, cp and install ("backing up might destroy source"); its ln loses the file too.
+
+## Root cause and fix 2026-12-24
+
+Product defect: the backup name was never compared with the source, so making the backup destroyed the source before it was used. `mv`, `cp`, `install` and `ln` now refuse, before anything is removed or renamed, when the backup name is the source or the file the source's links lead to. Numbered backups are unaffected. This is stricter than GNU 9.13, which still loses the file with `ln`, and when `a~` is a symlink. POSIX has no backup option, so its text does not apply.
+
+Evidence: 16 new cases failed on the old code and pass now. The whole Mac suite equals the base (cd738ac0) by test name; TestEnvChdirArgv0AndSplitString fails on both. The four tools' tests pass on Linux as an ordinary user.
