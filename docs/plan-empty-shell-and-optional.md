@@ -300,7 +300,8 @@ is used only if its story is in the release.
 - **S990.4** The database, Kubernetes, file browser, browser control and ycode are
   fetched on first use, under the same names.
 - **S990.5** The default list is shorter: 14 rarely used commands are left out of it.
-  They still run by name, and search and `--all` still show them.
+  They still run by name, and search and `--all` still show them. No commands
+  were merged or removed.
 - **S990.6** A default install brings 19 tool families, each removable.
 - **S990.7** A release is refused when bashy grows or starts slower than its limit.
 - **Fix** `bashy outpost ssh exec` sends piped input. A script that loops over its
