@@ -6,9 +6,6 @@ seq: 1798146061
 status: todo
 priority: p2
 created: 2026-12-25T20:58:56.315247Z
-sprint: 987
-sprint_id: e842fc68-2197-58ad-9825-0418c6a89bfe
-sprint_title: 'Examples in their own repository: bundled/ stays with bashy, the rest is fetched when used'
 ---
 
-Record by name which tests left, so no main-code test is lost. Cases: docs/sprint-987-master-execution-plan.md, story 4. Depends on 972cc34bc450.
+Moved off Sprint 987 to the backlog, 2026-12-26 (supervisor of 987, planning delegated by the owner). Already met by 972cc34b: example tests left bashy with the code and no longer run for a bashy release. Left for later: the written list, by name, of which tests moved (start from the 987 handoff evidence).

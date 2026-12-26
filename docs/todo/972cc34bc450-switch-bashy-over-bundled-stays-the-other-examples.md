@@ -3,12 +3,15 @@ id: 972cc34bc450
 kind: feature
 title: 'Switch bashy over: bundled/ stays, the other examples come from the pinned dhnt/examples'
 seq: 1798146051
-status: todo
+status: done
 priority: p1
 created: 2026-12-25T11:09:30.858619Z
+assignee: pool-kjfsijgwvmotofsu
 sprint: 987
 sprint_id: e842fc68-2197-58ad-9825-0418c6a89bfe
 sprint_title: 'Examples in their own repository: bundled/ stays with bashy, the rest is fetched when used'
+closed: 2026-12-26T11:33:52.901545Z
+closed_by: pool-kjfsijgwvmotofsu
 ---
 
 Owner, 2026-12-25: refactor and extract examples/ into its own repo. Not started; the owner said it is for later.
