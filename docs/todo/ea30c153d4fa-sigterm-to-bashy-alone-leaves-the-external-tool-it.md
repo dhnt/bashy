@@ -5,6 +5,9 @@ title: SIGTERM to bashy alone leaves the external tool it started running (bashy
 seq: 1798146089
 status: todo
 created: 2026-12-26T13:21:47.895752Z
+sprint: 990
+sprint_id: e3088890-c85e-59f3-b7d3-084a346f1920
+sprint_title: 'Empty shell: bashy ships the shell and the rod, every other tool comes from dhnt/optional when needed'
 ---
 
-Moved off Sprint 990 to the backlog 2026-12-26 by its supervisor: not in this release (S990.4 and S990.6 wait for a later tag, as agreed); planned in the follow-up sprint after the release. Sprint 990 closes with this release on S990.2 and S990.3 checks.
+Back on Sprint 990 the same day: the owner asked its session to keep working on it. Work on branches; nothing into a main before the tag without the supervisor's yes.
