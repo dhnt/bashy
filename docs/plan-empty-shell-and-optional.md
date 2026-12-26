@@ -125,7 +125,14 @@ The program shrinks only when linked code leaves it.
 3. **Every tool stays findable by name**, also when it is not installed, and an
    unavailable tool says how to get it. bashy never hands over to the system's
    tool of the same name.
-4. **Offline works**: the included set can be copied onto a machine as one file.
+4. **Offline uses what exists** (Sprint 654): `bashy self bootstrap` captures what
+   an air-gapped machine needs, `self export` and `self import` carry it as one
+   file, `self seal` turns the network off. No second offline format is made.
+   It already takes the Go toolchain, the tools in the download cache and the
+   modules of `optional/`. Two things must follow this plan: it takes only tools
+   that were downloaded before, so the profile must name the wanted set; and it
+   reads `optional/` from the bashy checkout, so it must read the pinned
+   `dhnt/optional` after the move.
 5. **One job, one tool.** Overlapping verbs are merged before they are moved.
    Moving a duplicate only hides it.
 6. **One repository for optional tools**, laid out like `dhnt/examples`: tools in
@@ -160,7 +167,8 @@ and old names keep working.
 
 1. **Cut dead weight**: the unused Ollama runner, the symbol table on macOS and
    Windows (Linux needs it), the Swagger pages, the Kubernetes library.
-2. **The rod**: ready-built, signed tools on first use, with an offline set.
+2. **The rod**: ready-built, signed tools on first use, kept in the existing download
+   cache so that `bashy self bootstrap` carries them to air-gapped machines.
 3. **`dhnt/optional`**: the public repository (owner's yes, 2026-12-25), and the move of `optional/`. The tools
    that were not seen in use go first.
 4. **Heavy parts leave the program**: database, Kubernetes, file browser, browser
