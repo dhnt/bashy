@@ -275,6 +275,28 @@ The owner wants Sprints 987 and 990 in the next release. One builder, in this or
 The outpost fix `766bfbc73b76` is separate. After any of these steps the program is whole and
 can be released: if time runs out, the release is cut there and the rest waits.
 
+## Release notes, draft
+
+One line per story, corrected by its builder when the story is accepted. A line
+is used only if its story is in the release.
+
+- **S990.1** bashy is about 80 MB smaller on macOS (corrected per system). Every
+  command still works. `bashy runner` is only in the engines build. The API
+  description page inside the file browser is gone.
+- **S990.2** Tools arrive ready-built the first time you call them, and no Go
+  toolchain is needed. A file that does not match bashy's own list is refused.
+- **S990.3** The optional tools live in `dhnt/optional`. Call them by the same name
+  as before; bashy fetches them. For a machine with no network, run
+  `bashy self bootstrap` where there is one, then `bashy self export` and
+  `bashy self import`.
+- **S990.4** The database, Kubernetes, file browser, browser control and ycode are
+  fetched on first use, under the same names.
+- **S990.5** The default list and help are short. Search finds every command.
+- **S990.6** A default install brings 19 tool families, each removable.
+- **S990.7** A release is refused when bashy grows or starts slower than its limit.
+- **Fix** `bashy outpost ssh exec` sends piped input. A script that loops over its
+  own input needs `-n`, as with ssh.
+
 ## Not in this sprint
 
 Removing any command, changing what a verb does without the owner's choice, a release, a
