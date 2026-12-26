@@ -155,11 +155,13 @@ and old names keep working.
 1. **Cut dead weight**: the unused Ollama runner, the symbol table on macOS and
    Windows (Linux needs it), the Swagger pages, the Kubernetes library.
 2. **The rod**: ready-built, signed tools on first use, with an offline set.
-3. **`dhnt/optional`**: the repository, and the move of `optional/`. The tools
+3. **`dhnt/optional`**: the public repository (owner's yes, 2026-12-25), and the move of `optional/`. The tools
    that were not seen in use go first.
 4. **Heavy parts leave the program**: database, Kubernetes, file browser, browser
    control and ycode become separate tools.
-5. **Merge overlapping verbs**: a proposal per row above; the owner chooses.
+5. **Merge or retire clutter**: one list of the overlapping verbs above and the
+   yoke verbs not seen in use, each marked keep, merge, on demand or retire, with
+   its use count and who still calls it; the owner chooses.
 6. **Included set**: the empty shell is what is built; the included tools are
    installed beside it by default.
 7. **Size and startup limit** in the release check, so it cannot grow back.
@@ -181,5 +183,5 @@ for story 2. Story 5 waits for the owner.
 
 ## Not in this sprint
 
-Removing any tool, renaming a verb without the owner's choice, a release, a
+Removing or renaming a verb without the owner's choice, a release, a
 hosted deploy, or a new language or package format.
