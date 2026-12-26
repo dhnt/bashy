@@ -14,3 +14,5 @@ sprint_title: 'Empty shell: bashy ships the shell and the rod, every other tool 
 Four jobs are listed in the plan: messages, who leads work, people and groups, singular and plural names. Owner, 2026-12-25: many yoke verbs are clutter. Every command stays available by name; levels differ only in packaging, caching and loading, so nothing is retired. (1) The default list and help show the included set; search finds all. (2) A proposal with use counts for verbs that do the same job; no name changes before the owner chooses; old names keep working.
 
 Plan: docs/plan-empty-shell-and-optional.md
+
+**Proposal for the owner (2026-12-26).** Counts are in "Ready to build" in the plan. Merge nothing; leave the hardly used verbs out of the default list. Singular and plural names already share one command. Part (1) can be built without waiting for this answer.

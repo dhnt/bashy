@@ -14,3 +14,12 @@ sprint_title: 'Empty shell: bashy ships the shell and the rod, every other tool 
 Covers todos 8635d6757a7c and 4f8f81c2ad8c. Record prior art and security pitfalls first. Done when: on a clean machine with no Go toolchain a tool runs by name on macOS, Linux and Windows; a changed file is refused; after self bootstrap, export and import on a machine with no network, every tool named in the profile runs (reuse Sprint 654, no second offline format), and without it the error names the fix.
 
 Plan: docs/plan-empty-shell-and-optional.md
+
+**Brief (2026-12-26).** Prior art, pitfalls and measurements: "Ready to build" in the plan. In this order, each its own delivery:
+
+1. Find why `watch`, `tree`, `tar`, `why`, `atq`, `atrm` and `stat` link large libraries, and cut that.
+2. One ready-built file for the small tools, chosen by name, for each released system; it was 6.3 MB for 56 tools.
+3. Tools that bashy downloads run through the downloader inside bashy, with no wrapper program.
+4. Hashes for every file and system are committed in bashy (`binmgr` `RequireCommittedPin`). No hash, a wrong hash or a file over its stated size is refused, and the error names the fix. Building from source stays for a tool that a person shapes.
+
+A shaped copy of a tool still wins over the ready-built one. Tests: each refusal, first use with no Go toolchain, and the offline set.

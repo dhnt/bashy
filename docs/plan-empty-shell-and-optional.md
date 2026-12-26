@@ -1,7 +1,7 @@
 # Plan: bashy as an empty shell, every other tool added when needed
 
 Owner request, 2026-12-25. Follows Sprint 987 and builds on the decisions of
-Sprints 677, 692 and 749. Planning only: nothing here is built yet.
+Sprints 677, 692 and 749. Planning only: nothing here is built yet. Measured again on 2026-12-26, see "Ready to build".
 
 ## The idea
 
@@ -111,9 +111,9 @@ least used:
 | Part | Cost | Typed |
 |---|---|---|
 | embedded Ollama runner | 25 MB | `ollama` 7 times |
-| symbol table, macOS | about 20 MB (Sprint 677) | |
-| Kubernetes library, for `dks` | about 18 to 22 MB (Sprint 677), 248 packages | not seen |
-| file browser with Swagger pages | 16 MB, 202 packages | a page, not counted |
+| symbol table, macOS | 16 MB, measured 2026-12-26 | |
+| Kubernetes library, for `dks use` and `dks list` | 29 MB, measured 2026-12-26 | not seen |
+| file browser | 16 MB, of which Swagger pages 9 MB, measured 2026-12-26 | a page, not counted |
 | search and storage engines, for `db` | 119 packages | not seen |
 
 The `optional/` folder itself is only about 0.4 MB inside the program. **Moving
@@ -170,6 +170,65 @@ and old names keep working.
   that is missing must not silently become the system's; macOS refuses a changed
   signed file. The story on ready-built tools records the full look first.
 
+## Ready to build (measured 2026-12-26)
+
+Measured on macOS arm64 at bashy `8a64e4dd`, the branch of Sprint 987, in a
+scratch copy. Linux and Windows sizes are measured by the builder.
+
+**Story 1 takes the program from 264 MB to about 183 MB.**
+
+| Cut | Saves | Why it is safe |
+|---|---|---|
+| Ollama runner | about 27 MB | the released program has no Ollama engine: `bashy ollama` only prints help or refuses. The engines build keeps it |
+| Kubernetes library | 29 MB | one file uses it, `internal/agentos/dks_scope.go`; `bashy kubectl` can make the same calls |
+| symbol table, not on Linux | 16 MB | the stripped macOS build passes `elfaudit --bashy-signal` and `releaseeligibility` |
+| Swagger pages | 9 MB | the API description they show is not linked into bashy |
+
+Under 60 MB therefore depends on story 4.
+
+**Start time is mostly not size.** With all four cuts it went only from 67 to
+60 ms, where an empty program measures 12 ms the same way. About 16 ms is the
+setup of linked libraries (most: `modernc.org/libc` 2.2 ms, bleve 1.2 ms,
+excelize 1.0 ms) and about 13 ms depends on the bashy home folder. The limit in
+story 7 is stated as time above an empty program on the same machine.
+
+**Story 2 needs two shapes, not one file per tool.**
+
+- **Small tools:** 63 of the 112 folders in `optional/` are small tools compiled
+  in. In one file, chosen by name, they take 64 MB; without `watch`, `tree`,
+  `tar`, `why`, `atq`, `atrm` and `stat`, the other 56 take **6.3 MB**. Those
+  seven pull in large libraries, which is fixed first.
+- **Tools bashy downloads** (`gh`, `kubectl` and others): today each gets its own
+  wrapper program, 56 MB for `gh`, only to run the downloader that bashy already
+  contains. bashy calls its downloader directly and the wrapper goes away.
+- **Trust:** the SHA-256 of every file for every system is committed in bashy's
+  source and so covered by bashy's own signature. `binmgr` has this already
+  (`pins.go`, `RequireCommittedPin`). No signature tool is needed at first use.
+
+Prior art for story 2: mise with the aqua registry verifies only what each recipe
+declares, so here a missing hash is a refusal, not a warning. u-root's gobusybox
+packs many Go commands in one file; the idea is taken, no code, because the tools
+here already share one entry point. The Update Framework's list of attacks was
+checked: a committed hash and version stop a changed, wrong, mixed or rolled-back
+file; the download needs a size limit against an endless one; being held back on
+an old version is the job of bashy's own update.
+
+**Story 5: hide, do not merge.** Calls that named each verb, on one machine since
+2026-11-22, 19,759 shell calls in all:
+
+| Job | Used | Hardly or never used |
+|---|---|---|
+| messages | `mb` 2043, `chat` 445, `inbox` 302, `meet` 43 | `feed` 2, `bus` 0, `notify` 0 |
+| who leads work | `delegate` 24, `steward` 18, `conductor` 10, `supervisor` 9 | `foreman` 4, `supervise` 1, `coach` 1, `director` 0, `autopilot` 0 |
+| people and groups | `team` 68 | `person` 6, `directory` 6, `whois` 4, `profile` 4, `member` 3, `group` 2, `contacts` 2, `peer` 0, `circle` 0 |
+
+Of the singular and plural pairs, `agent`, `skill`, `secret`, `tool`, `model` and
+`resource` already share one command; the plural is a hidden alias. The verbs in
+the first column do different jobs. **Recommendation: merge nothing; leave the
+last column out of the default list.** They still run by name and are found by
+search. This removes the clutter without changing any behavior.
+
+
 ## Stories, in order
 
 1. **Cut dead weight**: the unused Ollama runner, the symbol table on macOS and
@@ -202,6 +261,19 @@ for story 2. Story 5 waits for the owner.
   are set when the sprint is started; not more than two builders at once.
 - Main risk: a tool that is missing when an agent needs it. That is why story 2
   comes before any tool leaves. Each move is one commit that can be reverted.
+
+## Order for the next release (2026-12-26)
+
+The owner wants Sprints 987 and 990 in the next release. One builder, in this order:
+
+1. S990.1, when Sprint 987 has landed.
+2. S990.2, parts 1 to 4 in order.
+3. S990.5 part (1), the short default list; it can fill a wait.
+4. S990.3, then S990.4, one heavy part per commit.
+5. S990.6, then S990.7 with the limit set from what was reached.
+
+The outpost fix `766bfbc73b76` is separate. After any of these steps the program is whole and
+can be released: if time runs out, the release is cut there and the rest waits.
 
 ## Not in this sprint
 
