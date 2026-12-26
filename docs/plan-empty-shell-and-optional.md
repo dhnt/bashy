@@ -291,15 +291,16 @@ is used only if its story is in the release.
 - **S990.1** bashy is about 80 MB smaller on macOS (corrected per system). Every
   command still works. `bashy runner` is only in the engines build. The API
   description page inside the file browser is gone.
-- **S990.2** Tools arrive ready-built the first time you call them, and no Go
-  toolchain is needed. A file that does not match bashy's own list is refused.
-- **S990.3** The optional tools live in `dhnt/optional`. Call them by the same name
-  as before; bashy fetches them. For a machine with no network, run
-  `bashy self bootstrap` where there is one, then `bashy self export` and
-  `bashy self import`.
+- **S990.2** Almost no tool needs a Go toolchain any more; `govulncheck` still does.
+  98 optional tools now start from bashy itself, with nothing to build. A tool that is
+  downloaded on first use must match bashy's own list, or it is refused.
+- **S990.3** The source of those 98 tools now lives in `dhnt/optional`. Call them by the
+  same name as before. For a machine with no network, run `bashy self bootstrap` where
+  there is one, then `bashy self export` and `bashy self import`.
 - **S990.4** The database, Kubernetes, file browser, browser control and ycode are
   fetched on first use, under the same names.
-- **S990.5** The default list and help are short. Search finds every command.
+- **S990.5** The default list is shorter: 14 rarely used commands are left out of it.
+  They still run by name, and search and `--all` still show them.
 - **S990.6** A default install brings 19 tool families, each removable.
 - **S990.7** A release is refused when bashy grows or starts slower than its limit.
 - **Fix** `bashy outpost ssh exec` sends piped input. A script that loops over its
