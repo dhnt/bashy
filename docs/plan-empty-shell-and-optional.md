@@ -269,8 +269,12 @@ The owner wants Sprints 987 and 990 in the next release. One builder, in this or
 1. S990.1, when Sprint 987 has landed.
 2. S990.2, parts 1 to 4 in order.
 3. S990.5 part (1), the short default list; it can fill a wait.
-4. S990.3, then S990.4, one heavy part per commit.
-5. S990.6, then S990.7 with the limit set from what was reached.
+4. S990.3.
+5. S990.7, with the limit set from what was reached.
+
+**Later, not in this tag:** S990.4, and S990.6, which needs it. The limit of 60 MB
+stays the goal for them. This, and merging no verbs in S990.5, is the working
+assumption of the supervisor until the owner answers. Neither story is started.
 
 The outpost fix `766bfbc73b76` is separate. After any of these steps the program is whole and
 can be released: if time runs out, the release is cut there and the rest waits.
