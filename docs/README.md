@@ -1483,7 +1483,7 @@ shape surface's known issues KI-1 and KI-2, refresh `software-shaping.md`, and s
 
 ## sprint-974-master-execution-plan.md
 
-Plan of Sprint 974: a garage-sale store made from the Storefront example, where buyers reserve first and pay in cash or by link; one payment options part shared with contracting; numbered cases, and twelve end-to-end cases that close the sprint without real accounts.
+Plan of Sprint 974: a garage-sale store made from the Storefront example, where buyers reserve first and pay in cash or by link; one payment options part and one posting part (Facebook and Nextdoor first), both shared with contracting; numbered cases, and fourteen end-to-end cases that close the sprint without real accounts.
 
 ## plan-contracting-with-bashy.md
 

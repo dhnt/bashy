@@ -44,7 +44,9 @@ At most two builders at once, counted across the running sprints. Own clones onl
 The job page is made from a sprint: work, repositories, checks, deadline,
 requirements. Each repository to fork is named, because `dhnt/bashy` only
 points to the others. A recipe is data: a site's fields, limits, rules, sheet
-layout and, optionally, its official integration.
+layout and, optionally, its official integration. The recipe format, the sheet and
+the approval step come from Sprint 974, story 4 (b6d0dde7422b); this story adds the job
+page and the contracting sites, and makes no second copy.
 
 Shipped samples: Freelancer.com through its official assistant connection, and a
 generic sheet. Upwork is the first recipe made with the skill. For volunteer jobs:
@@ -165,7 +167,7 @@ folders are in the plan of Sprint 974, story 2. An outside contractor can use
 
 ## Order and checks
 
-Stories 1 and 2 in parallel, then 3, then 4. The payment options part comes from
+Story 1 waits for the posting part of Sprint 974; story 2 does not. Then 3, then 4. The payment options part comes from
 Sprint 974, story 1, and is needed only for a direct hire.
 
 Tests use stand-ins for GitHub and the sites. The paid-work and agent-identity

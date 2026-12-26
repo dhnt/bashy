@@ -1,7 +1,7 @@
 ---
 id: 218ee215fbce
 kind: test
-title: End-to-end tests of the garage-sale store with stand-in accounts, cases E1 to E12, then close
+title: End-to-end tests of the garage-sale store with stand-in accounts, cases E1 to E14, then close
 seq: 1798146064
 status: todo
 priority: p1
@@ -12,6 +12,7 @@ sprint_title: 'A garage-sale store: reserve, then pay in cash or online in one s
 depends:
     - e94814428b5e
     - ed642c41e24a
+    - b6d0dde7422b
 ---
 
-Owner, 2026-12-25: the sprint closes on end-to-end tests. Cases E1 to E12, the stand-ins, where they run and the closing rule: docs/sprint-974-master-execution-plan.md, story 3. Replaces the real sales: a real garage sale is a person's own use of bashy and is not tracked here.
+Owner, 2026-12-25: the sprint closes on end-to-end tests. Cases E1 to E14, the stand-ins, where they run and the closing rule: docs/sprint-974-master-execution-plan.md, story 3. Replaces the real sales: a real garage sale is a person's own use of bashy and is not tracked here.

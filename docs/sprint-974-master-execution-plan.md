@@ -17,9 +17,9 @@ is not planned or tracked in this repository, and that person names their site.
 | Seat | Who | Work |
 |---|---|---|
 | Supervisor and judge | Claude | rules and cases, verdicts, report to the owner |
-| Manager, builder of story 1 | Codex | payment options and the Stripe script |
+| Manager, builder of stories 1 and 4 | Codex | payment options and the Stripe script; the posting part |
 | Builder of story 2 | Muse | the store; public code only |
-| Security reader | Antigravity | one read of the payment code |
+| Security reader | Antigravity | one read of the payment code and of direct posting |
 
 At most two builders at once, counted across the running sprints. Own clones only.
 
@@ -98,7 +98,7 @@ of `dhnt/examples`, one commit per folder, rebased before each push, with
 
 One run drives the store as people and agents would, through its pages and its
 verbs, with no person present. Stand-ins: an owner, a helper, two buyers and a
-stranger, and a local Stripe that keeps state and can fail on request. No real
+stranger, and a local Stripe and a local Facebook Page that keep state and can fail on request. No real
 account, no money and no outside network. Approvals are answered by a test delegate.
 
 | Case | Journey | Passes when |
@@ -114,9 +114,11 @@ account, no money and no outside network. Approvals are answered by a test deleg
 | E9 Refusals | A stranger reads orders, opens another buyer's payment link page, forges a "paid" return | Each is refused and nothing changes |
 | E10 No Stripe | No key set; PayPal, Venmo and Zelle details pasted in | The store sells; pasted text shows as text |
 | E11 Shape | The owner asks for a new name and price through a shape wish | Verified, approved, live, and undone |
+| E13 Sheets | The owner opens sheets for the sale and for one item, for Facebook and Nextdoor | Texts fit the limits, hold no address or contact details and link to the store; nothing is sent |
+| E14 Post for me | The owner approves a post to a stand-in Facebook Page; it times out once, then the item sells | One post exists; without approval there is none; Today lists it as needing an update |
 | E12 Hosted | E1 and E2 through a paired outpost and a stand-in hub, by a member and a stranger | Same results, and each sees only what their role allows |
 
-Where: E1 to E11 live with the example and run by `bashy dag -f spec/dag.md e2e`.
+Where: E1 to E11, E13 and E14 live with the example and run by `bashy dag -f spec/dag.md e2e`.
 E12 reuses the hosted starters harness on the gate lane, so its containers never
 run on a dev box.
 
@@ -124,6 +126,45 @@ Close when: every case passes by name on one commit, the contract judge passes o
 that commit, the security read has no open finding, and each issue found is fixed
 or filed. The example's README says what stand-ins cannot prove, so an owner tries
 a payment in Stripe's test mode before selling.
+
+## Story 4: post the sale on Facebook and Nextdoor (b6d0dde7422b)
+
+Added by the owner, 2026-12-25. Built before story 3 runs. It offers the same two
+options as posting a job in Sprint 988, and it is one part: Sprint 988 reuses the
+recipe format, the sheet and the approval step, and adds its own sites.
+
+- **Open sheet**, for every site: text and photos ready to copy, cut to the
+  site's limits. Where the site has an official share page, the sheet also has a
+  button that opens it, filled in as far as the site allows.
+- **Post for me**, only through a site's official integration and only when the owner has access to it.
+
+| Place | Open sheet | Post for me |
+|---|---|---|
+| Facebook Marketplace | yes, one sheet per item | no; no official route for private sellers was found |
+| Facebook groups | yes | no; Meta ended that access in April 2024 |
+| Facebook profile | yes, with Facebook's share page when the owner has a Meta app id | no |
+| Facebook Page | yes | yes, with the owner's own Page and Meta app |
+| Nextdoor, the sale as a whole | yes, with Nextdoor's share page and the text filled in | only if Nextdoor has approved the owner's access; its API is a closed beta |
+| Nextdoor, For Sale and Free, one item | yes | same |
+
+The first version builds Post for me for a Facebook Page only. The Nextdoor
+recipe records its official route as "needs approval" and shows no button.
+
+Contract first. Cases:
+
+1. Only the owner sees the posting options. A helper, a buyer and a stranger do not.
+2. The owner posts the whole sale or one item; both come from the catalog, with nothing typed again.
+3. Open sheet works for every recipe and needs no account or key.
+4. Post for me shows only when the recipe names an official route and the owner has connected it.
+5. Nothing is sent before the owner approves the exact text, photos and place; a changed text needs a new approval.
+6. A retry posts once. After a timeout, bashy checks for the post before it sends again.
+7. When posting fails, the sheet still has everything and the error names the fix.
+8. A post never contains the pickup address, phone, email or payment details. It links to the store page, and photos carry no location.
+9. A sold or reserved item cannot be newly posted. The page behind an old link says it is sold.
+10. The store records where the owner posted. When an item sells, Today lists those posts so the owner's agent can prepare the update.
+11. An agent adds a made-up site from its form alone, with no code change in bashy.
+12. No recipe may drive a site with a browser or an unofficial route.
+13. Access tokens stay in the secret store, are never printed or logged, and can be disconnected.
 
 ## Prior art and pitfalls
 
@@ -134,14 +175,22 @@ payment method support; PayPal, Square and PNC (Zelle) product pages.
 - Stripe does not list the US among the countries whose accounts can take PayPal, so PayPal is its own link.
 - Pitfalls: marking an item sold from the return page, sending twice on retry,
   a key with full rights, and photos that reveal a home address.
-- Taken: hosted payment pages. Not taken: wallet buttons in our own page, a cart, any card form.
+- Facebook (read): Terms 3.2 bar automated access to or collection of data without permission. The [v19 changelog](https://developers.facebook.com/docs/graph-api/changelog/version19.0/) ended the Groups API on 2024-04-22 (seen in a search). The [Share dialog](https://developers.facebook.com/docs/sharing/reference/share-dialog) needs an app id and takes a link and a hashtag, not a text. A [Page post](https://developers.facebook.com/docs/pages-api/posts) needs `pages_manage_posts` and related permissions; an app used only by people with a role on it needs [no App Review](https://developers.facebook.com/docs/graph-api/overview/access-levels).
+- Facebook Marketplace: that private sellers have no posting API comes from third-party pages only.
+- Nextdoor (read): the [share page](https://developer.nextdoor.com/reference/share-plugin) fills in up to 3500 encoded characters. Its [API](https://developer.nextdoor.com/reference/sharing-availability) is a closed beta with an application.
+- Nextdoor rules (seen in a search): single items belong in For Sale and Free, and a one-off local event may go in the main feed. It advises against giving an address, phone or email in item posts.
+- Open: whether a Page post made by a Meta app that is not yet live is visible to the public. The README tells the owner to check their first post while signed out.
+- Taken: hosted payment pages. Not taken: wallet buttons in our own page, a cart, any card form,
+  tools that post through a person's signed-in browser.
 
 ## Not in this sprint
 
+Instagram, X, Craigslist and other sites (the skill can add their sheets), paid ads,
+reading replies or messages from the sites.
 Food, a marketplace, delivery booking, tax handling, PayPal or Square scripts.
 
 ## Checks and the way back
 
 Stand-ins for every case; no real account is needed to close.
-The store's contract judge and E1 to E11 run in the builder's clone. Way back: deactivate the
+The store's contract judge, E1 to E11, E13 and E14 run in the builder's clone. Way back: deactivate the
 link and the store is cash only. No release and no deploy in this sprint.
