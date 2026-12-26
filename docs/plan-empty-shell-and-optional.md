@@ -307,6 +307,32 @@ is used only if its story is in the release.
 - **Fix** `bashy outpost ssh exec` sends piped input. A script that loops over its
   own input needs `-n`, as with ssh.
 
+## What a real empty shell measures (2026-12-26, after the tag was frozen)
+
+macOS arm64, release flags, at bashy `b49c7dba022f`. Trial programs, built from parts and thrown away.
+
+| Program holds | Size | Start |
+|---|---|---|
+| shell and POSIX tools | 30 MB | 7 ms |
+| the same, with the downloader and the list of downloadable tools (the rod) | **46 MB** | **10 ms** |
+| the same, with yoke's other small commands | 107 MB | 26 ms |
+| the same, with teams, messages, sprints and the pages | 121 MB | 28 ms |
+| bashy today (after the grammar cut: 173 MB) | 183 MB | 33 ms |
+
+- **S990.4 as listed cannot reach 60 MB.** Its five parts are about 16 MB together. Done instead: unused language
+  grammars, 10 MB. Next: the file browser's web pages, 7.5 MB. `db` costs start time, not size: load it late.
+- **The target of 60 MB and 15 ms is reachable only by S990.6**, with two programs: the empty shell (row 2), and a
+  companion that holds everything else and is installed beside it by default. The shell passes a name it does not hold to
+  the companion.
+- **The price.** A default install gets larger, about 46 MB more, because both programs hold the shell. Only a minimal
+  install is small.
+- **The hard part.** Hints, approvals, guards and records for agents live in `internal/agentos`, which is about half of
+  the code, and work inside every `bashy -c` of an agent. The small shell must hand such a call to the companion; it may
+  never run it without the guards. When the companion is missing, an agent's call is refused, with the command that
+  installs it.
+- **First step, if the owner says yes:** a trial that proves this hand-over and compares every name and every guard, old
+  against new. Nothing ships from it.
+
 ## Not in this sprint
 
 Removing any command, changing what a verb does without the owner's choice, a release, a
