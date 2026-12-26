@@ -95,6 +95,13 @@ A tool is included when at least one rule holds:
 - **python** is on demand, the first in line, although it is fourth in use: new
   code is Go, and another language runs only inside a Bash# block.
 
+**A second opinion.** An agent that worked on the owner's second machine gave its
+own list from 72 sessions and 12,407 shell calls. It agrees on the start: git,
+then the work board. For four it adds secrets and curl; for eight jq, `claim`,
+messages and ssh. All of these are in the included set. It never needed the media
+and club commands, names messaging and "who runs" as the most confusing overlaps,
+and says complete git and jq matter more than the number of verbs.
+
 ## Where the weight is
 
 rc.61 on macOS is 264 MB. Starting it takes 60 to 90 ms and 137 MB of memory;

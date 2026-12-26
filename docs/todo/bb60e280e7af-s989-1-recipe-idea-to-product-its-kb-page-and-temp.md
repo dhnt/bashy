@@ -12,3 +12,5 @@ sprint_title: 'Idea to product: harden bashy with the process, then give it to f
 ---
 
 Spec: docs/plan-idea-to-product.md, Part 2 and Verification 1. One recipe in the existing bashy workflow, contract and cases first; kb page build-a-product-from-an-idea linking to the existing pages; memo and scorecard templates; README for a person. Steps that spend, post, ship or give access stop for the founder's yes. Agree first with the supervisor of Sprint 987 on the one place to edit workflow. No new command or app.
+
+**Where to edit (supervisor of 987, 2026-12-26).** Only in `dhnt/examples`, on an own branch based on `s987-sentence-exam-mod` (4e3fd0d), merged after 972cc34bc450 has landed. Keep the module path `github.com/qiangli/bashy/examples/workflow`, one commit for the folder, `test_catalog.py` green. No edit in `bashy/examples`.
