@@ -1544,3 +1544,7 @@ Research note on DevRelay (devrelay.com), a local MCP server with skills that co
 ## plan-idea-to-product.md
 
 Plan for Sprint 989. A ten-step process (idea, study, ask, memo, scorecard, build, harden, go, show, learn) is validated on bashy itself with a ten-row scorecard, small gaps are fixed, and the process is packaged as a `bashy workflow` recipe, a kb page and a sample for one person or a group of 2 to 5, contractor included.
+
+## plan-empty-shell-and-optional.md
+
+Plan for Sprint 990. Ranks every non-POSIX tool by real use, orders them in a doubling ladder, shows that the heaviest parts of the program are among the least used, and plans seven stories: cut dead weight, ready-built signed tools on first use, the `dhnt/optional` repository, heavy parts out of the program, merged verbs, a starter set, and a size and startup limit.
