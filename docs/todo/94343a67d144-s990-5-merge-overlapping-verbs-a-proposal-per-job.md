@@ -1,7 +1,7 @@
 ---
 id: 94343a67d144
 kind: refactor
-title: 'S990.5 Merge or retire clutter verbs: one list with use counts, the owner chooses'
+title: 'S990.5 Clear the clutter from view: a short default list, the rest by search; overlapping verbs share one implementation'
 seq: 1798146080
 status: todo
 priority: p2
@@ -11,6 +11,6 @@ sprint_id: e3088890-c85e-59f3-b7d3-084a346f1920
 sprint_title: 'Empty shell: bashy ships the shell and the rod, every other tool comes from dhnt/optional when needed'
 ---
 
-Four jobs are listed in the plan: messages, who leads work, people and groups, singular and plural names. Owner, 2026-12-25: many yoke verbs are clutter. First one list, also with the 48 yoke verbs not seen in use, each marked keep, merge, on demand or retire, with use count and remaining callers (scripts, pages, MCP, tests); no name changes before the owner chooses; old names keep working.
+Four jobs are listed in the plan: messages, who leads work, people and groups, singular and plural names. Owner, 2026-12-25: many yoke verbs are clutter. Every command stays available by name; levels differ only in packaging, caching and loading, so nothing is retired. (1) The default list and help show the included set; search finds all. (2) A proposal with use counts for verbs that do the same job; no name changes before the owner chooses; old names keep working.
 
 Plan: docs/plan-empty-shell-and-optional.md
