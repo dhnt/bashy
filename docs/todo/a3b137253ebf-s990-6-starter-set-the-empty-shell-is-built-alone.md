@@ -1,7 +1,7 @@
 ---
 id: a3b137253ebf
 kind: feature
-title: 'S990.6 Starter set: the empty shell is built alone, steps 1 to 8 of the ladder are installed beside it'
+title: 'S990.6 Included set: the empty shell is built alone, 19 tool families are installed beside it'
 seq: 1798146081
 status: todo
 priority: p2
@@ -11,6 +11,6 @@ sprint_id: e3088890-c85e-59f3-b7d3-084a346f1920
 sprint_title: 'Empty shell: bashy ships the shell and the rod, every other tool comes from dhnt/optional when needed'
 ---
 
-After S990.3 and S990.4. git, work board, workspaces, messages, small GNU tools, outpost with ssh, agents, secrets. Done when: a default install behaves as today, an empty install has only step 0, and each set member can be removed and added.
+After S990.3 and S990.4. The set is steps 1 to 16 of the ladder plus go, gh and rg, at most 20 families; mostly yoke feature commands. go is downloaded on the first build. python is on demand. Done when: a default install behaves as today, an empty install has only step 0, and each set member can be removed and added.
 
 Plan: docs/plan-empty-shell-and-optional.md

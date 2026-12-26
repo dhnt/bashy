@@ -60,9 +60,34 @@ they are always downloads. Each step includes the ones before it.
 | 32 | gh · rg · go · python · node · perl · desk pages · managers · meet and feed · update · cloud CLIs · containers · media · telemetry · code search · database | nearly all |
 | 64, 128 | single tools that were not seen in use | |
 
-Steps 1 to 8 are proposed as the **starter set**: separate tools, installed by
-default, removable. The step is a rank, not a new command or a new field that a
-person must learn.
+The step is a rank, not a new command or a new field that a person must learn.
+
+## Three levels (owner, 2026-12-25: agreed)
+
+| Level | What | How it arrives |
+|---|---|---|
+| **Built in** | the shell, Bash#, the POSIX tools and the rod | in the program; small, rarely changes |
+| **Included** | steps 1 to 16, plus go, gh and rg: 19 families, roughly 60 commands | installed by default at a fixed version, tested in every release, each one removable |
+| **On demand** | everything else | fetched by name on first use, from `dhnt/optional` |
+
+Apart from git, go, gh, rg, curl, jq and the small GNU tools, the included set is
+the feature commands of yoke: work board, workspaces, messages, agents, outpost,
+secrets, kb, browser, app shaping, approve and ask, dag. A yoke verb is not
+included only because it is in yoke: the 48 that were not seen in use are on
+demand, unless a rule below brings them in.
+
+A tool is included when at least one rule holds:
+
+1. **bashy needs it** to get, build, shape or repair itself: git, go, gh, curl.
+2. **It is used a lot**: steps 1 to 16, and rg, the name Codex typed most here
+   (a small sample, 277 calls).
+3. **A person needs it to stay in control**: approve and ask, secrets, app shaping.
+
+- **Cap: 20 families.** At the cap, adding one means taking one out.
+- **go** is included but downloaded the first time something is built, because its
+  SDK is about 500 MB unpacked (Sprint 677). The offline set carries it.
+- **python** is on demand, the first in line, although it is fourth in use: new
+  code is Go, and another language runs only inside a Bash# block.
 
 ## Where the weight is
 
@@ -94,7 +119,7 @@ The program shrinks only when linked code leaves it.
 3. **Every tool stays findable by name**, also when it is not installed, and an
    unavailable tool says how to get it. bashy never hands over to the system's
    tool of the same name.
-4. **Offline works**: a starter set can be copied onto a machine as one file.
+4. **Offline works**: the included set can be copied onto a machine as one file.
 5. **One job, one tool.** Overlapping verbs are merged before they are moved.
    Moving a duplicate only hides it.
 6. **One repository for optional tools**, laid out like `dhnt/examples`: tools in
@@ -135,8 +160,8 @@ and old names keep working.
 4. **Heavy parts leave the program**: database, Kubernetes, file browser, browser
    control and ycode become separate tools.
 5. **Merge overlapping verbs**: a proposal per row above; the owner chooses.
-6. **Starter set**: the empty shell is what is built; steps 1 to 8 are installed
-   beside it by default.
+6. **Included set**: the empty shell is what is built; the included tools are
+   installed beside it by default.
 7. **Size and startup limit** in the release check, so it cannot grow back.
 
 Stories 1 and 7 can start as soon as Sprint 987 is done. Stories 3, 4 and 6 wait
