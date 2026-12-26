@@ -320,7 +320,9 @@ macOS arm64, release flags, at bashy `b49c7dba022f`. Trial programs, built from 
 | bashy today (after the grammar cut: 173 MB) | 183 MB | 33 ms |
 
 - **S990.4 as listed cannot reach 60 MB.** Its five parts are about 16 MB together. Done instead: unused language
-  grammars, 10 MB. Next: the file browser's web pages, 7.5 MB. `db` costs start time, not size: load it late.
+  grammars, 10 MB, and the file browser's web pages, 7.5 MB, fetched on the first open. bashy is 165.5 MB with both.
+- **`db` stays.** Its start cost is about 7 ms in two outside libraries (`modernc.org/libc` netdb, bleve scorch). Making
+  them load late needs two more forks to maintain; not worth it now.
 - **The target of 60 MB and 15 ms is reachable only by S990.6**, with two programs: the empty shell (row 2), and a
   companion that holds everything else and is installed beside it by default. The shell passes a name it does not hold to
   the companion.
