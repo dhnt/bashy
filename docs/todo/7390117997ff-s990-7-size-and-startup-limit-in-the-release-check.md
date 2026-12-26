@@ -27,3 +27,19 @@ Measured on macOS arm64 today: empty program 2.5 ms, bashy 33 ms with an empty h
 Tests: a file over the limit fails and one under passes; the three rounds with a fake clock; a released system without a row in the table fails. The 60 MB goal stays with S990.6.
 
 Prior art: size limits as a table checked in the build (size-limit for JavaScript, Chromium's binary size check); the idea is taken, no code.
+
+## Review 1 (bashy 435a912cf31d): changes requested
+
+The size table, the unknown-target error, the build flags and the three rounds are right.
+
+1. **Blocker.** `dist.go` runs `checkStartup` inside `Target()` while other targets still build in parallel (`Build()`,
+   `d.jobs` workers). A loaded machine then gives a false release failure. Run it once in `Build()`, after `wg.Wait()`
+   and only when no build failed, for the release machine's own target. The size check stays where it is.
+2. **Start limit.** The release is built on the Linux release host; 62.5 ms was measured on a Mac, probably a busy one.
+   An idle Mac measures about 31 ms (bashy 32.5 to 34.3 ms, `true` 1.6 ms, empty home, 7378f93d). Measure idle on the
+   Linux release host, set the limit to twice that, and say so in the comment.
+3. **Both errors name the fix.** Size: find what grew against the last release, or raise this target's number in
+   `tools/release/limits.go` in a commit that says why. Start: run `release limits --target T --binary PATH` again on an
+   idle machine, then look for new work at package init, or raise `startupLimitDelta` in a commit that says why.
+4. **Test:** every entry of `release/platforms.json` has a row in `releaseSizeLimits`.
+5. Not blocking: one line here on why a used home starts about 13 ms slower than an empty one, or a todo.
