@@ -3,12 +3,15 @@ id: 7390117997ff
 kind: test
 title: S990.7 Size and startup limit in the release check
 seq: 1798146082
-status: todo
+status: done
 priority: p2
 created: 2026-12-26T04:12:54.461606Z
+assignee: claude-opus5.6
 sprint: 990
 sprint_id: e3088890-c85e-59f3-b7d3-084a346f1920
 sprint_title: 'Empty shell: bashy ships the shell and the rod, every other tool comes from dhnt/optional when needed'
+closed: 2026-12-26T14:41:42.875603Z
+closed_by: claude-opus5.6
 ---
 
 Fails a release when the program grows past the limit or starts slower. Today: 264 MB, 60 to 90 ms, 137 MB memory on macOS. Set the limit after S990.1. Also find the roughly 20 ms that depends on the bashy home folder.
@@ -51,3 +54,5 @@ released system has a size row, by test. Checked by the reviewer: `go test` in `
 the release flags, darwin/arm64 is 183241218 bytes and starts 32.7 ms above an empty program, both accepted; a
 too-large build is refused. The full release build with this check has not run yet; the release candidate is its first.
 Text fix: both errors say "in a commit that says why" instead of "only after owner review".
+
+Builder: session agy-2931f7c0; the assignee field shows the manager who closed it. The cause of the slower start with a used home was not found; it is its own todo.
