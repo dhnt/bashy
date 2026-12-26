@@ -375,3 +375,4 @@
 - [plan-dhnt-lang-case.md](plan-dhnt-lang-case.md) — Sprint 961: four demonstrations of dhnt-lang skill-scripts between agents, the fair rival, the rules and the prior art.
 - [plan-rc61.md](plan-rc61.md) — rc.61 (2026-12-24, MVP, plan only): Sprint 975 first, then 976 and 961, plus the fixes of 982 and 983, order, agents and what waits for the owner.
 - [research-devrelay-2026-12.md](research-devrelay-2026-12.md) — research (2026-12-24, owner request): DevRelay, the MCP connector that puts DEV and MLH inside a coding agent; a reference and possible outreach channel, not a competitor or dependency.
+- [plan-idea-to-product.md](plan-idea-to-product.md) — Sprint 989 (2026-12-25, owner request): one ten-step process from idea to product, used first to harden bashy, then shipped as a workflow recipe and kb for founders and small groups.

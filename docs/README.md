@@ -1540,3 +1540,7 @@ Plan for rc.61, an MVP by priority: Team first (Sprint 975, used on our own work
 ## research-devrelay-2026-12.md
 
 Research note on DevRelay (devrelay.com), a local MCP server with skills that connects coding agents to DEV and Major League Hacking: what it does, how sure each finding is, ideas worth taking, what to avoid, and the unrelated projects with the same name. The site itself could not be opened, so most product details come from search summaries.
+
+## plan-idea-to-product.md
+
+Plan for Sprint 989. A ten-step process (idea, study, ask, memo, scorecard, build, harden, go, show, learn) is validated on bashy itself with a ten-row scorecard, small gaps are fixed, and the process is packaged as a `bashy workflow` recipe, a kb page and a sample for one person or a group of 2 to 5, contractor included.
