@@ -16,3 +16,14 @@ Fails a release when the program grows past the limit or starts slower. Today: 2
 Plan: docs/plan-empty-shell-and-optional.md
 
 **Finding (2026-12-26).** Same method, macOS: an empty program 12 ms, bashy 67 ms, 60 ms after the S990.1 cuts, 47 ms with an empty home folder. So about 13 ms is the home folder and 16 ms library setup. State the limit as time above an empty program on the same machine, median of 15 runs.
+
+**Brief (2026-12-26).** Nothing in the repository limits size or start time today. Two checks, both in `tools/release`, run by `release-dist` on the files it has just built, before anything is packed or published:
+
+1. **Size**, for every released system: the `bashy` program itself, not the archive. One table in the source with a limit in bytes per system: today's measured size with the release flags plus 2 %. Over the limit the release stops and prints system, size, limit, difference, and the two ways on: find what grew (`go tool nm -size -sort size`, or compare the package lists of the two commits), or raise the number in that table in a commit that says why.
+2. **Start time**, only for the system the release machine runs: `bashy -c :` with an empty home folder, minus an empty Go program built on the spot, 15 runs each after one warm-up, the median. Over the limit it measures again, up to three rounds, and fails only if all three are over, so a busy machine does not stop a release. Limit: twice today's value on the release machine; it catches a jump, not noise.
+
+Measured on macOS arm64 today: empty program 2.5 ms, bashy 33 ms with an empty home and 46 ms with a used one. The 13 ms from the home folder: find what is read and record it here; fix it in this story only if it is a small change, else a todo.
+
+Tests: a file over the limit fails and one under passes; the three rounds with a fake clock; a released system without a row in the table fails. The 60 MB goal stays with S990.6.
+
+Prior art: size limits as a table checked in the build (size-limit for JavaScript, Chromium's binary size check); the idea is taken, no code.
