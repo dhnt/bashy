@@ -26,3 +26,5 @@ Plan: docs/plan-empty-shell-and-optional.md
 5. The repository has a README, AGENTS.md, bashy's licence and one test that builds every wrapper. The scrub check runs on it before the first push.
 
 Tests: all 98 names run with no network and no `dhnt/optional`; the old path of a moved tool runs online, and offline exits non-zero with the command that gets it; `bashy help NAME` finds every moved name; the 14 run by name and by old path; shaping one moved tool works on a machine that never had the source; the two guards of S990.2 read the pinned copy and fail, not skip, when it is missing in the release check.
+
+*After step (a) and (b), same day:* shaping never reads the `optional/` source, so nothing at run time does; the shaping test in points 4 and Tests falls away. The source is hydrated only when asked for, so the first fetch of bashy's source does not get slower. The one line in `.github/workflows/airgap-image.yml` (manual workflow) waits for a token with the workflow right.
