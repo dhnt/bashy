@@ -104,6 +104,44 @@ uses it only as that tool.
    assistant, a full page on the web. The page is the guest door for a person
    without a paid assistant.
 
+## Where today sits: the home of each era
+
+Owner, 2026-12-26: "the UX has been evolving: terminal/shell and PATH
+environment var -> desktop and applications launcher file explorer ->
+Internet/ browser and portal/home page -> mobile and home app -> AI era and
+Today???"
+
+In each era the person points at something different, and the home is built
+around it.
+
+| Era | The person points at | The home | What you can reach |
+|---|---|---|---|
+| Shell | commands | the prompt | `PATH` |
+| Desktop | applications and files | the launcher and the file explorer | installed apps |
+| Web | pages | the portal, the home page | links |
+| Mobile | apps | the home screen, with notifications | the app store |
+| AI era | agents | **today** and the chat | the tools and agents the assistant may use |
+
+In the agentic era the person no longer operates the tools; their agents do.
+So the home answers three questions, and nothing else:
+
+1. **What needs me?** Decisions only: go or no, policy, budget, consent
+   (rule: agents do the work, people decide).
+2. **What are my agents doing, and what changed?** The work and the team,
+   newest first, ending with "You are caught up".
+3. **Where do I talk to them?** The chat, on the same page.
+
+The launcher becomes the conversation: the person asks and the agent finds
+the thing. Apps become views an agent draws on the fly, which the person
+shapes. A few one-click shortcuts that need no model stay as the default for
+convenience, shapeable like everything else (owner, 2026-12-26). Unlike the
+mobile home, today pulls the person back only when a decision is really
+theirs, and it does not imitate the feeds, rails and engagement of the legacy
+web (owner, 2026-12-26).
+
+Use this as the test for any change to today or the chat: does it serve one
+of the three questions, for this era?
+
 ## (c) today
 
 ### The word
