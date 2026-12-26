@@ -43,3 +43,11 @@ The size table, the unknown-target error, the build flags and the three rounds a
    idle machine, then look for new work at package init, or raise `startupLimitDelta` in a commit that says why.
 4. **Test:** every entry of `release/platforms.json` has a row in `releaseSizeLimits`.
 5. Not blocking: one line here on why a used home starts about 13 ms slower than an empty one, or a todo.
+
+## Review 2 (bashy 5118d7a660a7): approved, with a text fix before the merge
+
+The start check now runs once, after all builds. Limit 210 ms: twice the idle 105 ms on the Linux release host. Every
+released system has a size row, by test. Checked by the reviewer: `go test` in `tools/release` passes; on a build with
+the release flags, darwin/arm64 is 183241218 bytes and starts 32.7 ms above an empty program, both accepted; a
+too-large build is refused. The full release build with this check has not run yet; the release candidate is its first.
+Text fix: both errors say "in a commit that says why" instead of "only after owner review".
