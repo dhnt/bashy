@@ -198,6 +198,10 @@ story 7 is stated as time above an empty program on the same machine.
   in. In one file, chosen by name, they take 64 MB; without `watch`, `tree`,
   `tar`, `why`, `atq`, `atrm` and `stat`, the other 56 take **6.3 MB**. Those
   seven pull in large libraries, which is fixed first.
+  *Changed on 2026-12-26:* 61 of the 63 are already linked into bashy, and scripts
+  use that copy. Only the front door (`bashy seq`) compiles a second one. For now
+  the front door runs bashy's own copy: no new file, no download. The combined
+  file is needed when the tools leave the program, in story 6.
 - **Tools bashy downloads** (`gh`, `kubectl` and others): today each gets its own
   wrapper program, 56 MB for `gh`, only to run the downloader that bashy already
   contains. bashy calls its downloader directly and the wrapper goes away.

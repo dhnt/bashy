@@ -23,3 +23,5 @@ Plan: docs/plan-empty-shell-and-optional.md
 4. Hashes for every file and system are committed in bashy (`binmgr` `RequireCommittedPin`). No hash, a wrong hash or a file over its stated size is refused, and the error names the fix. Building from source stays for a tool that a person shapes.
 
 A shaped copy of a tool still wins over the ready-built one. Tests: each refusal, first use with no Go toolchain, and the offline set.
+
+**Part 2 changed (2026-12-26).** No combined file now. 61 of the 63 small tools are already linked into bashy; the front door runs that copy in a child of itself, as the scratch build does (`--bashy-scratch-adapter`). A shaped copy still wins. Test: with no Go toolchain, no network and an empty cache every small tool runs by name and nothing is built. Part 1 is approved and merges together with part 2.
