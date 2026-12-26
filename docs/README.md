@@ -1489,6 +1489,10 @@ Plan of Sprint 974: a garage-sale store made from the Storefront example, where 
 
 Plan of Sprint 988: a job page with a copy sheet for every site and official integrations where offered, site recipes the owner can add, `bashy job start` and `bashy job submit` for contractors in the owner's circle, supervisor-only merges and a public proof of accepted work.
 
+## research-volunteer-work-for-nonprofits.md
+
+Research for Sprint 988: where a nonprofit can post volunteer software work, who may receive it, what a volunteer needs as proof, and why freelance markets are not used. Each finding says whether the page was read or only seen in a search.
+
 ## sprint-986-master-execution-plan.md
 
 Plan of Sprint 986: the owner steers supervisors and sprint managers from the Today chat and reads their answers there; the local page updates over a stream without reloading; the same chat is on the hosted page. Rules, numbered cases, seats and limits for each story.

@@ -14,3 +14,5 @@ depends:
 ---
 
 docs/plan-contracting-with-bashy.md, story 3. Builder: Muse. After job submit. No amount; the contractor is named only with their consent.
+
+Added with the owner's go, 2026-12-25: for a volunteer job, a certificate with hours, one without, or nothing promised. The nonprofit approves and issues it. See the volunteer cases of story 3.

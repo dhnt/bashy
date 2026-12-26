@@ -361,6 +361,7 @@
 - `sprint-972-master-execution-plan.md` — Sprint 972 (backlog): software shaping survey, findings on Shopify Shell, and seven stories: connect the Pi agent and a Shopify store in examples, close two shaping proof gaps, fix a git data loss
 - `sprint-974-master-execution-plan.md` — Sprint 974: a garage-sale store example with cash, Stripe link and pasted payment options, closed on end-to-end tests
 - `plan-contracting-with-bashy.md` — Sprint 988: a job page for any contracting site, one command to start work, fork and pull request only, and a proof when accepted
+- `research-volunteer-work-for-nonprofits.md` — Sprint 988: where to post volunteer work for nonprofits, the limits, and the certificate options
 - `sprint-986-master-execution-plan.md` — Sprint 986: steer supervisors and managers from the Today chat, a page that stays still, and the same chat on the hosted page
 - `sprint-987-master-execution-plan.md` — Sprint 987: `bundled/` stays with bashy; the other examples and eleven tools come from `dhnt/examples`
 

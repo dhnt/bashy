@@ -17,6 +17,7 @@ Command names below are working names.
 4. Contract work arrives only by fork and pull request. Only the owner's supervisor merges.
 5. bashy assigns the access once the owner approves the job. Nobody visits GitHub settings.
 6. Payment is between the two parties. For a hire through a site, it stays on that site.
+7. A job is **paid** or **volunteer**, never both. Volunteer jobs are only for a nonprofit that receives the work (added 2026-12-25; section "Volunteer jobs").
 
 ## Seats
 
@@ -46,7 +47,8 @@ points to the others. A recipe is data: a site's fields, limits, rules, sheet
 layout and, optionally, its official integration.
 
 Shipped samples: Freelancer.com through its official assistant connection, and a
-generic sheet. Upwork is the first recipe made with the skill.
+generic sheet. Upwork is the first recipe made with the skill. For volunteer jobs:
+Taproot Plus and Idealist, both as sheets.
 
 Cases:
 
@@ -60,6 +62,11 @@ Cases:
 8. No recipe may drive a site with a browser or an unofficial route.
 9. The contractor gets the same sheet for a bid.
 10. Prices and budgets never enter a committed file.
+11. The owner picks paid or volunteer when making the page. With no choice, no page is made and the error names both.
+12. A volunteer page needs the nonprofit's name, its registration and what the volunteer gets. If one is missing, no page is made and the error names it.
+13. A volunteer page shows no price, budget or payment option, and says that the work is unpaid.
+14. A recipe says which kinds of job its site accepts. A volunteer job is never offered to a paid-only site such as Freelancer.com or Upwork, nor a paid job to a volunteer site.
+15. The kind cannot change after someone has accepted the job. The owner closes it and makes a new one.
 
 ## Story 2: `bashy job start` and `bashy job submit`
 
@@ -95,6 +102,37 @@ After the merge the contractor gets a public record: job, repository, merged
 commit and date. Cases: it exists only after acceptance; it can be checked
 against the commit; it shows no amount; it names the contractor only with their
 consent, and they can withdraw it.
+
+For a volunteer job the nonprofit chose one of three, shown before anyone accepts:
+
+| Choice | What the volunteer gets |
+|---|---|
+| Certificate with hours (default) | work done, dates, tasks and exact hours |
+| Certificate without hours | work done and dates |
+| Nothing promised | the public pull requests; no certificate is prepared |
+
+More cases:
+
+1. The volunteer logs the hours. Bashy never works them out from commits or agent run time.
+2. A certificate exists only after a named person at the nonprofit approves the exact text. The one without hours also needs accepted work. It names the nonprofit as issuer, never dhnt.
+3. A change after approval needs a new approval.
+4. The certificate goes to the volunteer. Hours and names stay out of the public record and out of committed files.
+5. It does not claim that a school or an award programme will accept it.
+6. Hours for work that was not accepted can still be approved, because the time was given; the certificate then does not say that work was accepted.
+
+## Volunteer jobs
+
+Everything else is the same as for a paid job: GitHub account, circle, fork, pull
+request, supervisor merge. Limits:
+
+- The work is for the nonprofit's own mission, not its commercial activities, and not for dhnt itself.
+- Adults only in the first version.
+- No promise of later pay. A volunteer can stop at any time.
+
+Findings, sources and open questions:
+[research-volunteer-work-for-nonprofits.md](research-volunteer-work-for-nonprofits.md).
+Ask Taproot Plus whether it accepts custom software before calling its recipe ready.
+A real volunteer job is not needed to close this sprint; the cases run on stand-ins.
 
 ## Story 4: one real job (c6d232c976a5)
 

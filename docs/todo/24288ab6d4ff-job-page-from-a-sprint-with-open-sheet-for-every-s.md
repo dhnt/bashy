@@ -12,3 +12,5 @@ sprint_title: 'Contracting with dhnt/bashy: a job page you can post anywhere, on
 ---
 
 docs/plan-contracting-with-bashy.md, story 1: rule, cases 1 to 10, prior art. Contract first. Builder: Codex. Samples: Freelancer.com through its official connection, and a generic sheet; Upwork is the first recipe made with the skill. Related: 3b6005e74673 (contributor page).
+
+Added with the owner's go, 2026-12-25: paid or volunteer jobs, cases 11 to 15, with Taproot Plus and Idealist as sheets. Research: docs/research-volunteer-work-for-nonprofits.md.
