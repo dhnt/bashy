@@ -1,16 +1,16 @@
 ---
 id: e750b562bfee
 kind: enhancement
-title: 'Built-in tools 2: one clear refusal message for every tool'
+title: 'Git conformance 5: bashy git never starts a system git; one clear refusal message'
 seq: 1798146023
 status: todo
 priority: p1
 labels:
     - coreutils
 created: 2026-12-25T01:38:06.714352Z
-sprint: 981
-sprint_id: 7dd9d066-2a87-5844-80db-5ad7880a9708
-sprint_title: 'Built-in tools: one rule, nothing ignored, nothing half right'
+sprint: 980
+sprint_id: 16be362c-0fcb-5231-b380-d3a04cdd29a2
+sprint_title: 'Git conformance: bashy git passes git''s own tests or refuses clearly'
 ---
 
 In the shared option parser: non-zero exit, nothing changed, names the option and the supported bashy form where there is one, never the system's tool. One test over all tools that a refusal changes no file. Plan: docs/plan-one-rule-for-built-in-tools.md
@@ -41,3 +41,14 @@ Other commands that run a git program, not our engine:
 - Tests and examples: `tools/bash53suite`, `tests/*-e2e`, the website example's version file.
 
 Found by reading the code; not each one was run.
+
+## Moved to Sprint 980, 2026-12-26
+
+Owner, 2026-12-26, on "bashy git still uses the computer's own git for some commands": "add to the sprint 980". Sprint 981 is closed; story 3 here (31da2d121df8) uses the refusal message of this story.
+
+Done when:
+- no form of `bashy git` starts a system git unasked: our engine serves it, or it is refused, non-zero, with nothing changed and no error text that points to a system git;
+- forms in common use (`ls-remote`, `log --format`, `diff --cached --name-only`, login for an HTTPS server) are served, not refused;
+- a test runs these forms with a stand-in `git` first on PATH and proves that it was never started.
+
+To decide in the story, not assumed: `--external` (on request) and `bashy git-scm`. The internal callers in the list (weave, todo, feed, loom, shape, sdlc) are a separate, larger step; list what each needs, do not change them here.

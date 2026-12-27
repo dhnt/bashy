@@ -4,7 +4,7 @@ kind: doc
 title: 'Survey all tests: list what each one proves; find duplicates and unneeded ones'
 seq: 1798146050
 status: todo
-priority: "1"
+priority: p1
 created: 2026-12-25T11:09:30.550733Z
 sprint: 984
 sprint_id: 26b3c153-cfd9-5bee-a86e-a29506091dac
@@ -21,3 +21,10 @@ Do:
 3. A duplicate means the same behaviour at the same level, proven by coverage or by breaking the code and seeing both tests fail; a similar name is not enough.
 4. The owner sees the drop list before anything is removed. POSIX and Bash conformance tests and tests of a security or data-loss fix are not dropped.
 Acceptance: the committed list with a decision for every group, counts and minutes before and after. Removal is separate work after the owner's yes. Speeding up is 06f7501639b2.
+
+## Checked again, 2026-12-26 (after Sprints 987 and 990 moved the examples and the optional tools)
+
+Still needed. What changed:
+- `examples/` is its own repository (dhnt/examples), and `optional/` is gone: its tools are now under `bundled/`, `yoke/`, `custom/` and `toolchain/`. The bashy numbers above are from before the move; measure again on the lane before starting.
+- The slow part stayed in bashy. `internal/agentos` on the Mac at the release candidate: 2227 tests, 25 summed minutes, 55 tests over 5 s take 21 of them. Slowest: TestSprintDriveThreeStoriesStallReworkResumeAndMetrics (108 s), TestPromotionStatusLineUnconfigured (107 s), TestTodayAcceptance (87 s).
+- Survey the examples repository as its own, short list. A red test there does not block a release (owner, 2026-12-25), so main code comes first.

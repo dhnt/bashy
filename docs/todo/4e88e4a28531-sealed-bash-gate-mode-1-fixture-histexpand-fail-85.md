@@ -64,3 +64,18 @@ authoritative three-run reproduction and byte-level bisect establish the same
 non-deterministic venue result here. No product, fixture, harness, skip, or
 baseline change is justified. The host-level resource was claimed for the
 targeted investigation; the conductor owns the required full sealed rerun.
+
+## Corrected root cause (2026-12-26)
+
+**Product defect, not host load.** The earlier classification (venue or
+timing) was wrong. A process substitution runs beside the command it belongs
+to, and both asked the history reader about the same line. When the
+substitution of `cat < <(echo !!)` was first, it replayed the whole line into
+its own pipe and the output was lost; history expansion could also stay off
+for the rest of the script. Load only changed how often this happened.
+
+Evidence: GNU `histexp4.sub` run alone, both modes, same host and load: 207
+of 4000 runs wrong with bash 3d7da51d, 0 of 4000 with the fix. A test that
+forces the order fails before the fix and passes after, also with the race
+detector. Fixed by bash e60860c3 (`interp/history.go`), found by the rc.63
+Bash gate.

@@ -4,13 +4,10 @@ kind: bug
 title: 'Built-in tools 1: refuse every option that is ignored or approximated'
 seq: 1798146022
 status: todo
-priority: p1
+priority: p3
 labels:
     - coreutils
 created: 2026-12-25T01:38:06.373483Z
-sprint: 981
-sprint_id: 7dd9d066-2a87-5844-80db-5ad7880a9708
-sprint_title: 'Built-in tools: one rule, nothing ignored, nothing half right'
 ---
 
 Known: rm --one-file-system, sort --debug, install --strip-program, cp and mv -Z, cp/mv/ln/install --backup=CONTROL (numbered run twice loses the older copy; an unknown value succeeds), stat -f on macOS. Go through all built-in tools once. Display-only options may stay on a listed exception. No new option. One table test. Plan: docs/plan-one-rule-for-built-in-tools.md
@@ -91,3 +88,7 @@ How: every option in our `--help` for 103 tools was run with valid and invalid v
 - Plain output of `fmt`, `ptx`, `pinky` and `pr` differs from GNU without any option, so their options were judged only by hand.
 - The other tools were only read, not run beside a reference: the POSIX-only ones (`pax`, `awk`, `ed`, `bc`, `ps`, `file` and others), and in yoke all but `tar` and `gzip` (`jq`, `tree`, `which` and others). `dd` operands: only a few tried, no fault seen.
 - Linux and Windows.
+
+## Kept as backlog, 2026-12-26
+
+Sprint 981 is closed. The lines under "can cost data or a result" were handled in Sprint 982 (92bc657ded13); tried again on the release candidate: `cp --backup=CONTROL`, `cp -S` alone, `cp -s -R`, `cp -a` with hard links, `tar -h` and `rm --one-file-system` refuse with an error. Still open and harmless: options accepted and ignored, for example `sort --debug` and `sort --parallel=bogus`; `truncate -o` counts 512-byte units. The places where `bashy git` still starts a system git are listed in e750b562bfee.

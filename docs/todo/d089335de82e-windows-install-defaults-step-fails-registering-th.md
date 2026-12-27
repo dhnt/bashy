@@ -10,6 +10,9 @@ labels:
     - install
     - defaults
 created: 2026-12-10T21:50:44.129792Z
+sprint: 991
+sprint_id: 5c0fd263-e29b-5837-937d-827d66ffcabd
+sprint_title: Today works on a fresh Windows install
 ---
 
 Triage 2026-12-23: first check whether it still fails on the current Windows installer.

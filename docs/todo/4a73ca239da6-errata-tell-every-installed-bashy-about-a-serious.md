@@ -3,7 +3,7 @@ id: 4a73ca239da6
 kind: feature
 title: 'Errata: tell every installed bashy about a serious known bug, and stop the harmful command until it is fixed'
 seq: 1798146008
-status: todo
+status: wontfix
 priority: p1
 labels:
     - security
@@ -12,6 +12,7 @@ created: 2026-12-25T00:49:22.836522Z
 sprint: 979
 sprint_id: 232f4581-569e-5068-869d-2779cf68194b
 sprint_title: 'Errata: installed bashy learns of a p0 at once, protects and heals itself'
+closed: 2026-12-26T21:08:39.185483Z
 ---
 
 Owner wish, 2026-12-24: "bashy should support some mechanism for p0 such as security/serious bugs similar to erratum publication."
@@ -79,3 +80,5 @@ Reaches only versions that ship this. rc.60 and older learn of a fix only throug
 - Heal without asking, for data loss and security only (owner: auto heal first). `self heal fix --binary` asks the person today; its rule changes with this. `off` stays respected.
 
 Non-goals: automatic updates for ordinary releases, remote control of any kind, errata for other people's apps.
+
+Won't fix (claude-opus5.6, 2026-12-26): Owner, 2026-12-26: "shelve it for now, overkill, the errara in the repo is sufficient as the agent could always check/synce with remote bashy repo? close the sprint as wont do". The design stays in this story for later.

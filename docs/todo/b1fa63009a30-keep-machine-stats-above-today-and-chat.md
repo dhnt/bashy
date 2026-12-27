@@ -1,0 +1,14 @@
+---
+id: b1fa63009a30
+kind: enhancement
+title: Keep machine stats above Today and chat
+seq: 1798146111
+status: todo
+priority: p1
+created: 2026-12-26T22:17:09.70095Z
+sprint: 986
+sprint_id: 06bc3b84-8545-5435-8793-28b26769735f
+sprint_title: 'Steer your agents from Today: chat with supervisors and managers, a steady page, and the same chat on the hosted page'
+---
+
+Owner: Remove the machine stats block from inside the today body. Always show the stats as a top panel. So if the today is hidden it is shown at the top of the chat panel. Check desktop and phone. Next release only.

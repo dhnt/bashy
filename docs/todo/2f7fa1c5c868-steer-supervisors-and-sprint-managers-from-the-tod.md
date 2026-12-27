@@ -3,7 +3,7 @@ id: 2f7fa1c5c868
 kind: bug
 title: Steer supervisors and sprint managers from the Today chat, and see their answers there
 seq: 1798146062
-status: assigned
+status: done
 priority: p1
 labels:
     - today
@@ -12,6 +12,10 @@ assignee: codex-174a20cf
 sprint: 986
 sprint_id: 06bc3b84-8545-5435-8793-28b26769735f
 sprint_title: 'Today: a steady page, live updates, and chat on the hosted page for every owner'
+closed: 2026-12-25T23:10:54.035556Z
+closed_by: codex-174a20cf
+submitted_by: codex-174a20cf
+submitted: 2026-12-25T21:49:09.342541Z
 ---
 
 Owner, 2026-12-25: "we did not achieve the goal for the last sprint that I could use today/chat to steer supervisors/sprint managers." Sprints 975 and 976 were closed without this being tried.
