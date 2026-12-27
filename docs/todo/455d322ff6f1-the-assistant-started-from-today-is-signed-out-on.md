@@ -3,11 +3,14 @@ id: 455d322ff6f1
 kind: task
 title: The assistant started from Today is signed out on a Mac whose outpost is a boot service
 seq: 1798146170
-status: todo
+status: done
 created: 2026-12-27T17:37:49.357457Z
-sprint: 891
-sprint_id: b6311bca-6ae1-5b6f-8d2c-ceb84f0a6e34
-sprint_title: 'The rod: an agent finds and adds any app or service as a Bash# skill-script, one command per step'
+assignee: claude-opus5.6
+sprint: 982
+sprint_id: 8f994a68-af0d-54c2-991d-8c060e7d67a5
+sprint_title: 'After rc.60: tools that lose files or give wrong results'
+closed: 2026-12-27T18:59:32.790497Z
+closed_by: claude-opus5.6
 ---
 
 Root cause (2026-12-27): the outpost runs as a macOS boot service, outside every login session, so the page and each agent it starts cannot read the login keychain, where the tool keeps its subscription sign-in. The tool answers 'Not logged in' and Today said only 'The assistant process stopped'. The page worked before only when it had been started from a terminal.

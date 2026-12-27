@@ -5,9 +5,9 @@ title: A test run must never stop or replace the person's running services
 seq: 1798146169
 status: todo
 created: 2026-12-27T17:20:15.02107Z
-sprint: 891
-sprint_id: b6311bca-6ae1-5b6f-8d2c-ceb84f0a6e34
-sprint_title: 'The rod: an agent finds and adds any app or service as a Bash# skill-script, one command per step'
+sprint: 993
+sprint_id: 5fca3775-c6dd-5fc2-a19b-94f869f1d394
+sprint_title: Today and long-running agents
 ---
 
 Seen 2026-12-27 08:52 local. While the internal/agentos tests ran on a developer machine, the real 'apps' and 'bashy-mcp' service processes ended (one by signal 143, one with exit 0) and were started again within a second, detached (parent 1), with the same arguments and ports, by the older bashy first on the test's PATH, and with the test's isolated BASHY_HOME. The person's page then showed no team members, one sprint, and header links that fell back to the app list. No data was lost; stopping the two strays and 'bashy service start apps' / 'bashy service start bashy-mcp' repaired it.

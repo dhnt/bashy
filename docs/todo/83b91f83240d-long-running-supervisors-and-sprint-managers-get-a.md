@@ -3,11 +3,9 @@ id: 83b91f83240d
 kind: task
 title: Long-running supervisors and sprint managers get a fresh context without losing the work
 seq: 1798146173
-status: todo
+status: done
 created: 2026-12-27T17:44:00.483671Z
-sprint: 891
-sprint_id: b6311bca-6ae1-5b6f-8d2c-ceb84f0a6e34
-sprint_title: 'The rod: an agent finds and adds any app or service as a Bash# skill-script, one command per step'
+closed: 2026-12-27T18:59:35.282885Z
 ---
 
 Owner request, 2026-12-27: a supervisor or sprint manager that runs for long hours becomes slow, costly and error-prone as its context grows. Compact it in a smart way; research the state of the art first.

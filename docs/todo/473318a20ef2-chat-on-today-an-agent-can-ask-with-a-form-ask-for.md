@@ -9,6 +9,11 @@ labels:
     - today
     - app
 created: 2026-12-27T10:13:04.445178Z
+sprint: 993
+sprint_id: 5fca3775-c6dd-5fc2-a19b-94f869f1d394
+sprint_title: Today and long-running agents
+depends:
+    - 69979bb0fe54
 ---
 
 Owner request 2026-12-27: make talking with the person easy and effective,

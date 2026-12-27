@@ -1545,6 +1545,14 @@ Research note on DevRelay (devrelay.com), a local MCP server with skills that co
 
 Plan for Sprint 989. A ten-step process (idea, study, ask, memo, scorecard, build, harden, go, show, learn) is validated on bashy itself with a ten-row scorecard, small gaps are fixed, and the process is packaged as a `bashy workflow` recipe, a kb page and a sample for one person or a group of 2 to 5, contractor included.
 
+## plan-today-and-long-running-agents.md
+
+Owner request of 2026-12-27. The stories left after that day's Today fixes:
+choosing the assistant, steward and sprint managers on the Team page, forms and
+secrets in the chat, how full each session is, and restarting a manager with a
+fresh session. Restart by itself and re-planning are built only if a
+measurement on real sprints shows a gain.
+
 ## plan-bashy-fits-a-small-computer.md
 
 Owner request of 2026-12-27. Where 1.4 TB went on a development Mac, which part
