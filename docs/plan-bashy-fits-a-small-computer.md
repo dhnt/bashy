@@ -122,6 +122,24 @@ others only as the apps require it."
   start-at-login entry the system requires, and the settings files of other
   tools (git, ssh, the vendor assistants) when bashy is asked to connect them.
 
+Two settings name the two places (owner: "define BASHY_BASE and BASHY_TEMP", "or
+similar"). `BASHY_HOME` already is the base and is used in about 1,000 files, so
+it keeps its name and no second name is added.
+
+| Setting | Default | Holds |
+|---|---|---|
+| `BASHY_HOME` | `~/.bashy` | all that must last: data, settings, logs, downloaded tools; caches under `cache/`, which can be deleted at any time |
+| `BASHY_TEMP` | `/tmp/bashy-UID`; on Windows a `bashy` folder in the user's temp folder | work in progress, one folder per sprint and session |
+
+- `BASHY_TEMP` is made with access for its user only. bashy refuses it when it is
+  a link or belongs to someone else, because anyone can create names in `/tmp`.
+- Nothing that must last goes there: the system may empty it at any time.
+- What bashy starts gets its own folder below it as `TMPDIR` (`TEMP` and `TMP` on
+  Windows), so other tools' leftovers land there too and are removed with it.
+- The many settings for single folders (`BASHY_ROOM_DIR`, `BASHY_BIN_CACHE` and
+  others) keep working; their defaults come from these two.
+- `bashy doctor` shows both places, their sizes, and any other place in use.
+
 Measured on the development Mac, bashy also writes to `~/.cache/bashy` (7.6 GB),
 `~/Library/Caches/bashy` (12 GB), `~/.cache/outpost` (4.1 GB in the file index),
 `~/.config/bashy`, `~/.local/share/bashy`, `~/.agents/otel` and

@@ -14,3 +14,5 @@ sprint_title: 'bashy fits a small computer: it watches, cleans up and reminds wh
 ---
 
 See docs/plan-bashy-fits-a-small-computer.md, story 2. Every leftover gets an owner. Includes the shell's pipe files (sh-np-*, 118,000 left behind). Related: 95a61d1f2176, 1fc26dc9fb7b.
+
+The root is BASHY_TEMP, defined in the plan, "Where bashy may read and write". This story adds the setting; ff912c0a moves the other paths.

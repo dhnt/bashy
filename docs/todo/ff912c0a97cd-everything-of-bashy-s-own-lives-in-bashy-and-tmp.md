@@ -14,3 +14,5 @@ sprint_title: 'bashy fits a small computer: it watches, cleans up and reminds wh
 ---
 
 Owner rule, 2026-12-27: bashy's own operations are restricted to ~/.bashy and /tmp; other folders only as the apps require. See docs/plan-bashy-fits-a-small-computer.md, story 14. Today bashy also writes to ~/.cache/bashy, ~/Library/Caches/bashy, ~/.cache/outpost, ~/.config/bashy, ~/.local/share/bashy, ~/.agents/otel and ~/Library/Application Support; about 140 places in the code choose such a path. Module by module, with a one-time move and a test that fails on any other write.
+
+Settings: BASHY_HOME (exists, default ~/.bashy) is the base; BASHY_TEMP is new (default /tmp/bashy-UID, for its user only; on Windows a bashy folder in the user's temp folder). Definitions and rules are in the plan, "Where bashy may read and write".
