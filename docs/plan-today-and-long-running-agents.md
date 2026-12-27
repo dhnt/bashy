@@ -27,6 +27,7 @@ stays as reliable as a fresh one.
 | any | Hosted service: four end-to-end tests with no known cause (192f93a6ee81) | tracked in the private service repository; find the causes before the hosted chat slice is tested |
 | any | Today leaves an 11 MB build folder behind at each stopped refresh (4ced5b96795f) | from the shelved 992; fills a user's disk |
 | any | The File Browser scans the home folder and causes macOS popups (5a5ae34af9a0) | from the shelved 992; every Mac user sees it |
+| any | Today on the phone: the login does not work (37f3d983db8d) | owner report 2026-12-27; find out which login first |
 
 Stories 1 and 3 touch different modules and can run side by side. Two builders
 at most.
