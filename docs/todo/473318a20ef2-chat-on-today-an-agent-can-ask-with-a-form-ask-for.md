@@ -101,6 +101,6 @@ rule above, a chat with no request unchanged included.
 
 Out of scope: a new form language, nested or repeated fields, files, markup.
 
-## Scope for v1.0.0 (owner triage 2026-12-27)
+## Scope for v1.0.0 (owner, 2026-12-27)
 
-Sprint 993 delivers slices 1 and 2: the form and the secret. Slices 3 (view) and 4 (hosted page) come after v1.0.0.
+All four slices, in order: form, secret, view, then the hosted page on dhnt.io. The hosted page builds on the shared Today chat that is on the hosted dev branch and not live yet; it is done when merged to dev and verified on the gate host, and goes live only with a release the owner approves. A secret is still entered only on the computer.

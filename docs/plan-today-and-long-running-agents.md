@@ -21,9 +21,10 @@ stays as reliable as a fresh one.
 | Order | Story | Why here |
 |---|---|---|
 | 1 | Team page: who reports to whom, with Change (69979bb0fe54) | the page has no way to pick the assistant today |
-| 2 | Chat: a form, then a secret (473318a20ef2, slices 1 and 2) | uses the assistant link of story 1 |
+| 2 | Chat: a form, a secret, a view, then the same on dhnt.io (473318a20ef2) | uses the assistant link of story 1; each slice ships alone |
 | 3 | Show how full each session is (a10fb01d8d69) | tells when to restart |
 | 4 | Restart a sprint manager that runs too long (b78be10f4c50) | uses the reading of story 3 |
+| any | Hosted service: four end-to-end tests with no known cause (192f93a6ee81) | tracked in the private service repository; find the causes before the hosted chat slice is tested |
 
 Stories 1 and 3 touch different modules and can run side by side. Two builders
 at most.
@@ -37,9 +38,8 @@ one line with its trigger and result, and the limits are adjusted from those.
 
 The same restart for the steward and the assistant (12d223997bae), re-planning
 (3d0ab0a21857), restarts that learn (c01f58c2eaed), a test run never touches
-the person's services (2fb1521ec247), the Today judge from a fresh copy
-(c6f61ac395d1), four hosted tests with no known cause (192f93a6ee81), and
-views and the hosted page in the chat (slices 3 and 4 of 473318a20ef2). The
+the person's services (2fb1521ec247), and the Today judge from a fresh copy
+(c6f61ac395d1). The
 separate measuring story (a4a0af3f3c81) is replaced by the line above. Until
 2fb1521ec247 is done, the full internal/agentos tests run only on the gate host.
 
