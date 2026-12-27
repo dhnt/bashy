@@ -107,6 +107,38 @@ For a regular user (Today open, one or two assistants, a few apps), proposed:
    proposes the fix at the source as a todo, under its usual approval rules. This
    is the existing item b1674700ed77 (resource and cost trends); no second loop.
 
+## Private folders on macOS (owner's yes, 2026-12-27)
+
+bashy runs without a person present, so it must not open the folders macOS
+guards with a permission question, unless the user asks for one of them.
+
+**Cause found.** The macOS permission log of 2026-12-27 names `outpost start`
+itself, two and a half minutes after it started. Its built-in File Browser
+(`cmd/outpost/capability_files.go`) has the whole home folder as its default
+scope and scans it for a search index after each start: Desktop, Downloads and
+other apps' data included. The index file on that machine is 4.3 GB. The engine
+has a rule to show a folder without indexing it (`Viewable`); it is not used.
+
+10. **The File Browser stops scanning the home folder.** Guarded folders are
+    shown, not indexed, and are opened only when the user opens them. The index
+    gets a size limit, and the old index file is replaced.
+11. **One list of private folders for all of bashy.** Desktop, Documents,
+    Downloads, Pictures, Movies, Music, iCloud and other drives, and other apps'
+    data. Background services, scans, search, health checks and clean-up skip
+    them. It extends the list ycode has (`internal/runtime/fileops/protected.go`).
+    Naming a path there, or sharing it, is the user's request; an agent looking
+    around is not. The browser extension's developer option moves out of
+    Downloads into bashy's own folder.
+12. **A headless run never waits for a click.** It refuses at once, names the
+    folder and says how to allow it; the request can go through Today or the
+    phone. macOS may still want one click on the computer itself.
+13. **Release test on macOS.** Start outpost, let it idle past its first scan and
+    run the usual background work; any request for a guarded folder in the
+    permission log fails the test.
+
+Signing with an Apple Developer ID would keep one "Allow" across updates. The
+owner said not yet (2026-12-27): no story, and no release depends on it.
+
 ## Not in this sprint
 
 Moving more tools out of the program (docs/plan-empty-shell-and-optional.md).
