@@ -13,11 +13,12 @@ sprint_id: 5fca3775-c6dd-5fc2-a19b-94f869f1d394
 sprint_title: Today and long-running agents
 ---
 
-Owner, 2026-12-27, from the Today chat: the login does not work on the phone. Which login is not known yet; the owner was asked. Not reproduced, root cause open.
+Owner, 2026-12-27: the login does not work on the phone ("Phone access refused"), met through Plan with me.
 
-Two candidates:
-1. The assistant's Sign in in the chat. Today a paired phone is refused on purpose (shapeware/today-chat: only the owner at the computer may ask for it; yoke pkg/webconsole/today_chat.go answers 'Sign in on your computer'). If this is it, the phone needs a safe way that works, or a plain message with no dead button.
-2. The phone's own access to Today (pairing or sign-in expired) with no way back in.
+Root cause: the Plan with me list offered "Sign in" to a paired phone, but the phone listener refuses every sign-in page with bare words. Second fault: a phone's sign-in ended after 12 hours while its pairing promises 24.
 
-First: ask or confirm which one, reproduce it on a phone-sized page as a paired device, record the cause. Any new right for a phone is a security change: contract first, and the owner decides.
-Accept: the reported login works from the phone, or says in one line what to do and where; a stranger or an unpaired phone still gets nothing; a browser test covers it.
+Fixed in yoke 9bc4a292: a phone sees its requests and "Answer them on your computer", no sign-in link; a refused page says what to do; the sign-in lasts as long as the pairing. A phone gets no new right. Tests: TestPhonePlanWithMe (browser, red on the old code), TestPhoneRefusalSaysWhatToDo, TestPhoneSignInLastsAsLongAsThePairing.
+Installed on the owner's Mac as a local build; the owner retests.
+
+Left: the bashy pin (Sprint 961 holds the pins) and two lines in shapeware/today-chat/CONTRACT.md for the three tests.
+Question to the owner: may a phone answer requests? Not part of this fix.
