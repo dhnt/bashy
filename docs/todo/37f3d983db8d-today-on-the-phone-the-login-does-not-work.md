@@ -20,5 +20,5 @@ Root cause: the Plan with me list offered "Sign in" to a paired phone, but the p
 Fixed in yoke 9bc4a292: a phone sees its requests and "Answer them on your computer", no sign-in link; a refused page says what to do; the sign-in lasts as long as the pairing. A phone gets no new right. Tests: TestPhonePlanWithMe (browser, red on the old code), TestPhoneRefusalSaysWhatToDo, TestPhoneSignInLastsAsLongAsThePairing.
 Installed on the owner's Mac as a local build; the owner retests.
 
-Left: the bashy pin (Sprint 961 holds the pins) and two lines in shapeware/today-chat/CONTRACT.md for the three tests.
-Question to the owner: may a phone answer requests? Not part of this fix.
+
+Second part, owner decision 2026-12-27: a paired phone may answer requests, with no PIN and no extra choice; a lost phone is removed on the computer. Yoke 036ade5b, bashy ecee7224: only the owner's live phone that may open the board, only requests, each answer records the phone. Test: TestPhoneAnswersRequests; contracts hitl A-66 and today-chat A-170, A-171. Installed on the owner's Mac; the owner retests.
