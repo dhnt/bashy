@@ -16,24 +16,32 @@ stays as reliable as a fresh one.
 - Today keeps unsent words, types into a terminal from a phone, and says when
   the assistant is signed out (today-chat A-166 to A-169).
 
-## Stories, in order
+## Stories, in order (owner triage 2026-12-27: only what v1.0.0 needs)
 
 | Order | Story | Why here |
 |---|---|---|
-| 1 | Team page: who reports to whom, with Change | the page has no way to pick the assistant today |
-| 2 | Chat: forms, then secrets, then views (473318a20ef2) | uses the assistant link of story 1; each slice ships alone |
-| 3 | Show how full each session is | needed to decide on a restart |
-| 4 | Restart a sprint manager safely | uses the reading of story 3 |
-| 5 | Measure on real sprints | decides whether 6 to 8 are built |
-| 6 | The same restart for the steward and the assistant | after 5 |
-| 7 | Re-planning when the code has moved | after 5 |
-| 8 | Restart by itself, and learn from the results | after 5, 6 and 7 |
-| any | A test run never touches the person's services (2fb1521ec247) | stopped the owner's page on 2026-12-27; do it early |
-| any | The Today judge builds from a fresh copy and says why it fails | cost an hour on 2026-12-27 |
-| any | Hosted service: four end-to-end tests with no known cause | tracked in the private service repository |
+| 1 | Team page: who reports to whom, with Change (69979bb0fe54) | the page has no way to pick the assistant today |
+| 2 | Chat: a form, then a secret (473318a20ef2, slices 1 and 2) | uses the assistant link of story 1 |
+| 3 | Show how full each session is (a10fb01d8d69) | tells when to restart |
+| 4 | Restart a sprint manager that runs too long (b78be10f4c50) | uses the reading of story 3 |
 
 Stories 1 and 3 touch different modules and can run side by side. Two builders
 at most.
+
+A manager is restarted at the next finished story, once, when the first of
+these is true: its session is about 60% full, its conversation was shortened
+once, or it has run 24 hours. No study decides this first; each restart writes
+one line with its trigger and result, and the limits are adjusted from those.
+
+## After v1.0.0 (backlog, no sprint)
+
+The same restart for the steward and the assistant (12d223997bae), re-planning
+(3d0ab0a21857), restarts that learn (c01f58c2eaed), a test run never touches
+the person's services (2fb1521ec247), the Today judge from a fresh copy
+(c6f61ac395d1), four hosted tests with no known cause (192f93a6ee81), and
+views and the hosted page in the chat (slices 3 and 4 of 473318a20ef2). The
+separate measuring story (a4a0af3f3c81) is replaced by the line above. Until
+2fb1521ec247 is done, the full internal/agentos tests run only on the gate host.
 
 ## Decisions of the owner (2026-12-27)
 

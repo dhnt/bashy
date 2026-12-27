@@ -8,12 +8,12 @@ priority: p2
 labels:
     - agents
 created: 2026-12-27T18:59:04.710671Z
-sprint: 993
-sprint_id: 5fca3775-c6dd-5fc2-a19b-94f869f1d394
-sprint_title: Today and long-running agents
 depends:
-    - a4a0af3f3c81
+    - b78be10f4c50
 ---
+
+Owner 2026-12-27: not critical for v1.0.0; taken out of Sprint 993 and kept in the backlog.
+
 
 Step 4 of 83b91f83240d. Waits for the measurement.
 `steward switch` to the current agent does nothing today; add `--fresh`. The assistant gets the same. Both also get their role and rules back after a shortened conversation, as managers do since df9316e8414a.

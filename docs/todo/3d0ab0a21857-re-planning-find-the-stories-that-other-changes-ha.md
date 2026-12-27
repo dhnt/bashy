@@ -8,12 +8,10 @@ priority: p2
 labels:
     - agents
 created: 2026-12-27T18:59:05.052066Z
-sprint: 993
-sprint_id: 5fca3775-c6dd-5fc2-a19b-94f869f1d394
-sprint_title: Today and long-running agents
-depends:
-    - a4a0af3f3c81
 ---
+
+Owner 2026-12-27: not critical for v1.0.0; taken out of Sprint 993 and kept in the backlog.
+
 
 Step 6 of 83b91f83240d (owner idea 2026-12-27). Waits for the measurement.
 Other agents change the same repositories, so a story may be fixed, outdated or blocked by someone else's change. A command lists, without a model: open stories whose files or modules moved since the plan, commits and closed stories in the same place, and whether the story's own failing test still fails on current heads. Nothing moved: no re-plan.

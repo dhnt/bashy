@@ -1,6 +1,7 @@
 # Plan: bashy fits a small computer and looks after itself
 
-Owner request, 2026-12-27. Planned, not started.
+Owner request, 2026-12-27. Shelved the same day by the owner until the features
+for v1.0.0 are complete; not started.
 
 - "bashy must be able to run with disk 100gb preferably"; smooth with 16 GB of
   memory and a 500 GB disk for the average work of a regular user.

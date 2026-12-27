@@ -100,3 +100,7 @@ Contract first: assertions in `shapeware/today-chat/CONTRACT.md` for every
 rule above, a chat with no request unchanged included.
 
 Out of scope: a new form language, nested or repeated fields, files, markup.
+
+## Scope for v1.0.0 (owner triage 2026-12-27)
+
+Sprint 993 delivers slices 1 and 2: the form and the secret. Slices 3 (view) and 4 (hosted page) come after v1.0.0.
