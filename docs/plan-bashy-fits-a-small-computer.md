@@ -1,0 +1,118 @@
+# Plan: bashy fits a small computer and looks after itself
+
+Owner request, 2026-12-27. Planned, not started.
+
+- "bashy must be able to run with disk 100gb preferably"; smooth with 16 GB of
+  memory and a 500 GB disk for the average work of a regular user.
+- Self monitoring, healing and cleaning are built in, and the monitoring
+  reminds the sprint manager whose work caused the growth.
+- The disk difference before and after a sprint triggers the clean-up. It is a
+  required step for the sprint manager and the supervisor.
+
+## What we measured
+
+A development Mac with a 2 TB disk, 1.4 TB used, 2026-12-27. Sizes are what
+the folders report; the system shares some blocks, so they add up to more than
+the disk really uses.
+
+| Size | What | Who gets it |
+|---|---|---|
+| 504 GB | Go's build cache, which has no size limit | people who build Go code, bashy's own work most of all |
+| 254 GB | temp folders of tests and builds that were stopped before they cleaned up | bashy developers |
+| 157 GB | sprint handoff folders: builds, seals, proofs | bashy developers |
+| 112 GB | leftovers in Today's data folder | **every user** |
+| 47 GB | the shared temp folder | bashy developers |
+| 12 GB | downloaded tools | every user, less with fewer tools |
+| 10 GB | workspaces | people who run sprints |
+
+Also 118,000 empty pipe files left in the temp folder by the shell.
+
+Memory right after a restart: about 2 GB for bashy's own services (page server,
+meet, outpost, browser control twice, telemetry store, MCP), before any agent.
+
+## Causes found
+
+1. **Today builds a program at each refresh.** The feed runs the `apps` script,
+   a Go block. bash `polyglot/go.go` RunProgram compiles it every time and keeps
+   nothing. When the refresh is stopped, Go's work folder stays in
+   `BASHY_HOME/shape/today/.../data`, because that folder is the script's TMPDIR
+   (yoke `pkg/shape/contain`). 10,213 folders of 11 MB in five days.
+2. **The clean-up never ran.** bashy has an hourly temp clean-up, but only while
+   a steward seat is held (`bashy resource temp`: "has not run yet"). It knows
+   six folder names, waits a day, and does not look at the build cache.
+3. **Nobody owns a leftover.** No record says which sprint made a folder.
+
+## What exists already
+
+- `bashy resource system | watch | pressure`: live numbers, thresholds, alarms.
+- the stats panel on Today; `bashy otel` with a local store for history;
+- the temp clean-up of `internal/agentos/temp_prune.go`;
+- `bashy sprint prune` and the planned `sprint check` (todo e4d4bc4ddf8e).
+
+What is missing: nothing starts them by default, nothing acts, nobody is told.
+
+## Prior art
+
+Ideas only, no code taken. Docker and Bazel cap a build cache by size and drop
+the least recently used part. systemd-tmpfiles cleans temp folders by age and
+journald caps its own logs by size and by free space. Go removes cache entries
+unused for about five days and has no size cap. Monitors such as netdata watch
+and alert but do not know which piece of work caused the growth; that link is
+ours to add. Pitfalls: a cleaner that follows links or guesses by name can
+delete a person's files, so bashy removes only what it made itself, never
+follows a link out of its folders, and never touches a folder in use.
+
+## Targets
+
+For a regular user (Today open, one or two assistants, a few apps), proposed:
+
+- all of bashy's own data and tools at most 10 GB, checked by a test;
+- at most 1 GB of memory for bashy's services when idle;
+- works on a 100 GB disk: at 10 GB free it cleans, at 5 GB free it starts no
+  new heavy work and says why.
+
+## Stories, in order
+
+1. **Stop the leak in Today.** Compile a Go block once and reuse it while its
+   source, module files and Go version are the same. Its work folder lives in
+   bashy's own temp folder and goes when the run ends, also after a stop.
+   Proof: 200 refreshes, half of them stopped, leave no new folder and compile
+   once.
+2. **One temp folder per piece of work.** What bashy starts gets its temp folder
+   under one root, named by sprint and session, so every leftover has an owner.
+   It is removed when the work ends. Pipe files included.
+3. **Health check in the outpost.** Once a minute: processor, memory, disk,
+   network, and the size of bashy's own folders. It uses the existing resource
+   code, runs without a steward, and keeps its history in the telemetry store,
+   with a small file as the fallback when the store is off.
+4. **It cleans by itself.** Own leftovers first, then caches down to a size
+   limit, oldest first. Shorter waits when the disk is low. It shows what it
+   removed. Work that exists nowhere else is never removed.
+5. **It reminds the one who caused it.** Growth is booked on the sprint by its
+   temp root, workspaces and handoff folder. Over its allowance, the manager gets
+   a message with the size, the folders and the command that cleans them; the
+   supervisor is told when it is not done in time.
+6. **Required step at start and close.** `sprint start` records free space and
+   the size of what the sprint owns; `sprint end` compares and refuses while the
+   sprint's own growth is neither cleaned nor kept with an owner, a reason and an
+   end date. Part of e4d4bc4ddf8e. The refusal counts only what this sprint
+   owns, because other work changes free space too.
+7. **Less memory when idle.** Services start on first use and stop when idle;
+   the telemetry store and the browser helper first.
+8. **Prove it on a small computer.** A machine with 16 GB of memory and a 100 GB
+   disk runs a normal day by script: sizes and memory stay within the targets.
+9. **Feed auto evolve** (owner, same day). Cleaning treats the symptom. When the
+   same kind of growth comes back, the health check hands it to the auto-evolve
+   loop as a finding: what grew, how much, which command made it. The loop
+   proposes the fix at the source as a todo, under its usual approval rules. This
+   is the existing item b1674700ed77 (resource and cost trends); no second loop.
+
+## Not in this sprint
+
+Moving more tools out of the program (docs/plan-empty-shell-and-optional.md).
+
+## Risks
+
+Deleting too much is worse than keeping too much: every removal has a test for
+the case where it must refuse. A compiled block is reused only when all of its
+inputs are the same, or a stale program could run.

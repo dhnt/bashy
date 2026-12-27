@@ -37,3 +37,7 @@ Branch `s980-1-runner` (0fb74fe57) is not ready to merge; keep it as the startin
 5. It runs one script at a time; the story asks for parallel runs.
 
 Next: fix these, then one real run on the gate lane, with the list attached here, before merging.
+
+## Done, 2026-12-27
+
+The runner is on bashy main (6b489e234). The first list, for the commands that can delete work, is in bashy docs/plan-git-conformance.md: 340 pass, 1525 refused clearly, 233 fail only after a refusal, 33 fail, 339 without a result, 69 skipped. No failure read so far loses work silently. The differences to fix are listed there for the next stories.

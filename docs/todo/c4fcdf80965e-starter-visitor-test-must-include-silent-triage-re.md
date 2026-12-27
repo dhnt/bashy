@@ -3,7 +3,7 @@ id: c4fcdf80965e
 kind: test
 title: Starter visitor test must include silent triage reports
 seq: 1798146106
-status: submitted
+status: done
 priority: p1
 labels:
     - release
@@ -12,6 +12,8 @@ assignee: codex-174a20cf
 sprint: 986
 sprint_id: 06bc3b84-8545-5435-8793-28b26769735f
 sprint_title: 'Steer your agents from Today: chat with supervisors and managers, a steady page, and the same chat on the hosted page'
+closed: 2026-12-27T08:36:56.850909Z
+closed_by: claude-opus5.6
 submitted_by: codex-174a20cf
 submitted: 2026-12-26T21:35:31.543499Z
 ---

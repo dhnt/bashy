@@ -96,6 +96,14 @@ agent sessions started for it.
   where, the next step as a command, what blocks it, which checks ran, and
   what is kept and why (`bashy sprint pause N -m "..."`).
 
+**Disk check, required** (owner, 2026-12-27). At the start the manager writes
+the free disk space and the size of the sprint's own folders on the card. At
+the close the manager measures again, cleans up what the sprint added, and
+writes both numbers and what is kept on the card. The supervisor measures too,
+and does not accept the close while the sprint's own growth is unexplained.
+Until bashy does this itself (`docs/plan-bashy-fits-a-small-computer.md`), use
+`bashy resource system` and the size of the sprint's folders.
+
 Until the quick check of todo `e4d4bc4ddf8e` exists, manager and supervisor both
 read `bashy sprint prune N`, `bashy weave prune`, `bashy claim list`, and the
 branches of each repository the sprint pushed to.
