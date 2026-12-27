@@ -1549,8 +1549,8 @@ Plan for Sprint 989. A ten-step process (idea, study, ask, memo, scorecard, buil
 
 Owner request of 2026-12-27. Where 1.4 TB went on a development Mac, which part
 every user would get (112 GB of build leftovers in Today's data folder), the
-targets for a computer with 16 GB of memory and a 100 GB disk, and thirteen
-stories: built-in health checks, cleaning, reminders to the responsible sprint,
+targets for a computer with 16 GB of memory and a 100 GB disk, and fourteen
+stories: bashy's own files only in ~/.bashy and /tmp, built-in health checks, cleaning, reminders to the responsible sprint,
 and no unasked access to the folders macOS guards.
 
 ## plan-empty-shell-and-optional.md

@@ -107,6 +107,27 @@ For a regular user (Today open, one or two assistants, a few apps), proposed:
    proposes the fix at the source as a todo, under its usual approval rules. This
    is the existing item b1674700ed77 (resource and cost trends); no second loop.
 
+## Where bashy may read and write (owner rule, 2026-12-27)
+
+"bashy should for its own operations [be] restricted to ~/.bashy/ and /tmp, for
+others only as the apps require it."
+
+- **bashy itself** (services, caches, logs, indexes, telemetry, downloads, health
+  check, clean-up) uses `~/.bashy` (`BASHY_HOME`) and one private folder under
+  `/tmp`, open to its user only, because `/tmp` is shared.
+- **An app or a command** reaches further only for the folder it needs: the
+  repository a person works in, a file they name, a folder they share. The app
+  declares it, and the grant covers that folder and no more.
+- **Kept outside, each for a reason:** the programs in `~/.local/bin`, the
+  start-at-login entry the system requires, and the settings files of other
+  tools (git, ssh, the vendor assistants) when bashy is asked to connect them.
+
+Measured on the development Mac, bashy also writes to `~/.cache/bashy` (7.6 GB),
+`~/Library/Caches/bashy` (12 GB), `~/.cache/outpost` (4.1 GB in the file index),
+`~/.config/bashy`, `~/.local/share/bashy`, `~/.agents/otel` and
+`~/Library/Application Support`. About 140 places in the code choose such a
+path. One root also makes the size limit, the clean-up and removal simple.
+
 ## Private folders on macOS (owner's yes, 2026-12-27)
 
 bashy runs without a person present, so it must not open the folders macOS
@@ -135,6 +156,13 @@ has a rule to show a folder without indexing it (`Viewable`); it is not used.
 13. **Release test on macOS.** Start outpost, let it idle past its first scan and
     run the usual background work; any request for a guarded folder in the
     permission log fails the test.
+14. **Everything of bashy's own under one root.** One function gives the path for
+    data, cache, logs and temp; the places that choose their own path use it. New
+    installs start there. On an existing computer the old folders are moved once,
+    when the services restart: caches are dropped and built again, data is moved
+    and checked before the old copy goes. A test runs the services and fails on
+    any write outside the allowed places. This touches several repositories, so
+    it lands module by module after stories 1 and 10, not in one change.
 
 Signing with an Apple Developer ID would keep one "Allow" across updates. The
 owner said not yet (2026-12-27): no story, and no release depends on it.
