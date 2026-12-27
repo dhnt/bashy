@@ -25,3 +25,15 @@ Look at go-git/cli conformance/run.sh first. One dag target on the gate lane: pi
 - Terms from the release manager: gate lane only, own temporary folder or container, ordinary user, no network, at most 6 CPUs and 60 minutes, install nothing, remove everything afterwards, take the lane by claim. Record which git ran for every setup step. Report first, by test name, only cases that lose files or commits or give a wrong result with exit 0.
 - Not checked: whether the lane has the compiler and headers to build git.
 - Eleven known data-loss cases: `git-loss-check.sh` in the private handoff folder `posts-2026-12-29`; to be run on the rc.61 candidate.
+
+## Review of the first draft (2026-12-26)
+
+Branch `s980-1-runner` (0fb74fe57) is not ready to merge; keep it as the starting point.
+
+1. No test can run. run.sh calls every script with `--verbose=0`. Git's own test library (2.56.1, t/test-lib.sh) does not know that spelling and stops with "unknown test option". Leave the option out.
+2. The failure is hidden. Each script ends in `|| true`, and the run ends green when no test result was read. Fail when the control git has no passing test, or when a script gives no result line.
+3. The parser is never called. parse.go has its own unit tests, but run.sh stops at the raw logs, so the list "one line per test name" is not made.
+4. Nothing can be called refused. The parser looks for the word "refused" after a TAP `#`, which git's tests never print. Decide it from the call log and bashy's exit code or message.
+5. It runs one script at a time; the story asks for parallel runs.
+
+Next: fix these, then one real run on the gate lane, with the list attached here, before merging.

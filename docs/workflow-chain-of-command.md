@@ -63,10 +63,45 @@ the roster shows a member's record role, not the role it holds in a chain.
 | 7 Accept | by the sprint's manager, on the story's evidence and on the review where one is required; the story shows `submitted` until then | built (Sprints 907, 908) |
 | 8 Merge | accepting is merging; unreviewed work never sits on a shared main line | not built (Sprint 903, in review); today the manager must push and pin after accepting |
 | 9 Close | a sprint closes when its stories are done; checks that need a person are rows in the one UAT sprint, after deploy | by rule; the steward's hygiene duty is not built (Sprint 914) |
+| Start clean, end clean | see "A sprint starts clean and ends clean" below: the manager cleans up, the supervisor checks | close looks only at the repositories and runs linked on the card (`bashy sprint prune`); start checks nothing; the supervisor's check is by rule (todo `e4d4bc4ddf8e`) |
 | 10 Fix forward | a defect is fixed on top; taken back only for harm that cannot be undone or a system its owner marked critical | by rule; the delivery policy record is not built |
 
 One driver runs steps 3 to 9 for a sprint (`bashy sprint drive`, Sprint
 905, core accepted, being adapted to steps 1, 6 and 7).
+
+## A sprint starts clean and ends clean
+
+Owner rule (2026-12-26). Cleaning up is part of the sprint, not work for
+whoever comes last. The **manager** does it; the **supervisor** checks it
+before accepting the close.
+
+What the sprint made is released: weave workspaces and extra clones,
+branches (local and pushed, in every repository it touched), temp folders,
+folders, images and processes on the test hosts, claims and seats, and the
+agent sessions started for it.
+
+- **At the start** the manager looks at the same list. Leftovers of an
+  earlier sprint go back to that sprint's supervisor, or are taken over as a
+  named story. Work does not start on top of them.
+- **During the sprint** a story's workspace and branch go when the story is
+  accepted, not at the end.
+- **At the close** every branch is merged, dropped with a reason, or handed
+  to a named story; records are committed and pushed. A branch is deleted only
+  when it is an ancestor of the main branch or `git cherry` shows nothing
+  unique. Anything kept has an owner, a reason and an end date on the card.
+- **The supervisor** runs the check itself, does not take the manager's word,
+  and sends the close back when something is left without an owner.
+- **When paused** the manager leaves handoff notes a new manager can resume
+  from without asking: what is done with its proof, what is in progress and
+  where, the next step as a command, what blocks it, which checks ran, and
+  what is kept and why (`bashy sprint pause N -m "..."`).
+
+Until the quick check of todo `e4d4bc4ddf8e` exists, manager and supervisor both
+read `bashy sprint prune N`, `bashy weave prune`, `bashy claim list`, and the
+branches of each repository the sprint pushed to.
+
+Nothing is deleted that the sprint did not make, and nothing that holds work
+found nowhere else.
 
 ## Who decides what
 
