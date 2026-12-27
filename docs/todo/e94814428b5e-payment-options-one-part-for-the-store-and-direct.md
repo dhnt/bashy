@@ -25,3 +25,5 @@ Prior art (sources read 2026-12-23):
 
 Take: a skill-script that creates, lists and deactivates links and reads payments (extends 1287754c0702); the storefront item carries the link as data (d23a23434ecc). Creating a link and refunding ask the owner first, with amount and item shown. Restricted key in the secret store; test mode first; repeat-safe request keys. Item marked sold only after Stripe reports the payment, never from the return page. dhnt stays out of the payment itself (owner ruling 2026-12-11): no card data, no held money, no dhnt fee.
 Test: loopback stand-in for every case, then Stripe test mode, then one real item.
+
+Triage 2026-12-27: first in the sprint; nothing blocks it. This is the one Stripe Payment Link script. 1287754c0702 keeps balance, invoices and failed payments, d23a23434ecc keeps the link in Storefront, Professional and Artisan, 69b8d6a619ac keeps person-to-person requests, and 6e1a18996b0e (Sprint 891) reuses this script or gives it to this story, never a second one.

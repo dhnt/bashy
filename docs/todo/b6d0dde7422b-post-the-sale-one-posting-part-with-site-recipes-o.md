@@ -12,3 +12,5 @@ sprint_title: 'A garage-sale store example: reserve, then pay in cash or online 
 ---
 
 docs/sprint-974-master-execution-plan.md, story 4: rule, cases 1 to 13, prior art. Owner, 2026-12-25: same two options as posting a job in Sprint 988, which reuses this part. Builder: Codex, after the payment options. Contract first. No browser-driven posting.
+
+Triage 2026-12-27: build the recipe format, the sheet and the approval step first, because 24288ab6d4ff (Sprint 988) waits for them and they do not need the store. The parts that read the catalog (cases 2, 9 and 10) come after ed642c41e24a.

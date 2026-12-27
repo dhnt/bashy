@@ -30,3 +30,5 @@ Smallest first step: pickup only works now, so the owner can open with it. Shipp
 To settle with the owner before building: how a shipped order is paid before it is sent (a payment link per order is the cheapest); how near "near" is, and that the pickup address is shown only after the shop accepts the order; selling home-made food has local rules that differ by place, so the shop should let the owner state ingredients and allergens, and the owner checks what their place allows.
 
 Prior art is not recorded yet and is due before the story is dispatched. Depends on e47358d9005a: today the starter refuses a new product.
+
+Triage 2026-12-27: waits for e94814428b5e. e47358d9005a, named above, is done. Storefront still has bug 1214f3eebb71: reloading the page after an order can send it again. Do not copy it: a reload must not make a second reservation. The fix in Storefront itself stays with that bug.

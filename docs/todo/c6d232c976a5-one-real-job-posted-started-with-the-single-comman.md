@@ -14,6 +14,7 @@ depends:
     - 24288ab6d4ff
     - 317f18a10e4d
     - 4bf9ae19d351
+    - 3b6005e74673
 ---
 
 Rescoped with the owner's go, 2026-12-25. docs/plan-contracting-with-bashy.md, story 4. Last in the sprint. Our own Freelancer.com connector stays on test addresses; their official assistant connection is used instead. The spending limit is the owner's and is not written here.
@@ -24,3 +25,5 @@ Read 2026-12-23: API terms (last changed 2017-12-21) do not name bidding or post
 - Check endpoints, fields and headers of examples/freelancer against the official docs and their sandbox (5752b4aec's checklist); fix connector and stand-in together.
 - The person posts the job and submits each bid; bashy prepares the text. No unattended bids.
 - Start with one small fixed-price job. Talk and payment stay on Freelancer.com; the work goes through one dhnt sprint and its checks.
+
+Triage 2026-12-27: this is the only story for the first real paid job. Another story for the same job, S985.5, now covers only the post about it. So the two parties are two different owners, each with their own account, and what worked or failed is recorded here for that post. Added dependency: 3b6005e74673, the contributor page, which its own triage says is needed before the first real contractor. The connector check under "Earlier text" is not part of this story: 5752b4ae7cf2 owns it, and it is needed only if our own Freelancer.com or PayPal connector is used. 65faf10403f7 is the rehearsal with stand-ins, not this job.

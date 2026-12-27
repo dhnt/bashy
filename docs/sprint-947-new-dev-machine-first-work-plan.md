@@ -1,9 +1,24 @@
 # Sprint 947 plan: first work on the new dev machine
 
-Date: 2026-12-20. Status: in backlog, not reviewed, not started. Sprint uuid
+Date: 2026-12-20. Status: done, 2026-12-21, 6 of 6 stories closed
+(result below). Sprint uuid
 `e6a39621-5526-532e-9003-7bb2092f9921` (the number is local to the machine
 that filed it). Filed by the owner's instruction when development moved to a
 new machine; to be taken up there.
+
+## Result (reviewed 2026-12-27)
+
+| Story | Outcome |
+|---|---|
+| `200fcfa2` | fleet access works; the other credentials were deferred until a task needs them (owner) |
+| `06f6232f` | done |
+| `9864d15b` | duplicate, merged into `3bbc62b7` (Sprint 949), also done |
+| `24380a8d` | done |
+| `84c9cc33` | done |
+| `c1ec622e` | done: every page has a verdict |
+
+Two follow-ups are open: `cae63c9b` (p1, Sprint 946) and `034fc7b9` (p2, no sprint). They cover
+different pages, so they are not duplicates. The rest of this page is the plan as written on 2026-12-20.
 
 ## Goal
 

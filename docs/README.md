@@ -1450,7 +1450,7 @@ Sprint 937 tests whether an assistant can follow one kb page to seat CrewAI and 
 
 ## sprint-947-new-dev-machine-first-work-plan.md
 
-Plan for Sprint 947, filed on 2026-12-20 when development moved to a new machine and to be taken up there. Six stories in order: move the secrets (with the owner present), `bashy tar -T`, `bashy git status` with a path, a review verdict recorded before submission, who may say the S4 sentence, and the review of the 169 kb pages saved from the first dev box. It is not sized; the review before start sets cost, venue and judge. Sprint 946 follows it.
+Plan for Sprint 947, filed on 2026-12-20 when development moved to a new machine and to be taken up there. Six stories in order: move the secrets (with the owner present), `bashy tar -T`, `bashy git status` with a path, a review verdict recorded before submission, who may say the S4 sentence, and the review of the 169 kb pages saved from the first dev box. Done on 2026-12-21, 6 of 6 closed; the page lists each outcome and the two open follow-ups. Sprint 946 follows it.
 
 ## sprint-948-bashy-self-build-under-bashy-plan.md
 

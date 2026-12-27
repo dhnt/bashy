@@ -19,6 +19,23 @@ Command names below are working names.
 6. Payment is between the two parties. For a hire through a site, it stays on that site.
 7. A job is **paid** or **volunteer**, never both. Volunteer jobs are only for a nonprofit that receives the work (added 2026-12-25; section "Volunteer jobs").
 
+## Triage, 2026-12-27
+
+| Order | Story | Priority | State |
+|---|---|---|---|
+| 1 | 2, `317f18a10e4d` job start and submit | p1 | can start; removes the push grant that is still live |
+| 2 | 3, `4bf9ae19d351` proof of work | p2 | waits for story 2 |
+| 3 | 1, `24288ab6d4ff` job page and recipes | p2 | waits for `b6d0dde7422b` in Sprint 974, not started; may go before story 3 if that lands early |
+| 4 | 4, `c6d232c976a5` one real job | p2 | waits for all three, the contributor page `3b6005e74673`, a release with `job start`, and the owner's go |
+
+Overlaps settled:
+
+- The first real paid job was filed twice. It is story 4 here; the other story now covers only the post about it.
+- `516e7ebe4737` (Sprint 920) keeps finding work and tracking contracts and income. Recipes, posting and the bid sheet are here.
+- `5752b4ae7cf2` keeps the check of our own Freelancer.com and PayPal connectors. Story 4 needs it only if it uses one of them.
+- `65faf10403f7` is the owner's rehearsal of the flow. It does not replace story 4.
+- Sprint 989 tests contracting as it is and files no second story for the push grant.
+
 ## Seats
 
 | Seat | Who | Work |
@@ -158,16 +175,14 @@ Read 2026-12-25:
 
 ## With Sprint 987, the examples move
 
-Site recipes are new and go only to `dhnt/examples`. `examples/paid-work` is
-edited only after bashy has switched to `dhnt/examples` (972cc34bc450), so two
-copies never differ; until then stories 1 and 2 work on their contracts and new
-code. Agreed with the supervisor of Sprint 987, 2026-12-25; the rules for new
+Site recipes are new and go only to `dhnt/examples`. Bashy switched to
+`dhnt/examples` on 2026-12-26 (972cc34bc450, done), so `paid-work` is edited only there. Agreed with the supervisor of Sprint 987, 2026-12-25; the rules for new
 folders are in the plan of Sprint 974, story 2. An outside contractor can use
 `bashy job start` only from a bashy release that has it, so story 4 waits for one.
 
 ## Order and checks
 
-Story 1 waits for the posting part of Sprint 974; story 2 does not. Then 3, then 4. The payment options part comes from
+See the triage table above: 2, 3, 1, 4. The payment options part comes from
 Sprint 974, story 1, and is needed only for a direct hire.
 
 Tests use stand-ins for GitHub and the sites. The paid-work and agent-identity

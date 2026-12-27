@@ -13,3 +13,5 @@ created: 2026-12-15T19:00:06.146671Z
 ---
 
 Spec: docs/plan-student-startup-integrations.md, Sprint 892 row S1. Shape per the plan's section 'Shape of every integration'.
+
+Note 2026-12-27: creating, listing and closing payment links, reading their payments and refunding are built in e94814428b5e (Sprint 974). Extend that script; do not start a second one.

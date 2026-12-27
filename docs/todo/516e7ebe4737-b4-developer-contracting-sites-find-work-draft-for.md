@@ -17,3 +17,5 @@ Owner, 2026-12-17: fourth category of Sprint 920. A developer or small shop asks
 Owner, 2026-12-17 (docs/plan-everyday-users-2026-12.md section 6): B4 has two sides and stays one story. The client side comes first, because the owner will offer Sprint 920 work on these sites: post a job, read bids, pay, each a person-approved action through an official route (Fiverr MCP is buyer side; Upwork has a client API; both to confirm in B0). Each job is also posted in the dhnt directory with "apply through bashy" as the route. This is the first pilot item for a paid outside contributor, since the contractor is also the user.
 
 Sprint 926 (2026-12-17): the client side (post a job, read bids, award, milestone release) is built in Sprint 926 story 41109581632f for the paid-work e2e; this story keeps the developer side and the other sites.
+
+Note 2026-12-27: recipes, posting and the bid sheet are built in 24288ab6d4ff (Sprint 988). This story keeps finding work and tracking contracts and income.

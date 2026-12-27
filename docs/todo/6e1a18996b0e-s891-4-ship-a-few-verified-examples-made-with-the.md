@@ -15,3 +15,5 @@ sprint_title: 'The rod: an agent finds and adds any app or service as a Bash# sk
 ---
 
 Owner, 2026-12-15: dhnt bashy still provides a few examples that verify the rod works. Spec: docs/plan-student-startup-integrations.md, 'The rod comes first' and 'A few verified examples'. Each is the skill-script the rod produced in the friction run, kept in examples/ with its contract, a stand-in server test and a catalog entry. Made with the rod, not written by hand: a step that needed hand-written code is a friction for S891.2. A live check against a real account runs only where the owner has one and gives a go; it is not acceptance.
+
+Note 2026-12-27: e94814428b5e (Sprint 974) also builds a Stripe script. Keep one: check that story before building the Stripe example.

@@ -12,6 +12,21 @@ Owner, 2026-12-25: this sprint closes on end-to-end tests with stand-in
 accounts. A real garage sale is a person's own use of bashy, not bashy work: it
 is not planned or tracked in this repository, and that person names their site.
 
+## Triage, 2026-12-27
+
+| Order | Story | Priority | State |
+|---|---|---|---|
+| 1 | 1, `e94814428b5e` payment options | p1 | can start |
+| 2 | 4, `b6d0dde7422b` posting part | p1 | recipe format, sheet and approval first, because Sprint 988 waits for them; the parts that read the catalog follow the store |
+| 3 | 2, `ed642c41e24a` the store | p1 | waits for payment options; can run beside the posting part |
+| 4 | 3, `218ee215fbce` end-to-end tests | p2 | waits for the other three |
+
+Overlaps settled: there is one Stripe Payment Link script, built in story 1.
+
+- `1287754c0702` keeps balance, invoices and failed payments; `d23a23434ecc` adds the options to the older starters.
+- `69b8d6a619ac` keeps person-to-person requests; `6e1a18996b0e` (Sprint 891) makes no second Stripe script.
+- `1214f3eebb71`, a reload that repeats an order, is a Storefront bug. The new store must not inherit it.
+
 ## Seats
 
 | Seat | Who | Work |
@@ -82,17 +97,15 @@ Contract first. Cases:
 9. The owner sets the site's name by a verb and by a shape wish. Until then the
    page says "Garage sale" and Today reminds the owner to choose a name.
 
-Where: only in `dhnt/examples`, never in `bashy/examples`, so the move of
-Sprint 987 has nothing extra to carry. The Stripe script goes there too. The
+Where: only in `dhnt/examples`. The Stripe script goes there too. The
 Storefront folder is read, not edited. Running the store by name on a clean
-machine needs stories 1 and 2 of Sprint 987, a newer pinned commit and a bashy
-release; until then it is tested from a checkout.
+machine needs a newer pinned commit and a bashy release; until then it is tested from a checkout.
 
-Agreed with the supervisor of Sprint 987, 2026-12-25: new folders go to `main`
+Sprint 987 is done, so existing folders may be edited too. New folders go to `main`
 of `dhnt/examples`, one commit per folder, rebased before each push, with
 `test_catalog.py` green. Each has an entry in `catalog.yaml`, and a
 `register.sh` if it has a command. The Go module name is
-`github.com/qiangli/bashy/examples/NAME`. Existing folders are left alone.
+`github.com/qiangli/bashy/examples/NAME`.
 
 ## Story 3: end-to-end tests, then close (218ee215fbce)
 

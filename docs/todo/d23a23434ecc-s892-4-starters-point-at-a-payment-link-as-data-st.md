@@ -13,3 +13,5 @@ created: 2026-12-15T19:00:07.487587Z
 ---
 
 Spec: docs/plan-student-startup-integrations.md, Sprint 892 row S4. Shape per the plan's section 'Shape of every integration'.
+
+Note 2026-12-27: the payment options part comes from e94814428b5e (Sprint 974). This story only adds it to the three starters.

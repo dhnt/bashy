@@ -2,6 +2,20 @@
 
 Sprint 989. Approved by the owner 2026-12-25; in the backlog until the running work allows it.
 
+## Triage, 2026-12-27
+
+| Order | Story | Priority | State |
+|---|---|---|---|
+| 1 | S989.1 `bb60e280e7af` recipe, kb page, templates | p1 | can start; branch from the main of `dhnt/examples` |
+| 2 | S989.2 `893ceace4b8c` run it on bashy | p1 | can start; second because there is one builder |
+| 3 | S989.3 `ff95dd966ab1` fix the small gaps | p1 | waits for S989.2 |
+| 4 | S989.4 `123e254522c3` sample product | p2 | waits for S989.1 |
+| 5 | S989.5 `67dbc296618d` demo | p2 | waits for S989.4 |
+
+- The run uses the latest release when it starts (rc.63 today), not rc.61. Record the exact version.
+- Row 7: the push rights given to a contractor are a known gap, owned by `317f18a10e4d` (Sprint 988). No second story.
+- S989.5 also counts as the shape-wish demo of `88a01fa0abeb`; its other demos stay there.
+
 ## Goal
 
 1. **Use the process to harden dhnt/bashy**, which also proves the process works.
@@ -58,7 +72,7 @@ No step asks the founder to read code or type a command: they talk to their assi
 | 9 | Every step is reachable from the assistant | the founder must type a command, or an error has no runnable fix |
 | 10 | The process is changed and changed back | the founder's copy is lost |
 
-**Run, fix, run again.** Run it on rc.61, then:
+**Run, fix, run again.** Run it on the current release, then:
 
 - **Small gap: fixed here.** A bug, a missing option, a missing link between two features, an unclear message.
   Root cause first, a test that was red, one short review.
@@ -88,7 +102,7 @@ scorecard sit in `docs/idea-to-product/` as a second, real sample.
 
 1. **Recipe, kb page and templates**, first version. Steps that spend, post, ship or give access stop for the
    founder's yes.
-2. **Run it on bashy**: memo, scorecard, first result on rc.61, with every red row's cause.
+2. **Run it on bashy**: memo, scorecard, first result on the current release, with every red row's cause.
 3. **Fix the small gaps**, then run again. If there are more than about five, the owner chooses which.
 4. **Run it on the sample product** with stand-in founders who answer only in plain words. Wherever an agent
    had to guess, the kb page or recipe is fixed.
@@ -100,11 +114,9 @@ starts with steps 1 to 5 of this process. Bug fixes do not need it.
 
 ## How the work is done
 
-- Sprints 961 and 986 are running and the shared checkout has their uncommitted files: own clones, current
+- Other sprints use the shared checkout: own clones, current
   heads, `bashy weave list` and `bashy claim list` first.
-- Sprint 987 moves examples to `dhnt/examples`, and `workflow` is not in its list of what stays. Agree with
-  its supervisor on the one place to edit it, so two copies never differ. Until 987 has switched bashy over,
-  the new folder is tested from a checkout.
+- Sprint 987 is done: `workflow` lives only in `dhnt/examples` and is edited only there.
 - One builder; a different vendor reviews stories 1 and 3.
 - Reuse tests after checking what each proves: `tests/collaboration-e2e` for row 4, the `weave` tests for 5 and
   6, `tests/starter-gate-e2e` for 7 and 8, `docs/evidence/833-front-door/README.md` for the live row 1.
