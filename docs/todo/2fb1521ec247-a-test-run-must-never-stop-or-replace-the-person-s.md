@@ -4,6 +4,7 @@ kind: task
 title: A test run must never stop or replace the person's running services
 seq: 1798146169
 status: todo
+priority: p1
 created: 2026-12-27T17:20:15.02107Z
 sprint: 993
 sprint_id: 5fca3775-c6dd-5fc2-a19b-94f869f1d394
