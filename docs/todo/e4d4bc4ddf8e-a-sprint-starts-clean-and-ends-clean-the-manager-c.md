@@ -45,3 +45,7 @@ Every refusal names the command that fixes it.
 Contract first: shapeware/chain-of-command, one assertion per case, including: another active sprint's work is never touched; a branch with a unique commit is never deleted; a sprint that made nothing closes as today; the check gives the same answer as the close; a pause with a missing part is refused, and a new manager resumes from the notes alone; an unattended run finishes with no person.
 
 Related, not repeated here: 566ad7154d78 (hygiene duty and water mark), bf2f149daa87 (delete is the default), 1fc26dc9fb7b and 95a61d1f2176 (temp and build leftovers).
+
+## Seen while cleaning up, 2026-12-26
+
+The Linux gate host still holds about 90 folders, scripts and logs of closed sprints under its service root (838, 847, 851, 856, 914, 917, 918, 921 and older release checks). Some are evidence. No card names them, so nobody may delete them. The first use of the new list is to assign or drop these. The other public repositories hold old branches as well: yoke 22, ycode 6, outpost 6.
