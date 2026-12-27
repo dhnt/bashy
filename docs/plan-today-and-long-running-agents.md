@@ -25,6 +25,8 @@ stays as reliable as a fresh one.
 | 3 | Show how full each session is (a10fb01d8d69) | tells when to restart |
 | 4 | Restart a sprint manager that runs too long (b78be10f4c50) | uses the reading of story 3 |
 | any | Hosted service: four end-to-end tests with no known cause (192f93a6ee81) | tracked in the private service repository; find the causes before the hosted chat slice is tested |
+| any | Today leaves an 11 MB build folder behind at each stopped refresh (4ced5b96795f) | from the shelved 992; fills a user's disk |
+| any | The File Browser scans the home folder and causes macOS popups (5a5ae34af9a0) | from the shelved 992; every Mac user sees it |
 
 Stories 1 and 3 touch different modules and can run side by side. Two builders
 at most.
@@ -39,8 +41,7 @@ one line with its trigger and result, and the limits are adjusted from those.
 The same restart for the steward and the assistant (12d223997bae), re-planning
 (3d0ab0a21857), restarts that learn (c01f58c2eaed), a test run never touches
 the person's services (2fb1521ec247), and the Today judge from a fresh copy
-(c6f61ac395d1). The
-separate measuring story (a4a0af3f3c81) is replaced by the line above. Until
+(c6f61ac395d1). The separate measuring story (a4a0af3f3c81) is replaced by the line above. Until
 2fb1521ec247 is done, the full internal/agentos tests run only on the gate host.
 
 ## Decisions of the owner (2026-12-27)
