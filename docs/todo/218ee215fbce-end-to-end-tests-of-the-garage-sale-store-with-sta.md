@@ -3,9 +3,10 @@ id: 218ee215fbce
 kind: test
 title: End-to-end tests of the garage-sale store with stand-in accounts, cases E1 to E14, then close
 seq: 1798146064
-status: todo
+status: assigned
 priority: p2
 created: 2026-12-25T21:49:17.156529Z
+assignee: pool-6xco5cnt72iyfaix
 sprint: 974
 sprint_id: 59e3105c-933a-5054-9b6f-5713d7035575
 sprint_title: 'A garage-sale store: reserve, then pay in cash or online in one step, with first real sales'

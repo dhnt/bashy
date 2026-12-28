@@ -3,9 +3,10 @@ id: f9bb296bf61f
 kind: doc
 title: 'Survey all tests: list what each one proves; find duplicates and unneeded ones'
 seq: 1798146050
-status: todo
+status: assigned
 priority: p1
 created: 2026-12-25T11:09:30.550733Z
+assignee: pool-6xco5cnt72iyfaix
 sprint: 984
 sprint_id: 26b3c153-cfd9-5bee-a86e-a29506091dac
 sprint_title: 'Test survey and examples repo: fewer, faster tests; examples in their own repository'
