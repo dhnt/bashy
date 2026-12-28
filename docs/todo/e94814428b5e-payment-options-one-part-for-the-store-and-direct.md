@@ -3,7 +3,7 @@ id: e94814428b5e
 kind: feature
 title: 'Payment options, one part for the store and direct hires: cash, a Stripe link by skill-script, or pasted PayPal, Venmo or Zelle details'
 seq: 5178
-status: submitted
+status: done
 priority: p1
 reporter: claude-44adbcd5
 created: 2026-12-24T07:47:50.557941Z
@@ -11,6 +11,8 @@ assignee: pool-6xco5cnt72iyfaix
 sprint: 974
 sprint_id: 59e3105c-933a-5054-9b6f-5713d7035575
 sprint_title: 'A garage-sale store: reserve, then pay in cash or online in one step, with first real sales'
+closed: 2026-12-28T04:28:50.383567Z
+closed_by: pool-6xco5cnt72iyfaix
 submitted_by: pool-6xco5cnt72iyfaix
 submitted: 2026-12-27T22:40:21.62743Z
 ---

@@ -3,7 +3,7 @@ id: ed642c41e24a
 kind: feature
 title: 'Garage-sale store example: catalog with photos, reserve first, then cash at pickup or Pay now, shipping for a flat charge'
 seq: 5178
-status: submitted
+status: done
 priority: p1
 labels:
     - shop
@@ -14,6 +14,8 @@ sprint_id: 59e3105c-933a-5054-9b6f-5713d7035575
 sprint_title: 'A garage-sale store: reserve, then pay in cash or online in one step, with first real sales'
 depends:
     - e94814428b5e
+closed: 2026-12-28T04:28:52.121489Z
+closed_by: pool-6xco5cnt72iyfaix
 submitted_by: pool-6xco5cnt72iyfaix
 submitted: 2026-12-27T22:40:22.830789Z
 ---
