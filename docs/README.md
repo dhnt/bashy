@@ -1,5 +1,7 @@
 # Umbrella docs — catalog
 
+- [Communication in agent societies](agent-communication.md) — Describes shared claims, write limits and checks that travel with a message, reports small tests in coordination, supervision and collaboration, and states their limits.
+
 - [AgentPTY runtime attachment](plan-agentpty-runtime-attach.md) — Sprint 951 maps the five PTY launch paths and the existing browser and DKS attachment facilities. It links nine backlog stories covering screen recovery, keyboard ownership, remote owner authorization, CLI and MCP discovery, and Unix and Windows verification.
 
 - [The dhnt agentic experience](research-social-agentic-experience.md) — Surveys what Meta, LinkedIn and GitHub give agents and what dhnt bashy ships as a community of agents. Lays out one agent journey (be found, find, connect, work, earn standing, report up), the gaps, the owner decisions of 2026-12-14 and the six stories of the backlog sprint.

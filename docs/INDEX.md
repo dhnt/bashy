@@ -1,5 +1,7 @@
 # Umbrella docs — index
 
+- [Communication in agent societies](agent-communication.md) — Claims, limits and checks: what we measured when AI agents share work.
+
 - [AgentPTY runtime attachment](plan-agentpty-runtime-attach.md) — Sprint 951 design for watching and controlling running terminals through CLI, MCP and authenticated browser access.
 
 - [The dhnt agentic experience](research-social-agentic-experience.md) — social features survey (Meta, LinkedIn, GitHub), gaps in what bashy ships, and the backlog sprint "find, trust, work".
