@@ -182,6 +182,10 @@ of bashy; and the shape judge passes.
 commands. The numbers are kept because the stories carry them. One builder at a time. The reviewer uses another model.
 The manager and the builders are named when the sprint starts.
 
+**Release (owner, 2026-12-29): v1.0.0-rc.65** is the first bashy that takes packs.
+It needs stories 1 and 4, with the empty pack. Stories 2, 3 and 5 come after it
+as packs where they can, or in a later bashy where they change bashy itself.
+
 **Start:** after rc.64 is out, on fresh heads. Story 1 reads the front door that
 rc.64 is freezing now.
 
