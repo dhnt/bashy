@@ -53,3 +53,7 @@ Done as ad-hoc commits after rc.60, before this sprint existed; on main, not rel
 - Wrong result: `git add` skipped a moved submodule (c6e103185c94, b16ce3ba); commands refused or used the wrong folder below the top folder (4bcb7f69, bashy 8bb5e3f1).
 - Missing forms added because the commit check needed them (1cfbc651bfd6): the `-z` listings and `show :PATH` (b16ce3ba, cdd166a4).
 - Still open: c4fcc949185f, p2, not started.
+
+## State, 2026-12-28
+
+State of the parts: story 1 is handed in; stories 2 to 5 are partly done; four Windows stories are not started. This story closes last.

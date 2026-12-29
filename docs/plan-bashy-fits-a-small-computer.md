@@ -2,7 +2,8 @@
 
 Owner request, 2026-12-27. Shelved the same day by the owner until the features
 for v1.0.0 are complete; not started. Stories 1 (the leak in Today) and 10 (the
-File Browser) moved to Sprint 993 for v1.0.0.
+File Browser) moved to Sprint 993; on 2026-12-28 story 1 went on to Sprint 996
+and story 10 to the backlog.
 
 - "bashy must be able to run with disk 100gb preferably"; smooth with 16 GB of
   memory and a 500 GB disk for the average work of a regular user.

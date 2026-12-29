@@ -4,14 +4,11 @@ kind: feature
 title: 'Chat on Today: an agent can ask with a form, ask for a secret, or show a view, in a panel above the message box'
 seq: 1798146146
 status: todo
-priority: p1
+priority: p2
 labels:
     - today
     - app
 created: 2026-12-27T10:13:04.445178Z
-sprint: 993
-sprint_id: 5fca3775-c6dd-5fc2-a19b-94f869f1d394
-sprint_title: Today and long-running agents
 depends:
     - 69979bb0fe54
 ---
@@ -104,3 +101,5 @@ Out of scope: a new form language, nested or repeated fields, files, markup.
 ## Scope for v1.0.0 (owner, 2026-12-27)
 
 All four slices, in order: form, secret, view, then the hosted page on dhnt.io. The hosted page builds on the shared Today chat that is on the hosted dev branch and not live yet; it is done when merged to dev and verified on the gate host, and goes live only with a release the owner approves. A secret is still entered only on the computer.
+
+2026-12-28: to the backlog when Sprint 993 closed, p1 to p2. The plan stays docs/plan-today-and-long-running-agents.md.

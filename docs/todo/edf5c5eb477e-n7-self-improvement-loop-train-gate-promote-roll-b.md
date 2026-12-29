@@ -3,7 +3,7 @@ id: edf5c5eb477e
 kind: spike
 title: 'N7: self-improvement loop - train, gate, promote, roll back local models (design + MVP story)'
 seq: 906
-status: todo
+status: wontfix
 priority: p2
 labels:
     - bashy
@@ -13,6 +13,7 @@ created: 2026-11-30T04:29:45.044588Z
 sprint: 760
 sprint_id: b09d9004-eb2f-5410-919c-cf9321f48aa9
 sprint_title: 'Local decisions for Sprint 762: bashy decide, the training rows, and the train-gate-promote loop'
+closed: 2026-12-28T13:07:01.118882Z
 ---
 
 Owner goal (2026-11-29): bashy and genie learn and improve on their own, using small local models (ollama) trained by nanopipe, at no cost: owned machines, open weights, the open teacher.
@@ -31,3 +32,5 @@ Output: a design note (schedule, data thresholds, gate metrics, route switch, ro
 Owner-approved amendment, 2026-11-30 (form s764-c3-amendments, applied as written). Shared contract (Sprint 764 C3; docs/agentic-constructs.md sections 5 and 8). (1) The gate, promotion, the one-command rollback and the automatic rollback apply to skill variants (N6) in the same way as to models. (2) Every promotion gives the model, rule or variant a version, and that version is the one the decision spans of N5 carry. (3) A newly trained model takes over a decision a person used to make (the bar, a conflict between goals) only through this gate, and then decides inside the envelope the owner set.
 
 MVP, 2026-11-30 (owner: keep only what Sprint 762 needs). This is the loop behind the owner's ruling that a decision a person makes today trains the model that makes it tomorrow. (1) MVP as already suggested: the decider only, on the one decision point N3 picks. Refit its calibration from the rows of N5, gate against the current one on a fixed held-out set, promote, keep the previous one a command away, roll back automatically. (2) No GPU and no N1: a calibration refit runs on the CPU. LoRA or SFT updates, the cloud, ambience facts (N6) and skill variants are not in MVP. (3) Depends on: N3, N5 and nanopipe Sprint 759. Output: the design note and one filed MVP story.
+
+Won't fix (pool-6xco5cnt72iyfaix, 2026-12-28): Deferred: Sprint 760 closed as won't do at the owner's word, 2026-12-28; never started. Can be picked up again if needed.

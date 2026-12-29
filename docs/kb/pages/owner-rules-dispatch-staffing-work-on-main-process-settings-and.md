@@ -27,6 +27,19 @@ updated: "2026-12-29T03:13:12Z"
 > A gap listed here may be fixed: check `--help` or run the command before relying on a detail.
 > A flag bashy refuses that the real tool documents is a defect to file, not advice to avoid the flag.
 
+## Backlog staffing in A/O/C teams
+
+Owner clarification, 2026-12-28. A manager is optional for planning and
+tracking. Create the backlog card and stories without asking for an agent
+choice. Leave staffing open by default. Record capabilities and constraints
+so the same plan can travel between owners and hosts.
+
+An account member, owner or contractor may have a different roster, model
+selection and scope of authority. Resolve staffing at dispatch using the
+executing owner's current authorized team on the target host. Recheck any
+requested identity there. A preference on a card grants no authority and
+does not transfer a lease. Preserve active ownership when directing work.
+
 ## Who plans, who implements
 
 - The conductor writes sprint plans, story splits and acceptance. Workers implement.
@@ -34,7 +47,7 @@ updated: "2026-12-29T03:13:12Z"
   stories (owner, 2026-11-20). Why: evidence before delegating judgment-heavy work.
   Record planning-quality signals in the evaluation ledgers.
 - As sprint manager, delegate stories to worker agents and spread them across vendors.
-  Include a per-story agent and vendor assignment in the plan (owner, 2026-11-07).
+  Include per-story agent and vendor assignments in the execution plan at dispatch (owner, 2026-11-07, clarified 2026-12-28).
   Why: do not drain one vendor's quota.
   - Match the story to band and strength: mechanical work to cheaper agents,
     design-heavy work to stronger ones.

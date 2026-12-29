@@ -3,12 +3,13 @@ id: f3847423b8da
 kind: task
 title: 'release fast: build + test each binary in under 5 minutes (owner goal 12-13); tag to Latest in under 30'
 seq: 4366
-status: todo
+status: wontfix
 priority: p1
 created: 2026-12-14T04:42:46.854409Z
 sprint: 984
 sprint_id: 26b3c153-cfd9-5bee-a86e-a29506091dac
 sprint_title: 'Test survey: fewer, faster tests'
+closed: 2026-12-28T12:02:03.74998Z
 ---
 
 12-13 stopped mid-work (owner: stop all agents). WIP saved as a patch on the dev box (~/.bashy/archive/f3847423-fast-dist-wip-20261213.patch: dist CPUs/jobs sized from the host, a distjobs test; 3 files, +72/-12). Size finding: bashy ~82 MB code + 64 MB line table + 46 MB rodata + 20 MB embedded data.
@@ -43,3 +44,5 @@ Acceptance: a change waits only for the checks of what it can affect; what will 
 
 Owner, 2026-12-27, on the expected time: "Set expectations based on otel and the longer bashy is used the more accurate the eta."
 So the time shown before a change comes from recorded runs on the same computer, per check and kind of change: a range, not one number; with no records it says so and does not guess; afterwards the real time is shown beside the estimate, so that it can be seen to improve. Records are in the local span file by default (`OTEL_TRACES_EXPORTER`, telemetry.SpoolPath); they leave the computer only where somebody has set an export address.
+
+Won't fix (pool-6xco5cnt72iyfaix, 2026-12-28): Owner, 2026-12-28: not for now. A proposal is written, nothing was built. It can be taken up again from the saved proposal.

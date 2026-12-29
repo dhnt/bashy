@@ -6,9 +6,6 @@ seq: 1798146194
 status: todo
 priority: p2
 created: 2026-12-28T03:31:26.081297Z
-sprint: 974
-sprint_id: 59e3105c-933a-5054-9b6f-5713d7035575
-sprint_title: 'A garage-sale store example: reserve, then pay in cash or online in one step'
 ---
 
 Found by the independent retest of commit 3d878ce (stand-in Stripe, one Mac). None of these holds up the publication. In this order:

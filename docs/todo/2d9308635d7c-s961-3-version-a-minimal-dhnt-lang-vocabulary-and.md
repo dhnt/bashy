@@ -4,13 +4,10 @@ kind: feature
 title: S961.3 Version a minimal dhnt-lang vocabulary and test safe evolution
 seq: 5109
 status: todo
-priority: p1
+priority: p3
 labels:
     - dhnt-lang
 created: 2026-12-23T17:01:23.138964Z
-sprint: 961
-sprint_id: f948f63f-d477-5dc4-b8f2-41abb592b51e
-sprint_title: Agent Societies — Validate dhnt-lang against English on unseen handoffs
 depends:
     - cbb6cdf8a84d
 ---
@@ -24,3 +21,5 @@ The object is the skill-script, not a new vocabulary: see `docs/plan-dhnt-lang-c
 ## Messages are skill-scripts (2026-12-25, owner's direction)
 
 Bash# is a script as well as a skill. Instructions, questions, reports and corrections carry prose and script together, compared with pure English prose. Settle the message rules listed in `docs/plan-dhnt-lang-case.md` (a question is a message with a defined answer; unstated defaults are asked for; when a script may run without waking a model) and give one tested example of each of the four kinds. Test self-evolution with a gap in the shared rules, first with scripted agents.
+
+2026-12-28 • Deferred at the owner's word, when Sprint 995 was closed for now. Not started again until the owner picks it up. Its priority was p1.

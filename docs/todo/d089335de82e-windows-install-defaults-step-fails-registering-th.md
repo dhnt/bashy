@@ -3,16 +3,19 @@ id: d089335de82e
 kind: bug
 title: 'Windows install: defaults step fails registering the Today app (''Go source fence requires a nearest go.mod''), pre-existing'
 seq: 4036
-status: todo
+status: done
 priority: p1
 labels:
     - windows
     - install
     - defaults
 created: 2026-12-10T21:50:44.129792Z
+assignee: pool-6xco5cnt72iyfaix
 sprint: 991
 sprint_id: 5c0fd263-e29b-5837-937d-827d66ffcabd
 sprint_title: Today works on a fresh Windows install
+closed: 2026-12-28T12:55:07.235306Z
+closed_by: pool-6xco5cnt72iyfaix
 ---
 
 Triage 2026-12-23: first check whether it still fails on the current Windows installer.

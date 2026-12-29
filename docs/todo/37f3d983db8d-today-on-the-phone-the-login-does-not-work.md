@@ -3,14 +3,17 @@ id: 37f3d983db8d
 kind: bug
 title: 'Today on the phone: the login does not work'
 seq: 1798146192
-status: todo
+status: done
 priority: p1
 labels:
     - today
 created: 2026-12-27T19:59:52.104037Z
+assignee: pool-6xco5cnt72iyfaix
 sprint: 993
 sprint_id: 5fca3775-c6dd-5fc2-a19b-94f869f1d394
 sprint_title: Today and long-running agents
+closed: 2026-12-28T12:55:08.258571Z
+closed_by: pool-6xco5cnt72iyfaix
 ---
 
 Owner, 2026-12-27: the login does not work on the phone ("Phone access refused"), met through Plan with me.

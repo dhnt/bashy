@@ -3,13 +3,15 @@ id: fcc436f65cc3
 kind: bug
 title: Bashy git serves the everyday forms that agents' scripts use
 seq: 1798146158
-status: submitted
+status: done
 priority: p1
 created: 2026-12-27T13:03:18.903186Z
 assignee: pool-6xco5cnt72iyfaix
-sprint: 961
-sprint_id: f948f63f-d477-5dc4-b8f2-41abb592b51e
-sprint_title: Agent Societies — Validate dhnt-lang against English on unseen handoffs
+sprint: 995
+sprint_id: d098671d-d6b1-5d61-a858-464e047a0e72
+sprint_title: Agent cooperation after 961 — verification and repairs
+closed: 2026-12-28T12:40:20.214811Z
+closed_by: codex-gpt6.3-astra
 submitted_by: pool-6xco5cnt72iyfaix
 submitted: 2026-12-28T02:01:22.214922Z
 ---

@@ -4,13 +4,10 @@ kind: doc
 title: S945.9 Scientific publication and reproducible research
 seq: 4964
 status: todo
-priority: p2
+priority: p3
 labels:
     - dhnt-lang
 created: 2026-12-21T11:21:58.681187Z
-sprint: 961
-sprint_id: f948f63f-d477-5dc4-b8f2-41abb592b51e
-sprint_title: Agent Societies — Validate dhnt-lang against English on unseen handoffs
 depends:
     - 876061aa4906
     - 0aa02ed2b880
@@ -24,3 +21,5 @@ Plan: docs/sprint-945-master-execution-plan.md (S945.9). S945.6 and S945.7 prepa
 verified the frozen assignment, both summaries and all package checksums.
 The PDF rebuilt byte for byte. Archive owner metadata removed and AI
 disclosures expanded. Human approval and rights review remain pending.
+
+2026-12-28 • Deferred at the owner's word, when Sprint 995 was closed for now. Not started again until the owner picks it up. Its priority was p2.

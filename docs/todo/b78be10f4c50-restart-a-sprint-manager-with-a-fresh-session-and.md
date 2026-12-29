@@ -4,13 +4,10 @@ kind: feature
 title: Restart a sprint manager with a fresh session and lose nothing
 seq: 1798146183
 status: todo
-priority: p1
+priority: p2
 labels:
     - agents
 created: 2026-12-27T18:59:03.973815Z
-sprint: 993
-sprint_id: 5fca3775-c6dd-5fc2-a19b-94f869f1d394
-sprint_title: Today and long-running agents
 depends:
     - a10fb01d8d69
 ---
@@ -25,3 +22,5 @@ Accept, with fake agents: same agent and another agent; a worker submits during 
 At the next finished story, once, when the first of these is true: the session is about 60% full; its conversation was shortened once; it has run 24 hours. At 85% ask for a checkpoint. The supervisor's existing watch sees it and the supervisor runs the command. A reading of `unknown` leaves the 24-hour rule. The limits are starting values in one place. A spent time budget never restarts anyone. No other quota available: say so and keep the current session.
 Each restart writes one line: trigger, minutes until the new session's first useful action, tokens used to get there, work repeated, directives broken. That is the whole measurement (it replaces a4a0af3f3c81).
 Accept, with a fake clock: 60% in mid-task does nothing; 60% at a finished story restarts once; 24 hours does the same; a spent budget never.
+
+2026-12-28: to the backlog when Sprint 993 closed, p1 to p2. The plan stays docs/plan-today-and-long-running-agents.md.

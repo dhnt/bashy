@@ -1,6 +1,7 @@
 # Umbrella docs — index
 
 - [Communication in agent societies](agent-communication.md) — Claims, limits and checks: what we measured when AI agents share work.
+- [Agent orchestration comparison](research-agent-orchestration-2026-12.md) — Bashy, Orca, Paseo, Herdr and T3 Code, with 30 recommendations mapped to Sprint 994.
 
 - [AgentPTY runtime attachment](plan-agentpty-runtime-attach.md) — Sprint 951 design for watching and controlling running terminals through CLI, MCP and authenticated browser access.
 

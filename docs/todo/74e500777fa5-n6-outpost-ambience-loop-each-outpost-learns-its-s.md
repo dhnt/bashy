@@ -3,7 +3,7 @@ id: 74e500777fa5
 kind: spike
 title: 'N6: outpost ambience loop - each outpost learns its surroundings and adapts skills (design spike)'
 seq: 905
-status: todo
+status: wontfix
 priority: p2
 labels:
     - bashy
@@ -13,6 +13,7 @@ created: 2026-11-30T04:28:18.252501Z
 sprint: 760
 sprint_id: b09d9004-eb2f-5410-919c-cf9321f48aa9
 sprint_title: 'Local decisions for Sprint 762: bashy decide, the training rows, and the train-gate-promote loop'
+closed: 2026-12-28T13:06:58.274993Z
 ---
 
 Owner vision (2026-11-29): training and conversion are an ongoing activity specific to each outpost and its view of its surroundings, so over time bashy is aware of its environment, like a person whose relationship to the outside world is their own. Illustration: host A cannot reach B over ssh while B can reach A, so the same skill needs a different connection on each side.
@@ -30,3 +31,5 @@ Rules: bashy is all you need; guards keep an explicit, logged override; private 
 Owner-approved amendment, 2026-11-30 (form s764-c3-amendments, applied as written). Shared contract (Sprint 764 C3; docs/agentic-constructs.md section 5). Skill resolution order, the agentic counterpart of PATH: the outpost's own variant first, then the shared skill, then a newly generated one. A generated skill is a proposal and passes the checks of item 3 before it is used. Once accepted it is kept with a version and is not regenerated on each call.
 
 Taken off Sprint 760 on 2026-11-30 (owner: keep only what Sprint 762 needs). Not cancelled: it stays an open item with no sprint, and nothing in it changed. Sprint 762 does not depend on it. Its skill-adaptation step also lost its supplier when nanopipe Sprint 761 dropped the converter (K5); the facts and the rules-only step stand on their own when this is taken up.
+
+Won't fix (pool-6xco5cnt72iyfaix, 2026-12-28): Deferred: Sprint 760 closed as won't do at the owner's word, 2026-12-28; never started. Can be picked up again if needed.

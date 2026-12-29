@@ -3,24 +3,28 @@ id: ce879d6b019b
 kind: feature
 title: An annotation may stand above a command, not only above a function
 seq: 1798146161
-status: submitted
+status: done
 priority: p1
 labels:
     - dhnt-lang
 created: 2026-12-27T14:03:32.484325Z
 assignee: pool-6xco5cnt72iyfaix
-sprint: 961
-sprint_id: f948f63f-d477-5dc4-b8f2-41abb592b51e
-sprint_title: Agent Societies — Validate dhnt-lang against English on unseen handoffs
+sprint: 995
+sprint_id: d098671d-d6b1-5d61-a858-464e047a0e72
+sprint_title: Agent cooperation after 961 — verification and repairs
+closed: 2026-12-28T12:40:22.377083Z
+closed_by: codex-gpt6.3-astra
 submitted_by: pool-6xco5cnt72iyfaix
 submitted: 2026-12-27T16:36:13.429572Z
 ---
 
-Agents write a check directly above the command it is for: @ensure("test -s out") and on the next line the command. Bash# accepts an annotation only above a function, so the script ends with a syntax error.
+A stack of annotations above a command applies where the command stands. The interpreter deliberately runs it in place, without adding a function frame.
 
 Done when:
-1. A stack of annotations directly above a command (simple command, pipe, block, if, loop, subshell) applies to that command, with the arguments, variables and line numbers of the place; what follows on the line (|| ..., && ...) sees its status.
-2. What would mean something else inside a function (declare, local, return, shift, set) stays a syntax error, and so does a stack with nothing under it.
-3. Plain bash is read as before; @name() above a compound command stays bash's own function definition.
-4. The published grammar (delta.ebnf, delta.gbnf), its fixtures and the language documents say the same.
-5. The message for a line that cannot be read says where such a line belongs.
+1. Decorators apply to the whole line below, including && and ||. A pipeline stage keeps its own stack. Blocks, branches, loops and subshells keep their normal context.
+2. declare, local, return, shift and set retain the scope and positional arguments of the surrounding command. Trailing checks run at the end of the enclosing list. Other annotations require a target.
+3. Plain Bash and @name() function definitions above a compound command retain their meaning.
+4. The published grammars, fixtures and language guide agree.
+5. A misplaced annotation gives a diagnostic explaining where it belongs.
+
+The original syntax-error restriction assumed a function wrapper. The current interpreter and its scope tests explicitly preserve the calling frame. The guide documents trailing checks and line scope.

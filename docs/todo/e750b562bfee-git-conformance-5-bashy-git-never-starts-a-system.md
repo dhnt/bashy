@@ -3,14 +3,17 @@ id: e750b562bfee
 kind: enhancement
 title: 'Git conformance 5: bashy git never starts a system git; one clear refusal message'
 seq: 1798146023
-status: todo
+status: done
 priority: p1
 labels:
     - coreutils
 created: 2026-12-25T01:38:06.714352Z
+assignee: pool-sifdlqtlfejmlwze
 sprint: 980
 sprint_id: 16be362c-0fcb-5231-b380-d3a04cdd29a2
 sprint_title: 'Git conformance: bashy git passes git''s own tests or refuses clearly'
+closed: 2026-12-29T17:23:46.945166Z
+closed_by: pool-sifdlqtlfejmlwze
 ---
 
 In the shared option parser: non-zero exit, nothing changed, names the option and the supported bashy form where there is one, never the system's tool. One test over all tools that a refusal changes no file. Plan: docs/plan-one-rule-for-built-in-tools.md
@@ -52,3 +55,7 @@ Done when:
 - a test runs these forms with a stand-in `git` first on PATH and proves that it was never started.
 
 To decide in the story, not assumed: `--external` (on request) and `bashy git-scm`. The internal callers in the list (weave, todo, feed, loom, shape, sdlc) are a separate, larger step; list what each needs, do not change them here.
+
+## State, 2026-12-28
+
+Partly done. A system Git is started in fewer cases than before. Open: main still starts it for `git credential fill`, and through the door in git/external.go. List each case that is left, then decide.

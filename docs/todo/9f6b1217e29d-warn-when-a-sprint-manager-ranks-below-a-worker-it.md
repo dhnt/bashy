@@ -8,9 +8,6 @@ priority: p1
 labels:
     - dhnt-lang
 created: 2026-12-27T11:16:21.728638Z
-sprint: 961
-sprint_id: f948f63f-d477-5dc4-b8f2-41abb592b51e
-sprint_title: Agent Societies — Validate dhnt-lang against English on unseen handoffs
 ---
 
 Owner, 2026-12-27: a lower model should not supervise a higher one without a warning.
@@ -24,4 +21,3 @@ Whether to refuse and not only warn is decided later, when it is known if agents
 ## Confirmed by a run, and one addition (2026-12-27)
 
 In an isolated home: an L3 manager was warned and recorded; an L4 worker then claimed a story under it with no notice. Also, a manager claimed a story, submitted it and accepted it ("I checked myself") with no notice. By default no review is required, so it may go ahead, but the acceptance must say on the card and on screen that author and judge are the same agent.
-

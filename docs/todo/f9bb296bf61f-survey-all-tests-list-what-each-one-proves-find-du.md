@@ -3,13 +3,14 @@ id: f9bb296bf61f
 kind: doc
 title: 'Survey all tests: list what each one proves; find duplicates and unneeded ones'
 seq: 1798146050
-status: assigned
+status: wontfix
 priority: p1
 created: 2026-12-25T11:09:30.550733Z
 assignee: pool-6xco5cnt72iyfaix
 sprint: 984
 sprint_id: 26b3c153-cfd9-5bee-a86e-a29506091dac
 sprint_title: 'Test survey and examples repo: fewer, faster tests; examples in their own repository'
+closed: 2026-12-28T12:02:04.80231Z
 ---
 
 Owner, 2026-12-25: survey and compile the list, decide what the tests check and whether there are duplicate or unneeded ones. Not started; the owner said it is for later.
@@ -29,3 +30,5 @@ Still needed. What changed:
 - `examples/` is its own repository (dhnt/examples), and `optional/` is gone: its tools are now under `bundled/`, `yoke/`, `custom/` and `toolchain/`. The bashy numbers above are from before the move; measure again on the lane before starting.
 - The slow part stayed in bashy. `internal/agentos` on the Mac at the release candidate: 2227 tests, 25 summed minutes, 55 tests over 5 s take 21 of them. Slowest: TestSprintDriveThreeStoriesStallReworkResumeAndMetrics (108 s), TestPromotionStatusLineUnconfigured (107 s), TestTodayAcceptance (87 s).
 - Survey the examples repository as its own, short list. A red test there does not block a release (owner, 2026-12-25), so main code comes first.
+
+Won't fix (pool-6xco5cnt72iyfaix, 2026-12-28): Owner, 2026-12-28: not for now. The survey is drafted: 33,111 tests in 65 groups. Its proposals are not decided and no test was removed.

@@ -3,7 +3,7 @@ id: 37a7e97b0ffd
 kind: spike
 title: 'N5: opt-in, local-only usage data for training (design)'
 seq: 904
-status: todo
+status: wontfix
 priority: p3
 labels:
     - bashy
@@ -12,6 +12,7 @@ created: 2026-11-30T04:15:55.579193Z
 sprint: 760
 sprint_id: b09d9004-eb2f-5410-919c-cf9321f48aa9
 sprint_title: 'Local decisions for Sprint 762: bashy decide, the training rows, and the train-gate-promote loop'
+closed: 2026-12-28T13:06:56.195197Z
 ---
 
 After N3. Design an opt-in local export of labelled outcomes bashy already sees (hint followed, guard override, sandbox pass/fail, conform verdict, final todo triage): schema, scrubbing (no paths, hosts, names, secrets), nothing sent by default, every row readable before sharing. Output: design note + schema.
@@ -24,3 +25,5 @@ What the plumbing delivers today (read-only check, 2026-11-30): the local OTel c
 Owner-approved amendment, 2026-11-30 (form s764-c3-amendments, applied as written). Shared contract (Sprint 764 C3; docs/agentic-constructs.md sections 5 and 8). (1) The decision span also carries the version of the model or rule that decided. (2) The recorded decisions of a run are enough to replay it: the same questions get the recorded answers and no model is called, so a script that uses a decision can be tested. (3) A person's answer is kept twice: as the answer, offered back as a rule (Sprint 762 D3), and as a labelled training row. This includes each bar the owner sets and each conflict settled up the chain of command (owner, 2026-11-30: "this decision will be train data for nanopipe").
 
 MVP, 2026-11-30 (owner: keep only what Sprint 762 needs). (1) The record itself is Sprint 762 D2's: D2 keeps approval questions with their answers and emits the usage-limit and guard events. This story does not define a second schema. It adds only what training needs on top of D2's record: the version of the model or rule, enough to replay a run, and a person's answer kept as a labelled row. (2) Output: those additions handed to D2, and the opt-in export of scrubbed rows that N7 trains on. (3) Not in MVP: sandbox, conform and todo-triage outcomes, and any sharing off the machine. Order: with or after Sprint 762 D2, not after N3.
+
+Won't fix (pool-6xco5cnt72iyfaix, 2026-12-28): Deferred: Sprint 760 closed as won't do at the owner's word, 2026-12-28; never started. Can be picked up again if needed.

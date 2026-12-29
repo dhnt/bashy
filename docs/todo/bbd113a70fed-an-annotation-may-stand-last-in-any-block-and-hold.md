@@ -3,7 +3,7 @@ id: bbd113a70fed
 kind: feature
 title: An annotation may stand last in any block, and holds for the whole line below it
 seq: 1798146171
-status: submitted
+status: done
 priority: p1
 labels:
     - dhnt-lang
@@ -12,6 +12,8 @@ assignee: pool-6xco5cnt72iyfaix
 sprint: 961
 sprint_id: f948f63f-d477-5dc4-b8f2-41abb592b51e
 sprint_title: Agent Societies — Validate dhnt-lang against English on unseen handoffs
+closed: 2026-12-28T11:40:27.436907Z
+closed_by: pool-ynrqda2p6kzkttx6
 submitted_by: pool-6xco5cnt72iyfaix
 submitted: 2026-12-27T19:00:32.636427Z
 ---

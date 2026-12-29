@@ -4,13 +4,10 @@ kind: doc
 title: S961.4 Freeze a paired protocol and decision rule before scoring
 seq: 5110
 status: todo
-priority: p1
+priority: p3
 labels:
     - dhnt-lang
 created: 2026-12-23T17:01:24.001098Z
-sprint: 961
-sprint_id: f948f63f-d477-5dc4-b8f2-41abb592b51e
-sprint_title: Agent Societies — Validate dhnt-lang against English on unseen handoffs
 depends:
     - f8237f749bad
     - 2d9308635d7c
@@ -35,3 +32,5 @@ The protocol covers the four demonstrations and three arms of `docs/plan-dhnt-la
 ## Arms changed (2026-12-25, owner's direction)
 
 Two arms. English: long prose that describes the actions. dhnt-lang: a short instruction and a script specific to those actions, questions and reports included, not a bare command. This replaces the three arms named above. Same facts, defaults and tools for both; several handovers per case; tokens for writing, reading, running, repair and asking again counted apart from each tool's fixed context. Improve on practice cases, then one final run on unseen cases; see `docs/plan-dhnt-lang-case.md`. The sealed cases of S961.2 hold single handovers, so longer unseen cases have to be written and sealed by someone else.
+
+2026-12-28 • Deferred at the owner's word, when Sprint 995 was closed for now. Not started again until the owner picks it up. Its priority was p1.

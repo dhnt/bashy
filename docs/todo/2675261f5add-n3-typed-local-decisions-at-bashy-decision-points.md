@@ -3,7 +3,7 @@ id: 2675261f5add
 kind: spike
 title: 'N3: typed local decisions at bashy decision points (spike)'
 seq: 902
-status: todo
+status: wontfix
 priority: p3
 labels:
     - bashy
@@ -12,6 +12,7 @@ created: 2026-11-30T04:15:55.030875Z
 sprint: 760
 sprint_id: b09d9004-eb2f-5410-919c-cf9321f48aa9
 sprint_title: 'Local decisions for Sprint 762: bashy decide, the training rows, and the train-gate-promote loop'
+closed: 2026-12-28T13:06:55.015872Z
 ---
 
 Starts after the nanopipe Sprint 759 report and an owner go. Inventory decision points (hint shown or not, destructive or not, todo kind/priority, message routing, vendor switch after 429): current rule, question type (choice/score/yes-no), label source, below-threshold behaviour. Design one route interface (bashy decide), local decider default, any provider by choice; guards stay authoritative with a logged override. Output: design note + one filed MVP story.
@@ -24,3 +25,5 @@ Owner-approved amendment, 2026-11-30 (form s764-c3-amendments, applied as writte
 
 MVP, 2026-11-30 (owner: keep only what Sprint 762 needs). This story supplies the "local model" step of Sprint 762 D1's who-to-ask order. (1) The decision inventory is not redone here: it is Sprint 762 D4's page, and this spike reads it. The widened list above is input to D4, not work for this story. (2) Output: the design of the one route (`bashy decide`) to the shared contract above, and one filed MVP story for a single decision point, chosen from D4's page as the one with the most recorded outcomes. (3) Not in MVP: every other decision point, and any provider other than the local decider.
 Find the decision inventory for Sprint 762 D4 with `bashy kb search "should I ask"`.
+
+Won't fix (pool-6xco5cnt72iyfaix, 2026-12-28): Deferred: Sprint 760 closed as won't do at the owner's word, 2026-12-28; never started. Can be picked up again if needed.
