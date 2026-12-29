@@ -4,7 +4,7 @@ seq: 62
 form: page
 type: decision
 title: 'Owner rules: dispatch, staffing, work on main, process settings and the improvement loops'
-description: How work is dispatched across vendor agents, staffing caps and bands, the work-on-main rule, the rule that process must pay for itself, and the human-in-the-loop default for the auto-evolve, feedback and heal/improve/learn loops. WHEN assigning stories to workers, choosing a vendor, creating a branch or PR, adding a process step or gate, or starting an unattended loop; keywords delegate, band, worker, branch, PR, auto evolve, intake, triage, feedback loop.
+description: 'How work is dispatched across vendor agents: when work needs a story and a named team member and when any worker will do, staffing caps and bands, the work-on-main rule, the rule that process must pay for itself, and the human-in-the-loop default for the auto-evolve, feedback and heal/improve/learn loops. WHEN deciding whether work needs a story or todo, assigning stories to workers, choosing a vendor, creating a branch or PR, adding a process step or gate, or starting an unattended loop; keywords story, todo, one-off, team member, delegate, band, worker, branch, PR, auto evolve, intake, triage, feedback loop.'
 tags:
     - dispatch
     - staffing
@@ -18,6 +18,7 @@ evidence: Distilled 2026-12-20 from private working notes kept during developmen
 source:
     tool: claude
 created: "2026-12-20T11:35:36Z"
+updated: "2026-12-29T03:13:12Z"
 ---
 
 # Owner rules: dispatch, staffing, work on main, process settings and the improvement loops
@@ -43,7 +44,20 @@ created: "2026-12-20T11:35:36Z"
 - Use the full fleet across vendors for fast delivery. Conductor-class bindings may also
   be workers (owner, 2026-12-10, superseding an earlier preference). Probe an agent
   before `bashy sprint assign`.
-- No story joins a supervised sprint that is already running.
+- No story joins a supervised sprint that is already running, except work that needs
+  action now (owner, 2026-12-28). Tell its supervisor.
+
+## Story or one-off work
+
+Owner, 2026-12-28. Ask one question first: is the work one-off and simple?
+
+- **Yes:** any worker may do it, a named member included. No story is needed.
+  Whoever starts the worker checks its result.
+- **No:** it needs a story. Create a todo. If it needs action now, add it to a
+  sprint or create a new sprint.
+- **A story needs a named team member**, from `bashy agent list`. Its review is
+  part of the story, so the reviewer is a named member too, and never the
+  one who did the work. Add members to the team when more are needed.
 
 ## Staffing caps
 
