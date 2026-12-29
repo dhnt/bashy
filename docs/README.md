@@ -1548,6 +1548,15 @@ Research note on DevRelay (devrelay.com), a local MCP server with skills that co
 
 Plan for Sprint 989. A ten-step process (idea, study, ask, memo, scorecard, build, harden, go, show, learn) is validated on bashy itself with a ten-row scorecard, small gaps are fixed, and the process is packaged as a `bashy workflow` recipe, a kb page and a sample for one person or a group of 2 to 5, contractor included.
 
+## plan-meet-one-room.md
+
+The owner's design of 2026-12-29 for Chat and Meet. One implementation, the
+room: with one person and their assistant it looks like a plain AI tool, with
+more it shows the list and "@". A person never joins without their assistant,
+and the chain of command decides who answers and approves. Any app opens beside
+the room, in two panes; the header shows the starred apps and "..." for all.
+Built in small steps (Sprints 1003 and 1005).
+
 ## plan-today-and-long-running-agents.md
 
 Owner request of 2026-12-27. The stories left after that day's Today fixes:
