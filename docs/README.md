@@ -1568,6 +1568,10 @@ and no unasked access to the folders macOS guards.
 
 Plan for Sprint 990. Ranks every non-POSIX tool by real use, orders them in a doubling ladder, shows that the heaviest parts of the program are among the least used, and plans seven stories: cut dead weight, ready-built signed tools on first use, the `dhnt/optional` repository, heavy parts out of the program, merged verbs, an included set of at most 20 tool families, and a size and startup limit.
 
+## plan-yoke-pack.md
+
+Plan for Sprint 1004. Lets an installed bashy take a newer or shaped yoke as one pack, without a new bashy or outpost, and go back. Says what stays in bashy, the eight rules (order, interface number, names, guards, shared files, trust), and five stories: run a pack, move `mb` and `inbox` first, test old and new side by side, release the pack, shape into a pack.
+
 ## plan-fleet-repository.md
 
 Plan for Sprint 998. Moves the definitions of models, tools, agents and plans from yoke to the public repository `dhnt/fleet`, lets an installed bashy take a newer catalog without a new build (by hand, or by itself where that is switched on) and go back, and makes ACP the common way to talk to every supported agent tool, with adapters for those that do not speak it. Lists the 69 tools of Orca, Herdr, Paseo and T3 Code, which of them are missing, and what later sprints add.
