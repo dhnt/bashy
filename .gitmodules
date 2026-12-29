@@ -55,3 +55,6 @@
 [submodule "conform"]
 	path = conform
 	url = https://github.com/dhnt/conform.git
+[submodule "fleet"]
+	path = fleet
+	url = https://github.com/dhnt/fleet.git

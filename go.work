@@ -25,6 +25,7 @@ use (
 	./bonsai
 	./coreutils
 	./coreutils/third_party/goawk
+	./fleet
 	./gfy
 	./gotreesitter
 	./nadir
