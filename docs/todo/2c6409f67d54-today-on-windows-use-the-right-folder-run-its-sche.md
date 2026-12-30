@@ -3,13 +3,17 @@ id: 2c6409f67d54
 kind: bug
 title: 'Today on Windows: use the right folder, run its scheduled jobs and reach dhnt.io'
 seq: 1798146213
-status: assigned
+status: done
 priority: p0
 created: 2026-12-28T12:54:27.444117Z
 assignee: codex-gpt6.1-terra
 sprint: 996
 sprint_id: ebafa816-2e11-59dd-89aa-d08723f4196b
 sprint_title: Today works on Mac, Linux, Windows and dhnt.io
+closed: 2026-12-30T03:06:12.744774Z
+closed_by: pool-sifdlqtlfejmlwze
+submitted_by: codex-gpt6.1-terra
+submitted: 2026-12-30T03:05:10.596632Z
 ---
 
 Rest of Sprint 991. With the build made on 2026-12-28 (not released), a fresh Windows install sets Today up and Today opens. Still wrong:

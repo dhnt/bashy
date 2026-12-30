@@ -3,15 +3,19 @@ id: e2e61359bfdd
 kind: bug
 title: Today stream retries a timed-out read every second
 seq: 1798146195
-status: assigned
+status: done
 priority: p0
 labels:
     - today
 created: 2026-12-28T09:07:04.483178Z
-assignee: pool-5tcv2sopyu5nwham
+assignee: claude-opus5.6
 sprint: 996
 sprint_id: ebafa816-2e11-59dd-89aa-d08723f4196b
 sprint_title: Today works on Mac, Linux, Windows and dhnt.io
+closed: 2026-12-29T18:11:57.540622Z
+closed_by: pool-sifdlqtlfejmlwze
+submitted_by: claude-opus5.6
+submitted: 2026-12-29T18:02:19.654821Z
 ---
 
 Seen 2026-12-28 on the dev box under heavy load (load average 40-60).

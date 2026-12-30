@@ -3,13 +3,15 @@ id: 3e618b652f5a
 kind: bug
 title: A new computer says 'Needs you' about bashy's own errors on the first day
 seq: 1798146258
-status: submitted
+status: done
 priority: p1
 created: 2026-12-29T13:31:57.818701Z
 assignee: claude-opus5.6
 sprint: 996
 sprint_id: ebafa816-2e11-59dd-89aa-d08723f4196b
 sprint_title: Today works on Mac, Linux, Windows and dhnt.io
+closed: 2026-12-29T18:01:11.203022Z
+closed_by: pool-sifdlqtlfejmlwze
 submitted_by: claude-opus5.6
 submitted: 2026-12-29T16:03:27.14675Z
 ---

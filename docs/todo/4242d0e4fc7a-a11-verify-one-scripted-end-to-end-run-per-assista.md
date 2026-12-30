@@ -7,6 +7,9 @@ status: todo
 priority: p2
 reporter: claude-fable5.2
 created: 2026-12-17T10:26:37.454409Z
+sprint: 1010
+sprint_id: 58ccd4b6-b2a6-5b84-b74c-de564c814745
+sprint_title: The everyday path works from the person's own AI assistant
 ---
 
 Triage 2026-12-23: the acceptance run for live assistants; do it with the release.

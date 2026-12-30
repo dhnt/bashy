@@ -3,15 +3,19 @@ id: 192f93a6ee81
 kind: task
 title: 'Hosted service: find why four end-to-end tests fail'
 seq: 1798146189
-status: assigned
+status: done
 priority: p0
 labels:
     - hosted
 created: 2026-12-27T18:59:06.002116Z
-assignee: claude-sonnet5
+assignee: claude-opus5.6
 sprint: 996
 sprint_id: ebafa816-2e11-59dd-89aa-d08723f4196b
 sprint_title: Today works on Mac, Linux, Windows and dhnt.io
+closed: 2026-12-29T21:21:22.456906Z
+closed_by: pool-sifdlqtlfejmlwze
+submitted_by: claude-opus5.6
+submitted: 2026-12-29T21:20:57.996167Z
 ---
 
 Owner 2026-12-27: back in Sprint 993 for v1.0.0.

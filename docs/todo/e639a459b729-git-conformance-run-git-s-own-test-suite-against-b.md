@@ -3,15 +3,20 @@ id: e639a459b729
 kind: feature
 title: 'Git conformance: run git''s own test suite against bashy git, by test name, like the Bash 86/86 gate'
 seq: 1798146013
-status: todo
+status: done
 priority: p1
 labels:
     - git
     - conformance
 created: 2026-12-25T01:16:39.35084Z
+assignee: claude-opus5.6
 sprint: 980
 sprint_id: 16be362c-0fcb-5231-b380-d3a04cdd29a2
 sprint_title: 'Git conformance: bashy git passes git''s own tests or refuses clearly'
+closed: 2026-12-29T23:23:50.457257Z
+closed_by: pool-sifdlqtlfejmlwze
+submitted_by: claude-opus5.6
+submitted: 2026-12-29T23:17:58.70088Z
 ---
 
 Owner, 2026-12-24: "I think we need a campaign like bash cert for git support"; "yes, I think we should run the test - for failed ones, bashy git just fail a message for uncommon flag/options".

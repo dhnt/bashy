@@ -6,4 +6,7 @@ seq: 4364
 status: todo
 priority: p1
 created: 2026-12-14T03:59:11.977806Z
+sprint: 1010
+sprint_id: 58ccd4b6-b2a6-5b84-b74c-de564c814745
+sprint_title: The everyday path works from the person's own AI assistant
 ---

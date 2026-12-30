@@ -3,12 +3,17 @@ id: 11a6098015d0
 kind: bug
 title: Opening Today for the first time does not hang a computer with 8 GB of memory
 seq: 1798146214
-status: todo
+status: done
 priority: p0
 created: 2026-12-28T12:54:27.761266Z
+assignee: claude-opus5.6
 sprint: 996
 sprint_id: ebafa816-2e11-59dd-89aa-d08723f4196b
 sprint_title: Today works on Mac, Linux, Windows and dhnt.io
+closed: 2026-12-30T05:12:38.570739Z
+closed_by: agy-gemini4-carbon
+submitted_by: claude-opus5.6
+submitted: 2026-12-30T02:39:01.645026Z
 ---
 
 Known limit of the last build: opening Today several times while bashy prepares its programs can hang a computer with about 8 GB of memory or less. On Windows the preparation can take 20 minutes or more.

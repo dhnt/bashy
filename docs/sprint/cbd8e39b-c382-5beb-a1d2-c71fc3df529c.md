@@ -1,10 +1,10 @@
 ---
 sprint_id: cbd8e39b-c382-5beb-a1d2-c71fc3df529c
-title: "One Meet page with any app beside it"
+title: "Any app beside the chat"
 sprint: 1003
-column: backlog
+column: done
 spec_ref: "docs/plan-meet-one-room.md"
-updated: 2026-12-29T14:06:20Z
+updated: 2026-12-30T09:46:17Z
 ---
 
 The state of one sprint, written by `bashy sprint`. Commit it with the sprint's stories.

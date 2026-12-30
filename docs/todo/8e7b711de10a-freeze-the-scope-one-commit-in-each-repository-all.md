@@ -3,12 +3,17 @@ id: 8e7b711de10a
 kind: task
 title: 'Freeze the scope: one commit in each repository, all pins agree'
 seq: 1798146217
-status: todo
+status: done
 priority: p0
 created: 2026-12-28T13:16:17.035791Z
+assignee: claude-opus5.6
 sprint: 997
 sprint_id: 198307fa-c116-54cd-8718-04b1a873bf51
 sprint_title: Release v1.0.0-rc.64
+closed: 2026-12-29T23:24:28.720582Z
+closed_by: pool-sifdlqtlfejmlwze
+submitted_by: claude-opus5.6
+submitted: 2026-12-29T23:17:59.416691Z
 ---
 
 Plan: docs/plan-release-rc64.md, step 2. After 5471494ed9bd, Sprint 980 and the six repair stories of Sprint 996. bashy, yoke, ycode, bash, outpost and dhnt/examples name the same versions of each other, and the umbrella repository names them too and is pushed. Before its push: check the local records for private words. The compatibility with the live dhnt.io service is confirmed. Done when the pin tests pass on the frozen commits.
