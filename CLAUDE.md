@@ -85,6 +85,29 @@ a credential, or a path under a home directory: describe hosts by ROLE
 `.scrub-patterns.local`. Never quote internals of the hosted control plane
 (`cloudbox`): OSS notes refer to the public wire protocol only.
 
+## Release cycle
+
+Owner policy (2026-12-29), for every minor release (`v1.0.0-rc.NN`):
+
+1. **Release `rc.NN-dev` fast.** Freeze, then run only the Bash gate (86 of
+   86 in both modes) and the macOS tests: the Go tests of bashy, yoke, ycode,
+   outpost and the bundled modules on a test Mac. Both pass: build, a short
+   install check, publish as a pre-release. Nothing else holds it. The notes
+   name what is red or not tested.
+2. **The long tests follow that build.** Windows and the full POSIX tests run
+   on the newest `-dev` build while the next features are made. A dedicated
+   agent repairs what they find on main.
+3. **All pass before the next `-dev` is out:** that same build becomes
+   `rc.NN`, without `-dev`.
+4. **Not passed by then:** stop them and start on the newer `-dev` build.
+   Repeat until one build passes, or until the owner calls a code freeze.
+   Then only repairs go in until everything passes, and that is released.
+
+A red Bash or macOS test still stops the release: find the root cause first.
+A test repair that changes no product code needs only the affected tests
+again. v1.0.0 itself keeps its own rule: POSIX certification and the owner's
+explicit approval.
+
 ## bashy is all you need
 
 Use bashy first and grow it instead of working around it. Missing a
