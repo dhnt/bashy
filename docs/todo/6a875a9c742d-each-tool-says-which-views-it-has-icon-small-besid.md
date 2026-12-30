@@ -35,3 +35,27 @@ and the layout manager stays small.
 
 Owner, 29 Dec, the minimum: chat, Team and Sprint are the required pages, so a
 person can do the work from a web browser, also remotely. All others are optional.
+
+Prior art, 29 Dec (before the build):
+
+- In bashy: `atlas.WebSurface` (a command says it has a page), `AppMeta` (a
+  third-party app describes itself) and the console's `Panel` record. No field
+  says how a page may be shown. Fixed in code today: `pageLinks` (embed.go) and
+  `todayPageFrames` (today_frame.go) both name Sprint and Team.
+- MCP Apps (spec 2026-01-26): the view declares `availableDisplayModes` (inline,
+  fullscreen, pip), the host declares its own, the host never uses a mode the view
+  did not declare and may refuse one. Taken: this rule, declared by the app and
+  decided by the frame. Not taken: messages between page and host, sandbox proxy.
+- Web app manifest `display` / `display_override`: an ordered list with a safe
+  default (`browser`). Taken: nothing declared means the plain full page.
+- No code is taken, so no licence question.
+- Pitfalls: a declaration must not widen access. The server decides what may be
+  framed; the page rule (CSP frame-src) lists only paths this visitor may open.
+  A page in the frame has the console's own address, so it could reach into the
+  chat page around it: first version frames only bashy's own pages, and a
+  third-party app that says "beside" still opens as a full page.
+
+Plan: one optional field `views` ("beside", "full"; absent = full) in WebSurface,
+AppMeta and Panel. One function answers "may this visitor open it beside the
+chat"; the header links and the frame rule both ask it, the two fixed lists go.
+Contract first: today-chat A-175 plus one new assertion.
