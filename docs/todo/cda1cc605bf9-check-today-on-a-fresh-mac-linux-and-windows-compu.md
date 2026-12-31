@@ -3,12 +3,17 @@ id: cda1cc605bf9
 kind: test
 title: Check Today on a fresh Mac, Linux and Windows computer, over dhnt.io and on a phone
 seq: 1798146215
-status: todo
+status: done
 priority: p0
 created: 2026-12-28T12:54:28.073961Z
+assignee: agy-gemini4-carbon
 sprint: 996
 sprint_id: ebafa816-2e11-59dd-89aa-d08723f4196b
 sprint_title: Today works on Mac, Linux, Windows and dhnt.io
+closed: 2026-12-31T09:07:25.557752Z
+closed_by: agy-gemini4-carbon
+submitted_by: agy-gemini4-carbon
+submitted: 2026-12-31T09:04:41.465565Z
 ---
 
 The last story of the sprint, after the six others. Needs a test version: building one needs the owner's yes.
