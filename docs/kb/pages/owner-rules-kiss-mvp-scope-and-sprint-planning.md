@@ -60,8 +60,10 @@ proves it, never overkill, mass-change planning). This page keeps the detail it 
 
 ## Direct instruction before a plan
 
-- Turn the owner's goal into the smallest direct worker instruction first and dispatch
-  it. Plan only what that leaves (owner, 2026-11-21). Why: a 20-story plan estimated at
+- The sprint manager turns the owner's goal into the smallest worker instruction
+  and dispatches it. The assistant and steward route delivery under
+  `docs/workflow-chain-of-command.md`, including its fresh-agent option.
+  Plan only what that leaves (owner, 2026-11-21). Why: a 20-story plan estimated at
   4 to 7 days covered work a worker did in 8 minutes.
 - Check in the code whether the groundwork already exists.
 - Keep measurement, release preparation and gates off the critical path.

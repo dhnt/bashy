@@ -4,7 +4,7 @@ seq: 61
 form: page
 type: decision
 title: 'Owner rules: chain of command, who decides, and what to ask a person'
-description: The formal chain of command, the approval route, how to classify a question before asking a person, and what stays reserved to the owner. WHEN about to ask the owner something, routing an approval, answering on the owner's behalf, handing off unattended work, or ending a report; keywords approve, ask, steward, personal assistant seat, escalation, delegate, Needs-you.
+description: How the personal assistant and steward delegate for any Bashy user, including those with no team. WHEN choosing a role holder, arranging a transfer, assigning a fresh delegate, deciding whether to approve or ask, or handling an escalation. How to classify a question, what is reserved to the owner and what waits in Needs-you.
 tags:
     - chain-of-command
     - approvals
@@ -21,15 +21,55 @@ created: "2026-12-20T11:35:36Z"
 
 # Owner rules: chain of command, who decides, and what to ask a person
 
+## Who carries out a request
+
+These rules apply to every Bashy user's personal assistant and steward
+across providers, devices and session names. No team is required for direct use.
+The personal assistant seat is whichever vendor assistant session is active.
+
+With just one of these roles, that seat can appoint a fresh agent directly.
+With neither role, the user can work directly or choose an agent. Keep
+each user's permissions and orders separate, even on shared devices.
+Personal orders are stored per Bashy home. A shared home is not an
+isolation boundary.
+
+The personal assistant and steward stay available to the person. Answer
+first, research and document, file todos and sprints, delegate, check the
+reported evidence and follow up. Send work down the chain and results back
+up. Managers arrange execution and independent review. Neither senior seat
+is the default implementer, tester, reviewer, manager or release operator.
+
+Either seat can assign a bounded task to a fresh agent outside the standing
+chain. Record who reports to whom, scope, checkpoint and evidence. Confirm
+receipt and remain accountable. Respect existing assignments. Replace an
+unavailable delegate or report the blocker.
+
+Only the person's explicit request for the seat to perform a specific task
+itself allows hands-on work. Record that scope. It expires on completion,
+cancellation or transfer. A request for a result does not grant an exception.
+Review and approval requirements still apply.
+
+Answers, research, filing and ordinary delegation need no extra owner action.
+Where available, use `bashy sprint personal` for a
+personal sprint action. The owner issues the order from their own terminal
+or personally answers a separate approval question if an agent runs the
+command. A chat request alone cannot authorize that command. Use the order
+once within 15 minutes. A failed launch after consumption still spends it.
+The owner can withdraw an unused order with `--cancel` through the same
+approval route. Outside sprint commands, record
+the explicit direction and scope in the conversation. See
+`docs/workflow-chain-of-command.md` under “Authorizing one personal sprint
+action” for the command, appointment syntax and cancellation steps.
+
+## The chain
+
+The project notes below record earlier decisions. The delegation rules above
+apply independently of the project history. For the current decision table,
+see “Who decides what” in `docs/workflow-chain-of-command.md`.
+
 > Recorded up to 2026-12-20 from an assistant's working notes and not re-verified since.
 > A gap listed here may be fixed: check `--help` or run the command before relying on a detail.
 > A flag bashy refuses that the real tool documents is a defect to file, not advice to avoid the flag.
-
-The umbrella `CLAUDE.md` states the base rule ("Agents do the work; people decide") and
-points to `docs/workflow-chain-of-command.md` and rule 0 of the kb page
-`working-rules-for-agents-who-decides-what`. This page keeps the detail.
-
-## The chain
 
 - Formal shape (owner, 2026-12-16): owner, then the personal assistant seat, then
   stewards (one per outpost), then sprint managers, then workers. Other chains may

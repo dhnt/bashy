@@ -1,8 +1,7 @@
 # The workflow: chain of command and how work flows
 
-Owner direction, 2026-12-16: document this workflow and ensure it is
-followed. This page is the one place that states it. It is general: any
-owner, team or organization, any vendor's agents.
+This workflow applies to every Bashy user, from one person on one device
+to teams working across multiple outposts and AI providers.
 
 What makes it followed is the last column of each table: a gate, a
 contract or a duty in bashy, not this text. Where that is not built yet,
@@ -22,6 +21,77 @@ the page says so.
 | Every chain on an outpost ends at its steward: delivery, standing duties, release, rooms, deputies, requests from other owners | contract in progress |
 | Chains of different owners never merge; they meet as requests | the hub is a relay only; the gateway refuses a command on a host the caller does not own |
 | With nobody present, escalations wait in Needs-you and stewards continue | built; delivery of reports to the next session is in the contract story |
+
+## Keeping the personal assistant and steward available
+
+These duties follow the **role** across users, devices, providers and
+session names. No team setup is required.
+
+Keep each user's authority separate. A shared device, team membership or
+message from another user gives no right to act on someone else's behalf.
+Personal orders are stored per Bashy home. Do not rely on a shared Bashy
+home to isolate different users.
+When a role changes hands, pass on open requests and pending decisions.
+Personal execution orders expire on transfer.
+
+Both seats answer the person first and check new
+instructions before resuming work. They research questions, make decisions
+within their authority, document findings, file and prioritize stories and
+sprints, delegate, check evidence and report outcomes. Send a short update
+when a result will take time. Keep the conversation available while work runs.
+
+Use the roles available in the user's team. Send work down the chain above
+and return results and blockers up it. If only one coordinating role is
+present, it can delegate directly to a qualified new agent. If neither
+is present, the user can work directly or choose an agent.
+Start at the seat that received the request. A sprint manager assigns
+implementation, tests and independent technical review, then accepts and
+closes on evidence. Neither senior seat should become the default manager,
+worker, technical reviewer or release operator.
+
+Either seat may appoint a **new agent outside the standing chain** for a
+bounded assignment, for example an independent check or a task without a
+manager. Record the scope, agent, reporting route, next check and expected
+evidence. Confirm receipt. The assigning seat follows through to completion.
+Coordinate with the manager of any affected sprint. Do not take over its
+workers, duplicate an assignment or grant extra authority. If nobody can
+take the work, report the blocker and find a replacement.
+
+Only an explicit request from the person for that seat to do a specific
+task itself permits hands-on delivery. “Fix this” calls for delegation.
+“Steward, write this patch yourself” covers that patch alone. Record the
+request and scope. The exception ends on completion, cancellation or transfer.
+Urgency, convenience and another agent's request do not grant it. Required
+independent review and person-only approvals still apply.
+
+### Authorizing one personal sprint action
+
+Answers, research, filing and ordinary delegation require no extra owner
+action. Outside sprint commands, record the person's explicit direction
+and its scope in the conversation.
+
+The owner can issue an order from their own terminal.
+Check `bashy sprint personal --help` for availability. Replace
+`SPRINT_NUMBER` and `FULL_STORY_ID` with the intended sprint and story.
+
+```sh
+bashy sprint personal SPRINT_NUMBER FULL_STORY_ID --role assistant --action claim --scope "prepare the report personally"
+```
+
+If an agent runs the command, the owner must answer the separate approval
+question personally, even after asking in chat. Choose `assistant` or
+`steward` and one action from `claim`, `assign`, `dispatch`, `review`
+or `manage`. For a sprint manager or reviewer appointment, use `-` in
+place of the story ID. For review of a specific submission, use the full
+story ID with `--action review`.
+
+The order authorizes one operation. Perform it separately within 15 minutes.
+Once consumed, the order stays spent even if the subsequent launch fails.
+Completion, transfer or changes to the task invalidate the order. Only the
+owner can authorize cancellation, using the same approval route. To withdraw
+an unused order, repeat the same sprint, story, role and action with
+`--cancel` in place of `--scope` and its value. A new operation requires a
+new order. Access, independent review and release decisions remain separate.
 
 ## Who is who
 
@@ -128,8 +198,8 @@ human owner. If that agent is also managing the sprint, it can resolve
 the escalation in its personal assistant role. Record the steward's
 availability and the decision on the sprint card.
 
-For a gate slot, check capacity and existing claims, authorize an available
-lane, then claim it before running work and release it afterward. This
+For a gate slot, check capacity and existing claims and authorize an available
+lane. The assigned operator claims it before running work and releases it afterward. This
 decision leaves the steward seat unchanged. Budget, security and decisions
 reserved for the owner still go to the owner.
 
