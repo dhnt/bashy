@@ -27,6 +27,17 @@ This was our own run of the test suite. Only the certification body can certify.
 
 macOS with an Apple chip, Linux and Windows, both on Intel/AMD and Arm. [Install](https://github.com/qiangli/bashy/blob/main/docs/install.md)
 
+## The lab
+
+Where bashy is built and tested:
+
+- a Mac with 36 GB of memory and 2 TB of disk
+- an AMD computer with 128 GB of memory and 2 TB of disk
+- Linux servers on DigitalOcean and AWS
+- rented NVIDIA GPU machines, on AWS and elsewhere, for the AI video examples
+
+You need none of this: bashy is one program and runs on an ordinary laptop. ;-)
+
 ## Start
 
 Tell your assistant: "Set up bashy from dhnt.io." Or see [Get started](https://github.com/dhnt/bashy#readme).
