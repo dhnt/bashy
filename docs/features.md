@@ -27,7 +27,7 @@ This was our own run of the test suite. Only the certification body can certify.
 
 macOS with an Apple chip, Linux and Windows, both on Intel/AMD and Arm. [Install](https://github.com/qiangli/bashy/blob/main/docs/install.md)
 
-## The lab
+## The AI lab
 
 Where bashy is built and tested:
 
@@ -35,6 +35,10 @@ Where bashy is built and tested:
 - an AMD computer with 128 GB of memory and 2 TB of disk
 - Linux servers on DigitalOcean and AWS
 - rented NVIDIA GPU machines, on AWS and elsewhere, for the AI video examples
+
+**The team:** bashy is built with AI agents and models from many makers: Codex, Claude, Antigravity (agy), Muse, GLM, Kimi and DeepSeek. Thank you all.
+
+<sub>Names belong to their owners; no endorsement is implied.</sub>
 
 I built it this way so you don't have to: bashy is one program and runs on an ordinary laptop. ;-)
 
