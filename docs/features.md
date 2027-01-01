@@ -36,7 +36,7 @@ Where bashy is built and tested:
 - Linux servers on DigitalOcean and AWS
 - rented NVIDIA GPU machines, on AWS and elsewhere, for the AI video examples
 
-You need none of this: bashy is one program and runs on an ordinary laptop. ;-)
+I built it this way so you don't have to: bashy is one program and runs on an ordinary laptop. ;-)
 
 ## Start
 
