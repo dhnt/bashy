@@ -1,5 +1,6 @@
 # Umbrella docs — catalog
 
+- [What bashy does](features.md) — One screen for people: GNU Bash 5.3 compatibility, the required POSIX utilities, Bash#, software shaping, agents and platforms, each with its public source. States the last full POSIX test run in plain words and that bashy is not yet certified.
 - [Communication in agent societies](agent-communication.md) — Describes shared claims, write limits and checks that travel with a message, reports small tests in coordination, supervision and collaboration, and states their limits.
 - [Agent orchestration comparison](research-agent-orchestration-2026-12.md) — Compares five agent environments across supervision, collaboration, recovery, review, automation and access. Maps 30 recommendations to 12 backlog stories in Sprint 994 and identifies existing coverage to check before delivery.
 

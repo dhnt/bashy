@@ -1,5 +1,6 @@
 # Umbrella docs — index
 
+- [What bashy does](features.md) — Key features in one screen, and where the POSIX work stands.
 - [Communication in agent societies](agent-communication.md) — Claims, limits and checks: what we measured when AI agents share work.
 - [Agent orchestration comparison](research-agent-orchestration-2026-12.md) — Bashy, Orca, Paseo, Herdr and T3 Code, with 30 recommendations mapped to Sprint 994.
 
